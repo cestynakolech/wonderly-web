@@ -3296,6 +3296,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Infografika: Voda v přírodě v pohybu', cesta: '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/infografika-skupenske-zmeny-vody-v-prirode-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/infografika-skupenske-zmeny-vody-v-prirode-panel-1.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/infografika-skupenske-zmeny-vody-v-prirode-panel-2.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/infografika-skupenske-zmeny-vody-v-prirode-panel-3.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/infografika-skupenske-zmeny-vody-v-prirode-panel-4.svg'] },
 						{ druh: 'video', nazev: 'Píseň: Koloběh vody 🎵', cesta: '/media/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/pisen-skupenske-zmeny-vody-v-prirode.m4a' },
+						{
+							druh: 'video',
+							nazev: 'Skupenské změny vody v přírodě — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/skupenske-zmeny-vody-v-prirode-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
