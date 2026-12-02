@@ -3711,6 +3711,12 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/pusobeni-pole-na-vodic-elektromotor-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{
+							druh: 'video',
+							nazev: 'Působení magnetického pole na vodič s proudem, elektromotor — 2. díl',
+							cesta: '/media/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/pusobeni-pole-na-vodic-elektromotor-dialog2.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
