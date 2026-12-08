@@ -2957,6 +2957,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Energetická hodnota potravin v kostce', cesta: '/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin.svg', panely: ['/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin-panel-1.svg', '/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin-panel-2.svg', '/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin-panel-3.svg', '/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin-panel-4.svg', '/materialy/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/infografika-energeticka-hodnota-potravin-panel-5.svg'] },
 						{ druh: 'video', nazev: 'Bonus z NotebookLM: Energie v potravinách (video rozbor, doplněk k výkladu)', cesta: '/media/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/notebooklm-energeticka-hodnota-potravin.mp4' },
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Kalorie na obalu versus skutečná porce (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/notebooklm-energeticka-hodnota-potravin.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Energetická hodnota potravin — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/energie/energeticka-hodnota-potravin/energeticka-hodnota-potravin-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
