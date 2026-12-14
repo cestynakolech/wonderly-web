@@ -2920,6 +2920,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Pohybová a polohová energie v kostce', cesta: '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie.svg', panely: ['/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-1.svg', '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-2.svg', '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-3.svg', '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-4.svg', '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-5.svg', '/materialy/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/infografika-pohybova-a-polohova-energie-panel-6.svg'] },
 						{ druh: 'video', nazev: 'Bonus z NotebookLM: Mechanická energie (video rozbor, doplněk k výkladu)', cesta: '/media/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/notebooklm-pohybova-a-polohova-energie.mp4' },
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Skrytá energie kladiva nad hřebíkem (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/notebooklm-pohybova-a-polohova-energie.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Pohybová a polohová energie tělesa — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/pohybova-a-polohova-energie-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
