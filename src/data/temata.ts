@@ -2242,6 +2242,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Působení těles a deformace v kostce', cesta: '/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace.svg', panely: ['/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace-panel-1.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace-panel-2.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace-panel-3.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace-panel-4.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/infografika-pusobeni-teles-a-deformace-panel-5.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Porozumění síle a deformaci', cesta: '0vmDKVXisgE' },
 						{ druh: 'youtube', nazev: 'Video: Síla a interakce', cesta: 'RRSRb_6VXt0' },
+						{
+							druh: 'video',
+							nazev: 'Působení těles a deformace — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/pusobeni-teles-a-deformace-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
