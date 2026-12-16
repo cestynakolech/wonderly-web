@@ -4020,6 +4020,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'youtube', nazev: 'Video: Atomy a modely', cesta: 'uszDiE3FDQk' },
 						{ druh: 'video', nazev: 'Píseň: Síla z jádra 🎵', cesta: '/materialy/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/pisen-sila-z-jadra.m4a' },
 						{ druh: 'infografika', nazev: 'Jádro atomu v pohybu', cesta: '/materialy/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/infografika-jadro-atomu-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/infografika-jadro-atomu-pohyb-panel-1.svg', '/materialy/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/infografika-jadro-atomu-pohyb-panel-2.svg', '/materialy/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/infografika-jadro-atomu-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Jádro atomu — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/jadro-atomu-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
