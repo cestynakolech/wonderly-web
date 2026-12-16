@@ -4127,6 +4127,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"zakon":"Keplerovy zákony: Planety obíhají kolem Slunce po elipsách a čím blíž jsou Slunci, tím rychleji se pohybují. Poměr druhých mocnin jejich oběžných dob se rovná poměru třetích mocnin jejich středních vzdáleností od Slunce (třetí Keplerův zákon).","body":["planety jsou kamenné a plynné; trpasličí planety (např. Pluto) jsou menší a mezi planety se nepočítají","měsíce jsou tělesa obíhající kolem planet"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Země a hvězdy v pohybu', cesta: '/materialy/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/infografika-slunecni-soustava-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/infografika-slunecni-soustava-pohyb-panel-1.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/infografika-slunecni-soustava-pohyb-panel-2.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/infografika-slunecni-soustava-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Sluneční soustava — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/slunecni-soustava-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
