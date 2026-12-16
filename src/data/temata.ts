@@ -2354,6 +2354,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Nakloněná rovina v kostce', cesta: '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina.svg', panely: ['/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-1.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-2.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-3.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-4.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-5.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/infografika-naklonena-rovina-panel-6.svg'] },
 						{ druh: 'video', nazev: 'Bonus z NotebookLM: Nakloněná rovina (video rozbor, doplněk k výkladu)', cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/notebooklm-naklonena-rovina.mp4' },
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Nakloněná rovina (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/notebooklm-naklonena-rovina.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Nakloněná rovina — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/naklonena-rovina-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
