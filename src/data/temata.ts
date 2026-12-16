@@ -2547,6 +2547,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Infografika: Potápěč a vztlaková vesta', cesta: '/materialy/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/infografika-telesa-stejnoroda-a-nestejnoroda-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/infografika-telesa-stejnoroda-a-nestejnoroda-panel-1.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Ocelový paradox — tajemství vztlaku', cesta: 'XvJnyVH_WMk' },
+						{
+							druh: 'video',
+							nazev: 'Tělesa stejnorodá a nestejnorodá — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/telesa-stejnoroda-a-nestejnoroda-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
