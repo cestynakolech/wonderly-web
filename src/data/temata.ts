@@ -3369,6 +3369,12 @@ export const temata: Record<string, Tema[]> = {
 						odkazy: [],
 						materialy: [
 							{ druh: 'infografika', nazev: 'Elektrický náboj v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricky-naboj/infografika-elektricky-naboj-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricky-naboj/infografika-elektricky-naboj-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricky-naboj/infografika-elektricky-naboj-pohyb-panel-2.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricky-naboj/infografika-elektricky-naboj-pohyb-panel-3.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Elektrický náboj, elektrování těles, elektrická síla — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/elektricky-naboj/elektricky-naboj-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 					},
 				{
