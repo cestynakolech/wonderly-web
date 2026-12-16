@@ -3884,6 +3884,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Přenos elektrické energie v kostce', cesta: '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-1.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-2.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-3.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-4.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-5.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-6.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/infografika-prenos-elektricke-energie-panel-7.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Cesta elektřiny', cesta: 'fimbeSGx8iY' },
 						{ druh: 'video', nazev: 'Píseň: Proud si cestu najde 🎵', cesta: '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/pisen-proud-si-cestu-najde.m4a' },
+						{
+							druh: 'video',
+							nazev: 'Přenos elektrické energie, energetická rozvodná síť — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/prenos-elektricke-energie-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
