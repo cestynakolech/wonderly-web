@@ -3476,6 +3476,12 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"vzorec":"I = Q : t","jednotky":["I (A), Q (C), t (s)"],"vzorecSlovy":"proud = náboj děleno čas","body":["proud je náboj, který projde vodičem za sekundu","ampérmetr se zapojuje sériově","stejnosměrný proud (DC) nemění směr, střídavý (AC) ano"]},
 						materialy: [
 							{ druh: 'infografika', nazev: 'Měření proudu v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/infografika-elektricky-proud-mereni-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/infografika-elektricky-proud-mereni-pohyb-panel-1.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Elektrický proud a jeho měření — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/elektricky-proud-mereni-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 						odkazy: [],
 					},
