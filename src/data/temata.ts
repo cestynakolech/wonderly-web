@@ -2640,6 +2640,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'youtube', nazev: 'Video: Odhalený svět světla', cesta: 'JkgrUOUgZ7Q' },
 						{ druh: 'video', nazev: 'Píseň: Světelný proud 🎵', cesta: '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/pisen-svetelny-proud.mp4' },
 						{ druh: 'infografika', nazev: 'Zdroje světla v pohybu', cesta: '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/infografika-svetlo-jeho-zdroje-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/infografika-svetlo-jeho-zdroje-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/infografika-svetlo-jeho-zdroje-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/infografika-svetlo-jeho-zdroje-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Světlo a jeho zdroje — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/svetlo-jeho-zdroje-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
