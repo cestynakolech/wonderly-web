@@ -4037,6 +4037,12 @@ export const temata: Record<string, Tema[]> = {
 							],
 						},
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Hradlová vrstva versus elektrony a díry (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/notebooklm-polovodice-typu-n-a-p-dioda.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Polovodiče typu N a P, dioda — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/polovodice-typu-n-a-p-dioda-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
