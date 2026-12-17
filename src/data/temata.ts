@@ -3423,6 +3423,14 @@ export const temata: Record<string, Tema[]> = {
 						zvidave: "<p>Elektrická energie vzniká přeměnou jiných druhů energie. V generátoru se mění energie otáčivého pohybu: roztáčí jej třeba větrná, vodní nebo parní turbína. Turbína je kolo roztáčené proudícím vzduchem, vodou nebo párou. Generátor může pohánět také naftový motor elektrocentrály.</p>\n<p>V článcích a akumulátorech se při vybíjení využívají chemické děje, solární panely mění energii slunečního záření. Energie se tedy nevytváří z ničeho, mění se její podoba.</p>\n<p>Dohodnutý směr proudu ve vnějším obvodu je od + k −. Volné elektrony v kovu se přitom pohybují opačně, od − k +. Dohodnutý směr a směr elektronů popisují dvě různé věci, takže si neodporují.</p>\n<p>Iont může vzniknout například z atomu přijetím nebo ztrátou elektronů. V roztoku kuchyňské soli se uvolňují ionty, které už byly v krystalu soli; není třeba je vyrábět přenosem elektronů mezi atomy ve vodě.</p>",
 								zapis: {"body":["proud je uspořádaný pohyb volných nabitých částic","v kovech ho přenášejí elektrony, v roztocích ionty","napětí zdroje pohyb částic usměrňuje","obvod musí být uzavřený","stejnosměrný proud (DC) nemění směr, střídavý (AC) ano"]},
 								odkazy: [],
+						materialy: [
+							{
+								druh: 'video',
+								nazev: 'Vznik elektrického proudu ve vodiči — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/vznik-elektrickeho-proudu-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
+						],
 					},
 				{
 						slug: 'chemicke-zdroje-napeti',
