@@ -3430,7 +3430,14 @@ export const temata: Record<string, Tema[]> = {
 						uvod: "Když stiskneš vypínač baterky, žárovka se rozsvítí. Uvnitř se tím spojí cesta, kterou může procházet elektrický proud. Když cestu přerušíš, žárovka zhasne.",
 						zvidave: "<p>V elektronických přístrojích jsou obvody mnohem složitější. Přístroj může obsahovat desítky, stovky či tisíce součástek. Uvnitř některých součástek jsou další stovky, tisíce až miliony prvků. V různých částech se kombinuje sériové i paralelní zapojení.</p>",
 						zapis: {"body":["obvod tvoří zdroj napětí, vodiče a spotřebič","proud prochází jen uzavřenou vodivou cestou","spotřebiče zapojujeme sériově nebo paralelně","zkrat způsobí velký proud, pojistka obvod přeruší","obvod sestavíme bez zdroje, zkontrolujeme a teprve pak připojíme"]},
-						materialy: [{ druh: 'infografika', nazev: 'Infografika: Elektrické obvody v kostce', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-2.svg'] }, ],
+						materialy: [{ druh: 'infografika', nazev: 'Infografika: Elektrické obvody v kostce', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricke-obvody/infografika-elektricke-obvody-panel-2.svg'] },
+								{
+									druh: 'video',
+									nazev: 'Elektrické obvody — 1. díl',
+									cesta: '/media/fyzika/8-rocnik/elektrina/elektricke-obvody/elektricke-obvody-dialog.mp4',
+									ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+								},
+						],
 						odkazy: [],
 					},
 				{
