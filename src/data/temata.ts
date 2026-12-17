@@ -2613,6 +2613,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Meteorologie a měření tlaku v pohybu', cesta: '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/infografika-meteorologie-a-mereni-tlaku-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/infografika-meteorologie-a-mereni-tlaku-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/infografika-meteorologie-a-mereni-tlaku-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/infografika-meteorologie-a-mereni-tlaku-pohyb-panel-3.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Meteorologická pozorování', cesta: 'fKLqHBIS1Xk' },
 						{ druh: 'video', nazev: 'Píseň: Šumí satelit 🎵', cesta: '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/pisen-sumi-satelit.mp4' },
+						{
+							druh: 'video',
+							nazev: 'Meteorologie a měření tlaku — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/meteorologie-a-mereni-tlaku-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
