@@ -3928,6 +3928,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Infografika: Proud v kapalinách a elektrolýza v kostce', cesta: '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach.svg', panely: ['/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-1.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-2.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-3.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-4.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-5.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/infografika-vedeni-proudu-v-kapalinach-panel-6.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Vedení proudu v kapalinách', cesta: 'D_aMAsD-EKM' },
+						{
+							druh: 'video',
+							nazev: 'Vedení elektrického proudu v kapalinách, elektrolýza — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/vedeni-proudu-v-kapalinach-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
