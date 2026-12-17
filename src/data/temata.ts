@@ -2573,6 +2573,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Aneroid v pohybu', cesta: '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/infografika-atmosfericky-tlak-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/infografika-atmosfericky-tlak-pohyb-panel-1.svg'] },
 						{ druh: 'video', nazev: 'Píseň: Kolem Země vzduch se točí 🎵', cesta: '/materialy/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/pisen-atmosfericky-tlak.mp4' },
+						{
+							druh: 'video',
+							nazev: 'Atmosférický tlak — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/atmosfericky-tlak-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
