@@ -3970,6 +3970,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Infografika: Zředěný vzduch svítí', cesta: '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-plynech/infografika-vedeni-proudu-v-plynech-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-plynech/infografika-vedeni-proudu-v-plynech-pohyb-panel-1.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Jak funguje blesk', cesta: 'rTo2z2xTOGk' },
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Je vzduch izolant, nebo špatný vodič? (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-plynech/notebooklm-vedeni-proudu-v-plynech.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Vedení elektrického proudu v plynech — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-plynech/vedeni-proudu-v-plynech-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
