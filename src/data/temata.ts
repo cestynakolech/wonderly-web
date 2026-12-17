@@ -3394,6 +3394,12 @@ export const temata: Record<string, Tema[]> = {
 						odkazy: [],
 						materialy: [
 							{ druh: 'infografika', nazev: 'Elektrické pole v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricke-pole/infografika-elektricke-pole-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricke-pole/infografika-elektricke-pole-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricke-pole/infografika-elektricke-pole-pohyb-panel-2.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricke-pole/infografika-elektricke-pole-pohyb-panel-3.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricke-pole/infografika-elektricke-pole-pohyb-panel-4.svg'] },
+								{
+									druh: 'video',
+									nazev: 'Elektrické pole — 1. díl',
+									cesta: '/media/fyzika/8-rocnik/elektrina/elektricke-pole/elektricke-pole-dialog.mp4',
+									ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+								},
 						],
 					},
 				{
@@ -4022,6 +4028,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'youtube', nazev: 'Video: Domovní elektroinstalace', cesta: 'jhqpxSjUCMk' },
 						{ druh: 'video', nazev: 'Píseň: Účinky proudu a bezpečnost 🎵', cesta: '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/pisen-ucinky-proudu.m4a' },
 						{ druh: 'infografika', nazev: 'Infografika: Proud a tělo, první pomoc', cesta: '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/infografika-ucinky-proudu-bezpecnost-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/infografika-ucinky-proudu-bezpecnost-panel-1.svg', '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/infografika-ucinky-proudu-bezpecnost-panel-2.svg', '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/infografika-ucinky-proudu-bezpecnost-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Účinky proudu na organismus, bezpečnost — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost/ucinky-proudu-bezpecnost-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
