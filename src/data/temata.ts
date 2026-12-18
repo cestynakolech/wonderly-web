@@ -2734,6 +2734,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'youtube', nazev: 'Video: Fyzika kulových zrcadel', cesta: 'xkCEjfT11L8' },
 						{ druh: 'infografika', nazev: 'Kulová zrcadla v pohybu', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/infografika-kulova-zrcadla-dute-zrcadlo-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/infografika-kulova-zrcadla-dute-zrcadlo-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/infografika-kulova-zrcadla-dute-zrcadlo-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/infografika-kulova-zrcadla-dute-zrcadlo-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Kulová zrcadla a duté zrcadlo — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kulova-zrcadla-dute-zrcadlo-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
