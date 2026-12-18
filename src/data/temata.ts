@@ -3635,6 +3635,12 @@ export const temata: Record<string, Tema[]> = {
 						materialy: [
 							{ druh: 'infografika', nazev: 'Elektrická práce a výkon v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricka-prace-a-vykon/infografika-elektricka-prace-a-vykon-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricka-prace-a-vykon/infografika-elektricka-prace-a-vykon-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricka-prace-a-vykon/infografika-elektricka-prace-a-vykon-pohyb-panel-2.svg'] },
 							{ druh: 'youtube', nazev: 'Video: Elektrická práce, výkon a účinnost spotřebičů', cesta: 'jPZ2a2J8MHc' },
+								{
+									druh: 'video',
+									nazev: 'Elektrická práce a výkon — 1. díl',
+									cesta: '/media/fyzika/8-rocnik/elektrina/elektricka-prace-a-vykon/elektricka-prace-a-vykon-dialog.mp4',
+									ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+								},
 						],
 						odkazy: [],
 					},
