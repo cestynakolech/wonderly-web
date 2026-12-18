@@ -3678,6 +3678,12 @@ export const temata: Record<string, Tema[]> = {
 							cesta: 'oP6IJtosIp0',
 						},
 						{ druh: 'infografika', nazev: 'Kmitání v pohybu', cesta: '/materialy/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/infografika-kmitani-a-vlneni-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/infografika-kmitani-a-vlneni-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/infografika-kmitani-a-vlneni-pohyb-panel-2.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Kmitání a vlnění — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kmitani-a-vlneni-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 					],
 				},
 				{
