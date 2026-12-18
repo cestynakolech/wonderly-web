@@ -3495,6 +3495,12 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"jednotky":["U (V, mV, kV)"],"body":["napětí měříme voltmetrem","voltmetr zapojujeme paralelně ke spotřebiči nebo zdroji","články za sebou napětí sčítají","monočlánek má napětí 1,5 V"]},
 						materialy: [
 							{ druh: 'infografika', nazev: 'Napětí v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/infografika-elektricke-napeti-mereni-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/infografika-elektricke-napeti-mereni-pohyb-panel-1.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Elektrické napětí a jeho měření — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/elektricke-napeti-mereni-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 						odkazy: [],
 					},
