@@ -6122,11 +6122,17 @@ export const kvizy: Record<string, Otazka[]> = {
  * podtématu, pak 2. …), aby byla pokryta všechna témata rovnoměrně.
  * Díky tomu se při doplnění otázek k tématům aktualizují i souhrny.
  */
-function slozSouhrnnyKviz(rocnik: string, celky: string[], maxOtazek: number, predmet = 'fyzika'): Otazka[] {
+function slozSouhrnnyKviz(
+	rocnik: string,
+	celky: string[],
+	maxOtazek: number,
+	predmet = 'fyzika',
+	vynechat: string[] = [],
+): Otazka[] {
 	const zdroje = Object.entries(kvizy)
 		.filter(([klic]) => {
-			const [p, r, tema] = klic.split('/');
-			return p === predmet && r === rocnik && celky.includes(tema);
+			const [p, r, tema, podtema] = klic.split('/');
+			return p === predmet && r === rocnik && celky.includes(tema) && !vynechat.includes(podtema);
 		})
 		.map(([, seznam]) => seznam);
 	const vysledek: Otazka[] = [];
@@ -6165,10 +6171,13 @@ kvizy['fyzika/6-rocnik/shrnuti/rocni-shrnuti'] = slozSouhrnnyKviz(
 	['latka-a-teleso', 'sila', 'fyzikalni-veliciny', 'cas', 'teplota', 'elektrina-a-magnetismus'],
 	30,
 );
+// Pascalův zákon a hydrostatický tlak se podle plánu 7B učí až v únoru – pokyn učitele 18. 12. 2026.
 kvizy['fyzika/7-rocnik/shrnuti/pololetni-shrnuti'] = slozSouhrnnyKviz(
 	'7-rocnik',
 	['pohyb-a-rychlost', 'sily-kolem-nas', 'jednoduche-stroje', 'tlak-v-kapalinach'],
 	24,
+	'fyzika',
+	['pascaluv-zakon', 'hydrostaticky-tlak'],
 );
 kvizy['fyzika/7-rocnik/shrnuti/rocni-shrnuti'] = slozSouhrnnyKviz(
 	'7-rocnik',
