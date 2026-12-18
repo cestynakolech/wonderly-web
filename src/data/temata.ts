@@ -2658,6 +2658,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"zakon":"Úhel odrazu se rovná úhlu dopadu.","vzorec":"α′ = α","jednotky":["α, α′ (°), měříme je od kolmice dopadu"],"body":["na rozhraní se světlo odrazí, láme, nebo je pohlceno","po odrazu od rovné lesklé plochy zůstane svazek rovnoběžný, nerovná plocha světlo rozptýlí"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Odraz světla v pohybu', cesta: '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/infografika-odraz-svetla-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/infografika-odraz-svetla-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/infografika-odraz-svetla-pohyb-panel-2.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Odraz světla, zákon odrazu — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/odraz-svetla-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
