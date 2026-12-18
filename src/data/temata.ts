@@ -2677,6 +2677,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'video', nazev: 'Píseň: Index lomu 🎵', cesta: '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/pisen-index-lomu.mp4' },
 						{ druh: 'infografika', nazev: 'Lom světla v pohybu', cesta: '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/infografika-lom-svetla-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/infografika-lom-svetla-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/infografika-lom-svetla-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/infografika-lom-svetla-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Lom světla — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/lom-svetla-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
