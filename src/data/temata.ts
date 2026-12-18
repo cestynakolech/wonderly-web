@@ -3550,6 +3550,12 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"vzorec":"R = R₁ + R₂","jednotky":["U (V), I (A), R (Ω)"],"body":["sériově: spotřebiče jsou za sebou, obvod nemá větve","proud je všude stejný: I = I₁ = I₂","napětí se sčítá: U = U₁ + U₂"]},
 						materialy: [
 							{ druh: 'infografika', nazev: 'Zapojení za sebou v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/infografika-zapojeni-spotrebicu-za-sebou-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/infografika-zapojeni-spotrebicu-za-sebou-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/infografika-zapojeni-spotrebicu-za-sebou-pohyb-panel-2.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Zapojení spotřebičů za sebou (sériově) — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/zapojeni-spotrebicu-za-sebou-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 						odkazy: [],
 					},
