@@ -4287,35 +4287,36 @@ export const temata: Record<string, Tema[]> = {
 					obsah: `
 						<h2>Co máš umět za 1. pololetí</h2>
 						<p>Přehled učiva prvního pololetí 9. ročníku. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
-						<h3>1. <a href="../../jaderna-fyzika/">Jaderná fyzika</a></h3>
-						<ul><li>jádro atomu (protony, neutrony, izotopy); radioaktivita a druhy záření; poločas rozpadu a ochrana; štěpení jader a řetězová reakce; jaderný reaktor a jaderná elektrárna</li></ul>
-						<h3>2. <a href="../../energie-a-vesmir/">Zdroje energie a vesmír</a></h3>
-						<ul><li>obnovitelné a neobnovitelné zdroje energie, přehled elektráren</li></ul>
-						<h3>3. <a href="../../magneticke-pole/">Magnetické pole</a></h3>
-						<ul><li>magnety (opakování); magnetické pole vodiče s proudem a cívky; elektromagnet a jeho využití</li></ul>
-						<h3>4. <a href="../../indukce-a-stridavy-proud/">Elektromagnetická indukce a střídavý proud</a></h3>
-						<ul><li>elektromotor; elektromagnetická indukce; vznik střídavého proudu a alternátor; vlastnosti střídavého proudu; transformátor (U₂ : U₁ = N₂ : N₁)</li></ul>
+						<h3>1. <a href="../../magneticke-pole/">Magnetické pole</a></h3>
+						<ul><li>magnety a magnetické pole (opakování); magnetické pole vodiče a cívky s proudem; elektromagnet a jeho využití</li></ul>
+						<h3>2. <a href="../../indukce-a-stridavy-proud/">Elektromagnetická indukce a střídavý proud</a></h3>
+						<ul><li>působení magnetického pole na vodič s proudem, elektromotor; elektromagnetická indukce; vznik střídavého proudu, alternátor; vlastnosti střídavého proudu; transformátor</li></ul>
+						<h3>3. <a href="../../elektricky-proud-v-latkach/">Elektrický proud v látkách</a></h3>
+						<ul><li>přenos elektrické energie, energetická rozvodná síť; vedení elektrického proudu v kapalinách, elektrolýza; chemické zdroje elektrického napětí; vedení elektrického proudu v plynech; polovodiče, vlastní vodivost polovodičů; polovodiče typu N a P, dioda</li></ul>
 						<h3>📋 Klíčové vztahy</h3>
 						<ul>
-							<li>počet neutronů N = A − Z; vazebná energie E = m · c²</li>
-							<li>záření α (jádra helia), β (rychlé elektrony), γ (elektromagnetické)</li>
-							<li>střídavý proud v síti: 50 Hz, 230 V; frekvence f = 1 : T</li>
+							<li>pravidlo pravé ruky (magnetické pole vodiče); pravidlo levé ruky (síla na vodič s proudem)</li>
+							<li>transformátor: U₂ : U₁ = N₂ : N₁</li>
+							<li>frekvence f = 1 : T; výkon P = U · I</li>
+							<li>střídavý proud v síti: 50 Hz, 230 V</li>
+							<li>suchý článek: napětí 1,5 V</li>
 						</ul>
 					`,
 					uvod: "V nepatrných částečkách, ze kterých je všechno, se ukrývá obrovská energie a lidé ji umí využívat v jaderných elektrárnách. Zopakuješ si i další zdroje energie a to, jak spolu pracují magnet a elektrický proud, třeba v elektromotoru, který roztáčí ventilátor. Kvíz ti pomůže ověřit, co už umíš.",
 					zapis: {
 						body: [
-							'Jádro atomu tvoří protony a neutrony; některá jádra jsou radioaktivní a vyzařují záření.',
-							'V jaderném reaktoru se řízeným štěpením těžkých jader uvolňuje energie.',
-							'Zdroje energie dělíme na obnovitelné a neobnovitelné.',
 							'Proud vytváří kolem vodiče magnetické pole; cívka s železným jádrem je elektromagnet.',
-							'Změna magnetického pole u cívky vyvolá napětí (v uzavřeném obvodu proud); využívá ji alternátor i transformátor.',
+							'Elektromotor využívá sílu magnetického pole na vodič s proudem.',
+							'Změnou magnetického pole u cívky vzniká indukované napětí (alternátor, transformátor).',
+							'Střídavý proud mění směr; v naší síti má 50 Hz a 230 V.',
+							'Transformátor mění jen střídavé napětí; vyšší napětí snižuje ztráty při přenosu.',
+							'V kapalině vedou proud ionty, v plynu vzniká výboj, dioda vede jen jedním směrem.',
 						],
-						vzorec: 'N = A − Z      E = m · c²      f = 1 : T',
+						vzorec: 'U₂ : U₁ = N₂ : N₁      f = 1 : T      P = U · I',
 						jednotky: [
-							'A, Z, N — počty částic (bez jednotky)',
-							'E — J; m — kg; c — m/s',
-							'T — s; f — Hz (střídavý proud v síti: f = 50 Hz)',
+							'U — V; N — počet závitů (bez jednotky)',
+							'T — s; f — Hz',
+							'P — W; I — A',
 						],
 					},
 				},
