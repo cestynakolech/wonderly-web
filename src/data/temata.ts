@@ -2760,6 +2760,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'youtube', nazev: 'Video: Svět skrz čočku', cesta: 'cERyrQE-PBQ' },
 						{ druh: 'video', nazev: 'Píseň: Optická jízda 🎵', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/pisen-opticka-jizda.mp4' },
 						{ druh: 'infografika', nazev: 'Optická čočka v pohybu', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/infografika-opticka-cocka-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/infografika-opticka-cocka-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/infografika-opticka-cocka-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/infografika-opticka-cocka-pohyb-panel-3.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Optická čočka — 1. díl',
+								cesta: '/media/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/opticka-cocka-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 					],
 				},
 				{
