@@ -3700,6 +3700,12 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"body":["proud tělem může způsobit popáleniny, křeče i poškození srdce","nebezpečí závisí na velikosti proudu, době a cestě tělem","zásuvka s napětím 230 V je životu nebezpečná","doma: nepoškozená izolace, suché ruce, nic do zásuvky","při úrazu nejdřív vlastní bezpečí, vypnout proud a zavolat pomoc"]},
 						materialy: [
 							{ druh: 'youtube', nazev: 'Video: Účinky elektrického proudu na lidský organismus', cesta: 'VfCqvZDHUWQ' },
+							{
+								druh: 'video',
+								nazev: 'Účinky proudu na člověka, bezpečnost — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/ucinky-proudu-a-bezpecnost/ucinky-proudu-a-bezpecnost-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 						odkazy: [],
 					},
