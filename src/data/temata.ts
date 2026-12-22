@@ -2804,6 +2804,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"body":["hranol rozloží bílé světlo na spektrum, spojka ho složí zpět","spektrum má 7 barev od červené po fialovou","červená se láme nejméně, fialová nejvíce","duha vzniká lomem a odrazem slunečního světla v dešťových kapkách","duhu vidíme se Sluncem za zády a deštěm před sebou"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Rozklad světla v pohybu', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/infografika-rozklad-svetla-duha-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/infografika-rozklad-svetla-duha-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/infografika-rozklad-svetla-duha-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/infografika-rozklad-svetla-duha-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Rozklad světla a duha — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/rozklad-svetla-duha-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
