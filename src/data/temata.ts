@@ -4078,6 +4078,12 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Infografika: Chemické zdroje napětí v kostce', cesta: '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/infografika-chemicke-zdroje-napeti-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/infografika-chemicke-zdroje-napeti-panel-1.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/infografika-chemicke-zdroje-napeti-panel-2.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/infografika-chemicke-zdroje-napeti-panel-3.svg', '/materialy/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/infografika-chemicke-zdroje-napeti-panel-4.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Chemické zdroje elektrického napětí', cesta: 'wC1cAYJitUk' },
+						{
+							druh: 'video',
+							nazev: 'Chemické zdroje elektrického napětí — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/chemicke-zdroje-napeti-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 				},
