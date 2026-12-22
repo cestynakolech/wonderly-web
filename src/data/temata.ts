@@ -2804,6 +2804,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"body":["sítnice má tři druhy čípků, výslednou barvu skládá mozek","základní barvy světla RGB: červená, zelená, modrá, dohromady dají bílou","vedlejší barvy světla: žlutá, purpurová, azurová","barva tělesa závisí na odrazu a pohlcení: bílé odráží vše, černé pohltí vše","míchání barviv (CMYK) dává tmavší výsledek"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Barvy v pohybu', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/infografika-vnimani-barev-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/infografika-vnimani-barev-pohyb-panel-1.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/infografika-vnimani-barev-pohyb-panel-2.svg', '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/infografika-vnimani-barev-pohyb-panel-3.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Vnímání barev — 1. díl',
+								cesta: '/media/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/vnimani-barev-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 					],
 				},
 			],
