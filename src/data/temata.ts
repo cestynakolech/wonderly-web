@@ -2780,6 +2780,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Oko jako optická soustava', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/infografika-oko.jpg' },
 						{ druh: 'infografika', nazev: 'Historie brýlí (nad rámec RVP)', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/infografika-historie-bryli.jpg' },
 						{ druh: 'infografika', nazev: 'Oko v pohybu', cesta: '/materialy/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/infografika-oko-vady-oka-pohyb-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/infografika-oko-vady-oka-pohyb-panel-1.svg'] },
+							{
+								druh: 'video',
+								nazev: 'Oko a vady oka — 1. díl',
+								cesta: '/media/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/oko-vady-oka-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 					],
 				},
 				{
@@ -3565,6 +3571,12 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"vzorec":"R = ρ · l : S","jednotky":["R (Ω), ρ (Ω·m), l (m), S (m²)"],"vzorecSlovy":"odpor = měrný odpor krát délka děleno průřez","body":["delší vodič má větší odpor","tenčí vodič má větší odpor","odpor závisí i na materiálu a teplotě"]},
 						materialy: [
 							{ druh: 'infografika', nazev: 'Závislost odporu na vlastnostech vodiče v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/infografika-zavislost-odporu-na-vodici-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/infografika-zavislost-odporu-na-vodici-pohyb-panel-1.svg'] },
+								{
+									druh: 'video',
+									nazev: 'Závislost odporu na vlastnostech vodiče — 1. díl',
+									cesta: '/media/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/zavislost-odporu-na-vodici-dialog.mp4',
+									ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+								},
 						],
 						odkazy: [],
 					},
@@ -3628,6 +3640,14 @@ export const temata: Record<string, Tema[]> = {
 						uvod: "Otočíš knoflíkem rádia a zvuk zesílí. Uvnitř se může posunout malý kontakt, který změní, kolik elektřiny projde do reproduktoru. Podobná součástka s posuvným jezdcem nám pomůže měnit proud v obvodu.",
 						zvidave: "<h3>Konstrukce a zahřívání</h3><p>Odporový drát může být například z nichromu nebo konstantanu. Má vyšší odpor než měděný vodič. Izolační nosič musí odpovídat zahřívání součástky. Ne každý proměnný rezistor je drátový: existují i odporové vrstvy.</p><p>Výkon měněný na teplo spočítáme jako P = U · I nebo P = I² · R. Výrobce určuje dovolený výkon a proud. Při překročení se součástka může poškodit. Při nastavení téměř nulového odporu reostat proud téměř neomezuje; dál jej omezují ostatní části obvodu. Před zapnutím je proto nutné zkontrolovat nastavení.</p><p>V početním modelu připojíme odpor 6 Ω k napětí 12 V: proud je 12 : 6 = 2 A. Při odporu 3 Ω je 12 : 3 = 4 A a výkon 12 · 4 = 48 W. To je více než dovolených 25 W u uvažované součástky; takové zapojení by ji přetěžovalo. Nejde o návod k pokusu.</p><p>Potenciometr může snímat polohu pedálu nebo páky herního ovladače. Starší odporové stmívání nahrazují elektronické obvody například s tranzistory nebo triaky. I ty mají ztráty. Převody jednotek: 1 000 mA = 1 A, 1 kV = 1 000 V, 1 kΩ = 1 000 Ω, 1 kW = 1 000 W.</p>",
 						zapis: {"body":["proměnný odpor nastavujeme polohou jezdce","delší zapojený drát má větší odpor","reostat mění proud, potenciometr dělí napětí","použití: hlasitost, jas, řízení motorů"]},
+						materialy: [
+								{
+									druh: 'video',
+									nazev: 'Rezistor s proměnným odporem — 1. díl',
+									cesta: '/media/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/rezistor-s-promennym-odporem-dialog.mp4',
+									ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+								},
+						],
 						odkazy: [],
 					},
 				{
