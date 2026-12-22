@@ -4179,6 +4179,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'youtube', nazev: 'Video: Elektromagnetická indukce', cesta: 'MaQ4DzuqK5E' },
 						{ druh: 'video', nazev: 'Píseň: Dobrý sluha, zlý pán 🎵', cesta: '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/pisen-dobry-sluha-zly-pan.m4a' },
 						{ druh: 'infografika', nazev: 'Infografika: Elektrická energie a její přeměny v kostce', cesta: '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/infografika-elektricka-energie-a-premeny-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/infografika-elektricka-energie-a-premeny-panel-1.svg', '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/infografika-elektricka-energie-a-premeny-panel-2.svg', '/materialy/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/infografika-elektricka-energie-a-premeny-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Elektrická energie a její přeměny — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny/elektricka-energie-a-premeny-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 					odkazy: [],
 					interakce: 'premeny-energie',
@@ -4238,6 +4244,14 @@ export const temata: Record<string, Tema[]> = {
 					interakce: 'kvarky',
 					obsah: "<h2>Kvarky (nad rámec RVP)</h2>\n\n<p>Jádro atomu drží pohromadě jaderné síly mezi protony a neutrony. Ale ani proton a neutron nejsou ty úplně nejmenší kousky hmoty — samy se skládají z ještě menších částic.</p>\n<figure><a href=\"/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kvarky-obr-01.svg\" target=\"_blank\" rel=\"noopener\"><img src=\"/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kvarky-obr-01.svg\" alt=\"Zvětšování atomu ve čtyřech krocích: atom, jádro z protonů a neutronů, proton a tři kvarky v protonu\" /></a><figcaption>Když atom zvětšujeme, najdeme jádro, v něm protony a neutrony a v protonu tři kvarky. Drží je velmi silná jaderná síla.</figcaption></figure>\n\n<ul>\n<li>Proton a neutron nejsou nejmenší kousky hmoty.</li>\n<li>Skládají se ze tří ještě menších částic, kterým se říká <strong>kvarky</strong>.</li>\n<li>Kvark je zatím nejmenší známá částice, ze které se skládá proton a neutron.</li>\n<li>Kvarky v protonu i neutronu drží pohromadě velmi silná jaderná síla.</li>\n<li>Kvark se zatím nikomu nepodařilo rozdělit na nic menšího.</li>\n</ul>\n<figure><a href=\"/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kvarky-obr-02.svg\" target=\"_blank\" rel=\"noopener\"><img src=\"/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kvarky-obr-02.svg\" alt=\"Proton a neutron, každý složený ze tří kvarků spojených jadernou silou\" /></a><figcaption>Proton i neutron se skládají ze tří kvarků. Kvark se zatím nikomu nepodařilo rozdělit na nic menšího.</figcaption></figure>",
 					zapis: {"body":["proton a neutron nejsou nejmenší kousky hmoty","proton i neutron se skládají ze tří kvarků","kvark = nejmenší známá částice, ze které se skládá proton a neutron","kvarky drží pohromadě velmi silná jaderná síla","kvark se zatím nikomu nepodařilo rozdělit dál"]},
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Kvarky (nad rámec RVP) — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/jaderna-fyzika/kvarky/kvarky-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'radioaktivita',
