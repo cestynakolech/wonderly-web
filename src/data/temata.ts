@@ -3592,6 +3592,12 @@ export const temata: Record<string, Tema[]> = {
 						materialy: [
 							{ druh: 'infografika', nazev: 'Ohmův zákon v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/ohmuv-zakon/infografika-ohmuv-zakon-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/ohmuv-zakon/infografika-ohmuv-zakon-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/ohmuv-zakon/infografika-ohmuv-zakon-pohyb-panel-2.svg', '/materialy/fyzika/8-rocnik/elektrina/ohmuv-zakon/infografika-ohmuv-zakon-pohyb-panel-3.svg'] },
 							{ druh: 'video', nazev: 'Píseň: U děleno R 🎵', cesta: '/materialy/fyzika/8-rocnik/elektrina/ohmuv-zakon/pisen-u-deleno-r.m4a' },
+							{
+								druh: 'video',
+								nazev: 'Ohmův zákon — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/ohmuv-zakon/ohmuv-zakon-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
 						],
 					},
 				{
