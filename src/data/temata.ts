@@ -2373,6 +2373,12 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Klín: z čeho je, co se pohybuje, kolem nás, menší síla a delší dráha (panely pro tabuli)', cesta: '/materialy/fyzika/7-rocnik/jednoduche-stroje/klin/infografika-klin-panel-1.svg', panely: ['/materialy/fyzika/7-rocnik/jednoduche-stroje/klin/infografika-klin-panel-1.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/klin/infografika-klin-panel-2.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/klin/infografika-klin-panel-3.svg', '/materialy/fyzika/7-rocnik/jednoduche-stroje/klin/infografika-klin-panel-4.svg'] },
 						{ druh: 'video', nazev: 'Bonus z NotebookLM: Tajná fyzika nástrojů – klín (video rozbor, doplněk k výkladu)', cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/klin/notebooklm-klin.mp4' },
 						{ druh: 'audio', nazev: 'Bonus z NotebookLM: Klín (audio debata, doplněk k výkladu) 🎧', cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/klin/notebooklm-klin.m4a', ai: 'Audio debatu vytvořil nástroj NotebookLM (umělá inteligence) podle výkladu; jde o doplněk, ne o polemiku Evy a Marka.' },
+						{
+							druh: 'video',
+							nazev: 'Klín (nad rámec RVP) — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/jednoduche-stroje/klin/klin-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
