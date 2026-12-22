@@ -3567,6 +3567,14 @@ export const temata: Record<string, Tema[]> = {
 						zvidave: "<p>Nichrom je slitina niklu a chromu využívaná na topné spirály. V topinkovači může odkrytá spirála žhnout. U konvice se teplo předává vodě; její topné těleso za běžného provozu nemusí žhnout doruda. To, jak se konkrétní kabel nebo topné těleso zahřeje, neurčuje jen název kovu.</p>",
 						zapis: {"jednotky":["R (Ω)"],"body":["proud v kovu je usměrněný pohyb volných elektronů","odpor závisí na materiálu, délce, průřezu a teplotě","delší drát má větší odpor, tlustší menší","rezistor je součástka s daným odporem"]},
 						odkazy: [],
+						materialy: [
+							{
+								druh: 'video',
+								nazev: 'Elektrický proud v kovech, odpor vodiče — 1. díl',
+								cesta: '/media/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/elektricky-proud-v-kovech-odpor-dialog.mp4',
+								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+							},
+						],
 					},
 				{
 						slug: 'zavislost-odporu-na-vodici',
