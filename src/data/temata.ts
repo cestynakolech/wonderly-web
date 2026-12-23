@@ -3575,6 +3575,7 @@ export const temata: Record<string, Tema[]> = {
 						zapis: {"jednotky":["R (Ω)"],"body":["proud v kovu je usměrněný pohyb volných elektronů","odpor závisí na materiálu, délce, průřezu a teplotě","delší drát má větší odpor, tlustší menší","rezistor je součástka s daným odporem"]},
 						odkazy: [],
 						materialy: [
+							{ druh: 'infografika', nazev: 'Elektrický proud v kovech v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/infografika-elektricky-proud-v-kovech-odpor-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/infografika-elektricky-proud-v-kovech-odpor-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/infografika-elektricky-proud-v-kovech-odpor-pohyb-panel-2.svg', '/materialy/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/infografika-elektricky-proud-v-kovech-odpor-pohyb-panel-3.svg'] },
 							{
 								druh: 'video',
 								nazev: 'Elektrický proud v kovech, odpor vodiče — 1. díl',
