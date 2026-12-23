@@ -2929,6 +2929,14 @@ export const temata: Record<string, Tema[]> = {
 							'Zrcadla odrážejí světlo, čočky ho lámou a obě vytvářejí obrazy.',
 						],
 					},
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Roční shrnutí — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/shrnuti/rocni-shrnuti/rocni-shrnuti-7-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 			],
 		},
