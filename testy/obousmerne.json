@@ -342,6 +342,12 @@
 			"zdravy": "Nad neporusenou src/components/skola2/RazeniClankuSimulace.astro projde vsech 40 kontrol (scena A razeni clanku i scena B proud elektronu/iontu), vystup '✅ Řazení článků: vše sedí.', kod 0.",
 			"overeno": "2026-08-15"
 		},
+		"simulace/sireni-tepla.mjs": {
+			"test": "testy/simulace/sireni-tepla.mjs",
+			"podvrh": "Čtyři ruční podvrhy na kopii mimo repo, každý test shodil: voda nad plotnou klesá, bílá deska pohlcuje víc než černá, dřevo vede jako kov, ve vakuu zůstává vzduch. K tomu testy/mutace.mjs: 27 z 27 mutací odhaleno.",
+			"zdravy": "Nad neporušenou komponentou projdou všechny kontroly: směr tepla v rukojeti, stoupání nad plotnou a klesání stranou pro tři polohy, nehybné částice kovu, černá × bílá, vakuum, přehrávání času a prefers-reduced-motion.",
+			"overeno": "2026-12-23"
+		},
 		"simulace/premeny-energie.mjs": {
 			"test": "testy/simulace/premeny-energie.mjs",
 			"podvrh": "Na kopii komponenty mimo repo (scratchpad) pozmenen vypocet ve scene B: elektrickaPx = VYSKA_CELKEM_PX - tepelnaPx + 5 (posun o 5 px navic, poruseni zakona zachovani energie). Test to chytil 5 chybami — mj. '❌ zbývá 4 díly elektrické, celé číslo (mám 4.25)' a chybami v invariante souctu vysek, konec kodem 1.",

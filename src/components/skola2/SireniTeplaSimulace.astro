@@ -1,0 +1,452 @@
+---
+// Šíření tepla vedením, prouděním a zářením (F8, sireni-tepla).
+//
+// Tři pokusy v jedné scéně, každý odpovídá jednomu oddílu výkladu:
+//   vedení   – žák mění materiál rukojeti a sleduje, kam se teplo dostane,
+//   proudění – žák mění místo ohřevu a látku (voda × kus kovu),
+//   záření   – žák mění povrch desky a to, jestli je v komoře vzduch.
+// Obraz je čistá funkce (volby, čas): posuvníkem času jde pokus krokovat
+// i bez animace, a po změně volby je rozdíl vidět hned ve stejném čase.
+//
+// Teplota i čas jsou jen poměrné, žákovi se žádné číslo neukazuje.
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Kudy putuje teplo? 🕹️</span></h2>
+	<p>Vyber způsob šíření tepla, nastav pokus a <strong>spusť čas</strong>. Pak změň jednu věc a porovnej, co se stane jinak.</p>
+
+	<div class="sit-volby" role="group" aria-label="Způsob šíření tepla">
+		<button type="button" id="sit-vedeni" aria-pressed="true">Vedení</button>
+		<button type="button" id="sit-proudeni" aria-pressed="false">Proudění</button>
+		<button type="button" id="sit-zareni" aria-pressed="false">Záření (sálání)</button>
+	</div>
+
+	<svg id="sit-svg" viewBox="0 0 360 300" role="img" aria-label="Pokus se šířením tepla, výsledek popisuje text pod obrázkem">
+		<defs>
+			<linearGradient id="sit-kov" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#f1f3f5" /><stop offset="0.5" stop-color="#ced4da" /><stop offset="1" stop-color="#adb5bd" />
+			</linearGradient>
+			<radialGradient id="sit-zar" cx="0.4" cy="0.35" r="0.7">
+				<stop offset="0" stop-color="#ffe066" /><stop offset="0.5" stop-color="#ff922b" /><stop offset="1" stop-color="#e03131" />
+			</radialGradient>
+		</defs>
+		<rect x="0" y="0" width="360" height="300" fill="#f8f9fa" />
+		<g id="sit-scena"></g>
+		<g id="sit-stupnice"></g>
+	</svg>
+
+	<p><button type="button" id="sit-start" class="sit-start">▶ Spustit čas</button></p>
+	<label class="sit-posuvnik">
+		Čas pokusu: <output id="sit-cas-slovy">začátek</output>
+		<input type="range" id="sit-cas" min="0" max="100" step="5" value="0" aria-valuetext="začátek" />
+	</label>
+
+	<div id="sit-panel-vedeni">
+		<p class="sit-nadpis" id="sit-n-material">Rukojeť hrnce je</p>
+		<div class="sit-volby" role="group" aria-labelledby="sit-n-material">
+			<button type="button" id="sit-kovova" aria-pressed="true">z kovu</button>
+			<button type="button" id="sit-drevena" aria-pressed="false">ze dřeva</button>
+			<button type="button" id="sit-plastova" aria-pressed="false">z plastu</button>
+		</div>
+	</div>
+	<div id="sit-panel-proudeni" hidden>
+		<p class="sit-nadpis" id="sit-n-misto">Plotna hřeje</p>
+		<div class="sit-volby" role="group" aria-labelledby="sit-n-misto">
+			<button type="button" id="sit-vlevo" aria-pressed="true">vlevo</button>
+			<button type="button" id="sit-uprostred" aria-pressed="false">uprostřed</button>
+			<button type="button" id="sit-vpravo" aria-pressed="false">vpravo</button>
+		</div>
+		<p class="sit-nadpis" id="sit-n-latka">Ohříváme</p>
+		<div class="sit-volby" role="group" aria-labelledby="sit-n-latka">
+			<button type="button" id="sit-voda" aria-pressed="true">vodu v nádobě</button>
+			<button type="button" id="sit-kvadr" aria-pressed="false">kus kovu</button>
+		</div>
+	</div>
+	<div id="sit-panel-zareni" hidden>
+		<p class="sit-nadpis" id="sit-n-povrch">Povrch desky je</p>
+		<div class="sit-volby" role="group" aria-labelledby="sit-n-povrch">
+			<button type="button" id="sit-cerny" aria-pressed="true">černý</button>
+			<button type="button" id="sit-bily" aria-pressed="false">bílý</button>
+		</div>
+		<p class="sit-nadpis" id="sit-n-komora">Uvnitř skleněné komory je</p>
+		<div class="sit-volby" role="group" aria-labelledby="sit-n-komora">
+			<button type="button" id="sit-vzduch" aria-pressed="true">vzduch</button>
+			<button type="button" id="sit-vakuum" aria-pressed="false">vakuum</button>
+		</div>
+	</div>
+
+	<p class="sit-stav" id="sit-stav" aria-live="polite"></p>
+	<p class="sit-pozn" id="sit-pozn"></p>
+</section>
+
+<script>
+	const svg = document.getElementById('sit-svg');
+	const casSlider = document.getElementById('sit-cas');
+	const startBtn = document.getElementById('sit-start');
+	const KONEC = 100;
+	const DOBA = 9000;            // celý pokus se přehraje za 9 s
+	const CASTIC_RUKOJETI = 9;
+	const SLOUPCU = 8, RAD = 4;   // částice kusu kovu
+	const TMAVA = '#2b2a26';
+	// studené → horké (pět stupňů, stejné barvy ve všech pokusech)
+	const BARVY = ['#1c7ed6', '#74c0fc', '#ffd43b', '#ff922b', '#e03131'];
+	const PLOTNA = { vlevo: 95, uprostred: 180, vpravo: 265 };
+
+	const volby = { zpusob: 'vedeni', material: 'kovova', misto: 'vlevo', latka: 'voda', povrch: 'cerny', komora: 'vzduch' };
+	let cas = 0;
+
+	const stupen = (t) => Math.max(0, Math.min(4, Math.floor(t * 5)));
+	const barva = (t) => BARVY[stupen(t)];
+	const f1 = (x) => x.toFixed(1);
+
+	// ── VÝPOČTY (teplota 0 = studené, 1 = horké) ─────────────────────────────
+
+	// Vedení: každá částice se vyrovnává se svými dvěma sousedy. Teplo proto
+	// jde vždy od teplejší k chladnější. První soused je rozpálený hrnec.
+	function teplotyRukojeti(material, c) {
+		const vodivost = material === 'kovova' ? 0.45 : 0.006;
+		let t = Array(CASTIC_RUKOJETI).fill(0);
+		for (let k = 0; k < c * 4; k++) {
+			t = t.map((x, i) => {
+				const vlevo = i === 0 ? 1 : t[i - 1];
+				const vpravo = i === CASTIC_RUKOJETI - 1 ? x : t[i + 1];
+				return x + vodivost * (vlevo - 2 * x + vpravo);
+			});
+		}
+		return t;
+	}
+
+	// Kus kovu na plotně: totéž vyrovnávání v ploše, hřeje se spodní řada nad plotnou.
+	const xKovu = (s) => 75 + s * 30;
+	const yKovu = (r) => 132 + r * 26;
+	function teplotyKovu(misto, c) {
+		let t = Array(SLOUPCU * RAD).fill(0);
+		const na = (s, r, x) => (s < 0 || s >= SLOUPCU || r < 0 || r >= RAD ? x : t[r * SLOUPCU + s]);
+		for (let k = 0; k < c * 4; k++) {
+			t = t.map((x, i) => {
+				const s = i % SLOUPCU, r = Math.floor(i / SLOUPCU);
+				const nadPlotnou = r === RAD - 1 && Math.abs(xKovu(s) - PLOTNA[misto]) < 38;
+				const sousede = na(s - 1, r, x) + na(s + 1, r, x) + na(s, r - 1, x) + na(s, r + 1, x);
+				return x + 0.2 * (sousede - 4 * x) + (nadPlotnou ? 0.12 * (1 - x) : 0);
+			});
+		}
+		return t;
+	}
+
+	// Proudění: voda obíhá po uzavřených smyčkách. Nad plotnou vždy stoupá,
+	// dál od ní klesá. smer 1 = stoupá na levé straně smyčky, −1 na pravé.
+	function smycky(misto) {
+		if (misto === 'uprostred') {
+			return [{ sx: 119, rx: 47, smer: -1, n: 10, tempo: 0.018 }, { sx: 241, rx: 47, smer: 1, n: 10, tempo: 0.018 }];
+		}
+		return [{ sx: 180, rx: 104, smer: misto === 'vlevo' ? 1 : -1, n: 17, tempo: 0.013 }];
+	}
+	const zaobli = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.6);
+	const STRED_VODY = 171;
+	function polohaVody(sm, u, mensi) {
+		const uhel = Math.PI + u * 2 * Math.PI;   // začátek vlevo uprostřed, pak nahoru
+		return {
+			x: sm.sx + sm.smer * sm.rx * mensi * zaobli(Math.cos(uhel)),
+			y: STRED_VODY + 39 * mensi * zaobli(Math.sin(uhel)),
+		};
+	}
+	function vodaVCase(misto, c) {
+		const castice = [];
+		for (const sm of smycky(misto)) {
+			for (let i = 0; i < sm.n; i++) castice.push({ sm, u: i / sm.n, mensi: 1, t: 0 });
+			for (let i = 0; i < sm.n / 2; i++) castice.push({ sm, u: (2 * i) / sm.n, mensi: 0.5, t: 0 });
+		}
+		for (let k = 0; k < c; k++) {
+			const krok = Math.min(1, c - k);
+			const prumer = castice.reduce((s, p) => s + p.t, 0) / castice.length;
+			for (const p of castice) {
+				const { x, y } = polohaVody(p.sm, p.u, p.mensi);
+				const uPlotny = y >= STRED_VODY && Math.abs(x - PLOTNA[misto]) < 42;
+				// ohřev u dna; jinde se teplota vyrovnává s ostatní vodou
+				p.t += krok * ((uPlotny ? 0.11 * (1 - p.t) : 0) + 0.035 * (prumer - p.t));
+				p.u = (p.u + krok * Math.min(1, k / 12) * p.sm.tempo) % 1;
+			}
+		}
+		return castice.map((p) => ({ ...polohaVody(p.sm, p.u, p.mensi), t: p.t }));
+	}
+
+	// Záření: deska se hřeje tím, co pohltí. Tmavý povrch pohltí víc než světlý.
+	// Na vzduchu v komoře výpočet nezávisí: záření žádnou látku nepotřebuje.
+	const POHLTI = { cerny: [1, 2, 3], bily: [2] };   // které ze 4 vlnek deska pohltí
+	function teplotaDesky(povrch, c) {
+		return (POHLTI[povrch].length / 4) * (c / KONEC);
+	}
+
+	// ── KRESLENÍ ─────────────────────────────────────────────────────────────
+	const text = (x, y, s, dalsi = '', b = TMAVA) => `<text x="${x}" y="${y}" font-size="17" fill="${b}" ${dalsi}>${s}</text>`;
+	// částice: teplejší se víc chvěje kolem svého místa
+	function castice(x, y, t, i, chveni, r = 8) {
+		const a = chveni ? t * 2 : 0;
+		return `<circle cx="${f1(x + a * Math.sin(cas * 1.7 + i * 2))}" cy="${f1(y + a * Math.cos(cas * 2.1 + i * 3))}" r="${r}" fill="${barva(t)}" stroke="${TMAVA}" stroke-width="1.5" />`;
+	}
+	function sipka(x1, y1, x2, y2, b) {
+		const d = Math.hypot(x2 - x1, y2 - y1), ex = (x2 - x1) / d, ey = (y2 - y1) / d;
+		const zx = x2 - ex * 11, zy = y2 - ey * 11;
+		return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(zx)}" y2="${f1(zy)}" stroke="${b}" stroke-width="5" />`
+			+ `<polygon points="${f1(x2)},${f1(y2)} ${f1(zx - ey * 8)},${f1(zy + ex * 8)} ${f1(zx + ey * 8)},${f1(zy - ex * 8)}" fill="${b}" />`;
+	}
+	const varnaDeska = (x, sirka) => `<rect x="12" y="238" width="336" height="14" rx="4" fill="#343a40" stroke="${TMAVA}" stroke-width="2" />`
+		+ `<rect x="${x}" y="236" width="${sirka}" height="7" rx="3" fill="#e03131" stroke="#7a1010" stroke-width="1" />`;
+
+	function kresliVedeni() {
+		const t = teplotyRukojeti(volby.material, cas);
+		const horky = stupen(t[CASTIC_RUKOJETI - 1]) >= 3;
+		const VZHLED = {
+			kovova: { vypln: 'url(#sit-kov)', kresba: '<path d="M126 171 H318" stroke="#fff" stroke-width="3" fill="none" />' },
+			drevena: { vypln: '#d9a066', kresba: '<path d="M126 172 Q180 167 230 172 T322 171 M126 197 Q190 202 240 197 T320 198" stroke="#8a5a2b" stroke-width="1.5" fill="none" />' },
+			plastova: { vypln: '#5c636a', kresba: '<path d="M128 171 H318" stroke="#adb5bd" stroke-width="2" fill="none" />' },
+		}[volby.material];
+		let k = varnaDeska(20, 88);
+		// hrnec z boku, rozpálený
+		k += `<path d="M17 152 H119 V223 Q119 235 107 235 H29 Q17 235 17 223 Z" fill="#e03131" stroke="${TMAVA}" stroke-width="2.5" />`
+			+ `<rect x="11" y="145" width="114" height="8" rx="4" fill="#f08c8c" stroke="${TMAVA}" stroke-width="2" />`
+			+ '<path d="M30 164 V218" stroke="#ffa8a8" stroke-width="4" stroke-linecap="round" fill="none" />';
+		// ruka zespodu (paže za rukojetí), u horkého konce v chňapce
+		const kuze = horky ? '#4c6ef5' : '#f2c9a1', obrys = horky ? '#263a99' : '#8a5a2b';
+		k += `<path d="M284 206 Q284 238 304 246 L312 288 H346 L338 236 Q344 214 334 200 Z" fill="${kuze}" stroke="${obrys}" stroke-width="2.5" />`;
+		// rukojeť
+		k += `<rect x="118" y="164" width="214" height="40" rx="14" fill="${VZHLED.vypln}" stroke="${TMAVA}" stroke-width="2.5" />${VZHLED.kresba}`;
+		t.forEach((x, i) => { k += castice(142 + i * 21, 184, x, i, true); });
+		// prsty přes spodní okraj a palec přes horní
+		k += [286, 301, 316].map((x) => `<rect x="${x}" y="195" width="14" height="22" rx="7" fill="${kuze}" stroke="${obrys}" stroke-width="2" />`).join('');
+		if (horky) k += '<path d="M314 262 H338" stroke="#dbe4ff" stroke-width="5" fill="none" />';
+		k += text(68, 134, 'rozpálený hrnec', 'text-anchor="middle"');
+		k += text(278, 226, horky ? 'chňapka' : 'ruka', 'text-anchor="end"');
+		// šipka tepla: sahá tam, kam se teplo opravdu dostalo
+		const dosah = t.filter((x) => stupen(x) >= 1).length;
+		if (dosah > 0) {
+			k += sipka(132, 146, 142 + Math.max(1, dosah - 1) * 21, 146, '#c92a2a')
+				+ text(152, 134, 'teplo', 'font-weight="bold"', '#c92a2a');
+		}
+		k += text(180, 30, `rukojeť ${{ kovova: 'z kovu', drevena: 'ze dřeva', plastova: 'z plastu' }[volby.material]}`, 'text-anchor="middle" font-weight="bold"');
+		return k;
+	}
+
+	function kresliProudeni() {
+		const px = PLOTNA[volby.misto];
+		let k = varnaDeska(px - 34, 68);
+		if (volby.latka === 'voda') {
+			k += '<rect x="54" y="116" width="252" height="112" fill="#d0ebff" />'
+				+ '<line x1="54" y1="116" x2="306" y2="116" stroke="#1971c2" stroke-width="2" />';
+			vodaVCase(volby.misto, cas).forEach((p, i) => { k += castice(p.x, p.y, p.t, i, false, 7); });
+			k += `<path d="M44 84 H54 V228 H306 V84 H316" fill="none" stroke="${TMAVA}" stroke-width="3" />`
+				+ `<rect x="52" y="228" width="256" height="8" fill="url(#sit-kov)" stroke="${TMAVA}" stroke-width="2" />`;
+			if (cas >= 15) {
+				const klesa = { vlevo: [265], uprostred: [82, 278], vpravo: [95] }[volby.misto];
+				k += sipka(px, 200, px, 134, '#c92a2a');
+				for (const x of klesa) k += sipka(x, 136, x, 202, '#1864ab');
+				const kotva = { vlevo: 'start', uprostred: 'middle', vpravo: 'end' }[volby.misto];
+				k += text({ vlevo: 60, uprostred: 180, vpravo: 300 }[volby.misto], 72, 'teplá voda stoupá', `text-anchor="${kotva}" font-weight="bold"`, '#c92a2a');
+				k += text({ vlevo: 300, uprostred: 180, vpravo: 60 }[volby.misto], 104, 'studenější klesá', `text-anchor="${{ vlevo: 'end', uprostred: 'middle', vpravo: 'start' }[volby.misto]}" font-weight="bold"`, '#1864ab');
+			}
+			k += text(180, 30, 'voda v nádobě', 'text-anchor="middle" font-weight="bold"');
+		} else {
+			k += `<rect x="54" y="112" width="252" height="124" rx="4" fill="url(#sit-kov)" stroke="${TMAVA}" stroke-width="3" />`;
+			teplotyKovu(volby.misto, cas).forEach((x, i) => {
+				k += castice(xKovu(i % SLOUPCU), yKovu(Math.floor(i / SLOUPCU)), x, i, true);
+			});
+			k += text(180, 30, 'kus kovu', 'text-anchor="middle" font-weight="bold"');
+			k += text(180, 98, 'částice zůstávají na místě', 'text-anchor="middle"');
+		}
+		return k;
+	}
+
+	function vlnka(x1, y1, x2, y2, b, sirka) {
+		const d = Math.hypot(x2 - x1, y2 - y1), ex = (x2 - x1) / d, ey = (y2 - y1) / d;
+		let cesta = '';
+		for (let s = 0; s <= d - 10; s += 2) {
+			const v = 4 * Math.sin((s / 14) * 2 * Math.PI - cas * 0.9);
+			cesta += `${s ? 'L' : 'M'}${f1(x1 + ex * s - ey * v)} ${f1(y1 + ey * s + ex * v)}`;
+		}
+		const zx = x2 - ex * 10, zy = y2 - ey * 10;
+		return `<path d="${cesta}" fill="none" stroke="${b}" stroke-width="${sirka}" />`
+			+ `<polygon points="${f1(x2)},${f1(y2)} ${f1(zx - ey * 6)},${f1(zy + ex * 6)} ${f1(zx + ey * 6)},${f1(zy - ex * 6)}" fill="${b}" />`;
+	}
+
+	function kresliZareni() {
+		const cerny = volby.povrch === 'cerny';
+		const vyska = (povrch) => 8 + 96 * teplotaDesky(povrch, cas);
+		// skleněná komora
+		let k = `<rect x="14" y="44" width="332" height="196" rx="16" fill="${volby.komora === 'vzduch' ? '#e7f5ff' : '#ffffff'}" stroke="#5c7c94" stroke-width="4" />`
+			+ `<rect x="10" y="238" width="340" height="14" rx="4" fill="#868e96" stroke="${TMAVA}" stroke-width="2" />`;
+		if (volby.komora === 'vzduch') {
+			for (let i = 0; i < 40; i++) {
+				const x = 28 + ((i * 67) % 304), y = 58 + ((i * 41) % 170);
+				// ne pod popisky, koulí, deskou a teploměrem
+				if (y >= 84 && !(x < 122 && y < 190) && (x < 222 || 284 < x)) k += `<circle cx="${x}" cy="${y}" r="3" fill="#a5b8c7" />`;
+			}
+		}
+		// rozpálená koule na stojanu
+		k += `<path d="M66 178 V232 M46 236 H86" stroke="${TMAVA}" stroke-width="5" fill="none" />`
+			+ `<circle cx="66" cy="150" r="29" fill="url(#sit-zar)" stroke="#7a1010" stroke-width="2.5" />`;
+		// deska na podstavci
+		k += `<path d="M239 206 V236 M222 236 H256" stroke="${TMAVA}" stroke-width="5" fill="none" />`
+			+ `<rect x="232" y="88" width="14" height="124" rx="2" fill="${cerny ? '#212529' : '#ffffff'}" stroke="${cerny ? '#000' : TMAVA}" stroke-width="2" />`;
+		// teploměr přiložený k desce
+		const h = vyska(volby.povrch);
+		k += `<rect x="256" y="92" width="14" height="116" rx="7" fill="#fff" stroke="${TMAVA}" stroke-width="2" />`
+			+ `<rect x="259" y="${f1(200 - h)}" width="8" height="${f1(h + 4)}" fill="#e03131" />`
+			+ `<circle cx="263" cy="208" r="11" fill="#e03131" stroke="${TMAVA}" stroke-width="2" />`
+			+ `<path d="M246 208 H252" stroke="${TMAVA}" stroke-width="4" />`;
+		if (cas > 0) {
+			[102, 132, 168, 198].forEach((y, i) => {
+				const d = Math.hypot(166, y - 150);
+				k += vlnka(66 + (166 * 36) / d, 150 + ((y - 150) * 36) / d, 230, y, '#d9480f', 3);
+				// odražená vlnka: stejný sklon, zpátky od desky
+				if (!POHLTI[volby.povrch].includes(i)) k += vlnka(228, y, 150, y + ((y - 150) * 78) / 166, '#7048e8', 2.5);
+			});
+			// čárka: kam by ve stejném čase došel druhý povrch
+			const jiny = cerny ? 'bily' : 'cerny';
+			const yj = 200 - vyska(jiny);
+			k += `<line x1="252" y1="${f1(yj)}" x2="290" y2="${f1(yj)}" stroke="${TMAVA}" stroke-width="2.5" stroke-dasharray="5 3" />`
+				+ text(293, f1(yj + 6), cerny ? 'bílá' : 'černá');
+			k += text(150, 72, 'odražené záření', 'text-anchor="middle"', '#5f3dc4');
+		}
+		k += text(180, 30, volby.komora === 'vzduch' ? 'v komoře je vzduch' : 'v komoře je vakuum', 'text-anchor="middle" font-weight="bold"');
+		k += text(68, 112, 'horká koule', 'text-anchor="middle"') + text(254, 82, 'deska', 'text-anchor="middle"');
+		return k;
+	}
+
+	const STUPNICE = text(92, 283, 'studené', 'text-anchor="end"')
+		+ BARVY.map((b, i) => `<rect x="${100 + i * 20}" y="270" width="20" height="16" fill="${b}" stroke="${TMAVA}" stroke-width="1" />`).join('')
+		+ text(208, 283, 'horké');
+
+	// ── SLOVNÍ VÝSLEDEK ──────────────────────────────────────────────────────
+	function vysledek() {
+		if (volby.zpusob === 'vedeni') {
+			const t = teplotyRukojeti(volby.material, cas);
+			if (cas === 0) return 'Hrnec je rozpálený, rukojeť je zatím studená. Spusť čas a sleduj částice v rukojeti.';
+			if (volby.material !== 'kovova') {
+				const latka = volby.material === 'drevena' ? 'Dřevo' : 'Plast';
+				return `${latka} vede teplo špatně, je to tepelný izolant. Teplo postupuje jen pomalu a konec u ruky je pořád studený.`;
+			}
+			return stupen(t[CASTIC_RUKOJETI - 1]) >= 3
+				? 'Kov vede teplo dobře, je to tepelný vodič. Teplo došlo až k ruce, konec rukojeti je horký a bereme si chňapku. Částice přitom zůstaly na svých místech.'
+				: 'Rychlejší částice u hrnce narážejí do sousedních pomalejších a předávají jim část energie. Teplo postupuje kovem od hrnce k ruce.';
+		}
+		if (volby.zpusob === 'proudeni') {
+			const kde = { vlevo: 'vlevo', uprostred: 'uprostřed', vpravo: 'vpravo' }[volby.misto];
+			if (cas === 0) return volby.latka === 'voda' ? 'Všechna voda je studená a stojí. Kde začne stoupat? Tipni si a spusť čas.' : 'Celý kus kovu je studený. Budou se jeho částice přesouvat jako voda? Tipni si a spusť čas.';
+			if (volby.latka === 'kvadr') return `Teplo postupuje od plotny ${kde} do celého kusu, ale vedením. Částice pevné látky zůstávají na svých místech, proto v ní proudění nenastane.`;
+			if (cas < 15) return `Voda u dna ${kde} se nad plotnou začíná ohřívat.`;
+			const klesani = { vlevo: 'Vpravo', uprostred: 'U obou stěn', vpravo: 'Vlevo' }[volby.misto];
+			return `Ohřátá voda má menší hustotu, a proto nad plotnou ${kde} stoupá. ${klesani} klesá studenější voda a vrací se k plotně.${cas >= 80 ? ' Voda se promíchala a ohřála se celá.' : ''}`;
+		}
+		if (cas === 0) return 'Koule je rozpálená a desky se nedotýká. Dostane se k ní teplo? Spusť čas.';
+		const povrch = volby.povrch === 'cerny'
+			? 'Černý povrch pohlcuje víc záření, deska se ohřívá rychleji než bílá.'
+			: 'Bílý povrch víc záření odráží, deska se ohřívá pomaleji než černá.';
+		return `${povrch} ${volby.komora === 'vakuum' ? 'V komoře žádná látka není, a deska se přesto hřeje: záření se šíří i vakuem.' : 'Zkus z komory odčerpat vzduch. Bude se deska hřát dál?'}`;
+	}
+
+	const POZNAMKY = {
+		vedeni: 'Částice kreslíme hodně zvětšené, jejich barva ukazuje teplotu. Rychlost ohřevu jsme zvolili pro názornost, není naměřená; ve skutečnosti to trvá déle.',
+		proudeni: 'Kolečka ukazují části látky hodně zvětšené, jejich barva ukazuje teplotu. Rychlost ohřevu jsme zvolili pro názornost, není naměřená; ve skutečnosti to trvá déle.',
+		zareni: 'Infračervené záření okem nevidíme, vlnky ho jen znázorňují. Čárka u teploměru ukazuje, kam by ve stejném čase došla deska s druhým povrchem. Rychlost ohřevu jsme zvolili pro názornost, není naměřená.',
+	};
+	const slovyCas = (c) => (c === 0 ? 'začátek' : c < 35 ? 'chvilku po začátku' : c < 70 ? 'uprostřed pokusu' : c < KONEC ? 'ke konci pokusu' : 'konec');
+
+	// Text se přepisuje jen při změně, ať ho čtečka nečte při každém snímku.
+	function napis(id, s) {
+		const p = document.getElementById(id);
+		if (p.textContent !== s) p.textContent = s;
+	}
+
+	function prekresli() {
+		const kresli = { vedeni: kresliVedeni, proudeni: kresliProudeni, zareni: kresliZareni }[volby.zpusob];
+		document.getElementById('sit-scena').innerHTML = kresli();
+		document.getElementById('sit-stupnice').innerHTML = volby.zpusob === 'zareni' ? '' : STUPNICE;
+		napis('sit-cas-slovy', slovyCas(cas));
+		casSlider.setAttribute('aria-valuetext', slovyCas(cas));
+		napis('sit-stav', vysledek());
+		napis('sit-pozn', POZNAMKY[volby.zpusob]);
+	}
+
+	// ── ČAS ──────────────────────────────────────────────────────────────────
+	let bezi = false, minule = 0;
+	const klidnyRezim = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	function nastavCas(c) {
+		cas = Math.min(KONEC, c);
+		casSlider.value = String(cas);
+	}
+	function zastav() {
+		bezi = false;
+		startBtn.textContent = cas >= KONEC ? '↺ Spustit znovu' : '▶ Spustit čas';
+	}
+	function snimek(ted) {
+		if (!bezi) return;
+		nastavCas(cas + (Math.min(100, Math.max(0, ted - minule)) / DOBA) * KONEC);
+		minule = ted;
+		if (cas >= KONEC) zastav();
+		prekresli();
+		if (bezi) requestAnimationFrame(snimek);
+	}
+	startBtn.addEventListener('click', () => {
+		if (bezi) { zastav(); return; }
+		if (klidnyRezim()) {
+			// bez pohybu: každé stisknutí posune čas o čtvrtinu pokusu
+			nastavCas(cas >= KONEC ? 0 : cas + 25);
+			startBtn.textContent = cas >= KONEC ? '↺ Od začátku' : '▶ Posunout čas';
+			prekresli();
+			return;
+		}
+		if (cas >= KONEC) nastavCas(0);
+		bezi = true;
+		startBtn.textContent = '⏸ Zastavit čas';
+		minule = performance.now();
+		prekresli();
+		requestAnimationFrame(snimek);
+	});
+	casSlider.addEventListener('input', () => {
+		cas = +casSlider.value;
+		zastav();
+		prekresli();
+	});
+
+	// ── VOLBY ────────────────────────────────────────────────────────────────
+	const SKUPINY = {
+		zpusob: ['vedeni', 'proudeni', 'zareni'],
+		material: ['kovova', 'drevena', 'plastova'],
+		misto: ['vlevo', 'uprostred', 'vpravo'],
+		latka: ['voda', 'kvadr'],
+		povrch: ['cerny', 'bily'],
+		komora: ['vzduch', 'vakuum'],
+	};
+	for (const [klic, hodnoty] of Object.entries(SKUPINY)) {
+		for (const h of hodnoty) {
+			document.getElementById(`sit-${h}`).addEventListener('click', () => {
+				// nový pokus začíná od začátku; změna uvnitř pokusu čas ponechá,
+				// aby šly obě možnosti porovnat ve stejném čase
+				if (klic === 'zpusob' && volby.zpusob !== h) { nastavCas(0); zastav(); }
+				volby[klic] = h;
+				for (const j of hodnoty) document.getElementById(`sit-${j}`).setAttribute('aria-pressed', String(j === h));
+				if (klic === 'zpusob') for (const j of hodnoty) document.getElementById(`sit-panel-${j}`).hidden = j !== h;
+				prekresli();
+			});
+		}
+	}
+
+	// pro test
+	Object.assign(svg, { __teplotyRukojeti: teplotyRukojeti, __teplotyKovu: teplotyKovu, __vodaVCase: vodaVCase, __teplotaDesky: teplotaDesky, __stupen: stupen, __BARVY: BARVY, __PLOTNA: PLOTNA });
+
+	prekresli();
+</script>
+
+<style>
+	#sit-svg { display: block; width: 100%; max-width: 660px; margin: 0.8rem 0; border: 3px solid #2b2a26; border-radius: 12px; background: #f8f9fa; }
+	.sit-volby { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.sit-volby button, .sit-start { font: inherit; font-weight: 700; min-height: 44px; padding: 0.4rem 0.9rem; color: #2b2a26; background: #fff; border: 3px solid #2b2a26; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+	.sit-volby button[aria-pressed='true'] { background: #ffd43b; box-shadow: inset 0 -4px 0 #2b2a26; }
+	.sit-start { background: #b2f2bb; }
+	.sit-volby button:focus-visible, .sit-start:focus-visible, .sit-posuvnik input:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	.sit-nadpis { font-weight: 700; margin: 0.7rem 0 0.3rem; }
+	.sit-posuvnik { display: block; font-weight: 700; margin: 0.9rem 0 0.5rem; }
+	.sit-posuvnik input { display: block; width: 100%; max-width: 660px; min-height: 32px; margin-top: 0.3rem; }
+	.sit-stav { font-size: 1.05rem; font-weight: 700; min-height: 6.5rem; margin-bottom: 0.4rem; }
+	.sit-pozn { font-size: 0.95rem; }
+</style>

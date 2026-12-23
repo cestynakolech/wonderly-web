@@ -135,6 +135,7 @@ import GrafCestaSimulace from '../../../../../../components/skola2/GrafCestaSimu
 import VykonSimulace from '../../../../../../components/skola2/VykonSimulace.astro';
 import RazeniClankuSimulace from '../../../../../../components/skola2/RazeniClankuSimulace.astro';
 import PremenyEnergieSimulace from '../../../../../../components/skola2/PremenyEnergieSimulace.astro';
+import SireniTeplaSimulace from '../../../../../../components/skola2/SireniTeplaSimulace.astro';
 import RetezovaReakceSimulace from '../../../../../../components/skola2/RetezovaReakceSimulace.astro';
 import ObnovitelneZdrojeSimulace from '../../../../../../components/skola2/ObnovitelneZdrojeSimulace.astro';
 import RozpinaniVesmiruSimulace from '../../../../../../components/skola2/RozpinaniVesmiruSimulace.astro';
@@ -552,6 +553,7 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 	{podtema.interakce === 'vykon' && <VykonSimulace />}
 	{podtema.interakce === 'razeni-clanku' && <RazeniClankuSimulace />}
 	{podtema.interakce === 'premeny-energie' && <PremenyEnergieSimulace />}
+	{podtema.interakce === 'sireni-tepla' && <SireniTeplaSimulace />}
 	{podtema.interakce === 'retezova-reakce' && <RetezovaReakceSimulace />}
 	{podtema.interakce === 'obnovitelne-zdroje' && <ObnovitelneZdrojeSimulace />}
 	{podtema.interakce === 'rozpinani-vesmiru' && <RozpinaniVesmiruSimulace />}
