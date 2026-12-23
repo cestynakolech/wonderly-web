@@ -542,6 +542,7 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/skupenstvi-latek-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{ druh: 'infografika', nazev: 'Skupenství látek v pohybu', cesta: '/materialy/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/infografika-skupenstvi-latek-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/infografika-skupenstvi-latek-pohyb-panel-1.svg', '/materialy/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/infografika-skupenstvi-latek-pohyb-panel-2.svg'] },
 					],
 				},
 			],
