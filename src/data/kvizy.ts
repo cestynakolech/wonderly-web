@@ -2141,7 +2141,7 @@ export const kvizy: Record<string, Otazka[]> = {
 				'balónek papírky nasákl vlhkostí',
 				'balónek papírky zahřál a ty se k němu přilepily',
 			],
-			vysvetleni: 'Třením se balónek zelektruje a jeho náboj přitahuje lehké papírky s opačným nábojem.',
+			vysvetleni: 'Třením se balónek zelektruje a v nenabitém papírku jen posune náboje. Opačný náboj je pak blíž k balónku, a proto se papírek přitáhne.',
 		},
 		{
 			text: 'Proč se dva nafouknuté balónky třené o vlasy od sebe odpuzují?',
