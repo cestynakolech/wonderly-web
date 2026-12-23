@@ -532,15 +532,6 @@ export const temata: Record<string, Tema[]> = {
 						<figure><a href="/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/skupenstvi-latek-obr-11.svg" target="_blank" rel="noopener"><img src="/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/skupenstvi-latek-obr-11.svg" alt="Hydraulický zvedák v řezu: malý píst tlačí olej a velký píst zvedá auto." loading="lazy" /></a><figcaption>Hydraulický zvedák: olej přenese sílu z jednoho pístu na druhý.</figcaption></figure>
 					`,
 					materialy: [
-						// Polemika Evy a Marka; scéna „Tři základní skupenství" je POHYBLIVÁ —
-						// částice kreslí program (mřížka pevné látky, sloupec kapaliny, rozlet
-						// plynu do celé nádoby jsou spočtené, kotvy změřené při renderu).
-						{
-							druh: 'video',
-							nazev: 'Polemika: Led, voda, pára — kolik látek? 🎬',
-							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/polemika-skupenstvi-latek.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animaci částic kreslí program podle fyzikálních pravidel.',
-						},
 						{
 							druh: 'video',
 							nazev: 'Podkást POLEMIKA: Skupenství látek a jejich vlastnosti — 1. díl',
