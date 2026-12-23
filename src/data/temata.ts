@@ -1945,6 +1945,7 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/shrnuti/pokusy/pokusy-dialog2.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{ druh: 'infografika', nazev: 'Pokusy v pohybu', cesta: '/materialy/fyzika/6-rocnik/shrnuti/pokusy/infografika-pokusy-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/shrnuti/pokusy/infografika-pokusy-pohyb-panel-1.svg', '/materialy/fyzika/6-rocnik/shrnuti/pokusy/infografika-pokusy-pohyb-panel-2.svg'] },
 					],
 					odkazy: [],
 				},

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="596" viewBox="0 0 460 596" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Sklenice s vodou, na dně leží vejce. Ruka lžičkou přisype sůl a zamíchá. Hustota vody roste, značka vody na stupnici hustoty stoupá, a když přejde nad značku vejce, vejce se zvedne ode dna a vyplave k hladině. Sůl ve skutečnosti přidáváme postupně, s dohledem dospělého.">
+<title>Pokusy v pohybu 1/2: Vejce ve slané vodě</title>
+<style>
+/* Vejce se zvedne až ve chvíli, kdy značka vody na stupnici hustoty mine značku vejce. Konec smyčky: nová sklenice. Bez animace: vejce plave. */
+.a, .b { opacity: 0; }
+.a { animation: a 8s step-end infinite; } .b { animation: b 8s step-end infinite; } .c { animation: c 8s step-end infinite; }
+@keyframes a { 0% { opacity: 1; } 32.5% { opacity: 0; } 99% { opacity: 1; } }
+@keyframes b { 0% { opacity: 0; } 32.5% { opacity: 1; } 64% { opacity: 0; } }
+@keyframes c { 0% { opacity: 0; } 64% { opacity: 1; } 95.62% { opacity: 0; } }
+.obsah { animation: obsah 8s linear infinite; }
+@keyframes obsah { 0% { opacity: 1; } 95.62% { opacity: 1; } 97.25%, 97.75% { opacity: 0; } 100% { opacity: 1; } }
+.vejce { animation: vejce 8s infinite; }
+@keyframes vejce { 0%, 62.5% { transform: translateY(109px); animation-timing-function: ease-in-out; } 75% { transform: translateY(-4px); animation-timing-function: ease-in-out; } 79.38% { transform: translateY(2px); animation-timing-function: ease-in-out; } 83.75%, 97.5% { transform: translateY(0px); animation-timing-function: step-end; } 97.62% { transform: translateY(109px); } 100% { transform: translateY(109px); } }
+.voda { animation: voda 8s linear infinite; }
+@keyframes voda { 0%, 40% { transform: translateY(74px); } 61.88% { transform: translateY(24px); } 68.75%, 97.5% { transform: translateY(0px); } 97.62%, 100% { transform: translateY(74px); } }
+.lzicka { transform: translate(690px, 140px); animation: lzicka 8s linear infinite; }
+@keyframes lzicka { 0%, 15% { transform: translate(690px, 140px) rotate(0deg); } 27.5% { transform: translate(310px, 140px) rotate(0deg); } 33.75%, 38.75% { transform: translate(289px, 88px) rotate(-30deg); } 42.5% { transform: translate(229px, 69px) rotate(-75deg); } 45.62% { transform: translate(229px, 149px) rotate(-75deg); } 48.12% { transform: translate(239px, 149px) rotate(-75deg); } 51.88% { transform: translate(217px, 149px) rotate(-75deg); } 55.62% { transform: translate(239px, 149px) rotate(-75deg); } 58.75% { transform: translate(217px, 149px) rotate(-75deg); } 60% { transform: translate(229px, 149px) rotate(-75deg); } 62.5% { transform: translate(229px, 69px) rotate(-75deg); } 65.62% { transform: translate(330px, 60px) rotate(-40deg); } 72.5%, 100% { transform: translate(690px, 110px) rotate(0deg); } }
+.hrst { opacity: 0; animation: hrst 8s linear infinite; }
+@keyframes hrst { 0%, 33.12% { opacity: 1; } 38.12%, 98.75% { opacity: 0; } 100% { opacity: 1; } }
+.z0 { animation: z0 8s linear infinite; }
+@keyframes z0 { 0% { opacity: 0; transform: translateY(0px); } 32.75% { opacity: 0; transform: translateY(0px); } 33% { opacity: 1; transform: translateY(0px); } 36.25% { opacity: 1; transform: translateY(48px); } 36.5% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z1 { animation: z1 8s linear infinite; }
+@keyframes z1 { 0% { opacity: 0; transform: translateY(0px); } 33.19% { opacity: 0; transform: translateY(0px); } 33.44% { opacity: 1; transform: translateY(0px); } 36.69% { opacity: 1; transform: translateY(48px); } 36.94% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z2 { animation: z2 8s linear infinite; }
+@keyframes z2 { 0% { opacity: 0; transform: translateY(0px); } 33.62% { opacity: 0; transform: translateY(0px); } 33.88% { opacity: 1; transform: translateY(0px); } 37.12% { opacity: 1; transform: translateY(48px); } 37.38% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z3 { animation: z3 8s linear infinite; }
+@keyframes z3 { 0% { opacity: 0; transform: translateY(0px); } 34.06% { opacity: 0; transform: translateY(0px); } 34.31% { opacity: 1; transform: translateY(0px); } 37.56% { opacity: 1; transform: translateY(48px); } 37.81% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z4 { animation: z4 8s linear infinite; }
+@keyframes z4 { 0% { opacity: 0; transform: translateY(0px); } 34.5% { opacity: 0; transform: translateY(0px); } 34.75% { opacity: 1; transform: translateY(0px); } 38% { opacity: 1; transform: translateY(48px); } 38.25% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z5 { animation: z5 8s linear infinite; }
+@keyframes z5 { 0% { opacity: 0; transform: translateY(0px); } 34.94% { opacity: 0; transform: translateY(0px); } 35.19% { opacity: 1; transform: translateY(0px); } 38.44% { opacity: 1; transform: translateY(48px); } 38.69% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z6 { animation: z6 8s linear infinite; }
+@keyframes z6 { 0% { opacity: 0; transform: translateY(0px); } 35.38% { opacity: 0; transform: translateY(0px); } 35.62% { opacity: 1; transform: translateY(0px); } 38.88% { opacity: 1; transform: translateY(48px); } 39.12% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z7 { animation: z7 8s linear infinite; }
+@keyframes z7 { 0% { opacity: 0; transform: translateY(0px); } 35.81% { opacity: 0; transform: translateY(0px); } 36.06% { opacity: 1; transform: translateY(0px); } 39.31% { opacity: 1; transform: translateY(48px); } 39.56% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z8 { animation: z8 8s linear infinite; }
+@keyframes z8 { 0% { opacity: 0; transform: translateY(0px); } 36.25% { opacity: 0; transform: translateY(0px); } 36.5% { opacity: 1; transform: translateY(0px); } 39.75% { opacity: 1; transform: translateY(48px); } 40% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z9 { animation: z9 8s linear infinite; }
+@keyframes z9 { 0% { opacity: 0; transform: translateY(0px); } 36.69% { opacity: 0; transform: translateY(0px); } 36.94% { opacity: 1; transform: translateY(0px); } 40.19% { opacity: 1; transform: translateY(48px); } 40.44% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z10 { animation: z10 8s linear infinite; }
+@keyframes z10 { 0% { opacity: 0; transform: translateY(0px); } 37.12% { opacity: 0; transform: translateY(0px); } 37.38% { opacity: 1; transform: translateY(0px); } 40.62% { opacity: 1; transform: translateY(48px); } 40.88% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.z11 { animation: z11 8s linear infinite; }
+@keyframes z11 { 0% { opacity: 0; transform: translateY(0px); } 37.56% { opacity: 0; transform: translateY(0px); } 37.81% { opacity: 1; transform: translateY(0px); } 41.06% { opacity: 1; transform: translateY(48px); } 41.31% { opacity: 0; transform: translateY(48px); } 100% { opacity: 0; transform: translateY(48px); } }
+.s0 { animation: s0 8s linear infinite; }
+@keyframes s0 { 0%, 40.62% { opacity: 0; } 45%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+.s1 { animation: s1 8s linear infinite; }
+@keyframes s1 { 0%, 45.12% { opacity: 0; } 49.5%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+.s2 { animation: s2 8s linear infinite; }
+@keyframes s2 { 0%, 49.62% { opacity: 0; } 54%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+.s3 { animation: s3 8s linear infinite; }
+@keyframes s3 { 0%, 54.12% { opacity: 0; } 58.5%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+.s4 { animation: s4 8s linear infinite; }
+@keyframes s4 { 0%, 58.62% { opacity: 0; } 63%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+.s5 { animation: s5 8s linear infinite; }
+@keyframes s5 { 0%, 63.12% { opacity: 0; } 67.5%, 97.5% { opacity: 1; } 97.62%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><clipPath id="sc"><rect x="24" y="62" width="412" height="330" rx="8"/></clipPath><linearGradient id="vod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#90cdfa"/></linearGradient><radialGradient id="vej" cx="0.42" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff1e0"/><stop offset="0.6" stop-color="#eec49a"/><stop offset="1" stop-color="#c98f5e"/></radialGradient><linearGradient id="kov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#adb5bd"/></linearGradient></defs>
+<rect width="460" height="596" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="576" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="46" font-size="25" fill="#212529" text-anchor="middle" font-weight="bold">Vejce ve slané vodě</text>
+<g clip-path="url(#sc)">
+<rect x="24" y="62" width="412" height="330" fill="#f1f8ff"/><rect x="24" y="362" width="412" height="30" fill="#c79a63"/><path d="M24,362H436" stroke="#6b3f17" stroke-width="2"/>
+<g class="obsah"><path d="M62,198H242V346Q242,354 234,354H70Q62,354 62,346Z" fill="url(#vod)"/><g fill="#fff" stroke="#1864ab" stroke-width="1.4"><g class="s0"><rect x="197" y="254" width="5.5" height="5.5" transform="rotate(47 200 257)"/><rect x="178" y="250" width="5.5" height="5.5" transform="rotate(5 181 253)"/><rect x="194" y="289" width="5.5" height="5.5" transform="rotate(25 197 292)"/><rect x="194" y="235" width="5.5" height="5.5" transform="rotate(25 197 238)"/><rect x="218" y="283" width="5.5" height="5.5" transform="rotate(14 221 286)"/></g><g class="s1"><rect x="230" y="263" width="5.5" height="5.5" transform="rotate(10 233 266)"/><rect x="155" y="243" width="5.5" height="5.5" transform="rotate(27 158 246)"/><rect x="167" y="296" width="5.5" height="5.5" transform="rotate(18 170 299)"/><rect x="150" y="261" width="5.5" height="5.5" transform="rotate(83 153 264)"/><rect x="233" y="232" width="5.5" height="5.5" transform="rotate(28 236 235)"/></g><g class="s2"><rect x="213" y="217" width="5.5" height="5.5" transform="rotate(70 216 220)"/><rect x="177" y="211" width="5.5" height="5.5" transform="rotate(1 180 214)"/><rect x="219" y="314" width="5.5" height="5.5" transform="rotate(25 222 317)"/><rect x="188" y="321" width="5.5" height="5.5" transform="rotate(76 191 324)"/><rect x="169" y="316" width="5.5" height="5.5" transform="rotate(35 172 319)"/></g><g class="s3"><rect x="132" y="226" width="5.5" height="5.5" transform="rotate(41 135 229)"/><rect x="216" y="335" width="5.5" height="5.5" transform="rotate(89 219 338)"/><rect x="117" y="290" width="5.5" height="5.5" transform="rotate(30 120 293)"/><rect x="121" y="206" width="5.5" height="5.5" transform="rotate(55 124 209)"/><rect x="134" y="333" width="5.5" height="5.5" transform="rotate(58 137 336)"/></g><g class="s4"><rect x="116" y="319" width="5.5" height="5.5" transform="rotate(21 119 322)"/><rect x="105" y="219" width="5.5" height="5.5" transform="rotate(33 108 222)"/><rect x="95" y="267" width="5.5" height="5.5" transform="rotate(54 98 270)"/><rect x="92" y="246" width="5.5" height="5.5" transform="rotate(35 95 249)"/><rect x="101" y="331" width="5.5" height="5.5" transform="rotate(8 104 334)"/></g><g class="s5"><rect x="76" y="260" width="5.5" height="5.5" transform="rotate(14 79 263)"/><rect x="75" y="236" width="5.5" height="5.5" transform="rotate(8 78 239)"/><rect x="73" y="290" width="5.5" height="5.5" transform="rotate(80 76 293)"/><rect x="69" y="210" width="5.5" height="5.5" transform="rotate(57 72 213)"/><rect x="67" y="319" width="5.5" height="5.5" transform="rotate(38 70 322)"/></g></g></g>
+<g fill="#fff" stroke="#495057" stroke-width="1.2"><rect class="z0" x="178" y="150" width="4.5" height="4.5" opacity="0"/><rect class="z1" x="173" y="150" width="4.5" height="4.5" opacity="0"/><rect class="z2" x="174" y="147" width="4.5" height="4.5" opacity="0"/><rect class="z3" x="180" y="148" width="4.5" height="4.5" opacity="0"/><rect class="z4" x="181" y="151" width="4.5" height="4.5" opacity="0"/><rect class="z5" x="184" y="146" width="4.5" height="4.5" opacity="0"/><rect class="z6" x="176" y="149" width="4.5" height="4.5" opacity="0"/><rect class="z7" x="180" y="150" width="4.5" height="4.5" opacity="0"/><rect class="z8" x="180" y="146" width="4.5" height="4.5" opacity="0"/><rect class="z9" x="175" y="150" width="4.5" height="4.5" opacity="0"/><rect class="z10" x="177" y="150" width="4.5" height="4.5" opacity="0"/><rect class="z11" x="190" y="149" width="4.5" height="4.5" opacity="0"/></g>
+<g class="lzicka"><g class="hrst"><path d="M-137,-2C-130,-15 -112,-15 -104,-2Z" fill="#fff" stroke="#495057" stroke-width="1.5"/></g>
+<path d="M0,-3H-98C-102,-3 -140,-4 -142,-2C-140,11 -106,14 -98,3H0Z" fill="url(#kov)" stroke="#495057" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="14" y="-15" width="420" height="30" fill="#1971c2" stroke="#0b4f8a" stroke-width="2"/>
+<rect x="-14" y="-14" width="34" height="28" rx="11" fill="#f1c9a5" stroke="#8a5a2b" stroke-width="2"/><path d="M-12,-5H3M-12,3H3" stroke="#8a5a2b" stroke-width="1.6" stroke-linecap="round"/></g>
+<g class="obsah"><g class="vejce"><path transform="translate(118 217) rotate(-8)" d="M-39,3C-39,-14 -18,-28 5,-28C25,-28 39,-15 39,1C39,17 24,28 4,28C-19,28 -39,18 -39,3Z" fill="url(#vej)" stroke="#8a5a2b" stroke-width="2"/></g><path d="M62,198H242V346Q242,354 234,354H70Q62,354 62,346Z" fill="#74c0fc" opacity="0.22"/><path d="M62,198H242" stroke="#1864ab" stroke-width="2.5"/></g>
+<path d="M58,170V350Q58,360 68,360H236Q246,360 246,350V170" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round"/><path d="M68,216V330" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<text x="352" y="190" font-size="15" fill="#212529" text-anchor="middle">větší hustota</text>
+<path d="M352,332V202M345,212L352,200L359,212" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="350" font-size="15" fill="#212529" text-anchor="middle">menší hustota</text>
+<path d="M356,264L366,254H424V274H366Z" fill="#fff1e0" stroke="#8a5a2b" stroke-width="2" stroke-linejoin="round"/>
+<text x="395" y="269" font-size="15" fill="#212529" text-anchor="middle" font-weight="bold">vejce</text>
+<g class="obsah"><g class="voda"><path d="M348,240L338,230H284V250H338Z" fill="#d0ebff" stroke="#1864ab" stroke-width="2" stroke-linejoin="round"/><text x="311" y="245" font-size="15" fill="#212529" text-anchor="middle" font-weight="bold">voda</text></g></g>
+</g>
+<text x="230" y="424" font-size="17" fill="#212529" text-anchor="middle" font-weight="bold" class="a">Voda bez soli: vejce leží na dně.</text>
+<text x="230" y="424" font-size="17" fill="#212529" text-anchor="middle" font-weight="bold" class="b">Přisypeme sůl a mícháme: hustota vody roste.</text>
+<text x="230" y="424" font-size="17" fill="#212529" text-anchor="middle" font-weight="bold" class="c">Slaná voda má větší hustotu: vejce vyplave.</text>
+<text x="230" y="456" font-size="16.5" fill="#212529" text-anchor="middle">Když má voda menší hustotu než vejce, vejce klesne.</text>
+<text x="230" y="481" font-size="16.5" fill="#212529" text-anchor="middle">Když má voda větší hustotu než vejce, vejce plave.</text>
+<path d="M40,500H420" stroke="#ced4da" stroke-width="1.5"/><rect x="93" y="516" width="8" height="8" fill="#fff" stroke="#1864ab" stroke-width="1.6"/>
+<text x="110" y="525" font-size="15" fill="#212529" text-anchor="start">sůl rozpuštěná ve vodě (zvětšený model)</text>
+<text x="230" y="549" font-size="15" fill="#495057" text-anchor="middle">Zjednodušeno: sůl ve skutečnosti přidáváme postupně.</text>
+<text x="230" y="573" font-size="15" fill="#495057" text-anchor="middle">Pokus dělej s dohledem dospělého.</text>
+</svg>
