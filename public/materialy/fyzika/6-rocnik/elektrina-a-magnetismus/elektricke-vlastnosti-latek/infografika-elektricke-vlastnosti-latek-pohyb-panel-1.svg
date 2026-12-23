@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="570" viewBox="0 0 460 570" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Záporně nabité plastové pravítko se přiblíží k nenabité kovové tyči, ale nedotkne se jí. Volné elektrony v kovu se posunou na vzdálenější konec tyče. Tam je tyč záporná, u pravítka je kladná. Po oddálení pravítka se elektrony vrátí.">
+<title>Elektrické vlastnosti látek v pohybu 1/2: Elektrony v kovu</title>
+<style>
+/* Základní polohy = pravítko u tělesa (klidový stav bez animace). Klíčové snímky počítá gen.py. */
+@keyframes prav { 0%, 17% { transform: translateX(-150px); animation-timing-function: ease-in-out; } 32%, 82% { transform: translateX(0); animation-timing-function: ease-in-out; } 97%, 100% { transform: translateX(-150px); } }
+@keyframes pop { 0%, 37% { opacity: 0; } 39%, 82% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes p1 { 0%, 22% { transform: translate(-32px,0); animation-timing-function: ease-in-out; } 37%, 84% { transform: translate(0,0); animation-timing-function: ease-in-out; } 97%, 100% { transform: translate(-32px,0); } }
+@keyframes p2 { 0%, 22% { transform: translate(-64px,0); animation-timing-function: ease-in-out; } 37%, 84% { transform: translate(0,0); animation-timing-function: ease-in-out; } 97%, 100% { transform: translate(-64px,0); } }
+.prav { animation: prav 8s linear infinite; } .pop { animation: pop 8s linear infinite; }
+.p1 { animation: p1 8s linear infinite; } .p2 { animation: p2 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><clipPath id="sc1"><rect x="24" y="64" width="412" height="232" rx="8"/></clipPath>
+<linearGradient id="kov1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ced4da"/><stop offset="0.3" stop-color="#f1f3f5"/><stop offset="1" stop-color="#adb5bd"/></linearGradient></defs>
+<rect x="0" y="0" width="460" height="570" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="550" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="46" font-size="25" fill="#212529" text-anchor="middle" font-weight="bold">Elektrony v kovu</text>
+<g clip-path="url(#sc1)"><rect x="24" y="64" width="412" height="232" fill="#e7f5ff"/>
+<rect x="24" y="268" width="412" height="28" fill="#d9a066"/><path d="M24,269H436" stroke="#7c4a1e" stroke-width="2"/><rect x="190" y="242" width="46" height="27" fill="#b9783f" stroke="#7c4a1e" stroke-width="2"/><rect x="346" y="242" width="46" height="27" fill="#b9783f" stroke="#7c4a1e" stroke-width="2"/>
+<rect x="156" y="142" width="270" height="100" rx="16" fill="url(#kov1)" stroke="#495057" stroke-width="2"/>
+<text x="291" y="88" font-size="16" fill="#212529" text-anchor="middle" font-weight="bold">nenabitá kovová tyč</text>
+<g transform="translate(179 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(211 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(243 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(275 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(307 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(339 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(371 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(403 192)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<g transform="translate(243 163)"><g class="p2"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(275 221)"><g class="p2"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(307 163)"><g class="p2"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(339 221)"><g class="p2"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(371 163)"><g class="p2"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(371 221)"><g class="p1"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(403 163)"><g class="p1"><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(403 221)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<text x="158" y="120" font-size="15" fill="#c92a2a" text-anchor="start" font-weight="bold" class="pop">chybí elektrony</text>
+<text x="426" y="120" font-size="15" fill="#1864ab" text-anchor="end" font-weight="bold" class="pop">elektrony navíc</text>
+<path class="pop" d="M170,136V128H222V136" fill="none" stroke="#c92a2a" stroke-width="2.5"/><path class="pop" d="M360,136V128H414V136" fill="none" stroke="#1864ab" stroke-width="2.5"/>
+<g class="prav">
+<text x="82" y="140" font-size="15" fill="#212529" text-anchor="middle">plastové</text>
+<text x="82" y="158" font-size="15" fill="#212529" text-anchor="middle">pravítko (−)</text>
+<rect x="-10" y="168" width="146" height="48" rx="4" fill="#ffd8a8" stroke="#c2410c" stroke-width="2"/>
+<path d="M28,215v-12M38,215v-7M48,215v-7M58,215v-7M68,215v-7M78,215v-12M88,215v-7M98,215v-7M108,215v-7M118,215v-7M128,215v-12" stroke="#7c2d12" stroke-width="1.5"/>
+<g transform="translate(42 186)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(69 186)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(96 186)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<g transform="translate(123 186)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+</g>
+</g>
+<text x="230" y="328" font-size="17" fill="#212529" text-anchor="middle">Stejné náboje se odpuzují. Když přiblížíme</text>
+<text x="230" y="354" font-size="17" fill="#212529" text-anchor="middle">záporné pravítko, volné elektrony se posunou</text>
+<text x="230" y="380" font-size="17" fill="#212529" text-anchor="middle">na vzdálenější konec tyče. Ten bude záporný,</text>
+<text x="230" y="406" font-size="17" fill="#212529" text-anchor="middle">konec u pravítka bude kladný.</text>
+<text x="230" y="432" font-size="17" fill="#212529" text-anchor="middle" font-weight="bold">Je to elektrostatická indukce.</text>
+<path d="M40,450H420" stroke="#ced4da" stroke-width="1.5"/>
+<g transform="translate(58 476)"><circle r="11" fill="#c92a2a" stroke="#7d1a1a"/><path d="M-6.05,0H6.05M0,-6.05V6.05" stroke="#fff" stroke-width="2.5"/></g>
+<text x="80" y="481" font-size="15" fill="#212529" text-anchor="start">kladný náboj zůstává na místě</text>
+<g transform="translate(58 504)"><g><circle r="10" fill="#1864ab" stroke="#0b3a63"/><path d="M-5.5,0H5.5" stroke="#fff" stroke-width="2.5"/></g></g>
+<text x="80" y="509" font-size="15" fill="#212529" text-anchor="start">volný elektron se může pohybovat po kovu</text>
+<text x="230" y="540" font-size="15" fill="#495057" text-anchor="middle">Zjednodušený a zvětšený model</text>
+</svg>
