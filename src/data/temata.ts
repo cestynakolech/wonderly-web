@@ -2995,7 +2995,7 @@ export const temata: Record<string, Tema[]> = {
 							'Páka je v rovnováze, když jsou momenty sil na obou stranách stejné.',
 							'Stejná síla na menší plochu dává větší tlak.',
 						],
-						vzorec: 'v = s : t      Fg = m · g      p = F : S      F₁ · a₁ = F₂ · a₂',
+						vzorec: 'v = s : t\nFg = m · g\np = F : S\nF₁ · a₁ = F₂ · a₂',
 						jednotky: [
 							'v — m/s; s, a — m; t — s',
 							'F — N; m — kg; g = 10 N/kg',
@@ -4062,7 +4062,7 @@ export const temata: Record<string, Tema[]> = {
 							'Dodané teplo může způsobit změnu skupenství; při tání krystalické látky se teplota nemění.',
 						],
 						zakon: 'Zákon zachování mechanické energie: pokud se mechanická energie nemění v jiné druhy energie, je součet polohové a pohybové energie stále stejný.',
-						vzorec: 'W = F · s      P = W : t      Eₚ = m · g · h      Q = m · c · (t₂ − t₁)',
+						vzorec: 'W = F · s\nP = W : t\nEₚ = m · g · h\nQ = m · c · (t₂ − t₁)',
 						jednotky: [
 							'W, Eₚ, Q — J; P — W',
 							'F — N; s, h — m; t — s; m — kg; g = 10 N/kg',
@@ -4757,7 +4757,7 @@ export const temata: Record<string, Tema[]> = {
 							'Transformátor mění jen střídavé napětí; vyšší napětí snižuje ztráty při přenosu.',
 							'V kapalině vedou proud ionty, v plynu vzniká výboj, dioda vede jen jedním směrem.',
 						],
-						vzorec: 'U₂ : U₁ = N₂ : N₁      f = 1 : T      P = U · I',
+						vzorec: 'U₂ : U₁ = N₂ : N₁\nf = 1 : T\nP = U · I',
 						jednotky: [
 							'U — V; N — počet závitů (bez jednotky)',
 							'T — s; f — Hz',
