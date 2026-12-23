@@ -10,6 +10,8 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import { nactiData } from './data.mjs';
 
 const koren = join(dirname(fileURLToPath(import.meta.url)), '..');
 let kontrol = 0;
@@ -64,7 +66,12 @@ class FalesnyState {
 
 const { PostaMistnost, default: worker } = await import(pathToFileURL(process.argv[2] ?? join(koren, 'worker.js')).href);
 const KLIC = 'k'.repeat(36);
-const POJMY = Array.from({ length: 33 }, (_, i) => ({ pojem: `pojem-${i}`, vysvetleni: `vysvětlení-${i}` }));
+// sady čte test vlastní cestou (esbuild), nezávisle na importu ve worker.js
+const { transformSync } = await import('esbuild');
+const js = transformSync(readFileSync(join(koren, 'src/data/ticha-posta.ts'), 'utf8'), { loader: 'ts', format: 'esm' }).code;
+const { SADY } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const STROJE = 'fyzika/7-rocnik/jednoduche-stroje';
+const pojmyCelku = (...celky) => SADY.filter((s) => celky.includes(s.celek)).flatMap((s) => s.pojmy);
 
 class Mistnost {
 	static async nova() {
@@ -86,7 +93,7 @@ class Mistnost {
 	async hrac(prezdivka) { const h = await this.spoj('hrac'); await this.posli(h, { typ: 'prihlas', prezdivka }); return h; }
 	async budik() { cas = Math.max(cas, this.state.budik); await this.o.alarm(); }
 }
-const start = (kol, pojmy = POJMY) => ({ typ: 'start', kol, casKresleni: 60, casPsani: 30, pojmy });
+const start = (kol, celky = [STROJE]) => ({ typ: 'start', kol, casKresleni: 60, casPsani: 30, celky });
 const cara = (n) => [{ b: 1, t: 0, body: [n, n, n + 1, n + 1] }];
 const prace = (stav, i) => ({ typ: 'odevzdej', kolo: stav.kolo, ...(stav.druh === 'kresba' ? { tahy: cara(i) } : { text: `tajny-text-${i}` }) });
 const pripravena = async (n) => {
@@ -126,7 +133,7 @@ for (const [n, kol] of [[3, 3], [30, 10]]) {
 	ok(m.o.hra.faze === 'odhalovani' && h.every((x) => x.posledni('stav').faze === 'odhalovani'), 'po posledním kole začne odhalování');
 	const videno = () => JSON.stringify(t.poslano);
 	ok(!/tajny-text|"tahy"|prezdivka\d/.test(videno()), 'před kliknutím učitele tabule nedostala žádnou kresbu, text ani přezdívku');
-	ok(!/pojem-|vysvětlení-/.test(videno()), 'ani původní pojem');
+	ok(!m.o.hra.pojmy.some((p) => videno().includes(p.pojem) || videno().includes(p.vysvetleni)), 'ani původní pojem');
 
 	let kroku = 0;
 	for (let c = 0; c < n; c++) {
@@ -212,8 +219,6 @@ console.log('\n— meze vstupů —');
 	const { m, t, h } = await pripravena(3);
 	await m.posli(t, start(4));
 	ok(t.posledni('chyba') && m.o.hra.faze === 'cekarna', 'víc kol než hráčů neprojde');
-	await m.posli(t, start(3, POJMY.slice(0, 2)));
-	ok(m.o.hra.faze === 'cekarna', 'málo pojmů neprojde');
 	await m.posli(t, start(3));
 	const spatne = [
 		'text', [{ b: 9, t: 0, body: [1, 1] }], [{ b: 0, t: 5, body: [1, 1] }], [{ b: 0, t: 0, body: [1, 2, 3] }],
@@ -324,19 +329,119 @@ console.log('\n— samočinné smazání a cesty workeru —');
 	ok(volani.length === 0, 'vnitřní založení není zvenku dostupné');
 }
 
+console.log('\n— výběr témat: rozhoduje server —');
+{
+	const { m, t } = await pripravena(3);
+	const spatne = [
+		undefined, [], 'fyzika/7-rocnik/sily-kolem-nas', ['fyzika/7-rocnik/neni'], [STROJE, 'fyzika/7-rocnik/neni'], [null], [{}],
+		['__proto__'], ['fyzika/7-rocnik/shrnuti'], [STROJE, 'fyzika/8-rocnik/zvuk'], Array(500).fill(STROJE),
+	];
+	for (const celky of spatne) await m.posli(t, { ...start(3), celky });
+	ok(m.o.hra.faze === 'cekarna' && t.poslano.filter((z) => z.typ === 'chyba').length === spatne.length, `${spatne.length} neplatných výběrů se odmítne`);
+	const celky = [STROJE, 'fyzika/7-rocnik/zrcadla-a-cocky', STROJE];
+	await m.posli(t, { ...start(3, celky), pojmy: [1, 2, 3].map((i) => ({ pojem: `podvrh${i}`, vysvetleni: 'x' })) });
+	const seznam = pojmyCelku(...celky);
+	ok(m.o.hra.faze === 'kolo' && m.o.hra.pojmy.every((p) => seznam.some((x) => x.pojem === p.pojem && x.vysvetleni === p.vysvetleni)), 'pojmy jsou ze seznamu serveru, podstrčené od klienta se nečtou');
+}
+{
+	// nejmenší celek a o jednoho hráče víc, než kolik má pojmů
+	const maly = SADY.reduce((a, b) => (a.pojmy.length <= b.pojmy.length ? a : b));
+	const n = maly.pojmy.length + 1;
+	if (n <= 30) {
+		const { m, t, h } = await pripravena(n);
+		await m.posli(t, start(3, [maly.celek]));
+		ok(m.o.hra.faze === 'cekarna' && t.posledni('chyba').text.includes(`${n}`) && t.posledni('chyba').text.includes(`${n - 1}`), `${n} hráčů a ${n - 1} pojmů: hra nespadne, řekne obě čísla a zůstane v čekárně`);
+		await m.posli(t, start(3, [maly.celek, maly.celek]));
+		ok(m.o.hra.faze === 'cekarna', 'stejný celek poslaný dvakrát pojmy nepřidá');
+		const dalsi = SADY.find((s) => s !== maly && s.celek.split('/')[1] === maly.celek.split('/')[1]);
+		await m.posli(t, start(3, [maly.celek, dalsi.celek]));
+		ok(new Set(h.map((x) => x.posledni('stav').ukol?.text)).size === n, 'po přidání dalšího tématu má každý jiný pojem');
+	}
+}
+for (const rocnik of ['6', '7', '8', '9']) {
+	const { m, t, h } = await pripravena(30);
+	await m.posli(t, start(3, SADY.filter((s) => s.celek.startsWith(`fyzika/${rocnik}-`)).map((s) => s.celek)));
+	const zadani = h.map((x) => x.posledni('stav').ukol?.text.toLocaleLowerCase('cs'));
+	ok(m.o.hra.faze === 'kolo' && new Set(zadani).size === 30, `celý ${rocnik}. ročník: 30 hráčů, 30 různých pojmů`);
+}
+{
+	// Místnost založená před rozšířením: uložený stav i zpráva „start“ staré tabule.
+	const m = new Mistnost();
+	m.state = new FalesnyState();
+	const hrac = (id) => ({ id, klic: `hrac-${id}`.padEnd(36, 'x'), prezdivka: `h${id}`, videt: false, odebran: false, odevzdal: -1, odpojenV: null });
+	await m.state.storage.put('hra', { klic: KLIC, konci: cas + 3_600_000, faze: 'cekarna', hraci: [1, 2, 3].map(hrac), dalsiId: 4 });
+	await m.probud();
+	const t = await m.tabule();
+	const h = [];
+	for (const i of [1, 2, 3]) { const x = await m.spoj('hrac'); await m.posli(x, { typ: 'vrat', klic: hrac(i).klic }); h.push(x); }
+	await m.posli(t, { typ: 'start', kol: 3, casKresleni: 60, casPsani: 30, pojmy: pojmyCelku(STROJE).map(({ pojem, vysvetleni }) => ({ pojem, vysvetleni })) });
+	for (let k = 0; k < 3; k++) for (let i = 0; i < 3; i++) await m.posli(h[i], prace(h[i].posledni('stav'), i));
+	ok(m.o.hra.faze === 'odhalovani' && m.o.hra.pojmy.every((p) => pojmyCelku(STROJE).some((x) => x.pojem === p.pojem)), 'místnost a tabule otevřené před rozšířením doběhnou s původním celkem');
+}
+
 console.log('\n— pojmy —');
 {
-	// esbuild je v repu; Node na Cloudflare nemusí umět .ts přímo
-	const { transformSync } = await import('esbuild');
-	const js = transformSync(readFileSync(join(koren, 'src/data/ticha-posta.ts'), 'utf8'), { loader: 'ts', format: 'esm' }).code;
-	const { SADY } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-	const temata = readFileSync(join(koren, 'src/data/temata.ts'), 'utf8');
-	for (const sada of SADY) {
-		const pojmy = sada.pojmy;
-		ok(pojmy.length >= 30 && new Set(pojmy.map((p) => p.pojem)).size === pojmy.length, `${sada.nazev}: ${pojmy.length} různých pojmů (aspoň 30)`);
-		ok(pojmy.every((p) => p.pojem.length <= 60 && p.vysvetleni.length <= 300 && /^[^.!?]+[.]$/.test(p.vysvetleni)), 'vysvětlení je vždy jedna věta v mezích serveru');
-		ok(pojmy.every((p) => p.stranka.startsWith(`${sada.celek}/`) && temata.includes(`slug: '${p.stranka.split('/').at(-1)}'`)), 'každý pojem odkazuje na existující stránku celku');
-	}
+	const { temata } = await nactiData();
+	// Schváleno učitelem před zavedením meze 4 slov; zůstává beze změny.
+	const DELSI = new Set(['auto po nárazu do zdi']);
+	// Jediná stránka záměrně bez pojmu: nejde rozumně nakreslit (rozhodnuto 23. 12. 2026).
+	const BEZ_POJMU = new Set(['fyzika/9-rocnik/jaderna-fyzika/kvarky']);
+	const slov = (t) => t.trim().split(/\s+/).length;
+	/** vady v sadách; prázdné pole = v pořádku */
+	const vadyDat = (sady) => {
+		const vady = [];
+		const videno = new Map();
+		for (const { celek, pojmy } of sady) {
+			const [predmet, rocnik, slug] = celek.split('/');
+			const tema = temata[`${predmet}/${rocnik}`]?.find((t) => t.slug === slug);
+			if (!tema || slug === 'shrnuti') vady.push(`${celek}: takový celek učiva není`);
+			if (videno.has(celek)) vady.push(`${celek}: celek dvakrát`);
+			videno.set(celek, celek);
+			if (!pojmy.length) vady.push(`${celek}: žádný pojem`);
+			for (const x of tema?.podtemata ?? []) {
+				const klic = `${celek}/${x.slug}`;
+				if (pojmy.some((p) => p.stranka === klic) === BEZ_POJMU.has(klic)) vady.push(`${klic}: ${BEZ_POJMU.has(klic) ? 'výjimka „bez pojmu“ už neplatí' : 'stránka nemá žádný pojem'}`);
+			}
+			for (const p of pojmy) {
+				const kde = `${celek} „${p.pojem}“`;
+				if (!tema?.podtemata.some((x) => p.stranka === `${celek}/${x.slug}`)) vady.push(`${kde}: neexistující stránka ${p.stranka}`);
+				if (!p.pojem?.trim() || (slov(p.pojem) > 4 && !DELSI.has(p.pojem)) || p.pojem.length > 60) vady.push(`${kde}: pojem má mít 1 až 4 slova`);
+				if (!p.vysvetleni?.trim() || slov(p.vysvetleni) > 20 || p.vysvetleni.length > 300) vady.push(`${kde}: vysvětlení má mít nejvýš 20 slov`);
+				if (!/^[^.!?]+[.]$/.test(p.vysvetleni.replace(/(\d)[.](?=\s?\d)/g, '$1'))) vady.push(`${kde}: vysvětlení není jedna věta`);
+				const klic = `${rocnik} ${p.pojem.trim().toLocaleLowerCase('cs')}`;
+				if (videno.has(klic)) vady.push(`${kde}: v ročníku už je (${videno.get(klic)})`);
+				videno.set(klic, celek);
+			}
+		}
+		return vady;
+	};
+	const vady = vadyDat(SADY);
+	for (const v of vady) console.log(`   ${v}`);
+	ok(vady.length === 0, `${SADY.length} celků, ${SADY.flatMap((s) => s.pojmy).length} pojmů: klíče, délky, jedna věta, bez opakování v ročníku`);
+	const otisk = createHash('sha256').update(JSON.stringify(pojmyCelku(STROJE).map(({ pojem, vysvetleni, stranka }) => ({ pojem, vysvetleni, stranka })))).digest('hex');
+	ok(otisk === '10eed0851f3dd00ca623f6cd8423d9ea5fb6d87df7acea438c196380d7f03af7', 'původních 33 pojmů jednoduchých strojů je beze změny');
+	const celky = ['6', '7', '8', '9'].flatMap((r) => temata[`fyzika/${r}-rocnik`].filter((t) => t.slug !== 'shrnuti').map((t) => `fyzika/${r}-rocnik/${t.slug}`));
+	ok(celky.every((c) => SADY.some((s) => s.celek === c)), `pokryté jsou všechny celky učiva fyziky (${celky.length})`);
+
+	// Měřidlo samo: každá podstrčená chyba se musí najít, jinak je „0 vad“ bezcenné.
+	const podvrh = (uprav) => { const s = structuredClone(SADY); uprav(s); return vadyDat(s).length; };
+	const v7 = SADY.map((s, i) => [s, i]).filter(([s]) => s.celek.startsWith('fyzika/7-')).map(([, i]) => i);
+	const podvrhy = {
+		'neexistující stránka': (s) => { s[0].pojmy[0].stranka += '-x'; },
+		'stránka jiného celku': (s) => { s[0].pojmy[0].stranka = s[1].pojmy[0].stranka; },
+		'neexistující celek': (s) => { s[0].celek += '-x'; },
+		'pět slov v pojmu': (s) => { s[0].pojmy[0].pojem = 'jedna dvě tři čtyři pět'; },
+		'21 slov ve vysvětlení': (s) => { s[0].pojmy[0].vysvetleni = `${'slovo '.repeat(20)}slovo.`; },
+		'dvě věty': (s) => { s[0].pojmy[0].vysvetleni = 'První věta. Druhá věta.'; },
+		'stejný pojem ve dvou celcích ročníku, jen velkým písmenem': (s) => { s[v7[0]].pojmy[0].pojem = s[v7[1]].pojmy[0].pojem.toUpperCase(); },
+		'stránka bez pojmu': (s) => { const x = s[0].pojmy[0].stranka; s[0].pojmy = s[0].pojmy.filter((p) => p.stranka !== x); },
+		'prázdný celek': (s) => { s[0].pojmy = []; },
+	};
+	const nechycene = Object.entries(podvrhy).filter(([, u]) => podvrh(u) === 0).map(([n]) => n);
+	ok(nechycene.length === 0, `kontrola dat najde všech ${Object.keys(podvrhy).length} podstrčených chyb${nechycene.length ? `; NENAŠLA: ${nechycene.join(', ')}` : ''}`);
+
+	const stranka = readFileSync(join(koren, 'src/pages/hry/ticha-posta.astro'), 'utf8');
+	ok(!/data-[a-z]+=\{JSON\.stringify\(SADY/.test(stranka), 'pojmy se nevkládají do stránky tabule');
 }
 
 ok(nejvetsiHodnota < 128 * 1024, `největší uložená hodnota má ${Math.round(nejvetsiHodnota / 1024)} kB (mez 128 kB)`);

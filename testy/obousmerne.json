@@ -318,8 +318,8 @@
 		},
 		"ticha-posta.mjs": {
 			"test": "testy/ticha-posta.mjs (spouští se samostatně: node testy/ticha-posta.mjs; cesta k workeru jde přebít argumentem)",
-			"podvrh": "14 podvrhů na KOPII worker.js mimo repo (md5 originálu před i po shodný), každý test shodil (exit 1): tabule přijatá bez správného klíče, hráč s příkazy tabule, přezdívky vidět hned, přeskočený krok poslaný na tabuli, řetěz se neposouvá, chybějící mez velikosti zprávy, tempa a souřadnic, druhé odevzdání v kole, odpojený hráč blokuje kolo, výpadek celé třídy protočí hru, stav se neuloží, data se nesmažou, místnost nevyprší.",
-			"zdravy": "Nad nezměněným worker.js prochází všech 78 kontrol (exit 0): celý průběh se 3 a 30 hráči, odhalování, role, meze vstupů, odpojení a návrat, uspání, prázdné odevzdání, smazání dat, sada pojmů.",
+			"podvrh": "20 podvrhů na KOPII worker.js mimo repo (kopie potřebuje vedle sebe src/data/ticha-posta.ts) (md5 originálu před i po shodný), každý test shodil (exit 1): tabule přijatá bez správného klíče, hráč s příkazy tabule, přezdívky vidět hned, přeskočený krok poslaný na tabuli, řetěz se neposouvá, chybějící mez velikosti zprávy, tempa a souřadnic, druhé odevzdání v kole, odpojený hráč blokuje kolo, výpadek celé třídy protočí hru, stav se neuloží, data se nesmažou, místnost nevyprší, server věří pojmům klienta, projde neznámý celek, projdou celky z víc ročníků, duplicity se nefiltrují, málo pojmů nevadí, stará tabule nespustí hru. Kontrola dat navíc při každém běhu sama podstrčí 9 vad (stránka, celek, délky, dvě věty, opakovaný pojem, stránka bez pojmu, prázdný celek) a musí najít všechny.",
+			"zdravy": "Nad nezměněným worker.js prochází všech 89 kontrol (exit 0): celý průběh se 3 a 30 hráči, odhalování, role, meze vstupů, odpojení a návrat, uspání, prázdné odevzdání, smazání dat, výběr témat, místnost a tabule otevřené před rozšířením, 26 celků a 565 pojmů.",
 			"regrese": "První podvrh (tabule bez klíče) původní znění testu NEZACHYTILO, kontrola „se špatným klíčem se nikdo tabulí nestane“ proto přibyla až po něm.",
 			"overeno": "2026-12-23"
 		},

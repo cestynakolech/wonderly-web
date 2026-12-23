@@ -2,10 +2,21 @@
 import SkolaLayout from '../../layouts/SkolaLayout.astro';
 import QrKod from '../../components/skola2/QrKod.astro';
 import { SADY } from '../../data/ticha-posta';
+import { temata } from '../../data/temata';
+
+// Do stránky jdou jen názvy a počty; samotné pojmy zná server a tabule je ukáže až na konci řetězu.
+const rocniky = ['6', '7', '8', '9'].map((rocnik) => ({
+	rocnik,
+	celky: SADY.filter((s) => s.celek.startsWith(`fyzika/${rocnik}-rocnik/`)).map((s) => ({
+		klic: s.celek,
+		nazev: temata[`fyzika/${rocnik}-rocnik`].find((t) => s.celek.endsWith(`/${t.slug}`))!.nazev,
+		pojmu: s.pojmy.length,
+	})),
+}));
 ---
 
 <SkolaLayout titulek="Fyzikální tichá pošta — tabule" noindex>
-	<div id="posta" data-sady={JSON.stringify(SADY)}>
+	<div id="posta" data-rocniky={JSON.stringify(rocniky)}>
 		<p id="vypadek" class="vypadek" role="status" hidden>Spojení spadlo, připojuji znovu…</p>
 
 		<!-- ZALOŽENÍ -->
@@ -16,13 +27,27 @@ import { SADY } from '../../data/ticha-posta';
 				další podle kresby napíše, co vidí, a další to zase nakreslí. Nakonec společně sledujete,
 				co se s pojmem cestou stalo.
 			</p>
-			<p>
-				Hrají 3 až 30 hráčů nebo skupinek. Kresby, nápisy ani přezdívky se na tabuli neukážou,
-				dokud na to sami nekliknete.
-			</p>
+		</section>
+
+		<!-- VÝBĚR TÉMAT (před založením, v čekárně na vyžádání) -->
+		<section id="temata" hidden>
+			<h2>Z čeho se bude kreslit?</h2>
+			<div id="rocniky" class="rada-voleb" role="radiogroup" aria-label="Ročník">
+				{rocniky.map((r) => (
+					<label class="volba"><input type="radio" name="rocnik" value={r.rocnik} />{r.rocnik}. ročník</label>
+				))}
+			</div>
+			<div id="celky" class="rada-voleb" role="group" aria-label="Témata"></div>
+		</section>
+
+		<section id="zalozeni" hidden>
+			<p id="souhrn-zalozeni" class="souhrn" role="status"></p>
 			<button id="vytvorit" class="velke-tlacitko">Vytvořit hru ▶</button>
 			<p id="chyba-zalozeni" class="chyba" role="alert" hidden></p>
-			<p class="pozn">Všechno se smaže, když hru ukončíte, nejpozději za 2 hodiny.</p>
+			<p class="pozn">
+				Hrají 3 až 30 hráčů nebo skupinek. Kresby, nápisy ani přezdívky se na tabuli neukážou, dokud na to
+				sami nekliknete. Všechno se smaže, když hru ukončíte, nejpozději za 2 hodiny.
+			</p>
 		</section>
 
 		<!-- ČEKÁRNA -->
@@ -39,7 +64,6 @@ import { SADY } from '../../data/ticha-posta';
 					<div id="kod-mistnosti" class="kod-mistnosti">····</div>
 					<p class="krok">3️⃣ Napište přezdívku, ne celé jméno.</p>
 					<div class="volby">
-						<label>Pojmy <select id="sada">{SADY.map((s, i) => <option value={i}>{s.nazev}</option>)}</select></label>
 						<label>Kreslení
 							<select id="cas-kresleni"><option value="45">45 s</option><option value="60">60 s</option><option value="90" selected>90 s</option><option value="120">2 min</option></select>
 						</label>
@@ -48,6 +72,8 @@ import { SADY } from '../../data/ticha-posta';
 						</label>
 						<label>Počet kol <select id="pocet-kol"></select></label>
 					</div>
+					<p class="souhrn"><span id="souhrn-cekarna"></span> <button id="zmenit-temata" class="male-tlacitko" aria-expanded="false">Změnit témata</button></p>
+					<p id="malo-pojmu" role="status" hidden><span id="malo-pojmu-text"></span> <button id="pridat-tema" class="male-tlacitko"></button></p>
 					<button id="start" class="velke-tlacitko" disabled>Spustit hru ▶</button>
 					<p id="chyba-startu" class="chyba" role="alert" hidden></p>
 				</div>
@@ -109,10 +135,10 @@ import { SADY } from '../../data/ticha-posta';
 
 <script>
 	import { nakresli, type Tah } from '../../components/hry/posta-kresba';
-	import type { SadaPojmu } from '../../data/ticha-posta';
 
 	const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-	const sady: SadaPojmu[] = JSON.parse($('posta').dataset.sady!);
+	type Celek = { klic: string; nazev: string; pojmu: number };
+	const rocniky: { rocnik: string; celky: Celek[] }[] = JSON.parse($('posta').dataset.rocniky!);
 
 	// Klíč tabule zná jen tahle karta prohlížeče; přežije obnovení stránky, zavřením karty mizí.
 	const PAMET = 'posta-tabule';
@@ -144,7 +170,7 @@ import { SADY } from '../../data/ticha-posta';
 	const jmeno = (h: { id: number; jmeno: string | null }) => h.jmeno ?? `Hráč ${h.id}`;
 
 	function ukaz(...casti: string[]) {
-		for (const s of ['nastaveni', 'cekarna', 'hra', 'hraci', 'odhalovani', 'konec', 'ukonceni']) $(s).hidden = !casti.includes(s);
+		for (const s of ['nastaveni', 'temata', 'zalozeni', 'cekarna', 'hra', 'hraci', 'odhalovani', 'konec', 'ukonceni']) $(s).hidden = !casti.includes(s);
 	}
 
 	function posli(zprava: object) {
@@ -227,7 +253,7 @@ import { SADY } from '../../data/ticha-posta';
 
 	function vykresli() {
 		if (stav.faze === 'cekarna') {
-			ukaz('cekarna', 'hraci', 'ukonceni');
+			ukaz('cekarna', 'hraci', 'ukonceni', ...(menimTemata ? ['temata'] : []));
 			vykresliKola();
 			vykresliHrace();
 		} else if (stav.faze === 'kolo') {
@@ -247,6 +273,102 @@ import { SADY } from '../../data/ticha-posta';
 		$('znovu').hidden = !!stav;
 	}
 
+	// ---- témata ----
+
+	// Výběr přežije obnovení stránky. Platnost hlídá server, tady se jen nabízí.
+	const VYBER = 'posta-temata';
+	let vyber = { rocnik: '7', celky: ['fyzika/7-rocnik/jednoduche-stroje'] };
+	let menimTemata = false;
+	try {
+		const u = JSON.parse(sessionStorage.getItem(VYBER) ?? 'null');
+		const znam = rocniky.find((r) => r.rocnik === u?.rocnik)?.celky.map((c) => c.klic);
+		if (znam && Array.isArray(u.celky)) vyber = { rocnik: u.rocnik, celky: u.celky.filter((c: string) => znam.includes(c)) };
+	} catch {}
+
+	const celkyRocniku = () => rocniky.find((r) => r.rocnik === vyber.rocnik)!.celky;
+	// uvnitř ročníku se pojmy neopakují (hlídá test), počty se proto smějí sčítat
+	const pocetPojmu = () => celkyRocniku().filter((c) => vyber.celky.includes(c.klic)).reduce((n, c) => n + c.pojmu, 0);
+	const slovoPojem = (n: number) => (n === 1 ? 'pojem' : n >= 2 && n <= 4 ? 'pojmy' : 'pojmů');
+
+	function zmenVyber(rocnik: string, celky: string[]) {
+		vyber = { rocnik, celky };
+		sessionStorage.setItem(VYBER, JSON.stringify(vyber));
+		$('chyba-startu').hidden = true;
+		vykresliTemata();
+	}
+
+	function zaskrtavatko(text: string, zaskrtnuto: boolean, akce: (ano: boolean) => void) {
+		const l = prvek('label', 'volba');
+		const i = document.createElement('input');
+		i.type = 'checkbox';
+		i.checked = zaskrtnuto;
+		i.addEventListener('change', () => akce(i.checked));
+		l.append(i, text);
+		return l;
+	}
+
+	/** nabídku celků staví znovu jen při změně ročníku, aby klávesnice neztrácela místo */
+	function vykresliTemata() {
+		const celky = celkyRocniku();
+		document.querySelectorAll<HTMLInputElement>('[name=rocnik]').forEach((i) => { i.checked = i.value === vyber.rocnik; });
+		if ($('celky').dataset.rocnik !== vyber.rocnik) {
+			$('celky').dataset.rocnik = vyber.rocnik;
+			$('celky').replaceChildren(
+				zaskrtavatko('Celý ročník', false, (ano) => zmenVyber(vyber.rocnik, ano ? celky.map((c) => c.klic) : [])),
+				...celky.map((c) => zaskrtavatko(`${c.nazev} (${c.pojmu})`, false, (ano) =>
+					zmenVyber(vyber.rocnik, celky.map((x) => x.klic).filter((k) => (k === c.klic ? ano : vyber.celky.includes(k)))),
+				)),
+			);
+		}
+		$('celky').querySelectorAll('input').forEach((i, n) => {
+			i.checked = n ? vyber.celky.includes(celky[n - 1].klic) : vyber.celky.length === celky.length;
+		});
+
+		const n = pocetPojmu();
+		const vybrane = celky.filter((c) => vyber.celky.includes(c.klic));
+		const co = vybrane.length === celky.length ? 'celý ročník' : vybrane.length > 2 ? `${vybrane.length} témat${vybrane.length < 5 ? 'a' : ''}` : vybrane.map((c) => c.nazev).join(', ');
+		const text = n
+			? `${vyber.rocnik}. ročník, ${co}: ${n} ${slovoPojem(n)}. ${n >= 30 ? 'Každý jiný pojem dostane všech 30 hráčů.' : `Každému jiný pojem stačí nejvýš pro ${n} hráčů.`}`
+			: 'Vyberte aspoň jedno téma.';
+		$('souhrn-zalozeni').textContent = text;
+		$('souhrn-cekarna').textContent = text;
+		$<HTMLButtonElement>('vytvorit').disabled = !n;
+		if (stav?.faze === 'cekarna') vykresliStart();
+	}
+
+	/** hráčů víc než pojmů: řekne to hned v čekárně a nabídne konkrétní další téma */
+	function vykresliStart() {
+		const n = stav.hraci.length;
+		const pojmu = pocetPojmu();
+		const malo = !pojmu || pojmu < n;
+		const dalsi = celkyRocniku().find((c) => !vyber.celky.includes(c.klic));
+		$('malo-pojmu').hidden = !malo;
+		if (malo) {
+			$('malo-pojmu-text').textContent = pojmu
+				? `Pro ${n} hráčů je potřeba aspoň ${n} pojmů, vybráno je ${pojmu}. Stačí přidat další téma:`
+				: 'Vyberte téma, ze kterého se bude kreslit:';
+			$('pridat-tema').hidden = !dalsi;
+			$('pridat-tema').textContent = dalsi ? `Přidat: ${dalsi.nazev} (${dalsi.pojmu})` : '';
+		}
+		$<HTMLButtonElement>('start').disabled = n < 3 || malo;
+		$('start').textContent = n < 3 ? 'Čekáme aspoň na 3 hráče' : 'Spustit hru ▶';
+	}
+
+	document.querySelectorAll<HTMLInputElement>('[name=rocnik]').forEach((i) =>
+		i.addEventListener('change', () => zmenVyber(i.value, [])),
+	);
+	$('pridat-tema').addEventListener('click', () => {
+		const dalsi = celkyRocniku().find((c) => !vyber.celky.includes(c.klic));
+		if (dalsi) zmenVyber(vyber.rocnik, [...vyber.celky, dalsi.klic]);
+	});
+	$('zmenit-temata').addEventListener('click', () => {
+		menimTemata = !menimTemata;
+		$('zmenit-temata').textContent = menimTemata ? 'Hotovo' : 'Změnit témata';
+		$('zmenit-temata').setAttribute('aria-expanded', String(menimTemata));
+		$('temata').hidden = !menimTemata;
+		if (menimTemata) $('temata').scrollIntoView({ block: 'nearest' });
+	});
+
 	function vykresliKola() {
 		const n = stav.hraci.length;
 		const vyber = $<HTMLSelectElement>('pocet-kol');
@@ -257,8 +379,7 @@ import { SADY } from '../../data/ticha-posta';
 			// dokud učitel nevybere sám, nabízí se 5 kol, u menší skupiny tolik, kolik je hráčů
 			vyber.value = String(Math.min(vyber.dataset.rucne ? chtel : 5, max));
 		}
-		$<HTMLButtonElement>('start').disabled = n < 3;
-		$('start').textContent = n < 3 ? 'Čekáme aspoň na 3 hráče' : 'Spustit hru ▶';
+		vykresliStart();
 	}
 	$('pocet-kol').addEventListener('change', (e) => { (e.target as HTMLElement).dataset.rucne = '1'; });
 
@@ -362,14 +483,6 @@ import { SADY } from '../../data/ticha-posta';
 		b.disabled = false;
 	});
 
-	function zamichej<T>(pole: T[]) {
-		const p = [...pole];
-		for (let i = p.length - 1; i > 0; i--) {
-			const j = Math.floor(Math.random() * (i + 1));
-			[p[i], p[j]] = [p[j], p[i]];
-		}
-		return p;
-	}
 	const cislo = (id: string) => Number($<HTMLSelectElement>(id).value);
 
 	$('start').addEventListener('click', () => {
@@ -379,7 +492,7 @@ import { SADY } from '../../data/ticha-posta';
 			kol: cislo('pocet-kol'),
 			casKresleni: cislo('cas-kresleni'),
 			casPsani: cislo('cas-psani'),
-			pojmy: zamichej(sady[cislo('sada')].pojmy).map(({ pojem, vysvetleni }) => ({ pojem, vysvetleni })),
+			celky: vyber.celky,
 		});
 	});
 	$('ukaz-prezdivky').addEventListener('click', () => posli({ typ: 'prezdivky', videt: true }));
@@ -401,7 +514,9 @@ import { SADY } from '../../data/ticha-posta';
 	$('znovu').addEventListener('click', () => location.reload());
 
 	try { ja = JSON.parse(sessionStorage.getItem(PAMET) ?? 'null'); } catch {}
+	vykresliTemata();
 	if (ja) pripoj();
+	else ukaz('nastaveni', 'temata', 'zalozeni');
 </script>
 
 <style>
@@ -409,6 +524,16 @@ import { SADY } from '../../data/ticha-posta';
 	.volby { display: flex; gap: 0.6rem 1.2rem; flex-wrap: wrap; margin: 1rem 0; }
 	.volby label { display: flex; flex-direction: column; font-weight: 700; gap: 0.1rem; font-size: 1rem; }
 	.volby select { font: inherit; padding: 0.3rem; }
+	.rada-voleb { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.8rem; }
+	#temata h2 { margin: 0.2rem 0 0.5rem; }
+	#posta :global(.volba) { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; line-height: 1.3; min-height: 44px;
+		box-sizing: border-box; padding: 0.2rem 0.8rem; background: #fff; border: 2px solid #333; border-radius: 12px; cursor: pointer; }
+	#posta :global(.volba:has(:checked)) { background: #ffe066; }
+	#posta :global(.volba:has(:focus-visible)) { outline: 3px solid #1971c2; }
+	#posta :global(.volba input) { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #333; flex: none; }
+	#nastaveni p { font-size: 1.15rem; line-height: 1.45; margin: 0.6rem 0; }
+	#malo-pojmu { font-size: 1.1rem; line-height: 1.5; margin: 0.6rem 0; padding: 0.7rem 1rem; background: #e7f5ff; border-radius: 12px; }
+	.souhrn { font-size: 1.1rem; line-height: 1.4; margin: 0.6rem 0; }
 	.velke-tlacitko, .male-tlacitko { font: inherit; color: inherit; cursor: pointer; border: 3px solid #333; border-radius: 12px; }
 	.velke-tlacitko { font-size: 1.4rem; padding: 0.7rem 2rem; background: #ffe066; font-weight: 800; }
 	.male-tlacitko { font-size: 1rem; padding: 0.3rem 1rem; background: #fff; border-width: 2px; }

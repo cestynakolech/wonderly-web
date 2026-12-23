@@ -1,3 +1,5 @@
+import { SADY as POSTA_SADY } from './src/data/ticha-posta.ts';
+
 /**
  * Herní místnost Fyzikální ligy (Durable Object).
  * Tabule (interaktivka) řídí hru, tablety týmů posílají odpovědi.
@@ -300,6 +302,31 @@ const postaText = (t, max) =>
 	typeof t === 'string'
 		? [...t.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim()].slice(0, max).join('').trim()
 		: '';
+const postaZamichej = (pole) => {
+	const p = [...pole];
+	for (let i = p.length - 1; i > 0; i--) {
+		const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+		[p[i], p[j]] = [p[j], p[i]];
+	}
+	return p;
+};
+/**
+ * Různé pojmy vybraných celků podle VLASTNÍHO seznamu serveru; null = neplatný výběr
+ * (neznámý celek nebo celky z víc ročníků).
+ */
+function postaPojmy(celky) {
+	if (!Array.isArray(celky) || !celky.length || celky.length > POSTA_SADY.length) return null;
+	const sady = [...new Set(celky)].map((c) => POSTA_SADY.find((s) => s.celek === c));
+	if (sady.includes(undefined)) return null;
+	const rocnik = (s) => s.celek.split('/').slice(0, 2).join('/');
+	if (sady.some((s) => rocnik(s) !== rocnik(sady[0]))) return null;
+	const ruzne = new Map();
+	for (const { pojem, vysvetleni } of sady.flatMap((s) => s.pojmy)) {
+		const klic = pojem.trim().toLocaleLowerCase('cs');
+		if (!ruzne.has(klic)) ruzne.set(klic, { pojem, vysvetleni });
+	}
+	return [...ruzne.values()];
+}
 /** kresba = seznam tahů s omezenými celými čísly; cokoli jiného je null */
 function postaKresba(tahy) {
 	if (!Array.isArray(tahy) || tahy.length > POSTA.MAX_TAHU) return null;
@@ -562,27 +589,21 @@ export class PostaMistnost {
 		if (n < POSTA.MIN_HRACU) return `Hra potřebuje aspoň ${POSTA.MIN_HRACU} hráče.`;
 		if (!postaCele(z.kol, POSTA.MIN_KOL, Math.min(n, POSTA.MAX_KOL))) return 'Kol smí být nejvýš tolik, kolik je hráčů.';
 		if (!postaCele(z.casKresleni, 20, 300) || !postaCele(z.casPsani, 10, 180)) return 'Neplatný čas na kolo.';
-		const pojmy = new Map();
-		for (const p of Array.isArray(z.pojmy) ? z.pojmy.slice(0, 200) : []) {
-			const pojem = postaText(p?.pojem, 60);
-			const vysvetleni = postaText(p?.vysvetleni, 300);
-			if (pojem && vysvetleni) pojmy.set(pojem, { pojem, vysvetleni });
-		}
-		if (pojmy.size < n) return 'V sadě je málo pojmů pro tolik hráčů.';
+		// Tabule otevřená před rozšířením posílala místo celků rovnou pojmy a uměla
+		// jediný celek. Její pojmy se nečtou, hraje se tentýž celek ze seznamu serveru.
+		const celky = z.celky === undefined && z.pojmy ? ['fyzika/7-rocnik/jednoduche-stroje'] : z.celky;
+		const pojmy = postaPojmy(celky);
+		if (!pojmy) return 'Vyberte aspoň jedno téma z jednoho ročníku.';
+		if (pojmy.length < n) return `Hráčů je ${n}, ale různých pojmů jen ${pojmy.length}. Přidejte další téma.`;
 
-		hra.pojmy = [...pojmy.values()].slice(0, n);
+		hra.pojmy = postaZamichej(pojmy).slice(0, n);
 		hra.kol = z.kol;
 		hra.casKresleni = z.casKresleni;
 		hra.casPsani = z.casPsani;
 		// náhodné pořadí hráčů v kruhu; řetěz č. c má v kole r hráč poradi[c + r],
 		// takže při kol ≤ hráčů nikdo nepotká stejný řetěz dvakrát
-		const poradi = hra.hraci.map((h) => h.id);
-		for (let i = poradi.length - 1; i > 0; i--) {
-			const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
-			[poradi[i], poradi[j]] = [poradi[j], poradi[i]];
-		}
-		hra.poradi = poradi;
-		hra.kroky = poradi.map(() => []);
+		hra.poradi = postaZamichej(hra.hraci.map((h) => h.id));
+		hra.kroky = hra.poradi.map(() => []);
 		await this.zacniKolo(0);
 		return null;
 	}
