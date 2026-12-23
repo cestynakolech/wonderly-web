@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" width="460" height="600" role="img" aria-label="Rezistor s proměnným odporem v pohybu 1/2, Proč se reostat zahřívá: Obvod tvoří baterie, spínač, motorek s vrtulkou a reostat zapojený jednou krajní svorkou a jezdcem. Ruka sepne spínač, proud prochází motorkem a jen zapojenou částí odporového drátu. Vrtulka se točí. Zapojená část drátu se zahřívá a stoupá z ní teplo, nezapojená část se nezahřívá. Část elektrické energie se v reostatu mění na teplo, které motorek nevyužije." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Rezistor s proměnným odporem v pohybu 1/2: Proč se reostat zahřívá</title>
+<!-- Opora: PDF 30 s. 6 (zapojení jednou krajní svorkou a jezdcem) a s. 7 (ztráty přeměnou na teplo); výklad oddíl 3 a 4 (proud jen vybranou částí drátu, zahřívání, příklad motoru). Oranžová = proud, směr od + k −. Smyčka 8 s. Bez animace zůstává úplný výsledný obraz. -->
+<style>
+@keyframes zar { 0% { opacity: 0; } 14% { opacity: 0; } 45% { opacity: 1; } 86% { opacity: 1; } 98% { opacity: 0; } 100% { opacity: 0; } }
+.zar { animation: zar 8s linear infinite; }
+@keyframes tep { 0% { opacity: 0; } 28% { opacity: 0; } 45% { opacity: 1; } 86% { opacity: 1; } 94% { opacity: 0; } 100% { opacity: 0; } }
+.tep { animation: tep 8s linear infinite; }
+@keyframes vl { 0% { transform: translateY(12px); opacity: 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+.vl { animation: vl 2s linear infinite; } .v2 { animation-delay: -0.7s; } .v3 { animation-delay: -1.4s; }
+@keyframes te { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -352; } }
+.te { animation: te 8s linear infinite; }
+@keyframes pr { 0% { opacity: 0; } 12% { opacity: 1; } 86% { opacity: 0; } 100% { opacity: 0; } }
+.pr { animation: pr 8s step-end infinite; }
+@keyframes vrt { 0% { transform: rotate(0deg); } 12% { transform: rotate(0deg); } 17% { transform: rotate(72.97deg); } 86% { transform: rotate(2087.03deg); } 91% { transform: rotate(2160deg); } 100% { transform: rotate(2160deg); } }
+.vrt { animation: vrt 8s linear infinite; }
+@keyframes spi { 0% { transform: rotate(-32deg); } 9% { transform: rotate(-32deg); } 12% { transform: rotate(0deg); } 86% { transform: rotate(0deg); } 89% { transform: rotate(-32deg); } 100% { transform: rotate(-32deg); } }
+.spi { animation: spi 8s linear infinite; }
+@keyframes ruk { 0% { transform: translate(-60px, 415px); } 3% { transform: translate(-60px, 415px); } 9% { transform: translate(107px, 428px); } 12% { transform: translate(110px, 445px); } 18% { transform: translate(-60px, 415px); } 79% { transform: translate(-60px, 415px); } 86% { transform: translate(110px, 445px); } 89% { transform: translate(107px, 428px); } 95% { transform: translate(-60px, 415px); } 100% { transform: translate(-60px, 415px); } }
+.ruk { animation: ruk 8s linear infinite; }
+@keyframes t1 { 0% { opacity: 1; } 12% { opacity: 0; } 86% { opacity: 1; } 100% { opacity: 1; } }
+.t1 { animation: t1 8s step-end infinite; }
+@keyframes t2 { 0% { opacity: 0; } 12% { opacity: 1; } 42% { opacity: 0; } 100% { opacity: 0; } }
+.t2 { animation: t2 8s step-end infinite; }
+@keyframes t3 { 0% { opacity: 0; } 42% { opacity: 1; } 86% { opacity: 0; } 100% { opacity: 0; } }
+.t3 { animation: t3 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .zar, .tep, .vl, .te, .pr, .vrt, .spi, .ruk, .t1, .t2, .t3 { animation: none; } }
+</style>
+<clipPath id="ram1"><rect x="11" y="11" width="438" height="578" rx="11"/></clipPath>
+<rect width="460" height="600" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="580" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="48" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Proč se reostat zahřívá</text>
+<path d="M80 455H40V100H215V150M368 252V290H400V455H324M124 455H190" fill="none" stroke="#343a40" stroke-width="4" stroke-linejoin="round"/>
+<rect x="76" y="260" width="318" height="14" rx="6" fill="#868e96" stroke="#495057" stroke-width="2"/>
+<path d="M80 157H390" stroke="#495057" stroke-width="10"/><path d="M80 157H390" stroke="#dee2e6" stroke-width="6"/>
+<rect x="84" y="146" width="14" height="116" rx="3" fill="#ced4da" stroke="#495057" stroke-width="2"/>
+<rect x="372" y="146" width="14" height="116" rx="3" fill="#ced4da" stroke="#495057" stroke-width="2"/>
+<rect x="98" y="182" width="274" height="60" rx="5" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
+<path d="M110 185L108 239M117 185L115 239M124 185L122 239M131 185L129 239M138 185L136 239M145 185L143 239M152 185L150 239M159 185L157 239M166 185L164 239M173 185L171 239M180 185L178 239M187 185L185 239M194 185L192 239M201 185L199 239M208 185L206 239M215 185L213 239M222 185L220 239M229 185L227 239M236 185L234 239M243 185L241 239M250 185L248 239M257 185L255 239M264 185L262 239M271 185L269 239M278 185L276 239M285 185L283 239M292 185L290 239M299 185L297 239M306 185L304 239M313 185L311 239M320 185L318 239M327 185L325 239M334 185L332 239M341 185L339 239M348 185L346 239M355 185L353 239M362 185L360 239" stroke="#495057" stroke-width="3.5"/>
+<g class="zar" opacity="1"><rect x="215" y="183" width="149" height="58" fill="#ffc9c9"/><path d="M222 185L220 239M229 185L227 239M236 185L234 239M243 185L241 239M250 185L248 239M257 185L255 239M264 185L262 239M271 185L269 239M278 185L276 239M285 185L283 239M292 185L290 239M299 185L297 239M306 185L304 239M313 185L311 239M320 185L318 239M327 185L325 239M334 185L332 239M341 185L339 239M348 185L346 239M355 185L353 239M362 185L360 239" stroke="#e03131" stroke-width="4.5"/></g>
+<circle cx="102" cy="252" r="8" fill="#343a40" stroke="#adb5bd" stroke-width="2"/><circle cx="368" cy="252" r="8" fill="#343a40" stroke="#adb5bd" stroke-width="2"/>
+<path d="M206 168H224L219 186H211Z" fill="#adb5bd" stroke="#343a40" stroke-width="2"/><rect x="192" y="144" width="46" height="26" rx="5" fill="#ced4da" stroke="#343a40" stroke-width="2.5"/>
+<text x="188" y="134" font-size="20" fill="#212529" text-anchor="end">jezdec</text>
+<text x="230" y="300" font-size="20" fill="#212529" text-anchor="middle">reostat</text>
+<g class="tep" opacity="1"><g class="vl"><path d="M262 138q-9 -9 0 -18t0 -18" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/><path d="M262 86l-8 15h16z" fill="#c92a2a"/></g><g class="vl v2"><path d="M300 138q-9 -9 0 -18t0 -18" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/><path d="M300 86l-8 15h16z" fill="#c92a2a"/></g><g class="vl v3"><path d="M338 138q-9 -9 0 -18t0 -18" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/><path d="M338 86l-8 15h16z" fill="#c92a2a"/></g><text x="400" y="122" font-size="20" font-weight="bold" fill="#c92a2a" text-anchor="middle">teplo</text></g>
+<g class="pr" opacity="1"><path d="M330 455H400V404M400 348V290H368V212H215V100H40V455H190" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="12 10" class="te"/><path d="M330 455H400V404M400 348V290H368V212H215V100H40V455H190" fill="none" stroke="#e8590c" stroke-width="5" stroke-dasharray="12 10" class="te"/><path d="M40 356l-10 -20h20z" fill="#e8590c" stroke="#fff" stroke-width="1.5"/><text x="58" y="350" font-size="20" font-weight="bold" fill="#b93a06" text-anchor="start">proud</text></g>
+<circle cx="400" cy="376" r="26" fill="#495057" stroke="#212529" stroke-width="3"/>
+<g transform="translate(400 376)"><g class="vrt" transform="rotate(0)"><g transform="translate(-400 -376)"><ellipse cx="400" cy="354" rx="9" ry="22" fill="#2f9e44" stroke="#1b5e20" stroke-width="2.5"/><ellipse cx="400" cy="398" rx="9" ry="22" fill="#2f9e44" stroke="#1b5e20" stroke-width="2.5"/><circle cx="400" cy="376" r="7" fill="#e9ecef" stroke="#212529" stroke-width="2.5"/></g></g></g>
+<text x="348" y="383" font-size="20" fill="#212529" text-anchor="end">motorek</text>
+<rect x="190" y="435" width="126" height="40" rx="5" fill="#237032" stroke="#212529" stroke-width="2.5"/><rect x="316" y="447" width="8" height="16" rx="2" fill="#adb5bd" stroke="#212529" stroke-width="2"/><text x="253.0" y="462" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">baterie</text>
+<text x="176" y="441" font-size="24" font-weight="bold" fill="#1864ab" text-anchor="middle">−</text>
+<text x="342" y="441" font-size="24" font-weight="bold" fill="#c92a2a" text-anchor="middle">+</text>
+<path d="M84 455H120" stroke="#fff" stroke-width="12"/><g transform="translate(80 455)"><g class="spi" transform="rotate(0)"><g transform="translate(-80 -455)"><path d="M80 455H124" stroke="#495057" stroke-width="6" stroke-linecap="round"/></g></g></g>
+<circle cx="80" cy="455" r="6" fill="#343a40"/><circle cx="124" cy="455" r="6" fill="#343a40"/>
+<text x="98" y="484" font-size="20" fill="#212529" text-anchor="middle">spínač</text>
+<g clip-path="url(#ram1)"><g class="ruk" transform="translate(-60 415)"><rect y="-14" width="300" height="28" fill="#1971c2" stroke="#0b4f8a" stroke-width="2" transform="translate(-8 -19) rotate(190)"/><rect x="-18" y="-34" width="36" height="30" rx="11" fill="#f1c9a5" stroke="#8a5a2b" stroke-width="2"/><path d="M-10 -4V4M0 -4V5M10 -4V4" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M-10 -4V4M0 -4V5M10 -4V4" stroke="#f1c9a5" stroke-width="2.5" stroke-linecap="round"/></g></g>
+<g class="t1" opacity="0"><text x="230" y="535" font-size="20" fill="#212529" text-anchor="middle">Spínač je rozpojený,</text><text x="230" y="562" font-size="20" fill="#212529" text-anchor="middle">proud neprochází.</text></g>
+<g class="t2" opacity="0"><text x="230" y="535" font-size="20" fill="#212529" text-anchor="middle">Proud prochází jen zapojenou</text><text x="230" y="562" font-size="20" fill="#212529" text-anchor="middle">částí odporového drátu.</text></g>
+<g class="t3" opacity="1"><text x="230" y="522" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">Zapojená část drátu se zahřívá.</text><text x="230" y="549" font-size="20" fill="#212529" text-anchor="middle">Část elektrické energie se v reostatu</text><text x="230" y="576" font-size="20" fill="#212529" text-anchor="middle">mění na teplo, které motorek nevyužije.</text></g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" width="460" height="600" role="img" aria-label="Rezistor s proměnným odporem v pohybu 2/2, Potenciometr snímá polohu: Pedál je na společné ose s kontaktem otočného potenciometru. Kraje odporové dráhy jsou připojené k baterii, voltmetr je mezi kontaktem a levým koncem dráhy. Noha sešlápne pedál, kontakt se posune po dráze, vybraná část dráhy se prodlouží, její odpor i napětí na voltmetru vzrostou. Poloha pedálu se tak převede na odpor a potom na napětí." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Rezistor s proměnným odporem v pohybu 2/2: Potenciometr snímá polohu</title>
+<!-- Opora: PDF 30 s. 8 (dělič: obě krajní svorky i jezdec), s. 9 (převod polohy mechanické části na odpor a následně na napětí; snímače polohy a úhlu); výklad oddíl 2 (otočné provedení), 5 a 6, Pro zvídavé (poloha pedálu). Tyrkysová = napětí. Smyčka 8 s. Bez animace zůstává úplný výsledný obraz. -->
+<style>
+@keyframes dr { 0% { stroke-dashoffset: 41; } 14% { stroke-dashoffset: 41; } 52% { stroke-dashoffset: 9; } 84% { stroke-dashoffset: 9; } 96% { stroke-dashoffset: 41; } 100% { stroke-dashoffset: 41; } }
+.dr { animation: dr 8s linear infinite; }
+@keyframes ru { 0% { transform: rotate(-33.28deg); } 14% { transform: rotate(-33.28deg); } 52% { transform: rotate(33.28deg); } 84% { transform: rotate(33.28deg); } 96% { transform: rotate(-33.28deg); } 100% { transform: rotate(-33.28deg); } }
+.ru { animation: ru 8s linear infinite; }
+@keyframes pe { 0% { transform: rotate(-16deg); } 14% { transform: rotate(-16deg); } 52% { transform: rotate(16deg); } 84% { transform: rotate(16deg); } 96% { transform: rotate(-16deg); } 100% { transform: rotate(-16deg); } }
+.pe { animation: pe 8s linear infinite; }
+@keyframes s1 { 0% { opacity: 1; } 14% { opacity: 0; } 96% { opacity: 1; } 100% { opacity: 1; } }
+.s1 { animation: s1 8s step-end infinite; }
+@keyframes s2 { 0% { opacity: 0; } 14% { opacity: 1; } 52% { opacity: 0; } 100% { opacity: 0; } }
+.s2 { animation: s2 8s step-end infinite; }
+@keyframes s3 { 0% { opacity: 0; } 52% { opacity: 1; } 84% { opacity: 0; } 100% { opacity: 0; } }
+.s3 { animation: s3 8s step-end infinite; }
+@keyframes s4 { 0% { opacity: 0; } 84% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
+.s4 { animation: s4 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .dr, .ru, .pe, .s1, .s2, .s3, .s4 { animation: none; } }
+</style>
+<clipPath id="ram2"><rect x="11" y="11" width="438" height="578" rx="11"/></clipPath>
+<rect width="460" height="600" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="580" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="48" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Potenciometr snímá polohu</text>
+<rect x="146" y="146" width="138" height="170" rx="16" fill="#f1f3f5" stroke="#868e96" stroke-width="2.5"/>
+<path d="M165 106H130V176.71H162.17M275 106H300V176.71H267.83M130 176.71H82V260M82 340V366H132V290H215" fill="none" stroke="#343a40" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="130" cy="176.71" r="5" fill="#343a40"/>
+<path d="M162.17 176.71A125 125 0 0 1 267.83 176.71" fill="none" stroke="#343a40" stroke-width="18"/><path d="M162.17 176.71A125 125 0 0 1 267.83 176.71" fill="none" stroke="#ced4da" stroke-width="13"/>
+<path class="dr" d="M162.17 176.71A125 125 0 0 1 267.83 176.71" pathLength="50" fill="none" stroke="#0c8599" stroke-width="13" stroke-dasharray="50 50" stroke-dashoffset="9"/>
+<rect x="165" y="86" width="102" height="40" rx="5" fill="#237032" stroke="#212529" stroke-width="2.5"/><rect x="267" y="98" width="8" height="16" rx="2" fill="#adb5bd" stroke="#212529" stroke-width="2"/><text x="216.0" y="113" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">baterie</text>
+<text x="148" y="94" font-size="24" font-weight="bold" fill="#1864ab" text-anchor="middle">−</text>
+<text x="288" y="94" font-size="24" font-weight="bold" fill="#c92a2a" text-anchor="middle">+</text>
+<text x="314" y="160" font-size="20" fill="#212529" text-anchor="start">odporová</text>
+<text x="314" y="184" font-size="20" fill="#212529" text-anchor="start">dráha</text>
+<text x="314" y="277" font-size="20" fill="#212529" text-anchor="start">kontakt</text>
+<circle cx="82" cy="300" r="42" fill="#fff" stroke="#343a40" stroke-width="4"/><path d="M57.3 283A30 30 0 0 1 106.7 283" fill="none" stroke="#495057" stroke-width="2.5"/>
+<text x="82" y="334" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">V</text>
+<text x="82" y="392" font-size="20" fill="#212529" text-anchor="middle">voltmetr</text>
+<g transform="translate(82 310)"><g class="ru" transform="rotate(33.28)"><g transform="translate(-82 -310)"><path d="M82 310V272" stroke="#0c8599" stroke-width="4.5" stroke-linecap="round"/></g></g></g><circle cx="82" cy="310" r="4.5" fill="#343a40"/>
+<g clip-path="url(#ram2)"><g transform="translate(215 290)"><g class="pe" transform="rotate(16)"><g transform="translate(-215 -290)">
+<g transform="translate(276 432) rotate(-25)"><rect x="0" y="-27" width="330" height="54" fill="#1971c2" stroke="#0b4f8a" stroke-width="2.5"/></g>
+<path d="M226 382Q240 370 250 386L262 408Q272 412 284 402L300 438Q288 462 268 462H226Z" fill="#5c4033" stroke="#212529" stroke-width="2.5" stroke-linejoin="round"/><path d="M225 380V463" stroke="#212529" stroke-width="6" stroke-linecap="round"/>
+<path d="M215 290V424" stroke="#212529" stroke-width="15" stroke-linecap="round"/><path d="M215 290V424" stroke="#adb5bd" stroke-width="10" stroke-linecap="round"/><rect x="209" y="392" width="13" height="62" rx="4" fill="#495057" stroke="#212529" stroke-width="2.5"/>
+<path d="M215 290V169" stroke="#212529" stroke-width="9"/><path d="M215 290V169" stroke="#f3c969" stroke-width="5"/><circle cx="215" cy="165" r="7" fill="#f3c969" stroke="#212529" stroke-width="2.5"/>
+</g></g></g></g>
+<circle cx="215" cy="290" r="12" fill="#e9ecef" stroke="#212529" stroke-width="3"/>
+<path d="M310 270H223" stroke="#495057" stroke-width="2"/>
+<text x="118" y="452" font-size="20" fill="#212529" text-anchor="middle">pedál</text>
+<g class="s1" opacity="0"><text x="230" y="535" font-size="20" fill="#212529" text-anchor="middle">Pedál není sešlápnutý:</text><text x="230" y="562" font-size="20" fill="#212529" text-anchor="middle">voltmetr ukazuje malé napětí.</text></g>
+<g class="s2" opacity="0"><text x="230" y="535" font-size="20" fill="#212529" text-anchor="middle">Modrozelená část dráhy se prodlužuje,</text><text x="230" y="562" font-size="20" fill="#212529" text-anchor="middle">její odpor i napětí rostou.</text></g>
+<g class="s3" opacity="1"><text x="230" y="522" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">Snímač polohy:</text><text x="230" y="549" font-size="20" fill="#212529" text-anchor="middle">poloha pedálu se převede na odpor</text><text x="230" y="576" font-size="20" fill="#212529" text-anchor="middle">a potom na napětí.</text></g>
+<g class="s4" opacity="0"><text x="230" y="535" font-size="20" fill="#212529" text-anchor="middle">Pedál se vrací,</text><text x="230" y="562" font-size="20" fill="#212529" text-anchor="middle">napětí klesá.</text></g>
+</svg>
