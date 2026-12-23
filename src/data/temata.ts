@@ -448,6 +448,7 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/atomy-a-molekuly-smesi-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{ druh: 'infografika', nazev: 'Atom helia v pohybu', cesta: '/materialy/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/infografika-atomy-a-molekuly-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/infografika-atomy-a-molekuly-pohyb-panel-1.svg'] },
 					],
 				},
 				{
