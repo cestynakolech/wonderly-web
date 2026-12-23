@@ -255,6 +255,552 @@ export class TabuleOdemceni {
 	}
 }
 
+/**
+ * Místnost Fyzikální tiché pošty (Durable Object).
+ * Na rozdíl od ligy řídí hru SERVER: hlídá role, pořadí kol, čas i velikost zpráv.
+ *
+ * Soukromí: kresby a texty žijí jen v úložišti místnosti. Smažou se při ukončení
+ * hry učitelem, nejpozději 2 hodiny po založení (alarm). Tabule dostane kresbu,
+ * text i přezdívku teprve ve chvíli, kdy učitel klikne na „Ukázat" — do té doby
+ * v prohlížeči tabule vůbec nejsou.
+ *
+ * Uspání: spojení se přijímají přes acceptWebSocket (role je v příloze spojení)
+ * a stav hry je v úložišti, takže uspaný objekt po probuzení pokračuje. Každý krok
+ * řetězu má vlastní klíč „krok:<řetěz>:<kolo>", aby žádná hodnota nepřerostla.
+ */
+const POSTA = {
+	ZIVOTNOST: 2 * 60 * 60 * 1000,
+	MIN_HRACU: 3,
+	MAX_HRACU: 30,
+	MIN_KOL: 2,
+	MAX_KOL: 10,
+	REZERVA: 5000, // po vypršení času čekáme, než dorazí rozdělaná práce
+	ODPOJENI: 20000, // tak dlouho čekáme na odpojeného, když ostatní už mají hotovo
+	MAX_ZPRAVA: 64000, // znaků v jedné zprávě
+	MAX_TAHU: 400,
+	MAX_BODU: 5000, // bodů v celé kresbě
+	SIRKA: 1000,
+	VYSKA: 750,
+	GUMA: 6, // barvy 0–5, 6 = guma
+	MAX_TEXT: 80,
+	MAX_PREZDIVKA: 16,
+	MAX_NEPRIHLASENYCH: 40,
+	TEMPO_OKNO: 10000,
+	TEMPO_ZPRAV: 30,
+};
+
+const postaNahodne = (bajtu) => {
+	const pole = new Uint8Array(bajtu);
+	crypto.getRandomValues(pole);
+	return [...pole].map((b) => b.toString(16).padStart(2, '0')).join('');
+};
+const postaCele = (n, od, po) => Number.isInteger(n) && n >= od && n <= po;
+/** jeden řádek čistého textu: bez řídicích a neviditelných znaků, zkrácený */
+const postaText = (t, max) =>
+	typeof t === 'string'
+		? [...t.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim()].slice(0, max).join('').trim()
+		: '';
+/** kresba = seznam tahů s omezenými celými čísly; cokoli jiného je null */
+function postaKresba(tahy) {
+	if (!Array.isArray(tahy) || tahy.length > POSTA.MAX_TAHU) return null;
+	let bodu = 0;
+	const ciste = [];
+	for (const tah of tahy) {
+		if (!tah || !postaCele(tah.b, 0, POSTA.GUMA) || !postaCele(tah.t, 0, 1)) return null;
+		const body = tah.body;
+		if (!Array.isArray(body) || body.length < 2 || body.length % 2) return null;
+		bodu += body.length / 2;
+		if (bodu > POSTA.MAX_BODU) return null;
+		for (let i = 0; i < body.length; i += 2) {
+			if (!postaCele(body[i], 0, POSTA.SIRKA) || !postaCele(body[i + 1], 0, POSTA.VYSKA)) return null;
+		}
+		ciste.push({ b: tah.b, t: tah.t, body: [...body] });
+	}
+	return ciste;
+}
+
+export class PostaMistnost {
+	constructor(state) {
+		this.state = state;
+		this.hra = null;
+		this.tempo = new WeakMap();
+		// „ping" → „pong" vyřídí Cloudflare sám, objekt se kvůli tomu nebudí
+		if (typeof WebSocketRequestResponsePair !== 'undefined') {
+			state.setWebSocketAutoResponse?.(new WebSocketRequestResponsePair('ping', 'pong'));
+		}
+		state.blockConcurrencyWhile(async () => {
+			this.hra = (await state.storage.get('hra')) ?? null;
+		});
+	}
+
+	async fetch(request) {
+		const url = new URL(request.url);
+
+		// interní: založení místnosti (volá jen worker; zvenku vede jen /api/posta/ws)
+		if (url.pathname === '/zaloz') {
+			const klic = url.searchParams.get('klic') ?? '';
+			if (klic.length < 20) return new Response('slabý klíč', { status: 400 });
+			if (this.hra && Date.now() < this.hra.konci) return new Response('obsazeno', { status: 409 });
+			if (this.hra) await this.smaz('Místnost vypršela.');
+			this.hra = { klic, konci: Date.now() + POSTA.ZIVOTNOST, faze: 'cekarna', hraci: [], dalsiId: 1 };
+			await this.uloz();
+			return new Response('ok');
+		}
+
+		if (request.headers.get('Upgrade') !== 'websocket') {
+			return new Response('Očekáván WebSocket', { status: 426 });
+		}
+		const [klient, server] = Object.values(new WebSocketPair());
+		this.state.acceptWebSocket(server);
+		if (!this.hra) {
+			this.odmitni(server, 'Místnost s tímhle kódem není otevřená.', 4004);
+			return new Response(null, { status: 101, webSocket: klient });
+		}
+		// Role tabule se podle adresy NEDÁVÁ, jen se o ni žádá; doloží ji až klíč.
+		const role = url.searchParams.get('role') === 'tabule' ? 'ceka' : 'host';
+		server.serializeAttachment({ role, od: Date.now() });
+		// zaplavení nepřihlášenými spojeními: nejstarší z nich uvolní místo
+		const nepr = this.spojeni(role);
+		if (nepr.length > POSTA.MAX_NEPRIHLASENYCH) {
+			nepr.sort((a, b) => a.deserializeAttachment().od - b.deserializeAttachment().od);
+			this.odmitni(nepr[0], 'Příliš mnoho spojení, zkus to znovu.', 1013);
+		}
+		return new Response(null, { status: 101, webSocket: klient });
+	}
+
+	async webSocketMessage(ws, data) {
+		if (typeof data !== 'string' || data.length > POSTA.MAX_ZPRAVA) {
+			return this.odmitni(ws, 'Zpráva je příliš velká.', 1009);
+		}
+		const ted = Date.now();
+		let t = this.tempo.get(ws);
+		if (!t || ted - t.od > POSTA.TEMPO_OKNO) this.tempo.set(ws, (t = { od: ted, pocet: 0 }));
+		if (++t.pocet > POSTA.TEMPO_ZPRAV) return this.odmitni(ws, 'Příliš mnoho zpráv najednou.', 1008);
+
+		let z;
+		try {
+			z = JSON.parse(data);
+		} catch {
+			return;
+		}
+		if (!z || typeof z !== 'object') return;
+		if (!this.hra) return this.odmitni(ws, 'Hra skončila.', 4004);
+		if (ted >= this.hra.konci) return this.smaz('Místnost vypršela.');
+
+		const meta = ws.deserializeAttachment() ?? {};
+		if (meta.role === 'ceka') {
+			// Klíč má 144 náhodných bitů, uhodnout nejde. Žádné zamykání po pár
+			// pokusech: žák by tím mohl učiteli zabránit v návratu do hry.
+			if (z.typ !== 'autorizace' || z.klic !== this.hra.klic) return this.odmitni(ws, 'Neplatný klíč tabule.', 4003);
+			ws.serializeAttachment({ role: 'tabule' });
+			this.posli(ws, { typ: 'autorizovano' });
+			this.posli(ws, this.pohledTabule());
+			return this.posliOdkryte(ws);
+		}
+		if (meta.role === 'tabule') return this.prikazTabule(ws, z);
+		if (meta.role === 'host') return this.prihlaseni(ws, z);
+		if (meta.role === 'hrac' && z.typ === 'odevzdej') return this.odevzdani(ws, meta.id, z);
+	}
+
+	async webSocketClose(ws) {
+		try { ws.close(); } catch {}
+		const meta = ws.deserializeAttachment();
+		if (!this.hra || meta?.role !== 'hrac' || this.jePripojen(meta.id, ws)) return;
+		const hrac = this.hra.hraci.find((h) => h.id === meta.id);
+		if (!hrac) return;
+		hrac.odpojenV = Date.now();
+		await this.uloz();
+		this.stavTabuli(ws);
+		if (this.hra?.faze === 'kolo') await this.overKolo(ws);
+	}
+
+	async webSocketError(ws) {
+		await this.webSocketClose(ws);
+	}
+
+	async alarm() {
+		if (!this.hra || Date.now() >= this.hra.konci) return this.smaz('Místnost vypršela.');
+		if (this.hra.faze === 'kolo') await this.overKolo();
+		else await this.uloz();
+	}
+
+	// ---- hráči ----
+
+	async prihlaseni(ws, z) {
+		const hra = this.hra;
+		let hrac;
+		if (z.typ === 'vrat') {
+			hrac = typeof z.klic === 'string' && hra.hraci.find((h) => !h.odebran && h.klic === z.klic);
+			if (!hrac) return this.posli(ws, { typ: 'neznamy' });
+			for (const stare of this.spojeni('hrac', hrac.id)) {
+				try { stare.close(4001, 'otevřeno jinde'); } catch {}
+			}
+		} else if (z.typ === 'prihlas') {
+			const zaklad = postaText(z.prezdivka, POSTA.MAX_PREZDIVKA);
+			if (!zaklad) return this.posli(ws, { typ: 'chyba', text: 'Napiš přezdívku.' });
+			if (hra.faze !== 'cekarna') return this.posli(ws, { typ: 'chyba', text: 'Hra už běží. Počkej na další.' });
+			if (hra.hraci.length >= POSTA.MAX_HRACU) return this.posli(ws, { typ: 'chyba', text: 'Místnost je plná.' });
+			const obsazene = new Set(hra.hraci.map((h) => h.prezdivka.toLocaleLowerCase('cs')));
+			let prezdivka = zaklad;
+			for (let i = 2; obsazene.has(prezdivka.toLocaleLowerCase('cs')); i++) prezdivka = `${zaklad} ${i}`;
+			hrac = { id: hra.dalsiId++, klic: postaNahodne(18), prezdivka, videt: false, odebran: false, odevzdal: -1 };
+			hra.hraci.push(hrac);
+		} else return;
+
+		hrac.odpojenV = null;
+		ws.serializeAttachment({ role: 'hrac', id: hrac.id });
+		// všichni byli pryč a čas mezitím vypršel: kolo se pustí celé znovu
+		if (hra.faze === 'kolo' && hra.ceka) {
+			hra.ceka = false;
+			hra.konecKola = Date.now() + this.casKola() * 1000;
+		}
+		await this.uloz();
+		this.posli(ws, { typ: 'prijat', klic: hrac.klic, prezdivka: hrac.prezdivka });
+		this.posli(ws, await this.pohledHrace(hrac));
+		this.stavTabuli();
+	}
+
+	async odevzdani(ws, id, z) {
+		const hra = this.hra;
+		const hrac = hra.hraci.find((h) => h.id === id && !h.odebran);
+		if (!hrac || hra.faze !== 'kolo' || z.kolo !== hra.kolo || hrac.odevzdal >= hra.kolo) {
+			if (hrac) this.posli(ws, await this.pohledHrace(hrac));
+			return;
+		}
+		let obsah;
+		if (this.druh(hra.kolo) === 'kresba') {
+			const tahy = postaKresba(z.tahy);
+			if (!tahy) return this.posli(ws, { typ: 'chyba', text: 'Kresbu se nepodařilo přijmout.' });
+			obsah = { tahy, prazdne: !tahy.some((t) => t.b !== POSTA.GUMA) };
+		} else {
+			if (typeof z.text !== 'string') return this.posli(ws, { typ: 'chyba', text: 'Nápis se nepodařilo přijmout.' });
+			const text = postaText(z.text, POSTA.MAX_TEXT);
+			obsah = { text, prazdne: !text };
+		}
+		const retez = this.retezHrace(id, hra.kolo);
+		hrac.odevzdal = hra.kolo;
+		hra.kroky[retez][hra.kolo] = { id, prazdne: obsah.prazdne, stav: 'ceka' };
+		if (!obsah.prazdne) await this.state.storage.put(`krok:${retez}:${hra.kolo}`, obsah);
+		await this.uloz();
+		this.posli(ws, await this.pohledHrace(hrac));
+		this.stavTabuli();
+		await this.overKolo();
+	}
+
+	// ---- tabule ----
+
+	async prikazTabule(ws, z) {
+		const hra = this.hra;
+		const o = hra.odhal;
+		const naRade = hra.faze === 'odhalovani' && z.retez === o.retez && !o.hotovo;
+		switch (z.typ) {
+			case 'ukonci':
+				return this.smaz('Učitel hru ukončil.');
+			case 'odeber': {
+				const hrac = hra.hraci.find((h) => h.id === z.id);
+				if (!hrac) return;
+				if (hra.faze === 'cekarna') hra.hraci = hra.hraci.filter((h) => h !== hrac);
+				else hrac.odebran = true;
+				await this.uloz();
+				for (const s of this.spojeni('hrac', hrac.id)) this.odmitni(s, 'Učitel tě z hry odebral.', 4003);
+				this.stavTabuli();
+				if (hra.faze === 'kolo') await this.overKolo();
+				return;
+			}
+			case 'prezdivky': // bez id všechny právě připojené, s id jen jedna
+				for (const h of hra.hraci) if (z.id === undefined || h.id === z.id) h.videt = z.videt === true;
+				break;
+			case 'start': {
+				const chyba = await this.start(z);
+				if (chyba) this.posli(ws, { typ: 'chyba', text: chyba });
+				return;
+			}
+			case 'konecKola': // hráči pošlou, co mají, kolo se zavře po krátké rezervě
+				if (hra.faze !== 'kolo' || z.kolo !== hra.kolo || Date.now() >= hra.konecKola) return;
+				hra.konecKola = Date.now();
+				hra.ceka = false;
+				await this.uloz();
+				await this.stavHracum();
+				break;
+			case 'ukaz': {
+				if (!naRade || !postaCele(z.krok, 0, Math.min(o.krok, hra.kol - 1))) return;
+				hra.kroky[o.retez][z.krok].stav = 'ukazan';
+				if (z.krok === o.krok) o.krok++;
+				await this.uloz();
+				this.stavTabuli();
+				return this.posliKrok(this.spojeni('tabule'), o.retez, z.krok);
+			}
+			case 'preskoc':
+				if (!naRade || z.krok !== o.krok || o.krok >= hra.kol) return;
+				hra.kroky[o.retez][o.krok++].stav = 'skryty';
+				break;
+			case 'skryj':
+				if (!naRade || !postaCele(z.krok, 0, o.krok - 1)) return;
+				hra.kroky[o.retez][z.krok].stav = 'skryty';
+				break;
+			case 'pojem':
+				if (!naRade || o.krok < hra.kol) return;
+				o.pojem = true;
+				break;
+			case 'dalsi': // i uprostřed řetězu — učitel ho smí celý přeskočit
+				if (!naRade) return;
+				if (o.retez + 1 < hra.poradi.length) hra.odhal = { retez: o.retez + 1, krok: 0, pojem: false, hotovo: false };
+				else o.hotovo = true;
+				break;
+			default:
+				return;
+		}
+		await this.uloz();
+		this.stavTabuli();
+	}
+
+	/** spustí hru; vrací text chyby, nebo null */
+	async start(z) {
+		const hra = this.hra;
+		if (hra.faze !== 'cekarna') return 'Hra už běží.';
+		const n = hra.hraci.length;
+		if (n < POSTA.MIN_HRACU) return `Hra potřebuje aspoň ${POSTA.MIN_HRACU} hráče.`;
+		if (!postaCele(z.kol, POSTA.MIN_KOL, Math.min(n, POSTA.MAX_KOL))) return 'Kol smí být nejvýš tolik, kolik je hráčů.';
+		if (!postaCele(z.casKresleni, 20, 300) || !postaCele(z.casPsani, 10, 180)) return 'Neplatný čas na kolo.';
+		const pojmy = new Map();
+		for (const p of Array.isArray(z.pojmy) ? z.pojmy.slice(0, 200) : []) {
+			const pojem = postaText(p?.pojem, 60);
+			const vysvetleni = postaText(p?.vysvetleni, 300);
+			if (pojem && vysvetleni) pojmy.set(pojem, { pojem, vysvetleni });
+		}
+		if (pojmy.size < n) return 'V sadě je málo pojmů pro tolik hráčů.';
+
+		hra.pojmy = [...pojmy.values()].slice(0, n);
+		hra.kol = z.kol;
+		hra.casKresleni = z.casKresleni;
+		hra.casPsani = z.casPsani;
+		// náhodné pořadí hráčů v kruhu; řetěz č. c má v kole r hráč poradi[c + r],
+		// takže při kol ≤ hráčů nikdo nepotká stejný řetěz dvakrát
+		const poradi = hra.hraci.map((h) => h.id);
+		for (let i = poradi.length - 1; i > 0; i--) {
+			const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+			[poradi[i], poradi[j]] = [poradi[j], poradi[i]];
+		}
+		hra.poradi = poradi;
+		hra.kroky = poradi.map(() => []);
+		await this.zacniKolo(0);
+		return null;
+	}
+
+	// ---- průběh kol ----
+
+	druh(kolo) {
+		return kolo % 2 === 0 ? 'kresba' : 'text';
+	}
+
+	casKola() {
+		return this.druh(this.hra.kolo) === 'kresba' ? this.hra.casKresleni : this.hra.casPsani;
+	}
+
+	retezHrace(id, kolo) {
+		const n = this.hra.poradi.length;
+		return (((this.hra.poradi.indexOf(id) - kolo) % n) + n) % n;
+	}
+
+	async zacniKolo(kolo) {
+		const hra = this.hra;
+		hra.faze = 'kolo';
+		hra.kolo = kolo;
+		hra.ceka = false;
+		hra.konecKola = Date.now() + this.casKola() * 1000;
+		await this.uloz();
+		await this.stavHracum();
+		this.stavTabuli();
+	}
+
+	/** uzavře kolo, když už není na koho čekat; jinak jen přeplánuje budík */
+	async overKolo(krome) {
+		const hra = this.hra;
+		const ted = Date.now();
+		hra.overeno = ted;
+		const aktivni = hra.hraci.filter((h) => !h.odebran);
+		const nehotovi = aktivni.filter((h) => h.odevzdal < hra.kolo);
+		const nekdoJe = aktivni.some((h) => this.jePripojen(h.id, krome));
+		let hotovo = nehotovi.length === 0;
+		if (!hotovo && ted >= hra.konecKola + POSTA.REZERVA) {
+			// výpadek wifi celé třídy: hra počká, místo aby proběhla naprázdno
+			if (nekdoJe) hotovo = true;
+			else hra.ceka = true;
+		} else if (!hotovo && nekdoJe) {
+			hotovo = nehotovi.every((h) => {
+				if (this.jePripojen(h.id, krome)) return false;
+				h.odpojenV ??= ted; // po restartu objektu zpráva o odpojení nepřijde
+				return ted - h.odpojenV >= POSTA.ODPOJENI;
+			});
+		}
+		if (!hotovo) return this.uloz();
+
+		hra.kroky.forEach((kroky, retez) => {
+			const id = hra.poradi[(retez + hra.kolo) % hra.poradi.length];
+			kroky[hra.kolo] ??= { id, prazdne: true, stav: 'ceka' };
+		});
+		if (hra.kolo + 1 < hra.kol) return this.zacniKolo(hra.kolo + 1);
+		hra.faze = 'odhalovani';
+		hra.odhal = { retez: 0, krok: 0, pojem: false, hotovo: false };
+		await this.uloz();
+		await this.stavHracum();
+		this.stavTabuli();
+	}
+
+	/** co má hráč kreslit nebo popsat; prázdné kroky se přeskočí na poslední vyplněný */
+	async ukol(id) {
+		const hra = this.hra;
+		const retez = this.retezHrace(id, hra.kolo);
+		for (let k = hra.kolo - 1; k >= 0; k -= 2) {
+			if (hra.kroky[retez][k]?.prazdne) continue;
+			const krok = await this.state.storage.get(`krok:${retez}:${k}`);
+			if (krok) return krok.tahy ? { tahy: krok.tahy } : { text: krok.text };
+		}
+		return this.druh(hra.kolo) === 'kresba' ? { text: hra.pojmy[retez].pojem } : { tahy: null };
+	}
+
+	// ---- pohledy: kdo co smí vidět ----
+
+	async pohledHrace(hrac) {
+		const hra = this.hra;
+		const z = { typ: 'stav', faze: hra.faze };
+		if (hra.faze !== 'kolo') return z;
+		Object.assign(z, { kolo: hra.kolo, kol: hra.kol, druh: this.druh(hra.kolo), odevzdano: hrac.odevzdal >= hra.kolo });
+		if (!z.odevzdano) {
+			z.zbyvaMs = Math.max(0, hra.konecKola - Date.now());
+			z.ukol = await this.ukol(hrac.id);
+		}
+		return z;
+	}
+
+	pohledTabule(krome) {
+		const hra = this.hra;
+		const z = {
+			typ: 'stav',
+			faze: hra.faze,
+			hraci: hra.hraci
+				.filter((h) => !h.odebran)
+				.map((h) => ({
+					id: h.id,
+					jmeno: h.videt ? h.prezdivka : null,
+					pripojen: this.jePripojen(h.id, krome),
+					hotovo: hra.faze === 'kolo' && h.odevzdal >= hra.kolo,
+				})),
+		};
+		if (hra.faze === 'kolo') {
+			Object.assign(z, {
+				kolo: hra.kolo,
+				kol: hra.kol,
+				druh: this.druh(hra.kolo),
+				cas: this.casKola(),
+				zbyvaMs: Math.max(0, hra.konecKola - Date.now()),
+			});
+		}
+		if (hra.faze === 'odhalovani') {
+			const o = hra.odhal;
+			const jmeno = (id) => {
+				const h = hra.hraci.find((x) => x.id === id);
+				return h?.videt ? h.prezdivka : null;
+			};
+			z.kol = hra.kol;
+			z.odhal = {
+				retez: o.retez,
+				retezu: hra.poradi.length,
+				krok: o.krok,
+				hotovo: o.hotovo,
+				kroky: hra.kroky[o.retez].slice(0, o.krok + 1).map((k, i) => ({
+					druh: this.druh(i),
+					id: k.id,
+					jmeno: jmeno(k.id),
+					stav: k.stav,
+					prazdne: k.prazdne,
+				})),
+				pojem: o.pojem ? hra.pojmy[o.retez] : null,
+			};
+		}
+		return z;
+	}
+
+	stavTabuli(krome) {
+		if (!this.hra) return;
+		for (const ws of this.spojeni('tabule')) this.posli(ws, this.pohledTabule(krome));
+	}
+
+	async stavHracum() {
+		for (const h of this.hra.hraci) {
+			const cile = h.odebran ? [] : this.spojeni('hrac', h.id);
+			if (!cile.length) continue;
+			const pohled = await this.pohledHrace(h);
+			for (const ws of cile) this.posli(ws, pohled);
+		}
+	}
+
+	async posliKrok(cile, retez, krok) {
+		if (this.hra.kroky[retez][krok].prazdne) return;
+		const obsah = await this.state.storage.get(`krok:${retez}:${krok}`);
+		for (const ws of cile) this.posli(ws, { typ: 'krok', retez, krok, tahy: obsah?.tahy, text: obsah?.text });
+	}
+
+	/** obnovená tabule dostane zpět jen to, co už učitel ukázal a neskryl */
+	async posliOdkryte(ws) {
+		if (this.hra.faze !== 'odhalovani') return;
+		const { retez, krok } = this.hra.odhal;
+		for (let k = 0; k < krok; k++) {
+			if (this.hra.kroky[retez][k].stav === 'ukazan') await this.posliKrok([ws], retez, k);
+		}
+	}
+
+	// ---- spojení a úložiště ----
+
+	spojeni(role, id) {
+		return this.state.getWebSockets().filter((ws) => {
+			const m = ws.deserializeAttachment();
+			return ws.readyState === 1 && m?.role === role && (id === undefined || m.id === id);
+		});
+	}
+
+	jePripojen(id, krome) {
+		return this.spojeni('hrac', id).some((ws) => ws !== krome);
+	}
+
+	posli(ws, zprava) {
+		try { ws.send(JSON.stringify(zprava)); } catch {}
+	}
+
+	odmitni(ws, duvod, kod) {
+		this.posli(ws, { typ: 'zamitnuto', duvod, kod });
+		try { ws.close(kod, duvod); } catch {}
+	}
+
+	/**
+	 * Uloží stav a nastaví jediný budík na nejbližší událost. Lhůta odpojeného hráče se
+	 * vynechá až poté, co ji overKolo opravdu posoudilo — jiná zpráva ji nesmí zahodit.
+	 */
+	async uloz() {
+		const hra = this.hra;
+		await this.state.storage.put('hra', hra);
+		let budik = hra.konci;
+		if (hra.faze === 'kolo' && !hra.ceka) {
+			budik = Math.min(budik, hra.konecKola + POSTA.REZERVA);
+			for (const h of hra.hraci) {
+				const kdy = (h.odpojenV ?? 0) + POSTA.ODPOJENI;
+				if (!h.odebran && h.odevzdal < hra.kolo && h.odpojenV && kdy > (hra.overeno ?? 0)) budik = Math.min(budik, kdy);
+			}
+		}
+		await this.state.storage.setAlarm(budik);
+	}
+
+	async smaz(duvod) {
+		this.hra = null;
+		await this.state.storage.deleteAlarm();
+		await this.state.storage.deleteAll();
+		for (const ws of this.state.getWebSockets()) {
+			this.posli(ws, { typ: 'konec', duvod });
+			try { ws.close(4000, 'konec hry'); } catch {}
+		}
+	}
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -408,6 +954,24 @@ export default {
 			if (!/^[A-Z]{4}$/.test(kod)) return new Response('Neplatný kód místnosti', { status: 400 });
 			const id = env.LIGA.idFromName(kod);
 			return env.LIGA.get(id).fetch(request);
+		}
+
+		// místnosti Fyzikální tiché pošty
+		if (url.pathname === '/api/posta/nova') {
+			if (request.method !== 'POST') return new Response('Metoda není povolena', { status: 405 });
+			const abeceda = 'ABCDEFHJKMNPRSTUVXYZ';
+			const klic = postaNahodne(18); // zná ho jen tabule, kód zná celá třída
+			for (let pokus = 0; pokus < 6; pokus++) {
+				const kod = [...crypto.getRandomValues(new Uint32Array(4))].map((n) => abeceda[n % abeceda.length]).join('');
+				const zalozeni = await env.POSTA.get(env.POSTA.idFromName(kod)).fetch(`https://posta/zaloz?klic=${klic}`);
+				if (zalozeni.ok) return jsonNoStore({ mistnost: kod, klic });
+			}
+			return jsonNoStore({ chyba: 'Nepodařilo se založit místnost, zkus to znovu.' }, { status: 503 });
+		}
+		if (url.pathname === '/api/posta/ws') {
+			const kod = (url.searchParams.get('mistnost') ?? '').toUpperCase();
+			if (!/^[A-Z]{4}$/.test(kod)) return new Response('Neplatný kód místnosti', { status: 400 });
+			return env.POSTA.get(env.POSTA.idFromName(kod)).fetch(request);
 		}
 
 		// živé pořadí českých jezdkyň na Tour de France Femmes (čte veřejné tabulky letourfemmes.fr, mezipaměť 60 s)

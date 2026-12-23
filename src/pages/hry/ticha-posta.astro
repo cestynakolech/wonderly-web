@@ -1,0 +1,468 @@
+---
+import SkolaLayout from '../../layouts/SkolaLayout.astro';
+import QrKod from '../../components/skola2/QrKod.astro';
+import { SADY } from '../../data/ticha-posta';
+---
+
+<SkolaLayout titulek="Fyzikální tichá pošta — tabule" noindex>
+	<div id="posta" data-sady={JSON.stringify(SADY)}>
+		<p id="vypadek" class="vypadek" role="status" hidden>Spojení spadlo, připojuji znovu…</p>
+
+		<!-- ZALOŽENÍ -->
+		<section id="nastaveni">
+			<h1><span class="podtrh">✉️ Fyzikální tichá pošta</span></h1>
+			<p>
+				<b>Tuto stránku promítejte</b>, děti hrají na telefonech nebo tabletech. Každý nakreslí svůj pojem,
+				další podle kresby napíše, co vidí, a další to zase nakreslí. Nakonec společně sledujete,
+				co se s pojmem cestou stalo.
+			</p>
+			<p>
+				Hrají 3 až 30 hráčů nebo skupinek. Kresby, nápisy ani přezdívky se na tabuli neukážou,
+				dokud na to sami nekliknete.
+			</p>
+			<button id="vytvorit" class="velke-tlacitko">Vytvořit hru ▶</button>
+			<p id="chyba-zalozeni" class="chyba" role="alert" hidden></p>
+			<p class="pozn">Všechno se smaže, když hru ukončíte, nejpozději za 2 hodiny.</p>
+		</section>
+
+		<!-- ČEKÁRNA -->
+		<section id="cekarna" hidden>
+			<h1><span class="podtrh">Připojte se!</span></h1>
+			<div class="pripojeni">
+				<div>
+					<p class="krok">1️⃣ Na telefonu nebo tabletu otevřete:</p>
+					<p class="adresa">lab.wonderly.cz/hry/ticha-posta/hrac</p>
+					<QrKod url="https://lab.wonderly.cz/hry/ticha-posta/hrac" velikost={190} popis="nebo naskenujte" />
+				</div>
+				<div>
+					<p class="krok">2️⃣ Zadejte kód místnosti:</p>
+					<div id="kod-mistnosti" class="kod-mistnosti">····</div>
+					<p class="krok">3️⃣ Napište přezdívku, ne celé jméno.</p>
+					<div class="volby">
+						<label>Pojmy <select id="sada">{SADY.map((s, i) => <option value={i}>{s.nazev}</option>)}</select></label>
+						<label>Kreslení
+							<select id="cas-kresleni"><option value="45">45 s</option><option value="60">60 s</option><option value="90" selected>90 s</option><option value="120">2 min</option></select>
+						</label>
+						<label>Psaní
+							<select id="cas-psani"><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option><option value="60">60 s</option></select>
+						</label>
+						<label>Počet kol <select id="pocet-kol"></select></label>
+					</div>
+					<button id="start" class="velke-tlacitko" disabled>Spustit hru ▶</button>
+					<p id="chyba-startu" class="chyba" role="alert" hidden></p>
+				</div>
+			</div>
+		</section>
+
+		<!-- KOLO -->
+		<section id="hra" hidden>
+			<header class="hlavicka-hry">
+				<span id="cislo-kola"></span>
+				<span id="odpocet-cislo"></span>
+			</header>
+			<div id="odpocet-pruh"><div id="odpocet-vypln"></div></div>
+			<h1 id="pokyn"></h1>
+			<p id="hotovo-pocet" class="odpovedelo"></p>
+			<button id="konec-kola" class="male-tlacitko">Ukončit kolo hned</button>
+		</section>
+
+		<!-- HRÁČI (čekárna i kolo) -->
+		<section id="hraci" hidden>
+			<h2>Hráči: <span id="pocet-hracu">0</span></h2>
+			<div id="seznam-hracu" class="seznam-hracu"></div>
+			<p class="ovladani">
+				<button id="ukaz-prezdivky" class="male-tlacitko">Ukázat přezdívky</button>
+				<button id="skryj-prezdivky" class="male-tlacitko">Skrýt přezdívky</button>
+			</p>
+		</section>
+
+		<!-- ODHALOVÁNÍ -->
+		<section id="odhalovani" hidden>
+			<header class="hlavicka-hry">
+				<span id="cislo-retezu"></span>
+				<button id="cely-retez" class="male-tlacitko">Přeskočit celý řetěz</button>
+			</header>
+			<div class="jeviste">
+				<div id="scena" class="scena"></div>
+				<div class="ovladac">
+					<p id="co-dal" class="co-dal"></p>
+					<button id="hlavni" class="velke-tlacitko"></button>
+					<button id="preskocit" class="male-tlacitko">Přeskočit</button>
+				</div>
+			</div>
+			<h2>Cesta řetězu</h2>
+			<ol id="cesta" class="cesta"></ol>
+		</section>
+
+		<!-- KONEC -->
+		<section id="konec" hidden>
+			<h1><span class="podtrh" id="konec-nadpis">🏁 Konec hry</span></h1>
+			<p id="konec-text" class="konec-text"></p>
+			<button id="znovu" class="velke-tlacitko">Nová hra 🔄</button>
+		</section>
+
+		<p id="ukonceni" class="ovladani ukonceni" hidden>
+			<button id="ukoncit" class="male-tlacitko">Ukončit hru a vše smazat</button>
+		</p>
+	</div>
+</SkolaLayout>
+
+<script>
+	import { nakresli, type Tah } from '../../components/hry/posta-kresba';
+	import type { SadaPojmu } from '../../data/ticha-posta';
+
+	const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+	const sady: SadaPojmu[] = JSON.parse($('posta').dataset.sady!);
+
+	// Klíč tabule zná jen tahle karta prohlížeče; přežije obnovení stránky, zavřením karty mizí.
+	const PAMET = 'posta-tabule';
+	let ja: { mistnost: string; klic: string } | null = null;
+	let ws: WebSocket | null = null;
+	let konec = false;
+	let pokusu = 0;
+	let posledniZprava = 0;
+	let stav: any = null;
+	let doKdy = 0;
+	// odkryté kroky právě ukazovaného řetězu; skryté se odsud hned mažou
+	let obsahy = new Map<string, { tahy?: Tah[]; text?: string }>();
+
+	// Text od dětí se na stránku dostává VÝHRADNĚ přes textContent.
+	function prvek(znacka: string, trida = '', text = '') {
+		const p = document.createElement(znacka);
+		p.className = trida;
+		p.textContent = text;
+		return p;
+	}
+	function tlacitko(text: string, popis: string, akce: () => void) {
+		const b = prvek('button', 'krizek', text) as HTMLButtonElement;
+		b.type = 'button';
+		b.setAttribute('aria-label', popis);
+		b.title = popis;
+		b.addEventListener('click', akce);
+		return b;
+	}
+	const jmeno = (h: { id: number; jmeno: string | null }) => h.jmeno ?? `Hráč ${h.id}`;
+
+	function ukaz(...casti: string[]) {
+		for (const s of ['nastaveni', 'cekarna', 'hra', 'hraci', 'odhalovani', 'konec', 'ukonceni']) $(s).hidden = !casti.includes(s);
+	}
+
+	function posli(zprava: object) {
+		if (ws?.readyState === 1) ws.send(JSON.stringify(zprava));
+	}
+
+	// ---- spojení ----
+
+	function pripoj() {
+		if (!ja) return;
+		konec = false;
+		const { klic } = ja;
+		const protokol = location.protocol === 'https:' ? 'wss' : 'ws';
+		const s = new WebSocket(`${protokol}://${location.host}/api/posta/ws?mistnost=${ja.mistnost}&role=tabule`);
+		ws = s;
+		posledniZprava = Date.now();
+		// klíč jde až první zprávou, v adrese by zůstal v historii a v záznamech
+		s.addEventListener('open', () => s.send(JSON.stringify({ typ: 'autorizace', klic })));
+		s.addEventListener('message', (u) => {
+			posledniZprava = Date.now();
+			if (s === ws && u.data !== 'pong') zpracuj(JSON.parse(u.data));
+		});
+		s.addEventListener('close', () => {
+			if (s !== ws) return;
+			ws = null;
+			if (konec || !ja) return;
+			$('vypadek').hidden = false;
+			setTimeout(() => { if (!ws) pripoj(); }, Math.min(5000, 500 * 2 ** pokusu++));
+		});
+	}
+
+	setInterval(() => {
+		if (ws?.readyState !== 1) return;
+		if (Date.now() - posledniZprava > 25000) {
+			const stare = ws;
+			ws = null;
+			stare.close();
+			$('vypadek').hidden = false;
+			pripoj();
+		} else ws.send('ping');
+	}, 10000);
+
+	function zpracuj(z: any) {
+		if (z.typ === 'zamitnuto' && z.kod < 4000) return; // přechodné, po zavření se připojí znovu
+		if (z.typ === 'autorizovano') {
+			pokusu = 0;
+			obsahy.clear();
+			$('vypadek').hidden = true;
+			$('kod-mistnosti').textContent = ja!.mistnost;
+		} else if (z.typ === 'stav') {
+			if (z.odhal?.retez !== stav?.odhal?.retez) obsahy.clear();
+			stav = z;
+			doKdy = Date.now() + (z.zbyvaMs ?? 0);
+			vykresli();
+		} else if (z.typ === 'krok') {
+			if (z.retez !== stav?.odhal?.retez) return;
+			obsahy.set(String(z.krok), { tahy: z.tahy, text: z.text });
+			vykresliOdhaleni();
+		} else if (z.typ === 'chyba') {
+			$('chyba-startu').textContent = z.text;
+			$('chyba-startu').hidden = false;
+		} else if (z.typ === 'zamitnuto' || z.typ === 'konec') {
+			const rucne = z.typ === 'konec';
+			konec = true;
+			ja = null;
+			stav = null;
+			obsahy.clear();
+			sessionStorage.removeItem(PAMET);
+			$('vypadek').hidden = true;
+			$('scena').replaceChildren();
+			$('cesta').replaceChildren();
+			$('seznam-hracu').replaceChildren();
+			$('konec-text').textContent = `${z.duvod ?? ''} ${rucne ? 'Kresby, nápisy i přezdívky jsou smazané.' : ''}`.trim();
+			$('znovu').hidden = false;
+			ukaz('konec');
+		}
+	}
+
+	// ---- vykreslení ----
+
+	function vykresli() {
+		if (stav.faze === 'cekarna') {
+			ukaz('cekarna', 'hraci', 'ukonceni');
+			vykresliKola();
+			vykresliHrace();
+		} else if (stav.faze === 'kolo') {
+			ukaz('hra', 'hraci', 'ukonceni');
+			$('cislo-kola').textContent = `Kolo ${stav.kolo + 1} z ${stav.kol}`;
+			$('pokyn').textContent = stav.druh === 'kresba' ? '✏️ Kreslete podle svého zadání' : '🔤 Napište, co vidíte';
+			$('hotovo-pocet').textContent = `Hotovo má ${stav.hraci.filter((h: any) => h.hotovo).length} z ${stav.hraci.length}`;
+			vykresliHrace();
+			tik();
+		} else if (stav.odhal.hotovo) {
+			$('konec-text').textContent = 'Prošli jste všechny řetězy. Tlačítkem dole hru ukončíte a všechno smažete.';
+			ukaz('konec', 'ukonceni');
+		} else {
+			ukaz('odhalovani', 'ukonceni');
+			vykresliOdhaleni();
+		}
+		$('znovu').hidden = !!stav;
+	}
+
+	function vykresliKola() {
+		const n = stav.hraci.length;
+		const vyber = $<HTMLSelectElement>('pocet-kol');
+		const max = Math.max(3, Math.min(10, n));
+		if (vyber.options.length !== max - 1) {
+			const chtel = Number(vyber.value) || 0;
+			vyber.replaceChildren(...Array.from({ length: max - 1 }, (_, i) => new Option(String(i + 2), String(i + 2))));
+			// dokud učitel nevybere sám, nabízí se 5 kol, u menší skupiny tolik, kolik je hráčů
+			vyber.value = String(Math.min(vyber.dataset.rucne ? chtel : 5, max));
+		}
+		$<HTMLButtonElement>('start').disabled = n < 3;
+		$('start').textContent = n < 3 ? 'Čekáme aspoň na 3 hráče' : 'Spustit hru ▶';
+	}
+	$('pocet-kol').addEventListener('change', (e) => { (e.target as HTMLElement).dataset.rucne = '1'; });
+
+	function vykresliHrace() {
+		$('pocet-hracu').textContent = stav.hraci.length;
+		$('seznam-hracu').replaceChildren(...stav.hraci.map((h: any) => {
+			const s = prvek('span', `hrac${h.hotovo ? ' ok' : ''}${h.pripojen ? '' : ' pryc'}`);
+			s.append(`${h.hotovo ? '✅ ' : ''}${jmeno(h)}${h.pripojen ? '' : ' (odpojen)'}`);
+			s.append(tlacitko('✕', `Odebrat: ${jmeno(h)}`, () => {
+				if (confirm(`Odebrat ze hry: ${jmeno(h)}?`)) posli({ typ: 'odeber', id: h.id });
+			}));
+			return s;
+		}));
+		$('ukaz-prezdivky').hidden = !stav.hraci.some((h: any) => h.jmeno === null);
+		$('skryj-prezdivky').hidden = !stav.hraci.some((h: any) => h.jmeno !== null);
+	}
+
+	/** obsah jednoho kroku; co není odkryté, v prohlížeči vůbec není */
+	function obsahKroku(k: any, i: number) {
+		if (k.stav === 'ceka') return prvek('p', 'obalka', '✉️');
+		if (k.stav !== 'ukazan') return prvek('p', 'prazdno', 'Skryto');
+		if (k.prazdne) return prvek('p', 'prazdno', 'Nic nepřišlo');
+		const o = obsahy.get(String(i));
+		if (!o) return prvek('p', 'prazdno', '…');
+		if (o.tahy) {
+			const platno = document.createElement('canvas');
+			platno.setAttribute('role', 'img');
+			platno.setAttribute('aria-label', 'Kresba');
+			nakresli(platno, o.tahy);
+			return platno;
+		}
+		return prvek('p', 'napis', o.text);
+	}
+
+	function vykresliOdhaleni() {
+		const o = stav.odhal;
+		o.kroky.forEach((k: any, i: number) => { if (k.stav !== 'ukazan') obsahy.delete(String(i)); });
+		$('cislo-retezu').textContent = `Řetěz ${o.retez + 1} z ${o.retezu}`;
+		const dalsi = o.krok < stav.kol ? o.kroky[o.krok] : null;
+
+		// jeviště: velký poslední ukázaný krok, na konci původní pojem
+		const scena = $('scena');
+		if (o.pojem) {
+			scena.replaceChildren(prvek('p', 'popisek', 'Původní pojem'), prvek('p', 'pojem', o.pojem.pojem), prvek('p', 'vysvetleni', o.pojem.vysvetleni));
+		} else if (o.krok === 0) {
+			scena.replaceChildren(prvek('p', 'obalka', '✉️'));
+		} else {
+			const i = o.krok - 1;
+			scena.replaceChildren(obsahKroku(o.kroky[i], i));
+		}
+
+		const druh = (k: any) => (k.druh === 'kresba' ? 'kresba' : 'nápis');
+		$('co-dal').textContent = dalsi
+			? `Další krok: ${druh(dalsi)}, ${jmeno(dalsi)}${dalsi.prazdne ? ' (nic nepřišlo)' : ''}`
+			: o.pojem ? '' : 'Řetěz je u konce.';
+		$('hlavni').textContent = dalsi
+			? (dalsi.prazdne ? 'Další ▶' : 'Ukázat ▶')
+			: !o.pojem ? 'Další: původní pojem ▶'
+			: o.retez + 1 < o.retezu ? 'Další řetěz ▶' : 'Dokončit ▶';
+		$('preskocit').hidden = !dalsi || dalsi.prazdne;
+		$('cely-retez').hidden = !!o.pojem;
+
+		$('cesta').replaceChildren(...o.kroky.map((k: any, i: number) => {
+			const li = prvek('li', `krok-cesty ${k.stav}`);
+			li.append(prvek('span', 'popisek', `${i + 1}. ${druh(k)}, ${jmeno(k)}`), obsahKroku(k, i));
+			if (i < o.krok && !k.prazdne) {
+				const skryty = k.stav !== 'ukazan';
+				const b = prvek('button', 'male-tlacitko', skryty ? 'Ukázat' : 'Skrýt');
+				b.addEventListener('click', () => posli({ typ: skryty ? 'ukaz' : 'skryj', retez: o.retez, krok: i }));
+				li.append(b);
+			}
+			return li;
+		}));
+	}
+
+	function tik() {
+		if (stav?.faze !== 'kolo') return;
+		const ms = Math.max(0, doKdy - Date.now());
+		$('odpocet-cislo').textContent = ms ? `${Math.ceil(ms / 1000)} s` : 'Sbírám poštu…';
+		$('odpocet-vypln').style.width = `${Math.min(100, ms / stav.cas / 10)}%`;
+		$<HTMLButtonElement>('konec-kola').disabled = !ms;
+	}
+	setInterval(tik, 250);
+
+	// ---- ovládání ----
+
+	$('vytvorit').addEventListener('click', async () => {
+		const b = $<HTMLButtonElement>('vytvorit');
+		b.disabled = true;
+		$('chyba-zalozeni').hidden = true;
+		try {
+			const { mistnost, klic, chyba } = await (await fetch('/api/posta/nova', { method: 'POST' })).json();
+			if (!klic) throw new Error(chyba);
+			ja = { mistnost, klic };
+			sessionStorage.setItem(PAMET, JSON.stringify(ja));
+			pripoj();
+		} catch {
+			$('chyba-zalozeni').textContent = 'Místnost se nepodařilo založit, zkuste to znovu.';
+			$('chyba-zalozeni').hidden = false;
+		}
+		b.disabled = false;
+	});
+
+	function zamichej<T>(pole: T[]) {
+		const p = [...pole];
+		for (let i = p.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[p[i], p[j]] = [p[j], p[i]];
+		}
+		return p;
+	}
+	const cislo = (id: string) => Number($<HTMLSelectElement>(id).value);
+
+	$('start').addEventListener('click', () => {
+		$('chyba-startu').hidden = true;
+		posli({
+			typ: 'start',
+			kol: cislo('pocet-kol'),
+			casKresleni: cislo('cas-kresleni'),
+			casPsani: cislo('cas-psani'),
+			pojmy: zamichej(sady[cislo('sada')].pojmy).map(({ pojem, vysvetleni }) => ({ pojem, vysvetleni })),
+		});
+	});
+	$('ukaz-prezdivky').addEventListener('click', () => posli({ typ: 'prezdivky', videt: true }));
+	$('skryj-prezdivky').addEventListener('click', () => posli({ typ: 'prezdivky', videt: false }));
+	$('konec-kola').addEventListener('click', () => posli({ typ: 'konecKola', kolo: stav.kolo }));
+	let posledniKlik = -700;
+	$('hlavni').addEventListener('click', (e) => {
+		if (e.timeStamp - posledniKlik < 700) return; // dvojité klepnutí nesmí odkrýt dva kroky
+		posledniKlik = e.timeStamp;
+		const o = stav.odhal;
+		if (o.krok < stav.kol) posli({ typ: 'ukaz', retez: o.retez, krok: o.krok });
+		else posli({ typ: o.pojem ? 'dalsi' : 'pojem', retez: o.retez });
+	});
+	$('preskocit').addEventListener('click', () => posli({ typ: 'preskoc', retez: stav.odhal.retez, krok: stav.odhal.krok }));
+	$('cely-retez').addEventListener('click', () => posli({ typ: 'dalsi', retez: stav.odhal.retez }));
+	$('ukoncit').addEventListener('click', () => {
+		if (confirm('Ukončit hru a smazat všechny kresby, nápisy i přezdívky?')) posli({ typ: 'ukonci' });
+	});
+	$('znovu').addEventListener('click', () => location.reload());
+
+	try { ja = JSON.parse(sessionStorage.getItem(PAMET) ?? 'null'); } catch {}
+	if (ja) pripoj();
+</script>
+
+<style>
+	#posta { max-width: 1180px; margin: 0 auto; }
+	.volby { display: flex; gap: 0.6rem 1.2rem; flex-wrap: wrap; margin: 1rem 0; }
+	.volby label { display: flex; flex-direction: column; font-weight: 700; gap: 0.1rem; font-size: 1rem; }
+	.volby select { font: inherit; padding: 0.3rem; }
+	.velke-tlacitko, .male-tlacitko { font: inherit; color: inherit; cursor: pointer; border: 3px solid #333; border-radius: 12px; }
+	.velke-tlacitko { font-size: 1.4rem; padding: 0.7rem 2rem; background: #ffe066; font-weight: 800; }
+	.male-tlacitko { font-size: 1rem; padding: 0.3rem 1rem; background: #fff; border-width: 2px; }
+	button:disabled { opacity: 0.4; cursor: default; }
+	.velke-tlacitko:not(:disabled):hover { transform: scale(1.04); }
+	.pozn { color: #666; }
+	.chyba { color: #e03131; font-weight: 700; }
+	.vypadek { position: sticky; top: 0; z-index: 2; background: #ffe3e3; border: 3px solid #e03131; border-radius: 12px;
+		padding: 0.3rem 0.8rem; margin: 0 0 0.6rem; font-weight: 700; text-align: center; }
+	.pripojeni { display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: start; }
+	.krok { font-size: 1.3rem; font-weight: 700; margin: 0.6rem 0; }
+	.adresa { font-size: 1.4rem; font-weight: 800; background: #fff3bf; padding: 0.3rem 0.7rem; border-radius: 10px;
+		display: inline-block; margin: 0 0 0.8rem; }
+	.kod-mistnosti { font-size: 5rem; line-height: 1.2; font-weight: 900; letter-spacing: 1rem; border: 4px solid #333;
+		border-radius: 20px; padding: 0.2rem 0.4rem 0.2rem 1.4rem; display: inline-block; background: #d0ebff; }
+	.ovladani { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+	.ukonceni { margin-top: 2.5rem; border-top: 2px dashed #999; padding-top: 1rem; }
+	.konec-text { text-align: center; }
+	#konec { text-align: center; }
+	.hlavicka-hry { display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; font-weight: 800; min-height: 2.6rem; }
+	#odpocet-pruh { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; margin: 0.6rem 0 1rem; }
+	#odpocet-vypln { height: 100%; width: 100%; background: linear-gradient(90deg, #40c057, #ffd43b, #fa5252); }
+	.odpovedelo { font-size: 1.4rem; font-weight: 700; color: #1971c2; text-align: center; }
+	.jeviste { display: grid; grid-template-columns: minmax(0, 5fr) minmax(15rem, 3fr); gap: 1.5rem; align-items: center; }
+	.scena { min-height: 18rem; border: 3px solid #333; border-radius: 16px; background: #fff; display: flex; flex-direction: column;
+		align-items: center; justify-content: center; padding: 0.6rem; text-align: center; }
+	.ovladac { display: grid; gap: 0.8rem; justify-items: stretch; }
+	.co-dal { font-size: 1.2rem; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+	.cesta { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+	/* prvky vytvořené skriptem nemají značku stylů stránky, proto :global */
+	#posta :global(.hrac) { font-size: 1.2rem; font-weight: 700; border: 3px solid #333; border-radius: 999px; background: #fff;
+		padding: 0.1rem 0.3rem 0.1rem 1rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+	#posta :global(.hrac.ok) { background: #d3f9d8; border-color: #2f9e44; }
+	#posta :global(.hrac.pryc) { opacity: 0.55; border-style: dashed; }
+	#posta :global(.krizek) { font: inherit; font-size: 1rem; line-height: 1; width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+		background: transparent; color: #e03131; cursor: pointer; }
+	#posta :global(.krizek:hover) { background: #ffe3e3; }
+	#posta :global(canvas) { display: block; width: 100%; height: auto; }
+	#posta :global(.obalka) { font-size: 5rem; margin: 0; line-height: 1.2; }
+	#posta :global(.prazdno) { color: #666; font-size: 1.4rem; margin: 0; }
+	#posta :global(.napis) { font-size: 1.2rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+	#posta .scena :global(.napis), .scena :global(.pojem) { font-size: 2.8rem; line-height: 1.2; font-weight: 700; margin: 0; }
+	.scena :global(.vysvetleni) { font-size: 1.6rem; line-height: 1.35; margin: 0.8rem 0 0; }
+	#posta :global(.popisek) { color: #666; font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+	#posta :global(.krok-cesty) { border: 2px solid #999; border-radius: 12px; background: #fff; padding: 0.6rem; display: flex;
+		flex-direction: column; gap: 0.5rem; justify-content: space-between; text-align: center; }
+	#posta :global(.krok-cesty.ceka) { border-style: dashed; background: transparent; }
+	#posta :global(.krok-cesty .obalka) { font-size: 2.4rem; }
+	#posta :global(.krok-cesty .male-tlacitko) { font: inherit; font-size: 1rem; cursor: pointer; background: #fff; border: 2px solid #333;
+		border-radius: 12px; padding: 0.1rem 0.8rem; }
+	.seznam-hracu { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0 1rem; min-height: 2.4rem; }
+	@media (max-width: 760px) {
+		.jeviste, .pripojeni { grid-template-columns: 1fr; }
+		.kod-mistnosti { font-size: 4rem; }
+	}
+	[hidden] { display: none !important; }
+</style>

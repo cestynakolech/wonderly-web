@@ -22,6 +22,10 @@
 			{
 				"name": "TABULE",
 				"class_name": "TabuleOdemceni"
+			},
+			{
+				"name": "POSTA",
+				"class_name": "PostaMistnost"
 			}
 		]
 	},
@@ -33,6 +37,10 @@
 		{
 			"tag": "tabule-v1",
 			"new_sqlite_classes": ["TabuleOdemceni"]
+		},
+		{
+			"tag": "posta-v1",
+			"new_sqlite_classes": ["PostaMistnost"]
 		}
 	]
 }

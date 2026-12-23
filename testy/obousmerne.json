@@ -316,6 +316,13 @@
 			"regrese": "Při psaní testu se našla skutečná vada v novém kódu: načtení klíče ze storage v konstruktoru mohlo přepsat klíč právě zapsaný zakládáním místnosti (v Cloudflare by to blockConcurrencyWhile zakryl, v testu ne). Opraveno podmínkou, aby se uložený klíč nepropsal přes už nastavený.",
 			"overeno": "2026-08-14"
 		},
+		"ticha-posta.mjs": {
+			"test": "testy/ticha-posta.mjs (spouští se samostatně: node testy/ticha-posta.mjs; cesta k workeru jde přebít argumentem)",
+			"podvrh": "14 podvrhů na KOPII worker.js mimo repo (md5 originálu před i po shodný), každý test shodil (exit 1): tabule přijatá bez správného klíče, hráč s příkazy tabule, přezdívky vidět hned, přeskočený krok poslaný na tabuli, řetěz se neposouvá, chybějící mez velikosti zprávy, tempa a souřadnic, druhé odevzdání v kole, odpojený hráč blokuje kolo, výpadek celé třídy protočí hru, stav se neuloží, data se nesmažou, místnost nevyprší.",
+			"zdravy": "Nad nezměněným worker.js prochází všech 78 kontrol (exit 0): celý průběh se 3 a 30 hráči, odhalování, role, meze vstupů, odpojení a návrat, uspání, prázdné odevzdání, smazání dat, sada pojmů.",
+			"regrese": "První podvrh (tabule bez klíče) původní znění testu NEZACHYTILO, kontrola „se špatným klíčem se nikdo tabulí nestane“ proto přibyla až po něm.",
+			"overeno": "2026-12-23"
+		},
 		"tabule-telefon.mjs": {
 			"test": "testy/tabule-telefon.mjs (spouští se samostatně: node testy/tabule-telefon.mjs; cesta k workeru jde přebít argumentem)",
 			"podvrh": "Podvrh na KOPII mimo repo /private/tmp/claude-502/.../scratchpad/worker-rozbity.js (otisk originálu worker.js e6d6501362f250d9f16037cb7e549b31 před i po shodný — originál nedotčen): v /api/tabule/potvrd nahrazeno `spravne = vysledekOvereni.znamy === true;` napevno na `spravne = true;`, takže by odemkl JAKÝKOLI klíč, i cizí/neznámý. Test spadl: 3 chyby z 13 kontrol — 'a) neznámý klíč se odmítne (401)', 'a) stav zůstává „ceka“' a 'c) po 5 chybných klíčích přijde 429' (limit pokusů se s napevno spravne=true nikdy nenaplní chybou). | 2026-09-18 DRUHÝ PODVRH (po nálezu kontrolora „klíč platí navždy i po změně hesla“): na KOPII /private/tmp/claude-502/.../scratchpad/worker-bez-hesla.js (otisk originálu worker.js 505623887c27d6096216d3e52c9e6658 před i po shodný) vyřazeno porovnání hesla v /telefon-over — `p.klic === otisk && p.heslo === heslo` zpět na jen `p.klic === otisk`. Test spadl přesně na nové kontrole h) 'klíč zapamatovaný se starým heslem po změně hesla neprojde (401)' (1 chyba z 14), ostatních 13 kontrol a–g zůstalo zelených.",

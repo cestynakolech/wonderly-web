@@ -1,0 +1,466 @@
+---
+import SkolaLayout from '../../../layouts/SkolaLayout.astro';
+import { BARVY, GUMA, SIRKA, VYSKA } from '../../../components/hry/posta-kresba';
+---
+
+<SkolaLayout titulek="Fyzikální tichá pošta — hráč" noindex>
+	<div id="posta-hrac">
+		<p id="vypadek" class="vypadek" role="status" hidden>Spojení spadlo, připojuji znovu…</p>
+
+		<section id="prihlaseni">
+			<h1><span class="podtrh">✉️ Tichá pošta</span></h1>
+			<form id="formular">
+				<label>Kód místnosti (z tabule)
+					<input id="kod" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" />
+				</label>
+				<label>Přezdívka
+					<input id="prezdivka" maxlength="16" autocomplete="off" placeholder="např. Blesk" />
+				</label>
+				<p class="napoveda">Nepiš celé jméno, stačí přezdívka.</p>
+				<button id="pripojit" class="velke-tlacitko">Připojit se ▶</button>
+			</form>
+			<p id="chyba" class="chyba" role="alert" hidden></p>
+		</section>
+
+		<section id="cekani" hidden>
+			<h1 id="cekani-nadpis"></h1>
+			<p id="cekani-text" class="velky-text"></p>
+		</section>
+
+		<section id="ukol" hidden>
+			<header class="hlavicka">
+				<span id="kolo"></span>
+				<span id="cas" class="cas"></span>
+			</header>
+
+			<div id="kresleni">
+				<p class="pokyn">Nakresli: <b id="zadani"></b></p>
+				<p class="napoveda">Bez písmen a číslic.</p>
+				<canvas id="platno" width={SIRKA} height={VYSKA} aria-label="Kreslicí plocha"></canvas>
+				<div class="nastroje">
+					<div class="rada" role="group" aria-label="Barva">
+						{BARVY.map((b, i) => (
+							<button type="button" class="barva" data-barva={i} style={`background:${b.kod}`} aria-label={b.nazev} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+						))}
+					</div>
+					<div class="rada">
+						<button type="button" class="nastroj" data-tloustka="0" aria-label="tenká čára" aria-pressed="true"><i class="tecka tenka"></i></button>
+						<button type="button" class="nastroj" data-tloustka="1" aria-label="tlustá čára" aria-pressed="false"><i class="tecka tlusta"></i></button>
+						<button type="button" class="nastroj" data-barva={GUMA} aria-pressed="false">Guma</button>
+						<button type="button" class="nastroj" id="zpet">Zpět</button>
+						<button type="button" class="nastroj" id="smazat">Smazat</button>
+					</div>
+				</div>
+				<p id="plno" class="chyba" hidden>Papír je plný. Víc čar se už nevejde.</p>
+			</div>
+
+			<div id="psani">
+				<p class="pokyn">Napiš, co vidíš:</p>
+				<canvas id="predloha" width={SIRKA} height={VYSKA} aria-label="Kresba spoluhráče"></canvas>
+				<p id="bez-predlohy" class="bez-predlohy">Kresba nedorazila. Tipni si, co tam mohlo být.</p>
+				<input id="napis" maxlength="80" autocomplete="off" aria-label="Co je na obrázku" placeholder="Na obrázku je…" />
+			</div>
+
+			<button id="odeslat" class="velke-tlacitko">Odeslat ▶</button>
+		</section>
+	</div>
+</SkolaLayout>
+
+<script>
+	import { nakresli, nakresliTah, GUMA, MAX_BODU, MAX_TAHU, SIRKA, VYSKA, type Tah } from '../../../components/hry/posta-kresba';
+
+	const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+	const platno = $<HTMLCanvasElement>('platno');
+	const napis = $<HTMLInputElement>('napis');
+
+	// Tajný klíč hráče: díky němu se po výpadku nebo obnovení stránky vrátí na své místo.
+	const PAMET = 'posta-hrac';
+	const ROZDELANE = 'posta-rozdelane';
+	let ja: { mistnost: string; klic?: string } | null = null;
+	let prezdivka = '';
+	let ws: WebSocket | null = null;
+	let konec = false;
+	let pokusu = 0;
+	let posledniZprava = 0;
+
+	let ukol: { kolo: number; druh: string } | null = null;
+	let odeslano = false;
+	let doKdy = 0;
+
+	function nacti(uloziste: Storage, klic: string) {
+		try { return JSON.parse(uloziste.getItem(klic) ?? 'null'); } catch { return null; }
+	}
+
+	function ukaz(id: string) {
+		for (const s of ['prihlaseni', 'cekani', 'ukol']) $(s).hidden = s !== id;
+	}
+
+	function cekej(nadpis: string, text: string) {
+		$('cekani-nadpis').textContent = nadpis;
+		$('cekani-text').textContent = text;
+		ukaz('cekani');
+	}
+
+	function chyba(text: string) {
+		$('chyba').textContent = text;
+		$('chyba').hidden = false;
+	}
+
+	/** konec hry nebo odebrání: v zařízení nic nezůstane */
+	function zapomen() {
+		localStorage.removeItem(PAMET);
+		sessionStorage.removeItem(ROZDELANE);
+		ja = null;
+		ukol = null;
+		$('vypadek').hidden = true;
+	}
+
+	// ---- spojení ----
+
+	function pripoj() {
+		if (!ja) return;
+		konec = false;
+		const protokol = location.protocol === 'https:' ? 'wss' : 'ws';
+		const s = new WebSocket(`${protokol}://${location.host}/api/posta/ws?mistnost=${ja.mistnost}`);
+		ws = s;
+		posledniZprava = Date.now();
+		s.addEventListener('open', () =>
+			s.send(JSON.stringify(ja?.klic ? { typ: 'vrat', klic: ja.klic } : { typ: 'prihlas', prezdivka })),
+		);
+		s.addEventListener('message', (u) => {
+			posledniZprava = Date.now();
+			if (s === ws && u.data !== 'pong') zpracuj(JSON.parse(u.data));
+		});
+		s.addEventListener('close', (u) => {
+			if (s !== ws) return;
+			ws = null;
+			if (u.code === 4001) {
+				konec = true;
+				cekej('Hra běží jinde', 'Otevřel sis ji v jiném okně nebo kartě.');
+			}
+			if (konec || !ja) return;
+			if (!ja.klic) {
+				ukaz('prihlaseni');
+				chyba('Nepodařilo se připojit. Zkus to znovu.');
+				ja = null;
+				return;
+			}
+			$('vypadek').hidden = false;
+			setTimeout(() => { if (!ws) pripoj(); }, Math.min(5000, 500 * 2 ** pokusu++));
+		});
+	}
+
+	// Mrtvé spojení (uspaný telefon, wifi) se samo nemusí ozvat, proto „ping".
+	setInterval(() => {
+		if (ws?.readyState !== 1) return;
+		if (Date.now() - posledniZprava > 25000) {
+			const stare = ws;
+			ws = null;
+			stare.close();
+			$('vypadek').hidden = false;
+			pripoj();
+		} else ws.send('ping');
+	}, 10000);
+
+	// Prohlížeč umí opuštěnou stránku zmrazit i s otevřeným spojením; třída by pak na hráče
+	// čekala celé kolo. Proto se spojení při odchodu zavře a při návratu (Zpět) znovu otevře.
+	window.addEventListener('pagehide', () => {
+		const stare = ws;
+		ws = null;
+		stare?.close();
+	});
+	window.addEventListener('pageshow', (e) => { if (e.persisted && ja?.klic && !ws && !konec) pripoj(); });
+
+	function zpracuj(z: any) {
+		if (z.typ === 'zamitnuto' && z.kod < 4000) return; // přechodné, po zavření se připojí znovu
+		if (z.typ === 'prijat') {
+			ja!.klic = z.klic;
+			pokusu = 0;
+			prezdivka = z.prezdivka;
+			localStorage.setItem(PAMET, JSON.stringify(ja));
+			$('vypadek').hidden = true;
+			$('chyba').hidden = true;
+		} else if (z.typ === 'stav') {
+			zobraz(z);
+		} else if (z.typ === 'chyba') {
+			if (ja?.klic) return;
+			konec = true;
+			ws?.close();
+			ja = null;
+			ukaz('prihlaseni');
+			chyba(z.text);
+		} else if (z.typ === 'neznamy' || z.typ === 'zamitnuto') {
+			konec = true;
+			ws?.close();
+			zapomen();
+			ukaz('prihlaseni');
+			chyba(z.duvod ?? 'Tahle hra už neběží. Zadej kód z tabule.');
+		} else if (z.typ === 'konec') {
+			konec = true;
+			zapomen();
+			cekej('🏁 Konec hry', 'Všechny kresby i nápisy jsou smazané.');
+		}
+	}
+
+	function zobraz(z: any) {
+		if (z.faze === 'cekarna') return cekej(prezdivka, 'Jsi ve hře! ✅ Sleduj tabuli, hra začne za chvíli.');
+		if (z.faze === 'odhalovani') {
+			ukol = null;
+			sessionStorage.removeItem(ROZDELANE);
+			return cekej('📬 Pošta dorazila', 'Sleduj tabuli.');
+		}
+		if (z.odevzdano) {
+			ukol = null;
+			sessionStorage.removeItem(ROZDELANE);
+			return cekej('✔ Odesláno', 'Počkej, až budou hotoví i ostatní.');
+		}
+		doKdy = Date.now() + z.zbyvaMs;
+		if (ukol?.kolo === z.kolo) {
+			// návrat po výpadku: rozdělaná práce zůstává
+			odeslano = false;
+			return tik();
+		}
+		ukol = { kolo: z.kolo, druh: z.druh };
+		odeslano = false;
+		const rozdelane = nacti(sessionStorage, ROZDELANE);
+		const moje = rozdelane?.klic === ja?.klic && rozdelane?.kolo === z.kolo ? rozdelane : null;
+		$('kolo').textContent = `Kolo ${z.kolo + 1} z ${z.kol}`;
+		const kreslim = z.druh === 'kresba';
+		$('kresleni').hidden = !kreslim;
+		$('psani').hidden = kreslim;
+		if (kreslim) {
+			$('zadani').textContent = z.ukol.text;
+			novaKresba(moje?.tahy ?? []);
+		} else {
+			$('predloha').hidden = !z.ukol.tahy;
+			$('bez-predlohy').hidden = !!z.ukol.tahy;
+			if (z.ukol.tahy) nakresli($<HTMLCanvasElement>('predloha'), z.ukol.tahy);
+			napis.value = moje?.text ?? '';
+		}
+		ukaz('ukol');
+		window.scrollTo(0, 0);
+		tik();
+	}
+
+	// ---- čas a odeslání ----
+
+	function tik() {
+		if (!ukol || odeslano) return;
+		const s = Math.max(0, Math.ceil((doKdy - Date.now()) / 1000));
+		$('cas').textContent = `${s} s`;
+		$('cas').classList.toggle('malo', s <= 10);
+		if (s === 0) odevzdej(); // čas vypršel: odejde, co je hotové
+	}
+	setInterval(tik, 250);
+
+	function odevzdej() {
+		// bez spojení se počká; po návratu se odešle samo, pokud kolo ještě běží
+		if (!ukol || odeslano || ws?.readyState !== 1) return;
+		dokonciTah();
+		odeslano = true;
+		ws.send(JSON.stringify({
+			typ: 'odevzdej',
+			kolo: ukol.kolo,
+			...(ukol.druh === 'kresba' ? { tahy } : { text: napis.value }),
+		}));
+	}
+
+	$('odeslat').addEventListener('click', odevzdej);
+	napis.addEventListener('keydown', (e) => { if (e.key === 'Enter') odevzdej(); });
+	napis.addEventListener('input', () => zapisRozdelane());
+
+	/** rozdělaná práce přežije obnovení stránky, ale ne zavření karty */
+	function zapisRozdelane() {
+		if (!ukol || !ja?.klic) return;
+		try {
+			sessionStorage.setItem(ROZDELANE, JSON.stringify({
+				klic: ja.klic, kolo: ukol.kolo,
+				...(ukol.druh === 'kresba' ? { tahy } : { text: napis.value }),
+			}));
+		} catch {}
+	}
+
+	// ---- kreslení (prst, myš, pero) ----
+
+	const ctx = platno.getContext('2d')!;
+	let tahy: Tah[] = [];
+	let historie: Tah[][] = []; // stavy před každou změnou, kvůli tlačítku Zpět
+	let tah: Tah | null = null;
+	let ukazatel: number | null = null;
+	let barva = 0;
+	let tloustka = 0;
+	let bodu = 0;
+	let videlPero = false;
+
+	function novaKresba(zaklad: Tah[]) {
+		tah = null;
+		ukazatel = null;
+		historie = [];
+		nastav(zaklad);
+	}
+
+	function nastav(nove: Tah[]) {
+		tahy = nove;
+		bodu = tahy.reduce((n, t) => n + t.body.length / 2, 0);
+		nakresli(platno, tahy);
+		$('plno').hidden = !plno();
+		$<HTMLButtonElement>('zpet').disabled = !historie.length;
+		$<HTMLButtonElement>('smazat').disabled = !tahy.length;
+	}
+
+	const plno = () => tahy.length >= MAX_TAHU || bodu >= MAX_BODU;
+
+	function pridejBod(e: PointerEvent) {
+		if (!tah || bodu >= MAX_BODU) return;
+		const r = platno.getBoundingClientRect();
+		const mez = (n: number, max: number) => Math.min(max, Math.max(0, Math.round(n * max)));
+		const x = mez((e.clientX - r.left) / r.width, SIRKA);
+		const y = mez((e.clientY - r.top) / r.height, VYSKA);
+		const n = tah.body.length;
+		if (n && Math.hypot(x - tah.body[n - 2], y - tah.body[n - 1]) < 5) return;
+		tah.body.push(x, y);
+		bodu++;
+		nakresliTah(ctx, tah, Math.max(0, n / 2 - 1));
+	}
+
+	platno.addEventListener('pointerdown', (e) => {
+		if (e.pointerType === 'pen') videlPero = true;
+		// kdo kreslí perem, tomu se nepočítá dlaň; druhý prst se ignoruje
+		if (tah || !ukol || odeslano || e.button !== 0 || (videlPero && e.pointerType === 'touch')) return;
+		if (plno()) return;
+		e.preventDefault();
+		ukazatel = e.pointerId;
+		try { platno.setPointerCapture(e.pointerId); } catch {}
+		tah = { b: barva, t: tloustka, body: [] };
+		pridejBod(e);
+	});
+	platno.addEventListener('pointermove', (e) => {
+		if (!tah || e.pointerId !== ukazatel) return;
+		const vsechny = e.getCoalescedEvents?.() ?? [];
+		for (const u of vsechny.length ? vsechny : [e]) pridejBod(u);
+	});
+	for (const typ of ['pointerup', 'pointercancel'] as const) {
+		platno.addEventListener(typ, (e) => { if (e.pointerId === ukazatel) dokonciTah(); });
+	}
+
+	function dokonciTah() {
+		if (!tah) return;
+		const hotovy = tah;
+		tah = null;
+		ukazatel = null;
+		if (!hotovy.body.length) return;
+		historie.push(tahy);
+		nastav([...tahy, hotovy]);
+		zapisRozdelane();
+	}
+
+	$('zpet').addEventListener('click', () => {
+		const predtim = historie.pop();
+		if (predtim) nastav(predtim);
+		zapisRozdelane();
+	});
+	$('smazat').addEventListener('click', () => {
+		if (!tahy.length) return;
+		historie.push(tahy); // Smazat jde vzít zpět tlačítkem Zpět
+		nastav([]);
+		zapisRozdelane();
+	});
+
+	const tlacitkaBarev = document.querySelectorAll<HTMLButtonElement>('[data-barva]');
+	tlacitkaBarev.forEach((b) => b.addEventListener('click', () => {
+		barva = Number(b.dataset.barva);
+		tlacitkaBarev.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+		platno.classList.toggle('guma', barva === GUMA);
+	}));
+	const tlacitkaTloustek = document.querySelectorAll<HTMLButtonElement>('[data-tloustka]');
+	tlacitkaTloustek.forEach((b) => b.addEventListener('click', () => {
+		tloustka = Number(b.dataset.tloustka);
+		tlacitkaTloustek.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+	}));
+
+	// ---- přihlášení ----
+
+	$('formular').addEventListener('submit', (e) => {
+		e.preventDefault();
+		if (ws) return;
+		const kod = $<HTMLInputElement>('kod').value.trim().toUpperCase();
+		prezdivka = $<HTMLInputElement>('prezdivka').value.trim();
+		if (!/^[A-Z]{4}$/.test(kod)) return chyba('Kód místnosti jsou 4 písmena z tabule.');
+		if (!prezdivka) return chyba('Napiš přezdívku.');
+		$('chyba').hidden = true;
+		ja = { mistnost: kod };
+		pripoj();
+	});
+
+	const ulozene = nacti(localStorage, PAMET);
+	if (ulozene?.klic && /^[A-Z]{4}$/.test(ulozene.mistnost)) {
+		ja = ulozene;
+		cekej('✉️ Tichá pošta', 'Vracím tě do hry…');
+		pripoj();
+	}
+</script>
+
+<style>
+	#posta-hrac { max-width: 640px; margin: 0 auto; text-align: center; }
+	label { display: block; text-align: left; font-weight: 700; margin: 1rem 0; }
+	input { display: block; width: 100%; font: inherit; font-size: 1.6rem; padding: 0.5rem; border: 3px solid #333;
+		border-radius: 12px; margin-top: 0.3rem; box-sizing: border-box; background: #fff; }
+	#kod { text-transform: uppercase; letter-spacing: 0.5rem; text-align: center; }
+	#kod::placeholder { opacity: 0.35; }
+	.velke-tlacitko { font: inherit; font-size: 1.4rem; padding: 0.7rem 2rem; border-radius: 12px; border: 3px solid #333;
+		background: #ffe066; color: inherit; cursor: pointer; font-weight: 800; width: 100%; margin-top: 0.8rem; }
+	.chyba { color: #e03131; font-weight: 700; }
+	.velky-text { font-size: 1.3rem; font-weight: 700; }
+	.napoveda { color: #666; margin: 0.2rem 0; font-size: 1rem; }
+	.vypadek { position: sticky; top: 0; z-index: 2; background: #ffe3e3; border: 3px solid #e03131; border-radius: 12px;
+		padding: 0.3rem 0.8rem; margin: 0 0 0.6rem; font-weight: 700; }
+	.hlavicka { display: flex; justify-content: space-between; font-weight: 800; }
+	.cas.malo { color: #e03131; }
+	.pokyn { font-size: 1.4rem; line-height: 1.25; margin: 0.3rem 0; }
+	canvas { display: block; width: 100%; height: auto; box-sizing: border-box; background: #fff; border: 3px solid #333;
+		border-radius: 12px; margin: 0.5rem 0; }
+	#platno { touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+	#platno.guma { cursor: cell; }
+	.nastroje { display: grid; gap: 0.5rem; }
+	.rada { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+	.barva { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; outline: 2px solid #999; cursor: pointer; padding: 0; }
+	.nastroj { font: inherit; font-size: 1.1rem; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid #333;
+		background: #fff; color: inherit; cursor: pointer; padding: 0 0.6rem; display: inline-flex; align-items: center; justify-content: center; }
+	.barva[aria-pressed='true'] { outline: 4px solid #333; }
+	.nastroj[aria-pressed='true'] { background: #ffe066; border-width: 3px; }
+	.nastroj:disabled { opacity: 0.4; cursor: default; }
+	.tecka { display: block; background: #333; border-radius: 50%; }
+	.tenka { width: 7px; height: 7px; }
+	.tlusta { width: 18px; height: 18px; }
+	.bez-predlohy { border: 3px dashed #999; border-radius: 12px; padding: 1.5rem 1rem; }
+	@media (max-width: 640px) {
+		#ukol { margin-top: -1.6rem; }
+		.nastroj { font-size: 1rem; padding: 0 0.4rem; }
+		.nastroje .rada { gap: 0.4rem; }
+	}
+	/* tablet na šířku: nástroje vedle plátna, aby bylo vidět i Odeslat */
+	@media (orientation: landscape) and (min-height: 600px) and (max-height: 850px) {
+		#posta-hrac { max-width: 1000px; }
+		#ukol { margin-top: -3rem; }
+		#kresleni { display: grid; grid-template-columns: auto 15rem; column-gap: 1rem; justify-content: center; align-items: center; }
+		#kresleni > :not(canvas, .nastroje) { grid-column: 1 / -1; }
+		#platno, #predloha { width: min(100%, calc((100dvh - 290px) * 4 / 3)); margin-inline: auto; }
+		#predloha { width: min(100%, calc((100dvh - 330px) * 4 / 3)); }
+	}
+	/* telefon na šířku: plátno vlevo, všechno ostatní vpravo */
+	@media (orientation: landscape) and (max-height: 599px) {
+		:global(html:root), :global(html body) { font-size: 1.1rem; }
+		:global(html main) { padding: 0.5rem 0.8rem; }
+		#posta-hrac { max-width: 900px; }
+		#ukol { display: grid; margin-top: 0; column-gap: 0.8rem; align-content: start; align-items: center;
+			grid-template-columns: minmax(0, min(58%, calc((100dvh - 1rem) * 4 / 3))) minmax(0, 1fr); }
+		#kresleni, #psani { display: contents; }
+		#ukol :is(.hlavicka, .pokyn, .napoveda, .nastroje, .chyba, #napis, #odeslat) { grid-column: 2; margin: 0; }
+		#ukol :is(canvas, .bez-predlohy) { grid-column: 1; grid-row: 1 / span 6; margin: 0; }
+		.pokyn { font-size: 1.2rem; }
+		.nastroje .rada { gap: 0.3rem; }
+		#napis, #odeslat { font-size: 1.2rem; padding: 0.4rem; }
+		#ukol #odeslat { margin-top: 0.4rem; }
+	}
+	[hidden] { display: none !important; }
+</style>
