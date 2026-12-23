@@ -348,6 +348,12 @@
 			"zdravy": "Nad neporušenou komponentou projdou všechny kontroly: směr tepla v rukojeti, stoupání nad plotnou a klesání stranou pro tři polohy, nehybné částice kovu, černá × bílá, vakuum, přehrávání času a prefers-reduced-motion.",
 			"overeno": "2026-12-23"
 		},
+		"simulace/hospodareni-s-teplem.mjs": {
+			"test": "testy/simulace/hospodareni-s-teplem.mjs (spouští testy/vsechny-simulace.mjs)",
+			"podvrh": "Na kopii mimo repo: (1) voda s poklicí dostane o 20 dílů užitečného tepla víc než bez ní, test spadl s 15 hlášenými chybami; (2) šipka teplého vzduchu otočená z lednice ven, test spadl v obou otevřených polohách. Mutační test 26 z 26.",
+			"zdravy": "Nad hotovou komponentou prochází všech 95 kontrol, exit 0.",
+			"overeno": "2026-12-23"
+		},
 		"simulace/premeny-energie.mjs": {
 			"test": "testy/simulace/premeny-energie.mjs",
 			"podvrh": "Na kopii komponenty mimo repo (scratchpad) pozmenen vypocet ve scene B: elektrickaPx = VYSKA_CELKEM_PX - tepelnaPx + 5 (posun o 5 px navic, poruseni zakona zachovani energie). Test to chytil 5 chybami — mj. '❌ zbývá 4 díly elektrické, celé číslo (mám 4.25)' a chybami v invariante souctu vysek, konec kodem 1.",

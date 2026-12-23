@@ -1,0 +1,351 @@
+---
+// Hospodaření s teplem (F8, hospodareni-s-teplem): poklice na hrnci a dveře lednice.
+//
+// Žák mění jednu věc (poklici, dobu otevření dveří) a pod scénou se mu skládá
+// srovnání energie ze zásuvky. U hrnce je vidět jádro výkladu: užitečná část je
+// v obou pokusech STEJNÁ, liší se jen ztráta, proto je s poklicí vyšší účinnost.
+//
+// Scéna neukazuje žádné číslo. Díly modelu (PRIKON, DO_VODY, TEPLO_DOVNITR) nejsou
+// naměřené, určují jen pořadí víc/míň; stránka to žákovi říká větou pod scénou.
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Nepusť teplo, kam nemá 🕹️</span></h2>
+	<p>Uvař vodu <strong>bez poklice</strong> a potom <strong>s poklicí</strong>. Pak zkus dveře lednice. Kdy si vezmeš ze zásuvky míň energie?</p>
+	<p class="hst-volby">
+		<button type="button" class="hst-tl" id="hst-vyber-hrnec" aria-pressed="true">🍲 Hrnec</button>
+		<button type="button" class="hst-tl" id="hst-vyber-lednice" aria-pressed="false">🧊 Lednice</button>
+	</p>
+	<svg id="hst-svg" viewBox="0 0 360 404" role="img" aria-label="Hrnec na plotně nebo otevřená lednice a pod nimi pruhy energie ze zásuvky">
+		<rect x="0" y="0" width="360" height="282" fill="#fff9ef" />
+		<rect x="0" y="282" width="360" height="122" fill="#ffffff" />
+
+		<g id="hst-scena-hrnec" display="inline">
+			<!-- sporák s plotnou -->
+			<rect x="70" y="236" width="220" height="46" fill="#495057" stroke="#2b2a26" stroke-width="2" />
+			<rect x="62" y="230" width="236" height="8" rx="3" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+			<circle cx="100" cy="260" r="9" fill="#dee2e6" stroke="#2b2a26" stroke-width="2" />
+			<line id="hst-knoflik" x1="100" y1="260" x2="100" y2="252" stroke="#2b2a26" stroke-width="3" />
+			<rect id="hst-plotna" x="122" y="223" width="116" height="8" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+			<!-- hrnec v řezu, ať je vidět voda -->
+			<path d="M130 152 H114 V168 H130 M230 152 H246 V168 H230" fill="none" stroke="#495057" stroke-width="6" stroke-linejoin="round" />
+			<rect x="130" y="132" width="100" height="91" fill="#f1f3f5" />
+			<rect id="hst-voda" x="133" y="158" width="94" height="62" fill="#a5d8ff" />
+			<g id="hst-bubliny"></g>
+			<path d="M130 130 V222 H230 V130" fill="none" stroke="#495057" stroke-width="6" stroke-linejoin="round" />
+			<text id="hst-voda-popis" x="180" y="195" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b2a26">studená</text>
+			<g id="hst-poklice" display="none">
+				<path d="M124 129 Q128 113 180 112 Q232 113 236 129 Z" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+				<rect x="171" y="102" width="18" height="10" rx="3" fill="#2b2a26" />
+			</g>
+			<g id="hst-unik"></g>
+		</g>
+
+		<g id="hst-scena-lednice" display="none">
+			<rect x="0" y="266" width="360" height="16" fill="#ced4da" />
+			<!-- skříň lednice v řezu: ve stěnách je izolant -->
+			<path d="M150 36 H20 V266 H150 V250 H36 V52 H150 Z" fill="#ffe8a3" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+			<rect id="hst-vnitrek" x="37" y="53" width="113" height="196" fill="#d0ebff" />
+			<path d="M37 118 H138 M37 186 H138" stroke="#495057" stroke-width="4" />
+			<!-- jídlo na policích -->
+			<path d="M50 186 V160 L57 150 H69 L76 160 V186 Z" fill="#ffffff" stroke="#2b2a26" stroke-width="2" />
+			<rect x="50" y="166" width="26" height="10" fill="#1971c2" />
+			<path d="M92 186 L126 186 L126 170 Z" fill="#ffd43b" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+			<circle cx="58" cy="238" r="11" fill="#e03131" stroke="#2b2a26" stroke-width="2" />
+			<circle cx="81" cy="238" r="11" fill="#74b816" stroke="#2b2a26" stroke-width="2" />
+			<text x="88" y="107" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b2a26">lednice</text>
+			<g id="hst-dvere"></g>
+			<g id="hst-vzduch"></g>
+		</g>
+
+		<line x1="0" y1="282" x2="360" y2="282" stroke="#2b2a26" stroke-width="2" />
+		<text x="8" y="302" font-size="17" font-weight="bold" fill="#2b2a26">Energie ze zásuvky</text>
+		<g id="hst-pruhy"></g>
+	</svg>
+	<p class="hst-legenda">Pruhy ukazují jen víc a míň. Nejsou to naměřené hodnoty.</p>
+
+	<div id="hst-ovladani-hrnec">
+		<label class="hst-volba"><input type="checkbox" id="hst-s-poklici" /> Dej na hrnec poklici</label>
+		<p><button type="button" class="hst-tl hst-hlavni" id="hst-start">🔥 Zapni plotnu</button></p>
+	</div>
+	<div id="hst-ovladani-lednice" hidden>
+		<label class="hst-volba" for="hst-doba">Dveře lednice: <output id="hst-doba-popis"></output></label>
+		<input type="range" id="hst-doba" min="0" max="2" step="1" value="0" />
+	</div>
+	<p class="hst-stav" id="hst-stav" aria-live="polite"></p>
+</section>
+
+<script>
+	// Díly modelu, ne naměřené hodnoty. Plotna bere v každém kroku stejně.
+	const PRIKON = 10;
+	const DO_VODY = { bez: 4, s: 6 };
+	const K_VARU = 120;            // stejná voda potřebuje v obou pokusech stejné teplo
+	const KROK_MS = 250;
+	// Teplo, které se za stejný čas dostane do lednice: skrz stěny, na chvilku, dlouho.
+	const TEPLO_DOVNITR = [2, 4, 10];
+
+	const el = (id) => document.getElementById(id);
+	const svg = el('hst-svg');
+	const poklice = el('hst-s-poklici');
+	const doba = el('hst-doba');
+
+	// ČISTÁ FUNKCE: kam šla energie po daném počtu kroků (po začátku varu se nic nepřidává).
+	function bilance(druh, kroky) {
+		const n = Math.min(kroky, K_VARU / DO_VODY[druh]);
+		const celkem = PRIKON * n;
+		const uzitecna = DO_VODY[druh] * n;
+		return { celkem, uzitecna, ztrata: celkem - uzitecna, vari: uzitecna === K_VARU };
+	}
+	svg.__bilance = bilance;
+	svg.__TEPLO_DOVNITR = TEPLO_DOVNITR;
+
+	const klid = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let scena = 'hrnec';
+	let zapnuto = false;
+	let zacatek;
+	let kroky = 0;
+	let beh = {};                  // značka běhu: starý snímek po přepnutí už nic nekreslí
+	const hotovo = { bez: false, s: false };
+	const videno = [true, false, false];
+
+	const druh = () => (poklice.checked ? 's' : 'bez');
+
+	// Šipka: lomená čára a hrot ve směru posledního úseku.
+	function sipka(body, barva, tloustka) {
+		const [x2, y2] = body[body.length - 1];
+		const [x1, y1] = body[body.length - 2];
+		const d = Math.hypot(x2 - x1, y2 - y1);
+		const ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+		const h = 6 + tloustka * 2;
+		const p = (a, b) => `${Math.round(x2 + ux * a - uy * b)},${Math.round(y2 + uy * a + ux * b)}`;
+		return `<polyline points="${body.map((b) => b.join(',')).join(' ')}" fill="none" stroke="${barva}" stroke-width="${tloustka}" stroke-linejoin="round" />`
+			+ `<polygon points="${p(h, 0)} ${p(0, h / 2)} ${p(0, -h / 2)}" fill="${barva}" />`;
+	}
+
+	const popisek = (x, y, kotva, barva, text) =>
+		`<text x="${x}" y="${y}" text-anchor="${kotva}" font-size="17" font-weight="bold" fill="${barva}">${text}</text>`;
+
+	function radek(y, vyska, nazev, dily) {
+		const stred = y + vyska / 2 + 6;
+		let k = popisek(8, stred, 'start', '#2b2a26', nazev);
+		if (!dily) {
+			return k + `<rect x="106" y="${y}" width="240" height="${vyska}" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6 5" />`
+				+ popisek(226, stred, 'middle', '#495057', '?');
+		}
+		let x = 106;
+		for (const [sirka, barva, barvaTextu, text] of dily) {
+			k += `<rect x="${x}" y="${y}" width="${sirka}" height="${vyska}" fill="${barva}" stroke="#2b2a26" stroke-width="2" />`;
+			// popisek jen do dílu, kam se vejde
+			if (text && sirka >= 64) k += popisek(x + sirka / 2, stred, 'middle', barvaTextu, text);
+			x += sirka;
+		}
+		return k;
+	}
+
+	// ── HRNEC ────────────────────────────────────────────────────────────
+	function pruhHrnce(jaky) {
+		const n = jaky === druh() && kroky > 0 ? kroky : hotovo[jaky] ? K_VARU : 0;
+		if (!n) return null;
+		const b = bilance(jaky, n);
+		// 300 dílů (vaření bez poklice) zabere celých 240 px
+		return [[b.uzitecna * 0.8, '#237a35', '#ffffff', 'užitečná'], [b.ztrata * 0.8, '#ffa94d', '#2b2a26', 'ztráta']];
+	}
+
+	function kresliHrnec(posun) {
+		const d = druh();
+		const b = bilance(d, kroky);
+		const podil = b.uzitecna / K_VARU;
+		const mix = (a, c) => Math.round(a + (c - a) * podil);
+		el('hst-voda').setAttribute('fill', `rgb(${mix(165, 255)},${mix(216, 168)},${mix(255, 168)})`);
+		el('hst-voda-popis').textContent = b.vari ? 'vaří se' : podil >= 0.5 ? 'teplá' : podil > 0 ? 'ohřívá se' : 'studená';
+		el('hst-plotna').setAttribute('fill', zapnuto ? '#e03131' : b.vari ? '#8b2b2b' : '#343a40'); // po vypnutí je ještě horká
+		el('hst-knoflik').setAttribute('x2', zapnuto ? '108' : '100');
+		el('hst-knoflik').setAttribute('y2', zapnuto ? '260' : '252');
+		el('hst-poklice').setAttribute('display', d === 's' ? 'inline' : 'none');
+		el('hst-bubliny').innerHTML = b.vari
+			? [[146, 172], [163, 208], [181, 170], [198, 209], [214, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#ffffff" stroke="#c92a2a" stroke-width="1" />`).join('')
+			: '';
+
+		let u = '';
+		if (kroky > 0) {
+			// ohřátý vzduch a pára stoupají vzhůru; poklice jim zastoupí cestu
+			if (d === 'bez') {
+				for (const x of [152, 180, 208]) {
+					u += sipka([[x, 122 - posun], [x - 5, 107 - posun], [x + 5, 90 - posun], [x, 74 - posun], [x, 66 - posun]], '#c92a2a', 5);
+				}
+				u += popisek(180, 34, 'middle', '#c92a2a', 'hodně tepla uniká do kuchyně');
+			} else {
+				u += sipka([[114, 124 - posun / 2], [110, 108 - posun / 2]], '#c92a2a', 2)
+					+ sipka([[246, 124 - posun / 2], [250, 108 - posun / 2]], '#c92a2a', 2)
+					+ popisek(180, 74, 'middle', '#c92a2a', 'méně tepla uniká do kuchyně');
+			}
+			// záření z plotny jde vedle hrnce v obou pokusech stejně
+			u += sipka([[250, 222], [264, 215], [272, 219], [288, 210]], '#c92a2a', 3)
+				+ sipka([[110, 222], [96, 215], [88, 219], [72, 210]], '#c92a2a', 3)
+				+ popisek(352, 206, 'end', '#c92a2a', 'záření');
+		}
+		el('hst-unik').innerHTML = u;
+		el('hst-pruhy').innerHTML = radek(312, 36, 'bez poklice', pruhHrnce('bez')) + radek(358, 36, 's poklicí', pruhHrnce('s'));
+		el('hst-start').textContent = zapnuto ? '⏹ Vypni a nalij studenou' : b.vari ? '🔁 Znovu se studenou vodou' : '🔥 Zapni plotnu';
+	}
+
+	function hlaskaHrnce() {
+		if (zapnuto) {
+			return druh() === 's'
+				? 'Poklice zastoupila cestu ohřátému vzduchu a páře. Sleduj, jak rychle se voda ohřívá.'
+				: 'Ohřátý vzduch a pára stoupají a odnášejí teplo do kuchyně. Sleduj, jak roste ztráta.';
+		}
+		if (kroky === 0) {          // studená voda: hláška nesmí tvrdit, že se vaří
+			if (hotovo.bez && hotovo.s) return 'V hrnci je zase studená voda. Porovnej oba pruhy: užitečná část je stejná, ztráta je s poklicí menší.';
+			if (!hotovo.bez && !hotovo.s) return 'V hrnci je studená voda. Zapni plotnu a sleduj, kam jde teplo.';
+			if (!hotovo[druh()]) return 'V hrnci je zase studená voda. Zapni plotnu a porovnej oba pokusy.';
+			return druh() === 's'
+				? 'V hrnci je zase studená voda. Teď poklici sundej a zapni plotnu.'
+				: 'V hrnci je zase studená voda. Teď dej na hrnec poklici a zapni plotnu.';
+		}
+		if (hotovo.bez && hotovo.s) {
+			return 'Voda dostala v obou pokusech stejné teplo. S poklicí se ale uvařila dřív, plotna hřála kratší dobu a ztráta je menší. Účinnost vaření s poklicí je vyšší.';
+		}
+		if (hotovo.bez) return 'Voda se vaří. Teď dej na hrnec poklici a zkus to znovu se studenou vodou.';
+		return 'Voda se vaří. Teď poklici sundej a zkus to znovu se studenou vodou.';
+	}
+
+	function studenaVoda() {
+		zapnuto = false;
+		kroky = 0;
+		beh = {};
+	}
+
+	function prekresliHrnec() {
+		kresliHrnec(0);
+		el('hst-stav').textContent = hlaskaHrnce();
+	}
+
+	function dovar() {
+		zapnuto = false;
+		hotovo[druh()] = true;
+		prekresliHrnec();
+	}
+
+	el('hst-start').addEventListener('click', () => {
+		const bezi = zapnuto;
+		studenaVoda();
+		if (bezi) { prekresliHrnec(); return; }
+		zapnuto = true;
+		if (klid) {                // bez pohybu: rovnou výsledek pokusu
+			kroky = K_VARU / DO_VODY[druh()];
+			dovar();
+			return;
+		}
+		zacatek = performance.now();
+		const muj = beh;
+		prekresliHrnec();
+		const snimek = () => {
+			if (muj !== beh) return;
+			const cas = performance.now() - zacatek;
+			kroky = Math.floor(cas / KROK_MS);
+			if (bilance(druh(), kroky).vari) {
+				kroky = K_VARU / DO_VODY[druh()];
+				dovar();
+				return;
+			}
+			kresliHrnec(Math.round((cas / 60) % 12));
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	});
+
+	// Jiná poklice = nový pokus se studenou vodou, jinak by srovnání nebylo poctivé.
+	poklice.addEventListener('change', () => { studenaVoda(); prekresliHrnec(); });
+
+	// ── LEDNICE ──────────────────────────────────────────────────────────
+	const NAZVY = ['zavřené', 'otevřené chvilku', 'otevřené dlouho'];
+	const VNITREK = ['#d0ebff', '#e7f5ff', '#f8f9fa'];
+	const HLASKY = [
+		'V kuchyni je tepleji, a tak teplo míří dovnitř i zavřenými dveřmi. Izolant ve stěnách a dveřích ho ale pouští jen pomalu.',
+		'Studený vzduch má větší hustotu, klesá a dole vytéká ven. Horem proudí dovnitř teplý vzduch z kuchyně. Otevřeno bylo jen chvilku, tepla se dovnitř dostalo málo.',
+		'Dovnitř se dostalo hodně tepla. Lednice ho musí odvést zpátky ven a vezme si na to víc elektrické energie. V mrazáku by potraviny začaly tát.',
+	];
+
+	function kresliLednici(faze) {
+		const i = +doba.value;
+		el('hst-vnitrek').setAttribute('fill', VNITREK[i]);
+		if (i === 0) {
+			el('hst-dvere').innerHTML = '<rect x="150" y="36" width="18" height="230" rx="3" fill="#ffe8a3" stroke="#2b2a26" stroke-width="3" />'
+				+ '<rect x="169" y="120" width="7" height="44" rx="3" fill="#495057" />';
+			el('hst-vzduch').innerHTML = sipka([[262, 88], [126, 88]], '#c92a2a', 2)
+				+ popisek(352, 72, 'end', '#c92a2a', 'teplo jde jen pomalu')
+				+ popisek(182, 222, 'start', '#2b2a26', 've stěnách')
+				+ popisek(182, 242, 'start', '#2b2a26', 'a dveřích je izolant');
+		} else {
+			const t = i === 1 ? 4 : 8;
+			el('hst-dvere').innerHTML = '<rect x="152" y="38" width="56" height="226" fill="#f1f3f5" stroke="#495057" stroke-width="2" stroke-dasharray="6 4" />'
+				+ popisek(180, 158, 'middle', '#2b2a26', 'dveře');
+			// kuličky vzduchu putují po šipkách: teplý nahoře dovnitř, studený dole ven
+			const kulicky = (x0, delka, y, barva) => [0, 1, 2].map((k) =>
+				`<circle cx="${Math.round(x0 + delka * (((faze + k / 3) % 1)))}" cy="${y}" r="${t}" fill="${barva}" stroke="#ffffff" stroke-width="1" />`).join('');
+			el('hst-vzduch').innerHTML = sipka([[346, 70], [72, 70]], '#c92a2a', t)
+				+ kulicky(340, -240, 70, '#c92a2a')
+				+ popisek(352, 48, 'end', '#c92a2a', 'teplý vzduch')
+				+ sipka([[104, 236], [150, 236], [172, 252], [330, 252]], '#1864ab', t)
+				+ kulicky(180, 140, 252, '#1864ab')
+				+ popisek(352, 234, 'end', '#1864ab', 'studený vzduch');
+		}
+	}
+
+	function prekresliLednici() {
+		const i = +doba.value;
+		videno[i] = true;
+		el('hst-doba-popis').textContent = NAZVY[i];
+		doba.setAttribute('aria-valuetext', NAZVY[i]);
+		el('hst-stav').textContent = HLASKY[i];
+		// za stejný čas; 10 dílů zabere celých 240 px
+		el('hst-pruhy').innerHTML = ['zavřené', 'chvilku', 'dlouho'].map((nazev, k) =>
+			radek(310 + k * 31, 25, nazev, videno[k] ? [[TEPLO_DOVNITR[k] * 24, k === i ? '#ffa94d' : '#ffe8cc', '#2b2a26', '']] : null)).join('');
+		beh = {};
+		kresliLednici(0);
+		if (klid || i === 0) return;
+		const muj = beh;
+		const od = performance.now();
+		const snimek = () => {
+			if (muj !== beh) return;
+			kresliLednici(((performance.now() - od) / 3000) % 1);
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	}
+	doba.addEventListener('input', prekresliLednici);
+
+	// ── PŘEPÍNÁNÍ SCÉN ───────────────────────────────────────────────────
+	function ukaz(ktera) {
+		if (ktera === scena) return;
+		scena = ktera;
+		const hrnec = ktera === 'hrnec';
+		el('hst-scena-hrnec').setAttribute('display', hrnec ? 'inline' : 'none');
+		el('hst-scena-lednice').setAttribute('display', hrnec ? 'none' : 'inline');
+		el('hst-ovladani-hrnec').hidden = !hrnec;
+		el('hst-ovladani-lednice').hidden = hrnec;
+		el('hst-vyber-hrnec').setAttribute('aria-pressed', String(hrnec));
+		el('hst-vyber-lednice').setAttribute('aria-pressed', String(!hrnec));
+		studenaVoda();
+		if (hrnec) prekresliHrnec();
+		else prekresliLednici();
+	}
+	el('hst-vyber-hrnec').addEventListener('click', () => ukaz('hrnec'));
+	el('hst-vyber-lednice').addEventListener('click', () => ukaz('lednice'));
+
+	prekresliHrnec();
+</script>
+
+<style>
+	#hst-svg { display: block; width: 100%; max-width: 540px; border: 3px solid #2b2a26; border-radius: 12px; background: #ffffff; }
+	.hst-volby { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.hst-tl { font: inherit; font-weight: 700; min-height: 44px; padding: 0.4rem 0.9rem; border: 3px solid #2b2a26; border-radius: 10px; background: #ffffff; color: #2b2a26; cursor: pointer; }
+	.hst-tl[aria-pressed='true'], .hst-hlavni { background: #ffd43b; }
+	.hst-tl:focus-visible, .hst-volba input:focus-visible, #hst-doba:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	.hst-volba { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; margin-top: 0.6rem; }
+	.hst-volba input { width: 26px; height: 26px; }
+	#hst-doba { display: block; width: 100%; max-width: 540px; min-height: 44px; }
+	.hst-stav { font-weight: 700; }
+	.hst-legenda { margin: 0.4rem 0; }
+</style>
