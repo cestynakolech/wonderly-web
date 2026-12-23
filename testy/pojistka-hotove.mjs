@@ -247,6 +247,225 @@ test('dynamický seznam panelů se odmítne',()=>assert.throws(()=>zmenyMaterial
   test('T kontrola(): s řádkem text: změna souboru materiálu odmítnuta',()=>{const f=join(r5,'public/materialy/p.svg'); writeFileSync(f,'zmeneno'); try { assert.throws(()=>k5(doplnP,RADEK),/hotový a nasazený/); } finally { writeFileSync(f,'p'); }});
   writeFileSync(join(r5,'src/data/temata.ts'),zaklad);
 }
+// Výjimka učitele „simulace:“ (23. 12. 2026): první simulace u vyjmenovaného podtématu; oba směry.
+{
+  const tmp=mkdtempSync(join(tmpdir(),'omega-pojistka-sim-'));
+  const dif=(a,b)=>{writeFileSync(join(tmp,'a'),a); writeFileSync(join(tmp,'b'),b); return spawnSync('git',['diff','--no-index','--unified=3','a','b'],{cwd:tmp,encoding:'utf8'}).stdout;};
+  const E='simulace:fyzika/8-rocnik/energie/s', E2='simulace:fyzika/8-rocnik/energie/s-2', EK='simulace:fyzika/8-rocnik/energie/k';
+  const TYP="  interakce?: 'jiskra' | 'kladka' | 'ohm';", TYP2="  interakce2?: 'prumer' | 'teziste';";
+  const podt=(slug,sim)=>['        {',`          slug: '${slug}',`,...(sim?[`          interakce: '${sim}',`]:[]),`          nazev: 'N ${slug}',`,`          obsah: "<p>text ${slug}</p>",`,'          odkazy: [],','          materialy: [',`            { druh: 'infografika', nazev: 'Inf', cesta: '/materialy/${slug}.svg' },`,'          ],','        },'];
+  const zaklad=['export type Podtema = {','  slug: string;',TYP,TYP2,'};','export const temata: Record<string, Tema[]> = {',"  'fyzika/8-rocnik': [",'    {',"      slug: 'energie',",'      podtemata: [',
+    ...podt('s'),...podt('s-2'),...podt('k','kladka'),'      ],','    },','    {',"      slug: 'jine',",'      podtemata: [',...podt('s'),'      ],','    },','  ],','};',''].join('\n');
+  const Z=zaklad.split('\n'); const ix=(t,od=0)=>{const i=Z.indexOf(t,od); assert(i>=0,t); return i;};
+  const uprav=f=>{const N=[...Z]; f(N); return N.join('\n');};
+  const zs=(novy,exc=[],stary=zaklad)=>zmenyMaterialu(dif(stary,novy),{stary,novy},new Set(exc));
+  const typS=(N,...h)=>{N[2]=TYP.replace("'jiskra'","'jiskra'"+h.map(x=>` | '${x}'`).join(''));};
+  // Řádek se vkládá hned pod slug podtématu (od = od kterého řádku slug hledat).
+  const pole=(N,slug,radek,od=0)=>{const i=N.indexOf(`          slug: '${slug}',`,od); assert(i>=0); N.splice(i+1,0,radek);};
+  const sim=(slug,h=slug)=>uprav(N=>{typS(N,h); pole(N,slug,`          interakce: '${h}',`);});
+  const dobre=sim('s'), obe=uprav(N=>{typS(N,'s','s-2'); pole(N,'s',"          interakce: 's',"); pole(N,'s-2',"          interakce: 's-2',");});
+  const plus=f=>{const N=dobre.split('\n'); f(N); return N.join('\n');};
+  const zmen=(N,a,b,od=0)=>{const i=N.indexOf(a,od); assert(i>=0,a); N[i]=b;};
+  test('S s výjimkou první simulace (pole + typ) projde',()=>{const r=zs(dobre,[E]); assert.equal(r.size+r.nove.size+r.stavajici.size,0);});
+  test('S hodnota na konci typu projde',()=>assert.equal(zs(uprav(N=>{N[2]=TYP.replace(';'," | 's';"); pole(N,'s',"          interakce: 's',");}),[E]).size,0));
+  test('S dvě výjimky, dvě simulace naráz projdou',()=>assert.equal(zs(obe,[E,E2]).size,0));
+  const ne=(nazev,novy,exc=[E],stary)=>test(`S ${nazev} se odmítne`,()=>assert.throws(()=>zs(novy,exc,stary),/hranice|Spread|zmizelo/));
+  ne('bez výjimky',dobre,[]);
+  ne('jen s plošnou výjimkou temata.ts',dobre,['src/data/temata.ts']);
+  ne('jen s výjimkou text: téhož podtématu',dobre,['text:fyzika/8-rocnik/energie/s']);
+  ne('dvě simulace s jednou výjimkou',obe);
+  ne('podtéma s podobným jménem (s-2)',sim('s-2'));
+  ne('stejný slug v jiném tématu',uprav(N=>{typS(N,'s'); pole(N,'s',"          interakce: 's',",N.indexOf("      slug: 'jine',"));}));
+  ne('jiná hodnota než slug',sim('s','jina'));
+  ne('cizí už existující simulace',uprav(N=>pole(N,'s',"          interakce: 'ohm',")));
+  ne('jen pole bez typu',uprav(N=>pole(N,'s',"          interakce: 's',")));
+  ne('jen typ bez pole',uprav(N=>typS(N,'s')));
+  ne('v typu další hodnota navíc',plus(N=>typS(N,'s','navic')));
+  ne('v typu hodnota dvakrát',plus(N=>typS(N,'s','s')));
+  ne('v typu zmizí stávající hodnota',plus(N=>{N[2]=N[2].replace(" | 'ohm'",'');}));
+  ne('typ změněný na string',plus(N=>{N[2]='  interakce?: string;';}));
+  ne('hodnota přidaná do interakce2 místo interakce',plus(N=>{N[2]=TYP; N[3]=TYP2.replace("'prumer'","'prumer' | 's'");}));
+  ne('pole interakce2',uprav(N=>{typS(N,'s'); pole(N,'s',"          interakce2: 's',");}));
+  ne('interakce i interakce2 naráz',plus(N=>pole(N,'s',"          interakce2: 'prumer',")));
+  ne('zdvojené pole interakce',plus(N=>pole(N,'s',"          interakce: 's',")));
+  ne('změna stávající simulace',uprav(N=>{typS(N,'k'); zmen(N,"          interakce: 'kladka',","          interakce: 'k',");}),[EK]);
+  ne('odebrání stávající simulace',uprav(N=>N.splice(N.indexOf("          interakce: 'kladka',"),1)),[EK]);
+  ne('první simulace + změna cizí simulace',plus(N=>zmen(N,"          interakce: 'kladka',","          interakce: 'ohm',")),[E,EK]);
+  ne('první simulace + změna názvu téhož podtématu',plus(N=>zmen(N,"          nazev: 'N s',","          nazev: 'Jiný',")));
+  ne('první simulace + změna textu cizího podtématu',plus(N=>zmen(N,'          obsah: "<p>text k</p>",','          obsah: "<p>x</p>",')));
+  ne('první simulace + nové pole navíc',plus(N=>pole(N,'s','          uvod: "x",')));
+  ne('jiný klíč na témže řádku',uprav(N=>{typS(N,'s'); pole(N,'s',"          interakce: 's', uvod: 'x',");}));
+  ne('nedoslovná hodnota (volání)',uprav(N=>{typS(N,'s'); pole(N,'s',"          interakce: String('s'),");}));
+  ne('hodnota s přetypováním',uprav(N=>{typS(N,'s'); pole(N,'s',"          interakce: 's' as any,");}));
+  ne('vypočtený klíč',uprav(N=>{typS(N,'s'); pole(N,'s',"          ['interakce']: 's',");}));
+  ne('spread',uprav(N=>{typS(N,'s'); pole(N,'s',"          ...{interakce: 's'},");}));
+  ne('první simulace + smazání podtématu',plus(N=>N.splice(N.indexOf("          slug: 's-2',")-1,podt('s-2').length)));
+  // Po nasazení je řádek výjimky neúčinný: simulaci už nejde vyměnit, odebrat ani přidat druhou.
+  const po=f=>{const N=dobre.split('\n'); f(N); return N.join('\n');};
+  ne('po nasazení výměna hodnoty',po(N=>zmen(N,"          interakce: 's',","          interakce: 'ohm',")),[E],dobre);
+  ne('po nasazení odebrání',po(N=>N.splice(N.indexOf("          interakce: 's',"),1)),[E],dobre);
+  ne('po nasazení druhá simulace',po(N=>pole(N,'s',"          interakce2: 'prumer',")),[E],dobre);
+  const cesta=plus(N=>{const i=N.findIndex(l=>l.includes('/materialy/s.svg')); N[i]=N[i].replace('s.svg','jiny.svg');});
+  test('S vyjimky() rozpozná řádek simulace: jen v platném tvaru',()=>{
+    assert.deepEqual([...vyjimky(`${E} | 2026-12-23 | „pokyn učitele zde“`)],[E]);
+    for (const r of [`${E} | 2026-12-23 | ano`,`- ${E} | 2026-12-23 | „pokyn učitele“`,'simulace:fyzika/8-rocnik/s | 2026-12-23 | „pokyn učitele“',`${E} | 23. 12. 2026 | „pokyn učitele“`,'simulace:fyzika/8-rocnik/energie/* | 2026-12-23 | „pokyn učitele“'])
+      assert.equal(vyjimky(r).size,0,r);
+  });
+  // Celou cestou kontrola(): git repo se starou verzí v HEAD, nová v pracovní kopii a pak v indexu.
+  const r6=mkdtempSync(join(tmpdir(),'omega-pojistka-s6-')); const g6=(...a)=>execFileSync('git',a,{cwd:r6,stdio:'pipe'});
+  g6('init'); g6('config','user.email','test@example.invalid'); g6('config','user.name','Test');
+  mkdirSync(join(r6,'public/materialy'),{recursive:true}); mkdirSync(join(r6,'src/data'),{recursive:true});
+  writeFileSync(join(r6,'public/materialy/s.svg'),'s'); writeFileSync(join(r6,'src/data/temata.ts'),zaklad); g6('add','.'); g6('commit','-m','s6');
+  const RADEK=`${E} | 2026-12-23 | „pokyn učitele zde“`;
+  const k6=(text,exc,staged=false)=>{writeFileSync(join(r6,'src/data/temata.ts'),text); if(staged) g6('add','src/data/temata.ts'); return kontrola({cwd:r6,staged,fetchLive:()=>({status:200,body:Buffer.from('s')}),exceptions:vyjimky(exc)});};
+  test('S kontrola(): s řádkem simulace: projde',()=>assert.equal(k6(dobre,RADEK).length,0));
+  test('S kontrola(): bez řádku odmítnuto',()=>assert.throws(()=>k6(dobre,''),/hranice/));
+  test('S kontrola(): první simulace + změna cesty hotového materiálu odmítnuta',()=>assert.throws(()=>k6(cesta,RADEK),/odmítnuta/));
+  test('S kontrola(): první simulace + změna souboru hotového materiálu odmítnuta',()=>{const f=join(r6,'public/materialy/s.svg'); writeFileSync(f,'zmeneno'); try { assert.throws(()=>k6(dobre,RADEK),/hotový a nasazený/); } finally { writeFileSync(f,'s'); }});
+  test('S kontrola() --staged: s řádkem projde, bez řádku ne',()=>{assert.equal(k6(dobre,RADEK,true).length,0); assert.throws(()=>k6(dobre,'',true),/hranice/);});
+}
+// Výjimka učitele „odebrat:“ (23. 12. 2026): odebrání jediné vyjmenované položky /media/; oba směry.
+{
+  const tmp=mkdtempSync(join(tmpdir(),'omega-pojistka-odeb-'));
+  const dif=(a,b)=>{writeFileSync(join(tmp,'a'),a); writeFileSync(join(tmp,'b'),b); return spawnSync('git',['diff','--no-index','--unified=3','a','b'],{cwd:tmp,encoding:'utf8'}).stdout;};
+  const E='odebrat:/media/f/a/stara.mp4', EN='odebrat:/media/f/a/nova.mp4', EB='odebrat:/media/f/b/jedina.mp4', EP='odebrat:/media/f/a/s-panely.mp4';
+  const pol=(cesta,...dalsi)=>['            {',"              druh: 'video',",`              nazev: 'Video ${cesta}',`,`              cesta: '${cesta}',`,...dalsi,'            },'];
+  const KOM=['            // Poznámka ke staré verzi,','            // druhý řádek poznámky.'];
+  const zaklad=['export const temata = {',"  'fyzika/6-rocnik': [",'    {',"      slug: 'latka',",'      podtemata: [',
+    '        {',"          slug: 'a',","          nazev: 'A',",'          obsah: "<p>text a</p>",','          materialy: [',
+    ...KOM,...pol('/media/f/a/stara.mp4'),...pol('/media/f/a/nova.mp4'),...pol('/media/f/a/s-panely.mp4',"              panely: ['/materialy/a.svg'],"),"            { druh: 'youtube', nazev: 'Y', cesta: 'abc' },",'          ],','        },',
+    '        {',"          slug: 'b',","          nazev: 'B',",'          materialy: [',...pol('/media/f/b/jedina.mp4'),'          ],','        },',
+    '      ],','    },','  ],','};',''].join('\n');
+  const uprav=(f,z=zaklad)=>{const N=z.split('\n'); f(N); return N.join('\n');};
+  const zo=(novy,exc=[],stary=zaklad)=>zmenyMaterialu(dif(stary,novy),{stary,novy},new Set(exc));
+  // Vyjme položku s cestou (první řádek „{“ až „},“), volitelně i k řádků nad ní.
+  const vyjmi=(N,cesta,nad=0)=>{const c=N.indexOf(`              cesta: '${cesta}',`); assert(c>=0,cesta); const e=N.indexOf('            },',c); return N.splice(c-3-nad,e-c+4+nad);};
+  const S='/media/f/a/stara.mp4', NV='/media/f/a/nova.mp4';
+  const sKom=uprav(N=>{vyjmi(N,S,2);}), bezKom=uprav(N=>{vyjmi(N,S);});
+  const plus=f=>uprav(f,sKom);
+  const zmen=(N,a,b)=>{const i=N.indexOf(a); assert(i>=0,a); N[i]=b;};
+  test('O s výjimkou odebrání položky i s poznámkou nad ní projde',()=>{const r=zo(sKom,[E]); assert.equal(r.size+r.nove.size+r.stavajici.size,0);});
+  test('O s výjimkou odebrání položky bez poznámky projde',()=>assert.equal(zo(bezKom,[E]).size,0));
+  test('O s výjimkou odebrání položky uprostřed pole projde',()=>assert.equal(zo(uprav(N=>{vyjmi(N,NV);}),[EN]).size,0));
+  const ne=(nazev,novy,exc=[E],stary)=>test(`O ${nazev} se odmítne`,()=>assert.throws(()=>zo(novy,exc,stary),/odmítnuta/));
+  ne('bez výjimky',sKom,[]);
+  ne('jen s plošnou výjimkou temata.ts',sKom,['src/data/temata.ts']);
+  ne('jen s výjimkami text: a simulace:',sKom,['text:fyzika/6-rocnik/latka/a','simulace:fyzika/6-rocnik/latka/a']);
+  ne('odebrání jiné položky, než je v řádku',uprav(N=>{vyjmi(N,NV);}));
+  ne('řádek s delší nebo kratší cestou',sKom,['odebrat:/media/f/a/stara.mp','odebrat:/media/f/a/stara.mp4.mp4','odebrat:/media/f/a']);
+  ne('odebrání dvou položek naráz (i se dvěma řádky)',plus(N=>{vyjmi(N,NV);}),[E,EN]);
+  ne('odebrání jediné položky v poli',uprav(N=>{vyjmi(N,'/media/f/b/jedina.mp4');}),[EB]);
+  const bezPanelu=uprav(N=>{vyjmi(N,'/media/f/a/s-panely.mp4');});
+  test('O položka s hotovými panely /materialy/: výjimka neplatí, cesta je dál mezi stávajícími',()=>assert.deepEqual([...zo(bezPanelu,[EP]).stavajici],['public/materialy/a.svg']));
+  ne('změna názvu místo odebrání',uprav(N=>zmen(N,`              nazev: 'Video ${S}',`,"              nazev: 'Jiný',")));
+  ne('změna cesty místo odebrání',uprav(N=>zmen(N,`              cesta: '${S}',`,"              cesta: '/media/f/a/jina.mp4',")));
+  ne('odebrání jen části položky',uprav(N=>{N.splice(N.indexOf(`              nazev: 'Video ${S}',`),1);}));
+  ne('přesun položky v poli',uprav(N=>{const p=vyjmi(N,S); const c=N.indexOf(`              cesta: '${NV}',`); N.splice(c+2,0,...p);}));
+  ne('přesun položky do jiného podtématu',uprav(N=>{const p=vyjmi(N,S,2); const c=N.indexOf("              cesta: '/media/f/b/jedina.mp4',"); N.splice(c+2,0,...p);}));
+  ne('náhrada jinou položkou',uprav(N=>{const c=N.indexOf(KOM[0]); vyjmi(N,S,2); N.splice(c,0,...pol('/media/f/a/jina.mp4'));}));
+  ne('odebrání jen poloviny poznámky',uprav(N=>{vyjmi(N,S,1);}));
+  // Poznámky v poli materialy pojistka nehlídala ani dřív (na webu nejsou vidět): s výjimkou i bez ní stejně.
+  test('O odebrání jen poznámky: stejné s výjimkou i bez ní',()=>{const n=uprav(N=>{N.splice(N.indexOf(KOM[0]),2);}); assert.equal(zo(n).size,0); assert.equal(zo(n,[E]).size,0);});
+  ne('odebrání + změna zbylé položky',plus(N=>zmen(N,`              nazev: 'Video ${NV}',`,"              nazev: 'Jiný',")));
+  ne('odebrání + změna názvu podtématu',plus(N=>zmen(N,"          nazev: 'A',","          nazev: 'AA',")));
+  ne('odebrání + změna textu jinde',plus(N=>zmen(N,'          obsah: "<p>text a</p>",','          obsah: "",')));
+  ne('odebrání + připojení nové položky',plus(N=>{N.splice(N.indexOf("            { druh: 'youtube', nazev: 'Y', cesta: 'abc' },")+1,0,"            { druh: 'youtube', nazev: 'Z', cesta: 'def' },");}));
+  ne('odebrání celého pole materialy',uprav(N=>{const i=N.indexOf('          materialy: ['); N.splice(i,N.indexOf('          ],')-i+1);}));
+  ne('odebrání celého podtématu',uprav(N=>{const i=N.indexOf("          slug: 'a',")-1; N.splice(i,N.indexOf('        },')-i+1);}));
+  // Tatáž cesta v souboru dvakrát: není jasné, která položka je míněna.
+  const dvakrat=uprav(N=>{const c=N.indexOf("              cesta: '/media/f/b/jedina.mp4',"); N.splice(c+2,0,...pol(S));});
+  ne('nejednoznačná cesta (dvě položky)',uprav(N=>{vyjmi(N,S,2);},dvakrat),[E],dvakrat);
+  test('O vyjimky() rozpozná řádek odebrat: jen v platném tvaru',()=>{
+    assert.deepEqual([...vyjimky(`${E} | 2026-12-23 | „pokyn učitele zde“`)],[E]);
+    for (const r of [`${E} | 2026-12-23 | ano`,`- ${E} | 2026-12-23 | „pokyn učitele“`,`${E} | 23. 12. 2026 | „pokyn učitele“`,...['/media/f/a/','/media/*','/media/f/*.mp4','/media/f/../a.mp4','/materialy/a.svg','public/media/f/a.mp4'].map(c=>`odebrat:${c} | 2026-12-23 | „pokyn učitele“`)])
+      assert.equal(vyjimky(r).size,0,r);
+  });
+  // Celou cestou kontrola(): git repo se starou verzí v HEAD, nová v pracovní kopii a pak v indexu.
+  const r7=mkdtempSync(join(tmpdir(),'omega-pojistka-o7-')); const g7=(...a)=>execFileSync('git',a,{cwd:r7,stdio:'pipe'});
+  g7('init'); g7('config','user.email','test@example.invalid'); g7('config','user.name','Test');
+  mkdirSync(join(r7,'public/materialy'),{recursive:true}); mkdirSync(join(r7,'src/data'),{recursive:true});
+  writeFileSync(join(r7,'public/materialy/a.svg'),'a'); writeFileSync(join(r7,'src/data/temata.ts'),zaklad); g7('add','.'); g7('commit','-m','o7');
+  const RADEK=`${E} | 2026-12-23 | „pokyn učitele zde“`;
+  const k7=(text,exc,staged=false)=>{writeFileSync(join(r7,'src/data/temata.ts'),text); if(staged) g7('add','src/data/temata.ts'); return kontrola({cwd:r7,staged,fetchLive:()=>({status:200,body:Buffer.from('a')}),exceptions:vyjimky(exc)});};
+  test('O kontrola(): s řádkem odebrat: projde, bez řádku ne',()=>{assert.equal(k7(sKom,RADEK).length,0); assert.throws(()=>k7(sKom,''),/odmítnuta/);});
+  test('O kontrola() --staged: s řádkem projde, bez řádku ne',()=>{assert.equal(k7(sKom,RADEK,true).length,0); assert.throws(()=>k7(sKom,'',true),/odmítnuta/);});
+  test('O kontrola(): odebrání položky s hotovými panely odmítnuto',()=>assert.throws(()=>k7(bezPanelu,`${EP} | 2026-12-23 | „pokyn učitele zde“`),/hotový a nasazený/));
+  test('O kontrola(): odebrání + změna souboru hotového materiálu odmítnuta',()=>{const f=join(r7,'public/materialy/a.svg'); writeFileSync(f,'zmeneno'); try { assert.throws(()=>k7(sKom,RADEK),/hotový a nasazený/); } finally { writeFileSync(f,'a'); }});
+}
+// Výjimka učitele „uvod:“ (23. 12. 2026): doplnění chybějících úvodů v jmenovaném ročníku; oba směry.
+{
+  const tmp=mkdtempSync(join(tmpdir(),'omega-pojistka-uvod-'));
+  const dif=(a,b)=>{writeFileSync(join(tmp,'a'),a); writeFileSync(join(tmp,'b'),b); return spawnSync('git',['diff','--no-index','--unified=3','a','b'],{cwd:tmp,encoding:'utf8'}).stdout;};
+  const R6='uvod:fyzika/6-rocnik', R7='uvod:fyzika/7-rocnik', DOBRY='Lžíce je věc a každé věci říkáme těleso. Měří 5 cm (asi).';
+  const pt=(slug,...dalsi)=>['        {',`          slug: '${slug}',`,`          nazev: 'N ${slug}',`,'          obsah: "<p>text</p>",',...dalsi,'          materialy: [',`            { druh: 'video', nazev: 'V', cesta: '/media/f/${slug}.mp4' },`,`            { druh: 'infografika', nazev: 'I', cesta: '/materialy/${slug}.svg' },`,'          ],','        },'];
+  const rocnik=(klicR,...p)=>[`  '${klicR}': [`,'    {',"      slug: 'latka',",'      podtemata: [',...p.flat(),'      ],','    },','  ],'];
+  const zaklad=['export const temata = {',...rocnik('fyzika/6-rocnik',pt('a'),pt('b'),pt('ma',`          uvod: "Tenhle úvod už na webu dávno je.",`)),...rocnik('fyzika/7-rocnik',pt('c')),...rocnik('informatika/6-rocnik',pt('d')),'};',''].join('\n');
+  const uprav=(f,z=zaklad)=>{const N=z.split('\n'); f(N); return N.join('\n');};
+  const radek=(N,s)=>{const i=N.indexOf(`          slug: '${s}',`); assert(i>=0,s); return i;};
+  const vloz=(N,s,r=`          uvod: "${DOBRY}",`)=>N.splice(radek(N,s)+1,0,...[r].flat());
+  const zmen=(N,a,b)=>{const i=N.indexOf(a); assert(i>=0,a); N[i]=b;};
+  const zo=(novy,exc=[],stary=zaklad)=>zmenyMaterialu(dif(stary,novy),{stary,novy},new Set(exc));
+  const jeden=uprav(N=>vloz(N,'a')), oba=uprav(N=>{vloz(N,'a'); vloz(N,'b');});
+  const ano=(nazev,novy,exc=[R6],stary)=>test(`U ${nazev} projde`,()=>{const r=zo(novy,exc,stary); assert.equal(r.size+r.nove.size+r.stavajici.size,0);});
+  const ne=(nazev,novy,exc=[R6],stary)=>test(`U ${nazev} se odmítne`,()=>assert.throws(()=>zo(novy,exc,stary),/odmítnuta/));
+  ano('jeden doplněný úvod',jeden); ano('dva doplněné úvody naráz',oba);
+  ano('úvod na jiném místě podtématu',uprav(N=>N.splice(radek(N,'a')+3,0,`          uvod: "${DOBRY}",`)));
+  ano('úvod v jednoduchých uvozovkách a s pevnou mezerou',uprav(N=>vloz(N,'a',"          uvod: 'Děti říkají „led“ a\u00a0mají na mysli zmrzlou vodu.',")));
+  ano('dva ročníky, každý se svým řádkem',uprav(N=>{vloz(N,'a'); vloz(N,'c');}),[R6,R7]);
+  ne('bez řádku',jeden,[]); ne('s řádky jiných druhů',jeden,['src/data/temata.ts','text:fyzika/6-rocnik/latka/a','simulace:fyzika/6-rocnik/latka/a','odebrat:/media/f/a.mp4','public/materialy/a.svg']);
+  ne('s řádkem jiného ročníku',jeden,[R7]); ne('jiný předmět téhož ročníku',uprav(N=>vloz(N,'d'))); ne('jiný ročník',uprav(N=>vloz(N,'c')));
+  ne('dva ročníky, řádek jen pro jeden',uprav(N=>{vloz(N,'a'); vloz(N,'c');}));
+  // Existující úvod.
+  const MA='          uvod: "Tenhle úvod už na webu dávno je.",';
+  ne('změna existujícího úvodu',uprav(N=>zmen(N,MA,`          uvod: "${DOBRY}",`)));
+  ne('smazání existujícího úvodu',uprav(N=>N.splice(N.indexOf(MA),1)));
+  ne('druhý úvod vedle existujícího',uprav(N=>vloz(N,'ma')));
+  ne('dva úvody v jednom podtématu',uprav(N=>{vloz(N,'a'); vloz(N,'a');}));
+  ne('doplnění + změna existujícího úvodu',uprav(N=>{vloz(N,'a'); zmen(N,MA,`          uvod: "${DOBRY}",`);}));
+  ne('doplnění + smazání existujícího úvodu',uprav(N=>{vloz(N,'a'); N.splice(N.indexOf(MA),1);}));
+  ne('přesun existujícího úvodu do jiného podtématu',uprav(N=>{N.splice(N.indexOf(MA),1); vloz(N,'a',MA);}));
+  // Obsah úvodu.
+  const T=(nazev,v)=>ne(`úvod: ${nazev}`,uprav(N=>vloz(N,'a',`          uvod: ${v},`)));
+  T('prázdný','""'); T('jen mezery','"     "'); T('jen pevné mezery','"\u00a0\u00a0\u00a0"'); T('jen tečky','". . . . . ."'); T('jen číslice','"1 2 3 4 5 6 7"'); T('méně než pět slov','"Doplnit později prosím."');
+  T('zástupné ___','"Tady bude ještě nějaký text ___."'); T('zástupná hvězdička','"Tady bude ještě nějaký text * a další."'); T('složené závorky','"Tady bude ještě nějaký text {{uvod}} a další."');
+  T('značka HTML','"Lžíce je <strong>věc</strong> a každé věci říkáme těleso."'); T('entita HTML','"Lžíce je věc &lt;b&gt; a každé věci říkáme těleso."'); T('HTML zapsané únikem','"Lžíce je \\u003cb\\u003e věc a každé věci říkáme těleso."'); T('odkaz','"Podívej se na https://example.org a zjisti o tom víc."');
+  T('únikový znak','"Lžíce je věc a\\nkaždé takové věci říkáme těleso."'); T('neviditelný znak','"Lžíce je věc a každé\u200b věci říkáme těleso."'); T('obrácení směru písma','"Lžíce je věc a každé\u202e věci říkáme těleso."'); T('oddělovač řádků U+2028','"Lžíce je věc a každé\u2028 věci říkáme těleso."'); T('azbuka místo latinky','"Lžíce je věc a každé věci říkáme tělеso."'); T('mezera na kraji','" Lžíce je věc a každé věci říkáme těleso."');
+  T('šablona','`Lžíce je věc a každé věci říkáme těleso.`'); T('spojování řetězců','"Lžíce je věc a každé věci " + "říkáme těleso."'); T('proměnná','jinyText'); T('pole','["Lžíce je věc a každé věci říkáme těleso."]'); T('null','null');
+  T('komentář před hodnotou',`/* x */ "${DOBRY}"`); ne('komentář za úvodem',uprav(N=>vloz(N,'a',`          uvod: "${DOBRY}", // x`))); ne('komentář nad úvodem',uprav(N=>vloz(N,'a',['          // x',`          uvod: "${DOBRY}",`])));
+  ne('úvod na dvou řádcích',uprav(N=>vloz(N,'a',['          uvod:',`            "${DOBRY}",`])));
+  // Tvar a místo.
+  ne('klíč v uvozovkách',uprav(N=>vloz(N,'a',`          'uvod': "${DOBRY}",`))); ne('vypočtený klíč',uprav(N=>vloz(N,'a',`          ['uvod']: "${DOBRY}",`))); ne('klíč s únikem',uprav(N=>vloz(N,'a',`          \\u0075vod: "${DOBRY}",`)));
+  ne('jiné pole než uvod',uprav(N=>vloz(N,'a',`          zvidave: "${DOBRY}",`))); ne('podobné pole uvod2',uprav(N=>vloz(N,'a',`          uvod2: "${DOBRY}",`)));
+  ne('druhé pole na témže řádku',uprav(N=>vloz(N,'a',`          uvod: "${DOBRY}", nazev: 'Jiný',`)));
+  ne('úvod na řádku s jiným polem',uprav(N=>zmen(N,"          slug: 'a',",`          slug: 'a', uvod: "${DOBRY}",`)));
+  ne('úvod u tématu místo u podtématu',uprav(N=>N.splice(N.indexOf("      slug: 'latka',")+1,0,`      uvod: "${DOBRY}",`)));
+  ne('úvod v položce materiálu',uprav(N=>zmen(N,"            { druh: 'video', nazev: 'V', cesta: '/media/f/a.mp4' },",`            { druh: 'video', nazev: 'V', uvod: "${DOBRY}", cesta: '/media/f/a.mp4' },`)));
+  // Přibalená další změna.
+  const plus=f=>uprav(f,jeden);
+  ne('doplnění + změna názvu',plus(N=>zmen(N,"          nazev: 'N a',","          nazev: 'Jiný',"))); ne('doplnění + změna výkladu jinde',plus(N=>{N[radek(N,'b')+2]='          obsah: "<p>jiny</p>",';}));
+  ne('doplnění + prázdný řádek navíc',plus(N=>N.splice(radek(N,'b'),0,''))); ne('doplnění + poznámka jinde',plus(N=>N.splice(radek(N,'b'),0,'          // x'))); ne('doplnění + mezera na konci jiného řádku',plus(N=>zmen(N,"          nazev: 'N b',","          nazev: 'N b', ")));
+  ne('doplnění + odebrání videa (i s řádkem odebrat:)',plus(N=>N.splice(N.indexOf("            { druh: 'video', nazev: 'V', cesta: '/media/f/a.mp4' },"),1)),[R6,'odebrat:/media/f/a.mp4']);
+  ne('doplnění + nová simulace (i s řádkem simulace:)',plus(N=>vloz(N,'a',"          interakce: 'a',")),[R6,'simulace:fyzika/6-rocnik/latka/a']);
+  ne('doplnění + připojené video',plus(N=>N.splice(N.indexOf("            { druh: 'infografika', nazev: 'I', cesta: '/materialy/a.svg' },")+1,0,"            { druh: 'video', nazev: 'Y', cesta: '/media/f/y.mp4' },")));
+  ne('doplnění + smazání celého podtématu',plus(N=>N.splice(radek(N,'b')-1,10)));
+  ne('dobrý úvod + druhý s HTML',plus(N=>vloz(N,'b','          uvod: "Lžíce je <b>věc</b> a každé věci říkáme těleso.",')));
+  const dvakrat=uprav(N=>N.splice(radek(N,'b')-1,0,...pt('a'))); ne('dvě podtémata se stejným slugem',uprav(N=>vloz(N,'a'),dvakrat),[R6],dvakrat);
+  test('U vyjimky() rozpozná řádek uvod: jen v platném tvaru',()=>{
+    assert.deepEqual([...vyjimky(`${R6} | 2026-12-23 | „pokyn učitele zde“`)],[R6]);
+    for (const r of [`${R6} | 2026-12-23 | „___“`,`${R6} | 2026-12-23 | „ano“`,`- ${R6} | 2026-12-23 | „pokyn učitele“`,`${R6} | 23. 12. 2026 | „pokyn učitele“`,...['*','fyzika','fyzika/*','*/6-rocnik','fyzika/6','fyzika/?-rocnik','fyzika/6-rocnik/','fyzika/6-rocnik/latka','fyzika/6-rocnik/latka/a','fyzika/6-rocnik,fyzika/7-rocnik','Fyzika/6-rocnik','../6-rocnik'].map(c=>`uvod:${c} | 2026-12-23 | „pokyn učitele“`)])
+      assert.equal(vyjimky(r).size,0,r);
+  });
+  // Celou cestou kontrola(): git repo se starou verzí v HEAD, nová v pracovní kopii a pak v indexu.
+  const r8=mkdtempSync(join(tmpdir(),'omega-pojistka-u8-')); const g8=(...a)=>execFileSync('git',a,{cwd:r8,stdio:'pipe'});
+  g8('init'); g8('config','user.email','test@example.invalid'); g8('config','user.name','Test');
+  mkdirSync(join(r8,'public/materialy'),{recursive:true}); mkdirSync(join(r8,'src/data'),{recursive:true});
+  writeFileSync(join(r8,'public/materialy/a.svg'),'a'); writeFileSync(join(r8,'src/data/temata.ts'),zaklad); g8('add','.'); g8('commit','-m','u8');
+  const k8=(text,exc,staged=false)=>{writeFileSync(join(r8,'src/data/temata.ts'),text); if(staged) g8('add','src/data/temata.ts'); return kontrola({cwd:r8,staged,fetchLive:()=>({status:200,body:Buffer.from('a')}),exceptions:vyjimky(exc)});};
+  const RADEK=`${R6} | 2026-12-23 | „pokyn učitele zde“`;
+  test('U kontrola(): s řádkem projde, bez řádku ne',()=>{assert.equal(k8(oba,RADEK).length,0); assert.throws(()=>k8(oba,''),/odmítnuta/);});
+  test('U kontrola() --staged: s řádkem projde, bez řádku ne',()=>{assert.equal(k8(oba,RADEK,true).length,0); assert.throws(()=>k8(oba,'',true),/odmítnuta/);});
+  test('U kontrola(): doplnění + změna souboru hotového materiálu odmítnuta',()=>{const f=join(r8,'public/materialy/a.svg'); writeFileSync(f,'zmeneno'); try { assert.throws(()=>k8(jeden,RADEK),/hotový a nasazený/); } finally { writeFileSync(f,'a'); }});
+}
 if(process.argv.includes('--live')) {
  const repo='/Users/Shared/wonderly-web';
  const files=execFileSync('git',['ls-tree','-r','--name-only','HEAD','--','public/materialy/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila'],{cwd:repo,encoding:'utf8'}).trim().split('\n');

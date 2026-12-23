@@ -8,7 +8,7 @@ const VYJIMKY = '/Users/Shared/Omega/koordinace/vyjimky-hotove.md';
 const hash = b => createHash('sha256').update(b).digest('hex');
 export function vyjimky(text) {
   return new Set(text.split('\n').flatMap(line => {
-    const m = line.match(/^\s*(public\/materialy\/[^|]+|src\/data\/temata\.ts|text:[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(.+?)\s*$/);
+    const m = line.match(/^\s*(public\/materialy\/[^|]+|src\/data\/temata\.ts|odebrat:\/media(?:\/[a-z0-9][a-z0-9_-]*)+\.[a-z0-9]+|uvod:[a-z-]+\/\d-rocnik|(?:text|simulace):[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(.+?)\s*$/);
     return m && /[„“"«][^„“"»]{5,}[“"»]/u.test(m[3]) && !Number.isNaN(Date.parse(m[2])) ? [m[1].trim()] : [];
   }));
 }
@@ -114,11 +114,91 @@ function rozborSouboru(text) {
   const radky = [0];
   for (let i = 0; i < text.length; i++) if (text[i] === '\n') radky.push(i + 1);
   // Výjimka „text:“: vlastnosti obsah/zapis podtémat v export const temata, adresa předmět/ročník/téma/podtéma (jednoznačná).
-  const textove = [], pocty = new Map(), pole0 = n => n?.type === 'ArrayExpression' ? n.elements : [];
+  const textove = [], pocty = new Map(), objektyPodtemat = new Map(), pole0 = n => n?.type === 'ArrayExpression' ? n.elements : [];
   for (const st of ast.program.body) for (const d of st.type === 'ExportNamedDeclaration' && st.declaration?.type === 'VariableDeclaration' ? st.declaration.declarations : [])
-    if (d.id?.name === 'temata' && d.init?.type === 'ObjectExpression') for (const r of d.init.properties) for (const t of pole0(r.value)) for (const pt of pole0(t?.properties?.find(p => klic(p) === 'podtemata')?.value))
+    if (d.id?.name === 'temata' && d.init?.type === 'ObjectExpression') for (const r of d.init.properties) for (const t of pole0(r.value)) for (const pt of pole0(t?.properties?.find(p => klic(p) === 'podtemata')?.value)) {
+      if (pt?.type === 'ObjectExpression' && slug(t) && slug(pt)) { const a = `${klic(r)}/${slug(t)}/${slug(pt)}`; objektyPodtemat.set(a, [...(objektyPodtemat.get(a) ?? []), pt]); }
       for (const p of pt?.type === 'ObjectExpression' && slug(t) && slug(pt) ? pt.properties.filter(p => ['obsah','zapis'].includes(klic(p))) : []) { const a = `text:${klic(r)}/${slug(t)}/${slug(pt)}#${klic(p)}`; pocty.set(a, (pocty.get(a) ?? 0) + 1); textove.push({a, node: p}); }
-  return {text, mats, pole, adresy, kont, kolize, divne, podtemata, radky, textove: textove.filter(x => pocty.get(x.a) === 1 && doslovne(x.node.value)), line: n => text.slice(radky[n - 1], (radky[n] ?? text.length + 1) - 1)};
+    }
+  return {text, mats, pole, adresy, kont, kolize, divne, podtemata, radky, telo: ast.program.body, objektyPodtemat, textove: textove.filter(x => pocty.get(x.a) === 1 && doslovne(x.node.value)), line: n => text.slice(radky[n - 1], (radky[n] ?? text.length + 1) - 1)};
+}
+// Výjimka učitele „simulace:předmět/ročník/téma/podtéma“: první simulace u podtématu, které dosud žádnou nemá.
+// Hodnota je vždy slug podtématu. Smí přibýt JEN celý řádek „interakce: '<slug>',“ v tomto podtématu a JEN tatáž
+// hodnota do typu Podtema.interakce (za některou stávající). Důkaz: nová verze bez těchto kousků je znak po znaku
+// stará verze; jinak vrací false a platí běžná pravidla. Po nasazení je řádek výjimky neúčinný (podtéma už simulaci má).
+function jenNoveSimulace(O, N, vyjimky) {
+  const deklarace = st => st.type === 'ExportNamedDeclaration' ? st.declaration : st;
+  const typ = s => {
+    const d = s.telo.map(deklarace).filter(x => x?.type === 'TSTypeAliasDeclaration' && x.id.name === 'Podtema');
+    const c = d.length === 1 && d[0].typeAnnotation.type === 'TSTypeLiteral' ? d[0].typeAnnotation.members.filter(m => klic(m) === 'interakce') : [];
+    const u = c.length === 1 ? c[0].typeAnnotation?.typeAnnotation : null;
+    return u?.type === 'TSUnionType' && u.types.every(t => t.type === 'TSLiteralType' && t.literal.type === 'StringLiteral') ? u.types : null;
+  };
+  const interakce = pt => pt.properties.filter(p => /^interakce/.test(klic(p) ?? ''));
+  const typO = typ(O), typN = typ(N), pryc = [], hodnoty = new Set();
+  if (!typO || !typN) return false;
+  for (const v of vyjimky) {
+    if (!v.startsWith('simulace:')) continue;
+    const adr = v.slice('simulace:'.length), slug = adr.split('/').at(-1), po = O.objektyPodtemat.get(adr), pn = N.objektyPodtemat.get(adr);
+    if (po?.length !== 1 || pn?.length !== 1 || interakce(po[0]).length) continue;
+    const pridane = interakce(pn[0]);
+    if (!pridane.length) continue;
+    const n = pridane[0].loc.start.line;
+    if (pridane.length !== 1 || !/^[ \t]*$/.test(N.line(n).replace(`interakce: '${slug}',`, ''))) return false;
+    pryc.push([N.radky[n - 1], N.radky[n]]);
+    hodnoty.add(slug);
+  }
+  if (!hodnoty.size) return false;
+  for (const h of hodnoty) {
+    const i = typN.findIndex(t => t.literal.value === h);
+    if (i < 1 || typO.some(t => t.literal.value === h) || N.text.slice(typN[i - 1].end, typN[i].end) !== ` | '${h}'`) return false;
+    pryc.push([typN[i - 1].end, typN[i].end]);
+  }
+  let zbytek = N.text;
+  for (const [a, b] of pryc.sort((x, y) => y[0] - x[0])) zbytek = zbytek.slice(0, a) + zbytek.slice(b);
+  return zbytek === O.text;
+}
+// Výjimka učitele „odebrat:/media/…/soubor“: odebrání JEDNÉ celé položky materialy s přesně touto cestou. Cesta musí být
+// v polích materialy staré verze jen jednou, položka nesmí odkazovat na /materialy/ a v poli musí zůstat jiná položka.
+// Smí s ní zmizet i souvislá poznámka „//“ těsně nad ní (celá, nebo vůbec). Důkaz: stará verze bez těchto řádků je znak
+// po znaku nová verze; jinak vrací false a platí běžná pravidla.
+function jenOdebranaPolozka(O, N, vyjimky) {
+  const polozky = [...O.kont.values()].flatMap(k => k.materialy?.value?.type === 'ArrayExpression' ? k.materialy.value.elements.map(e => ({e, pole: k.materialy.value})) : []);
+  const cesty = e => e?.type === 'ObjectExpression' ? e.properties.filter(p => klic(p) === 'cesta').map(p => p.value?.value) : [];
+  for (const v of vyjimky) {
+    if (!v.startsWith('odebrat:/media/')) continue;
+    const nalez = polozky.filter(({e}) => cesty(e).includes(v.slice('odebrat:'.length)));
+    if (nalez.length !== 1 || nalez[0].pole.elements.length < 2) continue;
+    const {e, pole} = nalez[0], a = e.loc.start.line, b = e.loc.end.line;
+    if (cesty(e).length !== 1 || materialoveCesty(e).length) continue;
+    if (O.text.slice(O.radky[a - 1], e.start).trim() || !/^,?[ \t]*$/.test(O.text.slice(e.end, O.radky[b - 1] + O.line(b).length))) continue;
+    let nad = a;
+    while (nad - 1 > pole.loc.start.line && /^[ \t]*\/\//.test(O.line(nad - 1))) nad--;
+    if ([a, nad].some(od => O.text.slice(0, O.radky[od - 1]) + O.text.slice(O.radky[b]) === N.text)) return true;
+  }
+  return false;
+}
+// Výjimka učitele „uvod:předmět/ročník“: doplnění chybějícího pole uvod u podtémat jmenovaného ročníku. Podtéma ho dosud
+// nesmí mít. Pole je jeden celý řádek „uvod: "…",“ s prostým textem: latinka, číslice a běžná interpunkce (tedy žádné HTML,
+// únikové ani neviditelné znaky a zástupné ___ či *), aspoň pět slov. Důkaz: nová verze bez těchto řádků je znak po znaku
+// stará verze; jinak vrací false a platí běžná pravidla. Kde už úvod je, řádek výjimky nic nedovoluje.
+const UVOD = /^[\p{Script=Latin}\p{Nd}„(][\p{Script=Latin}\p{Nd} \u00a0.,:;?!()„“‚‘%°–-]*[.?!“)]$/u;
+function jenDoplneneUvody(O, N, vyjimky) {
+  const uvody = pt => pt.properties.filter(p => klic(p) === 'uvod'), pryc = [];
+  for (const [adr, pn] of N.objektyPodtemat) {
+    const po = O.objektyPodtemat.get(adr);
+    if (!vyjimky.has('uvod:' + adr.split('/').slice(0, 2).join('/')) || po?.length !== 1 || pn.length !== 1 || uvody(po[0]).length) continue;
+    const pridane = uvody(pn[0]);
+    if (!pridane.length) continue;
+    const p = pridane[0], n = p.loc.start.line, v = p.value, u = N.text[v?.start];
+    if (pridane.length !== 1 || v?.type !== 'StringLiteral' || N.line(n).trim() !== `uvod: ${u}${v.value}${u},`) return false;
+    if (!UVOD.test(v.value) || v.value.split(/[ \u00a0]+/).filter(s => /\p{L}/u.test(s)).length < 5) return false;
+    pryc.push([N.radky[n - 1], N.radky[n]]);
+  }
+  if (!pryc.length) return false;
+  let zbytek = N.text;
+  for (const [a, b] of pryc.sort((x, y) => y[0] - x[0])) zbytek = zbytek.slice(0, a) + zbytek.slice(b);
+  return zbytek === O.text;
 }
 function cestyObjektu(o) {
   const out = [];
@@ -184,6 +264,7 @@ function zmenySeSoubory(diff, {stary, novy}, text = new Set()) {
       if (!ok) throw new Error(`Dynamický (nedoslovný) obsah v poli ${klic(p)} (${adr}): nelze bezpečně ověřit; změna odmítnuta.`);
     }
   }
+  if (jenNoveSimulace(O, N, text) || jenOdebranaPolozka(O, N, text) || jenDoplneneUvody(O, N, text)) return Object.assign(new Set(), {nove, stavajici});
   const prvky = (k, kdo, adr) => {
     if (k.materialy.value.type !== 'ArrayExpression') throw new Error(`Dynamický (nedoslovný) obsah v poli materialy (${adr}) ${kdo}: nelze bezpečně ověřit.`);
     return k.materialy.value.elements;
