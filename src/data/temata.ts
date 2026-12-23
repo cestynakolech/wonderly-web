@@ -1878,6 +1878,14 @@ export const temata: Record<string, Tema[]> = {
 							</tbody>
 						</table>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Podkást POLEMIKA: Roční shrnutí — 1. díl',
+							cesta: '/media/fyzika/6-rocnik/shrnuti/rocni-shrnuti/rocni-shrnuti-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'pokusy',
