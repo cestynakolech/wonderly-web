@@ -1919,7 +1919,7 @@ export const temata: Record<string, Tema[]> = {
 						<h3>Stavba látek, elektřina a magnetismus</h3>
 						<ol>
 							<li><strong>Model atomu</strong> — z plastelíny 3 barev a párátek postav „planetární" model: protony a neutrony do středu, elektrony na oběžné dráhy. Uvidíš, že atom má jádro a obal — základ pro pochopení iontů.</li>
-							<li><strong>Balónek a papírky</strong> — balónek tři o vlasy a přibliž k papírovým konfetám. Papírky „skáčou" k balónku — opačné náboje se přitahují.</li>
+							<li><strong>Balónek a papírky</strong> — balónek tři o vlasy a přibliž k papírovým konfetám. Papírky „skáčou" k balónku — nejsou nabité, jen se v nich posunou náboje. Opačný náboj je pak blíž k balónku a opačné náboje se přitahují.</li>
 							<li><strong>Balónek proti balónku</strong> — dva nafouknuté balónky třené o vlasy zavěs vedle sebe. Stejné náboje se odpuzují.</li>
 							<li><strong>Magnetický řetěz</strong> — k magnetu přilož sponku, k ní další… Magnet do sponek „indukuje" póly a řetěz ukáže dosah magnetické síly.</li>
 							<li><strong>Kompas vs. magnet</strong> — pomalu přibližuj magnet ke střelce kompasu. Střelka se vychýlí — blízký magnet převáží nad zemským polem.</li>
