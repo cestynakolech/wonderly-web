@@ -230,7 +230,7 @@ export const animace: Animace[] = [
 		rocnik: 6,
 		delka: 2.6,
 		cesta: '/media/fyzika/animace/rozdeleny_magnet.mp4',
-		ukazuje: 'Tyčový magnet se severním a jižním pólem se rozřízne napůl. Obě půlky se rozjedou od sebe — a na každé z nich je zase S i J.',
+		ukazuje: 'Tyčový magnet se severním a jižním pólem se rozřízne napůl. Obě půlky se rozjedou od sebe — a na každé z nich je zase N i S.',
 		zeptat: 'Dá se z magnetu uříznout kousek, na kterém bude jen severní pól? Co by se stalo, kdybys půlky řezal dál?',
 		kotva: 'Obě půlky kreslí týž kus programu jako celý magnet a ten umí nakreslit jedině magnet se dvěma póly. Samostatný pól v animaci nevznikne — stejně jako ho nejde vyrobit.',
 		podtema: 'magneticke-vlastnosti-latek',
