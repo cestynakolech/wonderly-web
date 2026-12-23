@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="690" viewBox="0 0 460 690" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Vlevo živý strom: ve vzorku se některá jádra uhlíku 14 přeměňují na dusík, ale nová se doplňují. Vpravo odumřelý strom: uhlík 14 se nedoplňuje a ubývá, za 5 730 let zbudou z 8 jader 4 a 4 se přeměnila na dusík. Podle zbylého množství zjistíme stáří vzorku. Bez animace: stav po 5 730 letech.">
+<title>Radioaktivita v pohybu 3/3: Uhlík 14 prozradí stáří dřeva</title>
+<style>
+/* Předloha: PDF 18, s. 11 (uhlík C 14 po smrti organismu není doplňován a klesá), s. 9 (poločas); prezentace 9 Atom, izotopy, snímek 15 (5 730 let, dusík). Smyčka 8 s, časová osa běží 12 až 64 %. */
+@keyframes l2 { 0% { opacity: 0; } 46% { opacity: 0; } 48% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.l2 { animation: l2 8s linear infinite; }
+@keyframes v4 { 0% { transform: translate(-12px, -62px); opacity: 0; } 52% { transform: translate(-12px, -62px); opacity: 0; } 54% { transform: translate(-10.2px, -52.7px); opacity: 1; } 64% { transform: translate(0px, 0px); opacity: 1; } 96% { transform: translate(0px, 0px); opacity: 1; } 99% { transform: translate(0px, 0px); opacity: 0; } 100% { transform: translate(0px, 0px); opacity: 0; } }
+.v4 { animation: v4 8s linear infinite; }
+@keyframes l6 { 0% { opacity: 0; } 20% { opacity: 0; } 22% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.l6 { animation: l6 8s linear infinite; }
+@keyframes v9 { 0% { transform: translate(-12px, -102px); opacity: 0; } 26% { transform: translate(-12px, -102px); opacity: 0; } 28% { transform: translate(-10.2px, -86.7px); opacity: 1; } 38% { transform: translate(0px, 0px); opacity: 1; } 96% { transform: translate(0px, 0px); opacity: 1; } 99% { transform: translate(0px, 0px); opacity: 0; } 100% { transform: translate(0px, 0px); opacity: 0; } }
+.v9 { animation: v9 8s linear infinite; }
+@keyframes r2 { 0% { opacity: 0; } 33.6% { opacity: 0; } 35.6% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.r2 { animation: r2 8s linear infinite; }
+@keyframes r3 { 0% { opacity: 0; } 64% { opacity: 0; } 66% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.r3 { animation: r3 8s linear infinite; }
+@keyframes r4 { 0% { opacity: 0; } 47.3% { opacity: 0; } 49.3% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.r4 { animation: r4 8s linear infinite; }
+@keyframes r5 { 0% { opacity: 0; } 22% { opacity: 0; } 24% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.r5 { animation: r5 8s linear infinite; }
+@keyframes os { 0% { transform: scaleX(0); } 12% { transform: scaleX(0); } 64% { transform: scaleX(1); } 97% { transform: scaleX(1); } 99% { transform: scaleX(0); } 100% { transform: scaleX(0); } }
+.os { animation: os 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .l2, .v4, .l6, .v9, .r2, .r3, .r4, .r5, .os { animation: none; } }
+</style>
+<defs>
+<g id="p"><circle r="8" fill="#c92a2a" stroke="#212529" stroke-width="1.5"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#fff" stroke-width="1.8"/></g>
+<circle id="n" r="8" fill="#adb5bd" stroke="#212529" stroke-width="1.5"/>
+<g id="e"><circle r="9" fill="#1864ab" stroke="#212529" stroke-width="1.5"/><path d="M-5 0H5" stroke="#fff" stroke-width="2.2"/></g>
+<g id="a"><use href="#n" x="-7" y="-7"/><use href="#n" x="7" y="7"/><use href="#p" x="7" y="-7"/><use href="#p" x="-7" y="7"/></g>
+</defs>
+<rect width="460" height="690" fill="#f8f9fa"/>
+<rect x="6" y="6" width="448" height="678" rx="12" fill="#f8f9fa" stroke="#2b2a26" stroke-width="2"/>
+<text x="230" y="42" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="middle">Uhlík 14 prozradí stáří dřeva</text>
+<rect x="14" y="58" width="212" height="390" rx="10" fill="#fff" stroke="#868e96" stroke-width="1.5"/>
+<rect x="234" y="58" width="212" height="390" rx="10" fill="#fff" stroke="#868e96" stroke-width="1.5"/>
+<text x="120" y="86" font-size="22" fill="#212529" text-anchor="middle" font-weight="bold">Živý strom</text>
+<text x="340" y="86" font-size="22" fill="#212529" text-anchor="middle" font-weight="bold">Odumřelý strom</text>
+<path d="M112 212L114 160L96 142M114 166L134 144" stroke="#7f4f24" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#2f9e44" stroke="#1e6b30" stroke-width="1.5"><circle cx="88" cy="136" r="24"/><circle cx="142" cy="136" r="24"/><circle cx="115" cy="118" r="26"/><circle cx="115" cy="142" r="14" stroke="none"/></g><path d="M30 212H210" stroke="#5c940d" stroke-width="3"/>
+<path d="M250 212H430" stroke="#7f6a4d" stroke-width="3"/><path d="M276 176H396V210H276Z" fill="#8d6e4f" stroke="#4a3520" stroke-width="1.5"/><path d="M290 186H370M300 198H384" stroke="#5f452b" stroke-width="2"/><ellipse cx="396" cy="193" rx="10" ry="17" fill="#d8b48a" stroke="#4a3520" stroke-width="1.5"/><ellipse cx="396" cy="193" rx="5" ry="9" fill="none" stroke="#7f4f24" stroke-width="1.5"/><path d="M318 176L306 150" stroke="#8d6e4f" stroke-width="8" stroke-linecap="round"/>
+<rect x="24" y="252" width="192" height="84" rx="8" fill="#f3e3cb" stroke="#7f4f24" stroke-width="2"/>
+<rect x="244" y="252" width="192" height="84" rx="8" fill="#f3e3cb" stroke="#7f4f24" stroke-width="2"/>
+<text x="28" y="242" font-size="20" fill="#a33b00" font-weight="bold">nová jádra</text>
+<path d="M184 226V246M178 240L184 247L190 240" stroke="#a33b00" stroke-width="2.5" fill="none"/>
+<circle cx="44" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="82" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="120" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="l2"><circle cx="120" cy="274" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="158" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="v4"><circle cx="196" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/></g>
+<circle cx="44" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="82" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="l6"><circle cx="82" cy="314" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="120" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="158" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="v9"><circle cx="196" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/></g>
+<circle cx="274" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="318" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="362" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="r2"><circle cx="362" cy="274" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="406" cy="274" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="r3"><circle cx="406" cy="274" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="274" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="r4"><circle cx="274" cy="314" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="318" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<g class="r5"><circle cx="318" cy="314" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<circle cx="362" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<circle cx="406" cy="314" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/>
+<text x="120" y="364" font-size="20" fill="#212529" text-anchor="middle">Uhlík 14 se mění,</text>
+<text x="120" y="389" font-size="20" fill="#212529" text-anchor="middle">ale i doplňuje.</text>
+<text x="340" y="364" font-size="20" fill="#212529" text-anchor="middle">Uhlík 14 se už</text>
+<text x="340" y="389" font-size="20" fill="#212529" text-anchor="middle">jen mění, ubývá.</text>
+<rect x="250" y="400" width="180" height="12" rx="3" fill="#e9ecef" stroke="#212529" stroke-width="1.5"/>
+<g transform="translate(251 401)"><rect class="os" width="178" height="10" fill="#1864ab"/></g>
+<text x="250" y="436" font-size="20" fill="#212529">0</text>
+<text x="430" y="436" font-size="20" fill="#212529" text-anchor="end">5 730 let</text>
+<circle cx="36" cy="474" r="12" fill="#e8590c" stroke="#212529" stroke-width="1.5"/><g><circle cx="180" cy="474" r="12" fill="#fff" stroke="#212529" stroke-width="2" stroke-dasharray="4 3"/></g>
+<text x="54" y="481" font-size="20" fill="#212529">uhlík 14</text>
+<text x="198" y="481" font-size="20" fill="#212529">přeměněno na dusík</text>
+<rect x="14" y="500" width="432" height="96" rx="10" fill="#fff9db" stroke="#868e96" stroke-width="1.5"/>
+<text x="26" y="527" font-size="20" fill="#212529">Za 5 730 let od odumření zbude asi</text>
+<text x="26" y="552" font-size="20" fill="#212529">polovina uhlíku 14. Podle zbylého</text>
+<text x="26" y="577" font-size="20" fill="#212529">množství se zjišťuje stáří vzorku.</text>
+<text x="24" y="624" font-size="20" fill="#495057">Model: 8 oranžových koleček místo</text>
+<text x="24" y="648" font-size="20" fill="#495057">všech jader uhlíku 14 ve vzorku.</text>
+<text x="24" y="672" font-size="20" fill="#495057">Časová osa platí jen pro odumřelý strom.</text>
+</svg>

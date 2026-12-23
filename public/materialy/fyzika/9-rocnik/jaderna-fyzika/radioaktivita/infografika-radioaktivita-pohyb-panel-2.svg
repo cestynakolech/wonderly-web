@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="640" viewBox="0 0 460 640" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Model atomu helia: v jádře 2 protony a 2 neutrony, v obalu 2 elektrony, atom je neutrální. Přiletí záření gama a vyrazí jeden elektron, samo letí dál a vyletí z obrázku. Zůstanou 2 protony a 1 elektron, převládá kladný náboj. Záření tak narušuje chemické vazby a poškozuje buňky a DNA, před většími dávkami se proto chráníme. Velikosti nejsou v měřítku. Bez animace: jeden elektron je už vyražený.">
+<title>Radioaktivita v pohybu 2/3: Záření vyrazí elektron z atomu</title>
+<style>
+/* Předloha: PDF 18, s. 6 a 12 (gama, ionizace); prezentace 9 Atom, izotopy, snímky 7 až 9 (helium, iont). Smyčka 8 s: 0 až 38 % neutrální atom, 38 % zásah, potom iont. */
+@keyframes sc { 0% { opacity: 0; } 2% { opacity: 1; } 96% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; } }
+.sc { animation: sc 8s linear infinite; }
+@keyframes e1 { 0% { transform: translate(-177px, -47.7px); } 2% { transform: translate(-149.1px, -45.4px); } 4% { transform: translate(-123.5px, -34px); } 6% { transform: translate(-103.1px, -14.8px); } 8% { transform: translate(-90.1px, 10px); } 10% { transform: translate(-86px, 37.8px); } 12% { transform: translate(-91.3px, 65.3px); } 14% { transform: translate(-105.3px, 89.5px); } 16% { transform: translate(-126.5px, 107.9px); } 18% { transform: translate(-152.5px, 118.2px); } 20% { transform: translate(-180.5px, 119.3px); } 22% { transform: translate(-207.3px, 111.2px); } 24% { transform: translate(-230px, 94.8px); } 26% { transform: translate(-246px, 71.8px); } 28% { transform: translate(-253.5px, 44.8px); } 30% { transform: translate(-251.8px, 16.8px); } 32% { transform: translate(-240.9px, -9px); } 34% { transform: translate(-222.2px, -29.8px); } 36% { transform: translate(-197.6px, -43.3px); } 38% { transform: translate(-170px, -48px); } 54% { transform: translate(0px, 0px); } 100% { transform: translate(0px, 0px); } }
+.e1 { animation: e1 8s linear infinite; }
+@keyframes e2 { 0% { transform: translate(7px, -0.3px); } 2% { transform: translate(-20.9px, -2.6px); } 4% { transform: translate(-46.5px, -14px); } 6% { transform: translate(-66.9px, -33.2px); } 8% { transform: translate(-79.9px, -58px); } 10% { transform: translate(-84px, -85.8px); } 12% { transform: translate(-78.7px, -113.3px); } 14% { transform: translate(-64.7px, -137.5px); } 16% { transform: translate(-43.5px, -155.9px); } 18% { transform: translate(-17.5px, -166.2px); } 20% { transform: translate(10.5px, -167.3px); } 22% { transform: translate(37.3px, -159.2px); } 24% { transform: translate(60px, -142.8px); } 26% { transform: translate(76px, -119.8px); } 28% { transform: translate(83.5px, -92.8px); } 30% { transform: translate(81.8px, -64.8px); } 32% { transform: translate(70.9px, -39px); } 34% { transform: translate(52.2px, -18.2px); } 36% { transform: translate(27.6px, -4.7px); } 38% { transform: translate(0px, 0px); } 40% { transform: translate(-27.6px, -4.7px); } 42% { transform: translate(-52.2px, -18.2px); } 44% { transform: translate(-70.9px, -39px); } 46% { transform: translate(-81.8px, -64.8px); } 48% { transform: translate(-83.5px, -92.8px); } 50% { transform: translate(-76px, -119.8px); } 52% { transform: translate(-60px, -142.8px); } 54% { transform: translate(-37.3px, -159.2px); } 56% { transform: translate(-10.5px, -167.3px); } 58% { transform: translate(17.5px, -166.2px); } 60% { transform: translate(43.5px, -155.9px); } 62% { transform: translate(64.7px, -137.5px); } 64% { transform: translate(78.7px, -113.3px); } 66% { transform: translate(84px, -85.8px); } 68% { transform: translate(79.9px, -58px); } 70% { transform: translate(66.9px, -33.2px); } 72% { transform: translate(46.5px, -14px); } 74% { transform: translate(20.9px, -2.6px); } 76% { transform: translate(-7px, -0.3px); } 78% { transform: translate(-34.2px, -7.3px); } 80% { transform: translate(-57.5px, -22.8px); } 82% { transform: translate(-74.4px, -45.1px); } 84% { transform: translate(-83.1px, -71.7px); } 86% { transform: translate(-82.5px, -99.7px); } 88% { transform: translate(-72.7px, -126px); } 90% { transform: translate(-54.9px, -147.6px); } 92% { transform: translate(-30.9px, -162.1px); } 94% { transform: translate(-3.5px, -167.9px); } 96% { transform: translate(24.3px, -164.4px); } 98% { transform: translate(49.4px, -152px); } 100% { transform: translate(69px, -131.9px); } }
+.e2 { animation: e2 8s linear infinite; }
+@keyframes ga { 0% { transform: translate(-56px, 0px); opacity: 0; } 22% { transform: translate(-56px, 0px); opacity: 0; } 22.2% { transform: translate(-53.6px, 0px); opacity: 1; } 64% { transform: translate(448px, 0px); opacity: 1; } 64.2% { transform: translate(450.4px, 0px); opacity: 0; } 100% { transform: translate(450.4px, 0px); opacity: 0; } }
+.ga { animation: ga 8s linear infinite; }
+@keyframes l2 { 0% { opacity: 0; } 38% { opacity: 1; } 96% { opacity: 0; } }
+.l2 { animation: l2 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .sc, .e1, .e2, .ga, .l2 { animation: none; } }
+</style>
+<defs>
+<g id="p"><circle r="8" fill="#c92a2a" stroke="#212529" stroke-width="1.5"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#fff" stroke-width="1.8"/></g>
+<circle id="n" r="8" fill="#adb5bd" stroke="#212529" stroke-width="1.5"/>
+<g id="e"><circle r="9" fill="#1864ab" stroke="#212529" stroke-width="1.5"/><path d="M-5 0H5" stroke="#fff" stroke-width="2.2"/></g>
+<g id="a"><use href="#n" x="-7" y="-7"/><use href="#n" x="7" y="7"/><use href="#p" x="7" y="-7"/><use href="#p" x="-7" y="7"/></g>
+</defs>
+<rect width="460" height="640" fill="#f8f9fa"/>
+<rect x="6" y="6" width="448" height="628" rx="12" fill="#f8f9fa" stroke="#2b2a26" stroke-width="2"/>
+<text x="230" y="42" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="middle">Záření vyrazí elektron z atomu</text>
+<rect x="16" y="58" width="428" height="282" rx="10" fill="#fff" stroke="#868e96" stroke-width="1.5"/>
+<g class="sc"><circle cx="220" cy="212" r="84" fill="none" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 5"/><use href="#a" x="220" y="212"/>
+<g class="e1"><use href="#e" x="390" y="176"/></g>
+<g class="e2"><use href="#e" x="220" y="296"/></g></g>
+<path d="M30 128H438" stroke="#868e96" stroke-width="1.5" stroke-dasharray="3 5"/><path d="M188 122L198 128L188 134M428 122L438 128L428 134" stroke="#862e9c" stroke-width="2" fill="none"/>
+<clipPath id="ok"><rect x="18" y="60" width="425" height="278"/></clipPath>
+<g clip-path="url(#ok)"><g class="ga" opacity="0"><path transform="translate(28 128)" d="M0 0q4 -14 8 0q4 14 8 0q4 -14 8 0q4 14 8 0q4 -14 8 0q4 14 8 0q4 -14 8 0" fill="none" stroke="#862e9c" stroke-width="3"/></g></g>
+<text x="30" y="100" font-size="20" fill="#862e9c" font-weight="bold">záření γ</text>
+<text x="430" y="210" font-size="20" fill="#1864ab" text-anchor="end" font-weight="bold" class="l2">vyražený</text>
+<text x="430" y="234" font-size="20" fill="#1864ab" text-anchor="end" font-weight="bold" class="l2">elektron</text>
+<use href="#p" x="40" y="322"/>
+<text x="56" y="329" font-size="20" fill="#212529">proton</text>
+<use href="#n" x="160" y="322"/>
+<text x="176" y="329" font-size="20" fill="#212529">neutron</text>
+<use href="#e" x="290" y="322"/>
+<text x="306" y="329" font-size="20" fill="#212529">elektron</text>
+<text x="24" y="372" font-size="20" fill="#212529" font-weight="bold">Před zásahem:</text>
+<text x="24" y="397" font-size="20" fill="#212529">2 protony, 2 elektrony, atom je neutrální.</text>
+<text x="24" y="430" font-size="20" fill="#c92a2a" font-weight="bold" class="l2">Po zásahu:</text>
+<text x="24" y="455" font-size="20" fill="#212529" class="l2">2 protony, 1 elektron, náboj je kladný.</text>
+<rect x="16" y="472" width="428" height="96" rx="10" fill="#fff9db" stroke="#868e96" stroke-width="1.5"/>
+<text x="28" y="499" font-size="20" fill="#212529">Záření tak narušuje chemické vazby</text>
+<text x="28" y="524" font-size="20" fill="#212529">a poškozuje buňky a DNA. Před většími</text>
+<text x="28" y="549" font-size="20" fill="#212529">dávkami se proto musíme chránit.</text>
+<text x="24" y="594" font-size="20" fill="#495057">Model atomu helia. Velikosti nejsou</text>
+<text x="24" y="618" font-size="20" fill="#495057">v měřítku, pohyb je zpomalený.</text>
+</svg>

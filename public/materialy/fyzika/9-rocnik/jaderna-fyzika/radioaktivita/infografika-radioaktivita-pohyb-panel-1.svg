@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="660" viewBox="0 0 460 660" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Dvě pravítka s různým měřítkem. Nahoře pravítko v centimetrech: částice alfa, každá ze 2 protonů a 2 neutronů, vyletují ze zdroje a zastaví se nejvýš 5 cm od něj. Dole pravítko v metrech: částice beta, tedy elektrony, doletí několik metrů, pravítko i jejich let pokračují za okraj obrázku; dolet alfy je u nuly jen úzký proužek. Vdechnout radioaktivní částice je velmi nebezpečné. Záření gama na obrázku není, je nejpronikavější. Bez animace: částice alfa jsou zastavené na konci doletu, částice beta jsou v letu.">
+<title>Radioaktivita v pohybu 1/3: Kam záření doletí vzduchem</title>
+<style>
+/* Předloha: PDF 18 Radioaktivita, s. 4 až 7. Dolet alfa je v měřítku pravítek, u beta zdroj udává jen několik metrů, proto pravítko nemá konec, zdroj a částice jsou zvětšené, pohyb je zpomalený. Smyčka 8 s. */
+@keyframes a0 { 0% { transform: translate(-285.6px, 0px); opacity: 0; } 2% { transform: translate(-285.6px, 0px); opacity: 0; } 3% { transform: translate(-270.6px, 0px); opacity: 1; } 21% { transform: translate(0px, 0px); opacity: 1; } 94% { transform: translate(0px, 0px); opacity: 1; } 98% { transform: translate(0px, 0px); opacity: 0; } 100% { transform: translate(0px, 0px); opacity: 0; } }
+.a0 { animation: a0 8s linear infinite; }
+@keyframes a1 { 0% { transform: translate(-324.4px, 0px); opacity: 0; } 14% { transform: translate(-324.4px, 0px); opacity: 0; } 15% { transform: translate(-309.6px, 0px); opacity: 1; } 36% { transform: translate(0px, 0px); opacity: 1; } 94% { transform: translate(0px, 0px); opacity: 1; } 98% { transform: translate(0px, 0px); opacity: 0; } 100% { transform: translate(0px, 0px); opacity: 0; } }
+.a1 { animation: a1 8s linear infinite; }
+@keyframes a2 { 0% { transform: translate(-306px, 0px); opacity: 0; } 26% { transform: translate(-306px, 0px); opacity: 0; } 27% { transform: translate(-290.7px, 0px); opacity: 1; } 46% { transform: translate(0px, 0px); opacity: 1; } 94% { transform: translate(0px, 0px); opacity: 1; } 98% { transform: translate(0px, 0px); opacity: 0; } 100% { transform: translate(0px, 0px); opacity: 0; } }
+.a2 { animation: a2 8s linear infinite; }
+@keyframes b0 { 0% { transform: translate(-133px, 0px); opacity: 0; } 2% { transform: translate(-133px, 0px); opacity: 0; } 2.2% { transform: translate(-133px, 0px); opacity: 1; } 18% { transform: translate(281px, 0px); opacity: 1; } 18.2% { transform: translate(281px, 0px); opacity: 0; } 18.6% { transform: translate(-133px, 0px); opacity: 0; } 34% { transform: translate(-133px, 0px); opacity: 0; } 34.2% { transform: translate(-133px, 0px); opacity: 1; } 50% { transform: translate(281px, 0px); opacity: 1; } 50.2% { transform: translate(281px, 0px); opacity: 0; } 50.6% { transform: translate(-133px, 0px); opacity: 0; } 66% { transform: translate(-133px, 0px); opacity: 0; } 66.2% { transform: translate(-133px, 0px); opacity: 1; } 82% { transform: translate(281px, 0px); opacity: 1; } 82.2% { transform: translate(281px, 0px); opacity: 0; } 82.6% { transform: translate(-133px, 0px); opacity: 0; } 100% { transform: translate(-133px, 0px); opacity: 0; } }
+.b0 { animation: b0 8s linear infinite; }
+@keyframes b1 { 0% { transform: translate(-328.5px, 0px); opacity: 0; } 12% { transform: translate(-328.5px, 0px); opacity: 0; } 12.2% { transform: translate(-328.5px, 0px); opacity: 1; } 28% { transform: translate(85.5px, 0px); opacity: 1; } 28.2% { transform: translate(85.5px, 0px); opacity: 0; } 28.6% { transform: translate(-328.5px, 0px); opacity: 0; } 44% { transform: translate(-328.5px, 0px); opacity: 0; } 44.2% { transform: translate(-328.5px, 0px); opacity: 1; } 60% { transform: translate(85.5px, 0px); opacity: 1; } 60.2% { transform: translate(85.5px, 0px); opacity: 0; } 60.6% { transform: translate(-328.5px, 0px); opacity: 0; } 76% { transform: translate(-328.5px, 0px); opacity: 0; } 76.2% { transform: translate(-328.5px, 0px); opacity: 1; } 92% { transform: translate(85.5px, 0px); opacity: 1; } 92.2% { transform: translate(85.5px, 0px); opacity: 0; } 92.6% { transform: translate(-328.5px, 0px); opacity: 0; } 100% { transform: translate(-328.5px, 0px); opacity: 0; } }
+.b1 { animation: b1 8s linear infinite; }
+@keyframes b2 { 0% { transform: translate(-226.5px, 0px); opacity: 0; } 23% { transform: translate(-226.5px, 0px); opacity: 0; } 23.2% { transform: translate(-226.5px, 0px); opacity: 1; } 39% { transform: translate(187.5px, 0px); opacity: 1; } 39.2% { transform: translate(187.5px, 0px); opacity: 0; } 39.6% { transform: translate(-226.5px, 0px); opacity: 0; } 55% { transform: translate(-226.5px, 0px); opacity: 0; } 55.2% { transform: translate(-226.5px, 0px); opacity: 1; } 71% { transform: translate(187.5px, 0px); opacity: 1; } 71.2% { transform: translate(187.5px, 0px); opacity: 0; } 71.6% { transform: translate(-226.5px, 0px); opacity: 0; } 100% { transform: translate(-226.5px, 0px); opacity: 0; } }
+.b2 { animation: b2 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .a0, .a1, .a2, .b0, .b1, .b2 { animation: none; } }
+</style>
+<defs>
+<g id="p"><circle r="8" fill="#c92a2a" stroke="#212529" stroke-width="1.5"/><path d="M-4.5 0H4.5M0 -4.5V4.5" stroke="#fff" stroke-width="1.8"/></g>
+<circle id="n" r="8" fill="#adb5bd" stroke="#212529" stroke-width="1.5"/>
+<g id="e"><circle r="9" fill="#1864ab" stroke="#212529" stroke-width="1.5"/><path d="M-5 0H5" stroke="#fff" stroke-width="2.2"/></g>
+<g id="a"><use href="#n" x="-7" y="-7"/><use href="#n" x="7" y="7"/><use href="#p" x="7" y="-7"/><use href="#p" x="-7" y="7"/></g>
+</defs>
+<rect width="460" height="660" fill="#f8f9fa"/>
+<rect x="6" y="6" width="448" height="648" rx="12" fill="#f8f9fa" stroke="#2b2a26" stroke-width="2"/>
+<text x="230" y="42" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="middle">Kam záření doletí vzduchem</text>
+<rect x="16" y="58" width="428" height="212" rx="10" fill="#fff" stroke="#868e96" stroke-width="1.5"/>
+<text x="30" y="86" font-size="22" fill="#212529" font-weight="bold">Částice α: nejvýš 5 cm</text>
+<rect x="352" y="70" width="14" height="20" rx="3" fill="#fab005" stroke="#212529" stroke-width="1.5"/>
+<text x="374" y="86" font-size="20" fill="#212529">zdroj</text>
+<path d="M58 102H22V214H58V204H34V112H58Z" fill="#495057" stroke="#212529" stroke-width="1.5"/><rect x="36" y="116" width="22" height="84" rx="4" fill="#fab005" stroke="#212529" stroke-width="1.5"/>
+<g class="a0"><use href="#a" x="343.6" y="122"/></g>
+<g class="a1"><use href="#a" x="382.4" y="158"/></g>
+<g class="a2"><use href="#a" x="364" y="194"/></g>
+<path d="M398 100V228" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M58 230H398M58 223V237M126 223V237M194 223V237M262 223V237M330 223V237M398 223V237" stroke="#212529" stroke-width="2" fill="none"/>
+<text x="58" y="257" font-size="20" fill="#212529" text-anchor="middle">0</text>
+<text x="126" y="257" font-size="20" fill="#212529" text-anchor="middle">1</text>
+<text x="194" y="257" font-size="20" fill="#212529" text-anchor="middle">2</text>
+<text x="262" y="257" font-size="20" fill="#212529" text-anchor="middle">3</text>
+<text x="330" y="257" font-size="20" fill="#212529" text-anchor="middle">4</text>
+<text x="398" y="257" font-size="20" fill="#212529" text-anchor="middle">5 cm</text>
+<rect x="16" y="282" width="428" height="212" rx="10" fill="#fff" stroke="#868e96" stroke-width="1.5"/>
+<text x="30" y="310" font-size="22" fill="#212529" font-weight="bold">Částice β (elektron): několik metrů</text>
+<path d="M58 326H22V418H58V408H34V336H58Z" fill="#495057" stroke="#212529" stroke-width="1.5"/><rect x="36" y="340" width="22" height="64" rx="4" fill="#fab005" stroke="#212529" stroke-width="1.5"/>
+<clipPath id="ok"><rect x="58" y="320" width="385" height="104"/></clipPath><g clip-path="url(#ok)">
+<g class="b0"><use href="#e" x="177" y="346"/></g>
+<g class="b1"><use href="#e" x="372.5" y="372"/></g>
+<g class="b2"><use href="#e" x="270.5" y="398"/></g>
+</g>
+<rect x="58" y="424" width="4.25" height="20" fill="#c92a2a"/><path d="M61 446V470H84" stroke="#c92a2a" stroke-width="2" fill="none"/>
+<path d="M58 434H313M58 427V441M143 427V441M228 427V441M313 427V441" stroke="#212529" stroke-width="2" fill="none"/>
+<text x="143" y="461" font-size="20" fill="#212529" text-anchor="middle">1</text>
+<text x="228" y="461" font-size="20" fill="#212529" text-anchor="middle">2</text>
+<text x="313" y="461" font-size="20" fill="#212529" text-anchor="middle">3 m</text>
+<path d="M313 434H438M428 427L438 434L428 441" stroke="#212529" stroke-width="2" fill="none"/>
+<text x="88" y="484" font-size="20" fill="#c92a2a">červený proužek: 5 cm, dolet α</text>
+<text x="24" y="522" font-size="20" fill="#212529" font-weight="bold">Pozor: vdechnout radioaktivní částice</text>
+<text x="24" y="547" font-size="20" fill="#212529" font-weight="bold">je velmi nebezpečné.</text>
+<text x="24" y="579" font-size="20" fill="#212529">Záření γ tu není, je nejpronikavější.</text>
+<text x="24" y="611" font-size="20" fill="#495057">Zdroj a částice jsou zvětšené,</text>
+<text x="24" y="636" font-size="20" fill="#495057">jejich pohyb je zpomalený.</text>
+</svg>

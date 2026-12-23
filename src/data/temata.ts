@@ -4315,6 +4315,7 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"body":["radioaktivita je samovolná přeměna nestabilních jader","záření alfa stíní papír, beta hliník, gama olovo nebo beton","poločas přeměny je doba, za kterou ubyde asi polovina jader","ochrana: kratší čas, větší vzdálenost, stínění","radon se měří a odvětrává"]},
 					materialy: [
 						{ druh: 'youtube', nazev: 'Video: Radioaktivita — neviditelná síla', cesta: '8QArttMYsHA' },
+						{ druh: 'infografika', nazev: 'Radioaktivita v pohybu', cesta: '/materialy/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/infografika-radioaktivita-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/infografika-radioaktivita-pohyb-panel-1.svg', '/materialy/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/infografika-radioaktivita-pohyb-panel-2.svg', '/materialy/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/infografika-radioaktivita-pohyb-panel-3.svg'] },
 						{
 							druh: 'video',
 							nazev: 'Radioaktivita, ochrana před zářením — 1. díl',
