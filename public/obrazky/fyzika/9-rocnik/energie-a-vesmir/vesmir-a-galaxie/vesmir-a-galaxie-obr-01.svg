@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 890" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Vývoj vesmíru jako trychtýř, který se shora dolů rozšiřuje. 1. Velký třesk: malý, hustý a horký bod. 2. Rychlé rozpínání, vesmír se zvětšuje dodnes. 3. Vznik částic: protony a neutrony. 4. Lehké prvky: jádra vodíku a helia. 5. Horké plazma: nabité částice a světlo. 6. Vznik atomů asi po 380 000 letech, vesmír je průhledný. 7. První hvězdy asi po 400 milionech let. 8. Pak vznikly galaxie. Animace: trychtýř se shora odkrývá a postupně přibývají kroky. Časová osa není v měřítku.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 890" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Vývoj vesmíru jako trychtýř, který se shora dolů rozšiřuje. 1. Velký třesk: malý, hustý a horký bod. 2. Rychlé rozpínání, vesmír se zvětšuje dodnes. 3. Vznik částic: protony a neutrony. 4. Lehké prvky: jádra vodíku a helia. 5. Horké plazma: nabité částice a světlo. 6. Vznik atomů asi po 380 000 letech. 7. První hvězdy asi po 400 milionech let. 8. Pak vznikly galaxie. Animace: trychtýř se shora odkrývá a postupně přibývají kroky. Časová osa není v měřítku.">
 <style>
 .kz { animation: kz 18s linear infinite; }
 @keyframes kz { 0.000% { opacity:1 } 94.000% { opacity:1 } 100.000% { opacity:0 } }
@@ -40,7 +40,7 @@
 <path d="M276 346H580" stroke="#dee2e6" stroke-width="1.5"/>
 <g class="r4"><text x="280" y="470" font-size="21" font-weight="bold" fill="#212529" text-anchor="start">5. Horké plazma</text><text x="280" y="495" font-size="18" fill="#495057" text-anchor="start">nabité částice a světlo</text><text x="280" y="518" font-size="18" fill="#495057" text-anchor="start">modré = elektrony</text></g>
 <path d="M276 438H580" stroke="#dee2e6" stroke-width="1.5"/>
-<g class="r5"><text x="280" y="562" font-size="21" font-weight="bold" fill="#212529" text-anchor="start">6. Vznik atomů</text><text x="280" y="587" font-size="18" fill="#495057" text-anchor="start">asi po 380 000 letech,</text><text x="280" y="610" font-size="18" fill="#495057" text-anchor="start">vesmír je průhledný</text></g>
+<g class="r5"><text x="280" y="562" font-size="21" font-weight="bold" fill="#212529" text-anchor="start">6. Vznik atomů</text><text x="280" y="587" font-size="18" fill="#495057" text-anchor="start">asi po 380 000 letech</text></g>
 <path d="M276 530H580" stroke="#dee2e6" stroke-width="1.5"/>
 <g class="r6"><text x="280" y="654" font-size="21" font-weight="bold" fill="#212529" text-anchor="start">7. První hvězdy</text><text x="280" y="679" font-size="18" fill="#495057" text-anchor="start">asi po 400 milionech let</text><text x="280" y="702" font-size="18" fill="#495057" text-anchor="start">se zažehly z plynu</text></g>
 <path d="M276 622H580" stroke="#dee2e6" stroke-width="1.5"/>
