@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="544" viewBox="0 0 460 544" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Sonda je blízko Země, červená šipka gravitační síly je dlouhá. Sondu posouváme dál od Země a šipka se zkracuje. Daleko od Země je síla menší. Potom se sonda vrací blíž a síla zase roste. Čím jsou tělesa dál od sebe, tím je gravitační síla menší. Model: velikosti a vzdálenosti nejsou ve skutečném poměru.">
+<title>Gravitační síla v pohybu 2/2: Dál od Země je síla menší</title>
+<style>
+/* Předloha: PDF Gravitační síla, gravitační pole, s. 3 a 4. */
+@keyframes son { 0% { transform: translate(238px, 178px); } 32.5% { transform: translate(238px, 178px); } 35% { transform: translate(240px, 178px); } 37.5% { transform: translate(245.8px, 178px); } 40% { transform: translate(254.5px, 178px); } 42.5% { transform: translate(265.8px, 178px); } 45% { transform: translate(278.8px, 178px); } 47.5% { transform: translate(293.1px, 178px); } 50% { transform: translate(308px, 178px); } 52.5% { transform: translate(322.9px, 178px); } 55% { transform: translate(337.2px, 178px); } 57.5% { transform: translate(350.2px, 178px); } 60% { transform: translate(361.5px, 178px); } 62.5% { transform: translate(370.2px, 178px); } 65% { transform: translate(376px, 178px); } 67.5% { transform: translate(378px, 178px); } 100% { transform: translate(378px, 178px); } }
+.son { animation: son 4s linear infinite alternate; }
+@keyframes hrot { 0% { transform: translate(-106px, 0px); } 32.5% { transform: translate(-106px, 0px); } 35% { transform: translate(-103.3px, 0px); } 37.5% { transform: translate(-96.4px, 0px); } 40% { transform: translate(-87.1px, 0px); } 42.5% { transform: translate(-77px, 0px); } 45% { transform: translate(-67.3px, 0px); } 47.5% { transform: translate(-58.6px, 0px); } 50% { transform: translate(-51.3px, 0px); } 52.5% { transform: translate(-45.2px, 0px); } 55% { transform: translate(-40.4px, 0px); } 57.5% { transform: translate(-36.6px, 0px); } 60% { transform: translate(-33.8px, 0px); } 62.5% { transform: translate(-31.8px, 0px); } 65% { transform: translate(-30.6px, 0px); } 67.5% { transform: translate(-30.2px, 0px); } 100% { transform: translate(-30.2px, 0px); } }
+.hrot { animation: hrot 4s linear infinite alternate; }
+@keyframes dri { 0% { transform: scaleX(0.96); } 32.5% { transform: scaleX(0.96); } 35% { transform: scaleX(0.9335); } 37.5% { transform: scaleX(0.8643); } 40% { transform: scaleX(0.7708); } 42.5% { transform: scaleX(0.6698); } 45% { transform: scaleX(0.5729); } 47.5% { transform: scaleX(0.4865); } 50% { transform: scaleX(0.413); } 52.5% { transform: scaleX(0.3525); } 55% { transform: scaleX(0.304); } 57.5% { transform: scaleX(0.2661); } 60% { transform: scaleX(0.2377); } 62.5% { transform: scaleX(0.2177); } 65% { transform: scaleX(0.2057); } 67.5% { transform: scaleX(0.2015); } 100% { transform: scaleX(0.2015); } }
+.dri { animation: dri 4s linear infinite alternate; }
+@keyframes usek { 0% { transform: scaleX(1.6); } 32.5% { transform: scaleX(1.6); } 35% { transform: scaleX(1.6204); } 37.5% { transform: scaleX(1.6776); } 40% { transform: scaleX(1.7653); } 42.5% { transform: scaleX(1.8776); } 45% { transform: scaleX(2.0082); } 47.5% { transform: scaleX(2.151); } 50% { transform: scaleX(2.3); } 52.5% { transform: scaleX(2.449); } 55% { transform: scaleX(2.5918); } 57.5% { transform: scaleX(2.7224); } 60% { transform: scaleX(2.8347); } 62.5% { transform: scaleX(2.9224); } 65% { transform: scaleX(2.9796); } 67.5% { transform: scaleX(3); } 100% { transform: scaleX(3); } }
+.usek { animation: usek 4s linear infinite alternate; }
+@keyframes bl { 0% { opacity: 1; } 21.25% { opacity: 1; } 26.25% { opacity: 0; } 50% { opacity: 0; } 73.75% { opacity: 0; } 78.75% { opacity: 1; } 100% { opacity: 1; } }
+.bl { animation: bl 8s linear infinite; }
+@keyframes da { 0% { opacity: 0; } 21.25% { opacity: 0; } 26.25% { opacity: 1; } 50% { opacity: 1; } 73.75% { opacity: 1; } 78.75% { opacity: 0; } 100% { opacity: 0; } }
+.da { animation: da 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .son, .hrot, .dri, .usek, .bl, .da { animation: none; } }
+</style>
+<defs></defs>
+<rect x="0" y="0" width="460" height="544" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="524" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="46" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Dál od Země je síla menší</text>
+<text x="230" y="78" font-size="18" fill="#212529" text-anchor="middle">Představ si, že sondu posouváme dál a zpátky.</text>
+<rect x="24" y="94" width="412" height="196" rx="8" fill="#e7f5ff" stroke="#495057" stroke-width="2"/>
+<g transform="translate(78 178)"><circle r="44" fill="#339af0" stroke="#1864ab" stroke-width="2"/><path d="M-26,-24 Q-8,-36 4,-24 Q10,-10 -4,-4 Q-10,10 -20,2 Q-32,-8 -26,-24 z M8,6 Q24,-2 30,10 Q26,26 14,30 Q4,20 8,6 z" fill="#51cf66" stroke="#2b8a3e" stroke-width="1"/></g>
+<text x="78" y="122" font-size="18" font-weight="bold" fill="#212529" text-anchor="middle">Země</text>
+<g class="son" transform="translate(378 178)"><g fill="#364fc7" stroke="#212529" stroke-width="1.5"><rect x="-11" y="-36" width="22" height="24"/><rect x="-11" y="12" width="22" height="24"/></g><path d="M-11,-24 H11 M-11,24 H11" stroke="#bac8ff" stroke-width="1.5"/><rect x="-11" y="-12" width="22" height="24" rx="3" fill="#ffe8a1" stroke="#212529" stroke-width="2"/><g><g class="dri" transform="scale(0.2015 1)"><path d="M0,0 H-100" stroke="#c92a2a" stroke-width="6"/></g></g><circle r="5" fill="#c92a2a"/><g class="hrot" transform="translate(-30.2 0)"><path d="M0,0 L13,-9 V9 z" fill="#c92a2a"/></g></g>
+<path d="M78,224 V262" stroke="#212529" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g transform="translate(78 254)"><g class="usek" transform="scale(3.0 1)"><path d="M0,0 H100" stroke="#212529" stroke-width="3"/></g></g>
+<g class="son" transform="translate(378 178)"><path d="M0,38 V84" stroke="#212529" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0,68 V84" stroke="#212529" stroke-width="3"/></g><path d="M78,246 V262" stroke="#212529" stroke-width="3"/>
+<text x="88" y="281" font-size="18" fill="#212529" text-anchor="start">vzdálenost</text>
+<path d="M66,316 H40" stroke="#c92a2a" stroke-width="6"/><path d="M28,316 L42,307 V325 z" fill="#c92a2a"/>
+<text x="78" y="322" font-size="18" fill="#212529" text-anchor="start">gravitační síla, kterou Země táhne sondu</text>
+<rect x="24" y="340" width="200" height="60" rx="14" fill="#fff" stroke="#868e96" stroke-width="2"/><rect class="bl" x="24" y="340" width="200" height="60" rx="14" fill="#ffe066" stroke="#212529" stroke-width="3" opacity="0"/><text x="124" y="364" font-size="18" fill="#212529" text-anchor="middle">blízko</text><text x="124" y="388" font-size="19" font-weight="bold" fill="#212529" text-anchor="middle">větší síla</text>
+<rect x="236" y="340" width="200" height="60" rx="14" fill="#fff" stroke="#868e96" stroke-width="2"/><rect class="da" x="236" y="340" width="200" height="60" rx="14" fill="#ffe066" stroke="#212529" stroke-width="3" opacity="1"/><text x="336" y="364" font-size="18" fill="#212529" text-anchor="middle">daleko</text><text x="336" y="388" font-size="19" font-weight="bold" fill="#212529" text-anchor="middle">menší síla</text>
+<rect x="24" y="416" width="412" height="62" rx="10" fill="#e3fafc" stroke="#0b7285" stroke-width="2"/>
+<text x="230" y="441" font-size="19" fill="#212529" text-anchor="middle">Čím jsou tělesa dál od sebe,</text>
+<text x="230" y="466" font-size="19" font-weight="bold" fill="#212529" text-anchor="middle">tím je gravitační síla menší.</text>
+<text x="230" y="502" font-size="16" fill="#212529" text-anchor="middle">Model: velikosti a vzdálenosti</text>
+<text x="230" y="522" font-size="16" fill="#212529" text-anchor="middle">nejsou ve skutečném poměru.</text>
+</svg>

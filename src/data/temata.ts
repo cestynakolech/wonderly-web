@@ -749,6 +749,7 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/sila/gravitacni-sila/gravitacni-sila-dialog2.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{ druh: 'infografika', nazev: 'Gravitační síla v pohybu', cesta: '/materialy/fyzika/6-rocnik/sila/gravitacni-sila/infografika-gravitacni-sila-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/sila/gravitacni-sila/infografika-gravitacni-sila-pohyb-panel-1.svg', '/materialy/fyzika/6-rocnik/sila/gravitacni-sila/infografika-gravitacni-sila-pohyb-panel-2.svg'] },
 					],
 				},
 			],
