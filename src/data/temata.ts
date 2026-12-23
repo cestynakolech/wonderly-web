@@ -4449,6 +4449,14 @@ export const temata: Record<string, Tema[]> = {
 							'P — W; I — A',
 						],
 					},
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Pololetní shrnutí — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/shrnuti/pololetni-shrnuti/pololetni-shrnuti-9-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'rocni-shrnuti',
