@@ -1778,6 +1778,35 @@ export const temata: Record<string, Tema[]> = {
 			nazev: 'Shrnutí a opakování',
 			podtemata: [
 				{
+					slug: 'ctvrtletni-shrnuti',
+					nazev: "Čtvrtletní shrnutí",
+					uvod: "Než se vydáš na delší výlet, zkontroluješ si první kus cesty na mapě. Tady si stejně projdeš začátek fyziky: z čeho jsou věci kolem nás, proč led drží tvar a voda teče a co dokáže síla. Kvíz ti ukáže, co už umíš a co si ještě přečíst.",
+					zapis: {
+						"body": [
+							"látka je to, z čeho je věc; věc samotná je těleso",
+							"všechny látky jsou z částic a ty se pořád pohybují",
+							"v pevné látce částice kmitají na místě, v kapalině po sobě kloužou, v plynu volně létají",
+							"působení dvou těles je vždy vzájemné",
+							"sílu značíme F a měříme v newtonech (N)",
+							"gravitační síla táhne všechna tělesa do středu Země"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 1. čtvrtletí</h2>
+						<p>Přehled učiva 6. ročníku od začátku školního roku do poloviny listopadu. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../latka-a-teleso/">Látka a těleso</a></h3>
+						<ul><li>co je fyzika a jak pracuje fyzik (pozorování, pokus, měření)</li><li>látka × těleso, vlastnosti látek a těles</li><li>částicové složení látek, Brownův pohyb, difuze</li><li>atomy a molekuly, prvek, sloučenina, směs</li><li>skupenství látek: pevné, kapalné a plynné</li></ul>
+						<h3>2. <a href="../../sila/">Síla</a></h3>
+						<ul><li>vzájemné působení těles, účinky síly (pohybové, deformační), síla F, newton, siloměr</li><li>gravitační síla a gravitační pole, svislý směr a olovnice</li></ul>
+						<h3>📋 Klíčové hodnoty</h3>
+						<ul>
+						<li>gravitační síla na 1 kg ≈ 10 N</li>
+						<li>1 kN = 1 000 N</li>
+						<li>chemické značky: vodík H, kyslík O, železo Fe; molekula vody H₂O</li>
+						</ul>
+					`,
+				},
+				{
 					slug: 'pololetni-shrnuti',
 					uvod: "Když skládáš puzzle, občas se podíváš, jak už obrázek vypadá. Tady se stejným způsobem podíváš na fyziku. Zopakuješ si, z čeho jsou věci, co umí síla, jak se věci měří a jak se chovají magnety a elektřina. Kvíz ti ukáže, které dílky ještě chybí.",
 					zapis: {"body":["látka je to, z čeho je věc; věc samotná je těleso","zrníčka ve vodě se pohybují, protože do nich strkají částice (Brownův pohyb)","sílu značíme F a měříme v newtonech (N)","hustota říká, kolik váží kousek látky stejné velikosti","stejné konce magnetů se odpuzují, opačné se přitahují"]},
@@ -1852,6 +1881,37 @@ export const temata: Record<string, Tema[]> = {
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
 					],
+				},
+				{
+					slug: 'trictvrtletni-shrnuti',
+					nazev: "Třičtvrtletní shrnutí",
+					uvod: "V létě ti teploměr za oknem řekne, jestli si vzít mikinu, a hodiny ti řeknou, jestli stihneš autobus. Tady si zopakuješ, jak měříme čas a teplotu, proč se věci teplem roztahují a co umí magnet. Kvíz na konci ti ukáže, co už máš v hlavě.",
+					zapis: {
+						"body": [
+							"čas měříme dějem, který se pořád stejně opakuje",
+							"1 hodina je 60 minut a 3 600 sekund",
+							"teplotu měříme teploměrem ve stupních Celsia, ruka ji přesně nepozná",
+							"teplem se tělesa zvětšují, chladem zmenšují",
+							"magnet má severní a jižní pól; stejné póly se odpuzují, opačné přitahují",
+							"Země se chová jako velký magnet"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 3. čtvrtletí</h2>
+						<p>Přehled učiva 6. ročníku od pololetí do poloviny dubna. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../cas/">Čas</a></h3>
+						<ul><li>jednotky času a jejich převody (u času se čárka neposouvá)</li><li>sluneční, vodní, přesýpací, kyvadlové a atomové hodiny; děj, který se pravidelně opakuje</li></ul>
+						<h3>2. <a href="../../teplota/">Teplota</a></h3>
+						<ul><li>teplota a její měření, Celsiova stupnice, druhy teploměrů</li><li>teplotní roztažnost: teplem se tělesa zvětší, chladem zmenší</li><li>využití (bimetalový pásek, termostat) i potíže (mezery u mostů a kolejnic)</li></ul>
+						<h3>3. <a href="../../elektrina-a-magnetismus/">Magnetické vlastnosti látek</a></h3>
+						<ul><li>které látky magnet přitahuje, póly magnetu a netečné pásmo</li><li>magnetické pole, indukční čáry, magnetické pole Země</li></ul>
+						<h3>📋 Klíčové hodnoty</h3>
+						<ul>
+						<li>1 min = 60 s, 1 h = 60 min = 3 600 s, 1 den = 24 h</li>
+						<li>0 °C taje led, 100 °C vře voda</li>
+						<li>stejné póly magnetů se odpuzují, opačné se přitahují</li>
+						</ul>
+					`,
 				},
 				{
 					slug: 'rocni-shrnuti',
@@ -2866,6 +2926,41 @@ export const temata: Record<string, Tema[]> = {
 			nazev: 'Shrnutí a opakování',
 			podtemata: [
 				{
+					slug: 'ctvrtletni-shrnuti',
+					nazev: "Čtvrtletní shrnutí",
+					uvod: "Když jedeš na kole, pořád se něco mění: jednou jedeš rychle, jindy brzdíš a do kopce musíš víc zabrat. Tady si zopakuješ, jak fyzika popisuje pohyb a rychlost a co se stane, když na věc působí víc sil najednou. Kvíz ti ukáže, co ti už jde a co si ještě procvičit.",
+					zapis: {
+						"body": [
+							"Klid a pohyb posuzujeme vždy vůči jinému tělesu.",
+							"Při posuvném pohybu se všechny body pohybují stejně, při otáčivém opisují kružnice kolem osy.",
+							"Průměrná rychlost je celá dráha dělená celým časem.",
+							"Síla má velikost, směr a působiště.",
+							"Více sil působících na těleso nahradíme jednou výslednou silou."
+						],
+						"vzorec": "v = s : t\ns = v · t",
+						"jednotky": [
+							"v — m/s nebo km/h",
+							"s — m nebo km; t — s nebo h",
+							"síla F — N"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 1. čtvrtletí</h2>
+						<p>Přehled učiva 7. ročníku od začátku školního roku do poloviny listopadu. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../pohyb-a-rychlost/">Pohyb a rychlost</a></h3>
+						<ul><li>klid a pohyb tělesa, trajektorie a dráha; posuvný a otáčivý pohyb; okamžitá a průměrná rychlost; výpočty rychlosti a dráhy, převody jednotek, grafy pohybu</li></ul>
+						<h3>2. <a href="../../sily-kolem-nas/">Síly kolem nás</a></h3>
+						<ul><li>síla: velikost, směr a působiště; měření a kreslení síly; skládání sil, výslednice a rovnováha sil</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>rychlost v = s : t (m/s, km/h; 1 m/s = 3,6 km/h)</li>
+						<li>dráha rovnoměrného pohybu s = v · t</li>
+						<li>síly stejného směru sčítáme, síly opačného směru odečítáme</li>
+						<li>rovnováha sil: výslednice je 0 N</li>
+						</ul>
+					`,
+				},
+				{
 					slug: 'pololetni-shrnuti',
 					nazev: 'Pololetní shrnutí',
 					obsah: `
@@ -2915,6 +3010,45 @@ export const temata: Record<string, Tema[]> = {
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
 					],
+				},
+				{
+					slug: 'trictvrtletni-shrnuti',
+					nazev: "Třičtvrtletní shrnutí",
+					uvod: "Když se potopíš v bazénu, cítíš tlak v uších, a když se položíš na hladinu, voda tě nadnáší. Tady si zopakuješ, jak tlačí kapaliny a vzduch, proč loď plave a kde se bere vítr. Kvíz na konci ti pomůže zjistit, co už umíš.",
+					zapis: {
+						"body": [
+							"Tlak vyvolaný vnější silou se v kapalině přenáší do všech míst stejně.",
+							"Hydrostatický tlak roste s hloubkou a s hustotou kapaliny.",
+							"Kapalina nadlehčuje těleso, protože zdola tlačí víc než shora.",
+							"Těleso plave, když je jeho průměrná hustota menší než hustota kapaliny.",
+							"Tlak vzduchu vytváří tíha atmosféry a s výškou klesá.",
+							"Vítr proudí z místa s vyšším tlakem do místa s nižším tlakem."
+						],
+						"vzorec": "F₁ : S₁ = F₂ : S₂\npₕ = h · ρ · g\nFvz = V · ρ · g",
+						"jednotky": [
+							"F, Fvz — N; S — m²",
+							"pₕ — Pa; h — m; V — m³",
+							"ρ — kg/m³; g = 10 N/kg"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 3. čtvrtletí</h2>
+						<p>Přehled učiva 7. ročníku od pololetí do poloviny dubna. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../tlak-v-kapalinach/">Tlak v kapalinách</a></h3>
+						<ul><li>Pascalův zákon a hydraulické zařízení; hydrostatický tlak, spojené nádoby</li></ul>
+						<h3>2. <a href="../../vztlakova-sila-a-plovani-teles/">Vztlaková síla a plování těles</a></h3>
+						<ul><li>Archimédův zákon; kdy těleso plave, vznáší se, nebo klesá; stejnorodá a nestejnorodá tělesa, průměrná hustota</li></ul>
+						<h3>3. <a href="../../atmosfera-a-tlak-vzduchu/">Atmosféra a tlak vzduchu</a></h3>
+						<ul><li>atmosférický tlak a jeho měření; přetlak, podtlak, vakuum; tlaková výše a níže, vítr, meteorologie</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>hydraulické zařízení F₁ : S₁ = F₂ : S₂</li>
+						<li>hydrostatický tlak pₕ = h · ρ · g (Pa)</li>
+						<li>vztlaková síla Fvz = V · ρ · g (N)</li>
+						<li>průměrná hustota ρₚ = m : V (kg/m³)</li>
+						<li>normální tlak vzduchu je asi 1 013 hPa</li>
+						</ul>
+					`,
 				},
 				{
 					slug: 'rocni-shrnuti',
@@ -3862,6 +3996,42 @@ export const temata: Record<string, Tema[]> = {
 			nazev: 'Shrnutí a opakování',
 			podtemata: [
 				{
+					slug: 'ctvrtletni-shrnuti',
+					nazev: "Čtvrtletní shrnutí",
+					uvod: "Když vyneseš těžkou tašku do schodů, cítíš, že tě to stálo hodně energie. Tady si zopakuješ, kdy fyzika řekne, že konáš práci, co znamená výkon a kam se poděje energie, když se houpačka zastaví. Kvíz ti ukáže, co ještě potřebuje procvičit.",
+					zapis: {
+						"body": [
+							"Práci koná síla, která posune těleso ve směru síly.",
+							"Výkon říká, kolik práce se vykoná za určitý čas.",
+							"V každém stroji se část práce ztratí, například třením.",
+							"Energii nelze vytvořit ani zničit, jen se přeměňuje.",
+							"Pohybová energie roste s hmotností a rychlostí, polohová s hmotností a výškou."
+						],
+						"zakon": "Zákon zachování mechanické energie: pokud se mechanická energie nemění v jiné druhy energie, je součet polohové a pohybové energie stále stejný.",
+						"vzorec": "W = F · s\nP = W : t\nη = P : P₀\nEₚ = m · g · h",
+						"jednotky": [
+							"W, Eₚ — J; P, P₀ — W",
+							"F — N; s, h — m; t — s",
+							"m — kg; g = 10 N/kg"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 1. čtvrtletí</h2>
+						<p>Přehled učiva 8. ročníku od začátku školního roku do poloviny listopadu. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../mechanicka-prace-a-vykon/">Mechanická práce a výkon</a></h3>
+						<ul><li>kdy se koná práce, W = F · s (joule); výkon P = W : t (watt); účinnost, výkon a příkon, ztráty třením</li></ul>
+						<h3>2. <a href="../../energie/">Energie</a></h3>
+						<ul><li>druhy energie a jejich přeměny; pohybová a polohová energie; zákon zachování mechanické energie</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>práce W = F · s (J), výkon P = W : t (W)</li>
+						<li>účinnost η = P : P₀ (vždy menší než 100 %)</li>
+						<li>polohová energie Eₚ = m · g · h (J)</li>
+						<li>1 kJ = 1 000 J, 1 kW = 1 000 W</li>
+						</ul>
+					`,
+				},
+				{
 					slug: 'pololetni-shrnuti',
 					nazev: 'Pololetní shrnutí',
 					obsah: `
@@ -3907,6 +4077,42 @@ export const temata: Record<string, Tema[]> = {
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
 					],
+				},
+				{
+					slug: 'trictvrtletni-shrnuti',
+					nazev: "Třičtvrtletní shrnutí",
+					uvod: "Auto se rozjede, protože v motoru hoří palivo, a mobil svítí, protože je v něm nabitý akumulátor. Tady si zopakuješ, jak pracují motory, proč se vlasy lepí na hřeben a co musí platit, aby obvodem procházel proud. Kvíz na konci ti pomůže ověřit, co už umíš.",
+					zapis: {
+						"body": [
+							"Tepelný motor mění část vnitřní energie páry nebo horkých plynů na pohyb.",
+							"V zážehovém motoru zapálí palivo jiskra, ve vznětovém horký stlačený vzduch.",
+							"Souhlasné náboje se odpuzují, nesouhlasné se přitahují.",
+							"Elektrický proud je uspořádaný pohyb nabitých částic, v kovech volných elektronů.",
+							"Proud prochází jen uzavřeným obvodem se zdrojem napětí.",
+							"Proud měříme ampérmetrem v sérii, napětí voltmetrem paralelně."
+						],
+						"vzorec": "I = Q : t",
+						"jednotky": [
+							"I — A; Q — C; t — s",
+							"napětí U — V"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 3. čtvrtletí</h2>
+						<p>Přehled učiva 8. ročníku od pololetí do poloviny dubna. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../tepelne-motory/">Tepelné motory</a></h3>
+						<ul><li>parní stroj a parní turbína; zážehový a vznětový motor, čtyři doby motoru; proudový a raketový motor, hybridní pohon a elektromobil</li></ul>
+						<h3>2. <a href="../../elektrina/">Elektřina</a></h3>
+						<ul><li>elektrický náboj, elektrování třením; elektrické pole</li><li>vznik elektrického proudu; chemické zdroje napětí; elektrické obvody, zkrat a pojistka</li><li>měření proudu ampérmetrem a napětí voltmetrem</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>proud I = Q : t (A)</li>
+						<li>souhlasné náboje se odpuzují, nesouhlasné přitahují</li>
+						<li>ampérmetr zapojujeme sériově, voltmetr paralelně</li>
+						<li>monočlánek 1,5 V, zásuvka 230 V</li>
+						<li>1 A = 1 000 mA, 1 kV = 1 000 V</li>
+						</ul>
+					`,
 				},
 				{
 					slug: 'rocni-shrnuti',
@@ -4485,6 +4691,42 @@ export const temata: Record<string, Tema[]> = {
 			nazev: 'Shrnutí a opakování',
 			podtemata: [
 				{
+					slug: 'ctvrtletni-shrnuti',
+					nazev: "Čtvrtletní shrnutí",
+					uvod: "Když na jízdním kole roztočíš malý generátor, světlo se rozsvítí, a když zastavíš, zhasne. Tady si zopakuješ, jak spolu souvisí magnet a elektrický proud, proč se točí elektromotor a jak vzniká proud, který máme doma v zásuvce. Kvíz ti ukáže, co už víš a co si ještě procvičit.",
+					zapis: {
+						"body": [
+							"Stejné póly magnetů se odpuzují, opačné se přitahují.",
+							"Proud vytváří kolem vodiče magnetické pole; cívka s železným jádrem je elektromagnet.",
+							"Elektromotor využívá sílu magnetického pole na vodič s proudem.",
+							"Změnou magnetického pole u cívky vzniká indukované napětí; magnet v klidu nic neindukuje.",
+							"Alternátor mění pohybovou energii na elektrickou a dává střídavý proud, který mění směr.",
+							"Transformátor mění jen střídavé napětí."
+						],
+						"vzorec": "f = 1 : T\nP = U · I\nU₂ : U₁ = N₂ : N₁",
+						"jednotky": [
+							"T — s; f — Hz",
+							"U — V; I — A; P — W",
+							"N — počet závitů (bez jednotky)"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 1. čtvrtletí</h2>
+						<p>Přehled učiva 9. ročníku od začátku školního roku do poloviny listopadu. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../magneticke-pole/">Magnetické pole</a></h3>
+						<ul><li>magnety a magnetické pole (opakování); magnetické pole vodiče a cívky s proudem; elektromagnet a jeho využití</li></ul>
+						<h3>2. <a href="../../indukce-a-stridavy-proud/">Elektromagnetická indukce a střídavý proud</a></h3>
+						<ul><li>působení magnetického pole na vodič s proudem, elektromotor (stator, rotor, komutátor)</li><li>elektromagnetická indukce; vznik střídavého proudu, alternátor</li><li>vlastnosti střídavého proudu: perioda, frekvence, efektivní hodnota; transformátor</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>pravidlo pravé ruky (magnetické pole vodiče); pravidlo levé ruky (síla na vodič s proudem)</li>
+						<li>frekvence f = 1 : T; výkon P = U · I</li>
+						<li>transformátor: U₂ : U₁ = N₂ : N₁</li>
+						<li>střídavý proud v síti: 50 Hz, 230 V</li>
+						</ul>
+					`,
+				},
+				{
 					slug: 'pololetni-shrnuti',
 					nazev: 'Pololetní shrnutí',
 					obsah: `
@@ -4530,6 +4772,42 @@ export const temata: Record<string, Tema[]> = {
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
 					],
+				},
+				{
+					slug: 'trictvrtletni-shrnuti',
+					nazev: "Třičtvrtletní shrnutí",
+					uvod: "Rychlovarná konvice ohřeje vodu a lampa rozsvítí pokoj, protože se v nich mění elektrická energie. Část elektřiny k nám přichází z jaderných elektráren. Tady si zopakuješ, jak se s elektřinou chovat bezpečně, co je uvnitř atomu a jak lidé získávají energii z jeho jádra. Kvíz na konci ti ukáže, co si ještě přečíst.",
+					zapis: {
+						"body": [
+							"Elektrická energie se mění na tepelnou, světelnou, magnetickou, pohybovou i chemickou.",
+							"Proud tělem je nebezpečný; při úrazu nejdřív vypneme proud a zraněného se nedotýkáme.",
+							"Jádro atomu tvoří protony a neutrony; izotopy téhož prvku se liší počtem neutronů.",
+							"Radioaktivita je samovolná přeměna nestabilních jader, při které se uvolňuje záření.",
+							"Při štěpení se těžké jádro rozdělí, při fúzi se lehká jádra slučují; v obou případech se uvolní energie.",
+							"V jaderné elektrárně teplo ze štěpení vyrobí páru, ta roztočí turbínu a generátor vyrobí elektřinu."
+						],
+						"zakon": "Při jaderných reakcích se zachovává součet nukleonových čísel i součet protonových čísel.",
+						"vzorec": "N = A − Z",
+						"jednotky": [
+							"N, A, Z — počty částic (bez jednotky)"
+						]
+					},
+					obsah: `
+						<h2>Co máš umět za 3. čtvrtletí</h2>
+						<p>Přehled učiva 9. ročníku od pololetí do poloviny dubna. Dole na stránce si dej <strong>souhrnný kvíz</strong> složený z otázek všech probraných témat.</p>
+						<h3>1. <a href="../../elektricka-energie-a-bezpecnost/">Elektrická energie a bezpečnost</a></h3>
+						<ul><li>přeměny elektrické energie; účinky proudu na organismus, bezpečnost a první pomoc</li></ul>
+						<h3>2. <a href="../../jaderna-fyzika/">Jaderná fyzika</a></h3>
+						<ul><li>jádro atomu: protony a neutrony; protonové a nukleonové číslo, izotopy; kvarky (nad rámec RVP)</li><li>radioaktivita: záření alfa, beta a gama, poločas rozpadu, využití a ochrana před zářením</li><li>jaderná energie a reakce: štěpení uranu, řetězová reakce, slučování jader (fúze)</li><li>jaderný reaktor a jaderná elektrárna</li></ul>
+						<h3>📋 Klíčové vztahy</h3>
+						<ul>
+						<li>počet neutronů N = A − Z (A je nukleonové číslo, Z protonové číslo)</li>
+						<li>záření α zastaví papír, β hliníkový plech, γ zeslabí silné olovo nebo beton</li>
+						<li>ochrana před zářením: kratší čas, větší vzdálenost, stínění</li>
+						<li>po každém poločasu rozpadu zbude asi polovina původních jader</li>
+						<li>při úrazu proudem: nejdřív vypnout proud, volat 155</li>
+						</ul>
+					`,
 				},
 				{
 					slug: 'rocni-shrnuti',

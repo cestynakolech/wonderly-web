@@ -7,6 +7,7 @@ import Kviz from '../../../../../../components/skola2/Kviz.astro';
 import QrKod from '../../../../../../components/skola2/QrKod.astro';
 import AnimaceVyklad from '../../../../../../components/skola2/AnimaceVyklad.astro';
 import Vzorecky from '../../../../../../components/skola2/Vzorecky.astro';
+import OtazkyNaTest from '../../../../../../components/skola2/OtazkyNaTest.astro';
 import HydraulikaSimulace from '../../../../../../components/skola2/HydraulikaSimulace.astro';
 import StlacitelnostSimulace from '../../../../../../components/skola2/StlacitelnostSimulace.astro';
 import ZnaceniProuduSimulace from '../../../../../../components/skola2/ZnaceniProuduSimulace.astro';
@@ -168,6 +169,7 @@ import { predmety, rocniky } from '../../../../../../data/predmety';
 import { temata } from '../../../../../../data/temata';
 import { kvizy } from '../../../../../../data/kvizy';
 import { vzorce } from '../../../../../../data/vzorce';
+import { otazkyShrnuti } from '../../../../../../data/otazky-na-test';
 import { laborky } from '../../../../../../data/laborky';
 import { animace as vsechnyAnimace } from '../../../../../../data/animace';
 
@@ -223,6 +225,7 @@ const rozcestnik = [
 	maSimulaci && { id: 'simulace', text: '🧩 Simulace' },
 	laborka && { id: 'laborka', text: '🧪 Laborka' },
 	otazky && { id: 'kviz', text: '✏️ Kvíz' },
+	otazkyShrnuti[klicKvizu] && { id: 'otazky-na-test', text: '📝 Otázky na test' },
 ].filter(Boolean);
 
 const ikonyDruhu = { infografika: '🖼️', pdf: '📄', video: '🎬' };
@@ -647,6 +650,7 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 		</section>
 	)}
 	{otazky && <Kviz otazky={otazky} />}
+	<OtazkyNaTest klic={klicKvizu} nadpis={`${predmet.nazev}, ${rocnik.nazev}: ${podtema.nazev}`} />
 	{(predchozi || dalsi) && (
 		<nav class="sousedni-podtemata">
 			{predchozi ? (

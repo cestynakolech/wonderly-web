@@ -6239,3 +6239,88 @@ kvizy['informatika/9-rocnik/shrnuti/pololetni-shrnuti'] = slozSouhrnnyKviz(
 	'9-rocnik', ['programovaci-projekty'], 18, 'informatika');
 kvizy['informatika/9-rocnik/shrnuti/rocni-shrnuti'] = slozSouhrnnyKviz(
 	'9-rocnik', ['programovaci-projekty', 'digitalni-technologie', 'zaverecne-projekty', 'vex-iq'], 24, 'informatika');
+
+// <generovano: kvizy ctvrtletnich a trictvrtletnich shrnuti>
+// Nepiš sem ručně, úsek přepisuje generuj.mjs. Kvíz bere hotové otázky odkazem:
+// [klíč bloku, pořadí otázek v bloku od nuly]. Nové otázky proto do bloků přidávej na konec.
+function vyberOtazky(vyber: [string, number[]][]): Otazka[] {
+	return vyber.flatMap(([klic, poradi]) =>
+		poradi.map((i) => {
+			const otazka = kvizy[klic]?.[i];
+			if (!otazka) throw new Error(`Souhrnný kvíz: otázka ${klic} #${i} neexistuje.`);
+			return otazka;
+		}),
+	);
+}
+kvizy['fyzika/6-rocnik/shrnuti/ctvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/6-rocnik/latka-a-teleso/uvod-do-fyziky', [3, 14, 16]],
+	['fyzika/6-rocnik/latka-a-teleso/telesa-a-latky', [0, 1, 8]],
+	['fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek', [4, 8, 11]],
+	['fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly', [0, 10, 16]],
+	['fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek', [1, 4, 17]],
+	['fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila', [0, 3, 12]],
+	['fyzika/6-rocnik/sila/gravitacni-sila', [1, 3, 9]],
+]);
+kvizy['fyzika/6-rocnik/shrnuti/trictvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/6-rocnik/cas/cas-a-jeho-mereni', [0, 4, 9, 11, 12, 14]],
+	['fyzika/6-rocnik/teplota/teplota-a-jeji-mereni', [1, 5, 6, 10, 14, 20]],
+	['fyzika/6-rocnik/teplota/teplotni-roztaznost', [0, 1, 3, 7, 8, 19]],
+	['fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek', [0, 3, 4, 6, 9, 11]],
+]);
+kvizy['fyzika/7-rocnik/shrnuti/ctvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa', [1, 5, 7, 19]],
+	['fyzika/7-rocnik/pohyb-a-rychlost/posuvny-otacivy-pohyb', [1, 6, 9, 15]],
+	['fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas', [0, 3, 10, 18]],
+	['fyzika/7-rocnik/pohyb-a-rychlost/priklady-na-vypocet-rychlosti', [0, 1, 2, 9]],
+	['fyzika/7-rocnik/sily-kolem-nas/sila', [3, 7, 8, 11]],
+	['fyzika/7-rocnik/sily-kolem-nas/skladani-sil', [0, 1, 2, 6]],
+]);
+kvizy['fyzika/7-rocnik/shrnuti/trictvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon', [0, 1, 11]],
+	['fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak', [0, 6, 12]],
+	['fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon', [0, 6, 14]],
+	['fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda', [7, 8, 12]],
+	['fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak', [3, 4, 14]],
+	['fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum', [0, 1, 11]],
+	['fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku', [1, 5, 11]],
+]);
+kvizy['fyzika/8-rocnik/shrnuti/ctvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/8-rocnik/mechanicka-prace-a-vykon/mechanicka-prace', [0, 1, 7, 15]],
+	['fyzika/8-rocnik/mechanicka-prace-a-vykon/vykon', [0, 1, 4, 7]],
+	['fyzika/8-rocnik/mechanicka-prace-a-vykon/ucinnost', [0, 13, 14, 17]],
+	['fyzika/8-rocnik/energie/energie-a-jeji-premeny', [3, 4, 11, 16]],
+	['fyzika/8-rocnik/energie/pohybova-a-polohova-energie', [0, 4, 11, 17]],
+	['fyzika/8-rocnik/energie/zakon-zachovani-mechanicke-energie', [2, 11, 12, 19]],
+]);
+kvizy['fyzika/8-rocnik/shrnuti/trictvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj', [0, 8]],
+	['fyzika/8-rocnik/tepelne-motory/spalovaci-motory', [0, 5, 7]],
+	['fyzika/8-rocnik/tepelne-motory/alternativni-motory', [5, 18]],
+	['fyzika/8-rocnik/elektrina/elektricky-naboj', [2, 5, 9]],
+	['fyzika/8-rocnik/elektrina/elektricke-pole', [0, 12]],
+	['fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu', [0, 1, 3]],
+	['fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti', [0, 6]],
+	['fyzika/8-rocnik/elektrina/elektricke-obvody', [1, 6, 8]],
+	['fyzika/8-rocnik/elektrina/elektricky-proud-mereni', [2, 6]],
+	['fyzika/8-rocnik/elektrina/elektricke-napeti-mereni', [4, 6]],
+]);
+kvizy['fyzika/9-rocnik/shrnuti/ctvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani', [2, 4, 7]],
+	['fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky', [2, 4, 17]],
+	['fyzika/9-rocnik/magneticke-pole/elektromagnet', [0, 2, 4]],
+	['fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor', [1, 10, 13]],
+	['fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce', [0, 3, 4]],
+	['fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator', [5, 6, 7]],
+	['fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu', [2, 4, 17]],
+	['fyzika/9-rocnik/indukce-a-stridavy-proud/transformator', [1, 5, 16]],
+]);
+kvizy['fyzika/9-rocnik/shrnuti/trictvrtletni-shrnuti'] = vyberOtazky([
+	['fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny', [0, 15, 18]],
+	['fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost', [4, 9, 19]],
+	['fyzika/9-rocnik/jaderna-fyzika/jadro-atomu', [4, 8, 10]],
+	['fyzika/9-rocnik/jaderna-fyzika/kvarky', [2, 3, 14]],
+	['fyzika/9-rocnik/jaderna-fyzika/radioaktivita', [0, 7, 10]],
+	['fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce', [3, 9, 13]],
+	['fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna', [0, 3, 6]],
+]);
+// </generovano>

@@ -1,0 +1,302 @@
+---
+/**
+ * Oddíl „Otázky na test“ na stránkách shrnutí: otevřené otázky po celcích, odpověď je
+ * schovaná v <details> (funguje i bez JavaScriptu). Data: src/data/otazky-na-test.ts.
+ * Tisk: učitel zaškrtne otázky a vytisknou se jen ty, s řádky na odpověď. Vzorová odpověď
+ * se nevytiskne nikdy (viz @media print), hlídá to testy/otazky-na-test.mjs.
+ */
+import { otazkyNaTest, otazkyShrnuti } from '../../data/otazky-na-test';
+import { temata } from '../../data/temata';
+
+interface Props {
+	/** predmet/rocnik/shrnuti/podtema */
+	klic: string;
+	/** Nadpis vytištěného listu */
+	nadpis: string;
+}
+const { klic, nadpis } = Astro.props;
+const [predmet, rocnik] = klic.split('/');
+const vybrane = otazkyShrnuti[klic] ?? [];
+const celky = (temata[`${predmet}/${rocnik}`] ?? [])
+	.map((t) => ({
+		nazev: t.nazev,
+		otazky: (t.podtemata ?? [])
+			.map((p) => ({ klic: `${predmet}/${rocnik}/${t.slug}/${p.slug}`, nazev: p.nazev, odkaz: `../../${t.slug}/${p.slug}/` }))
+			.filter((p) => vybrane.includes(p.klic))
+			.map((p) => ({ ...p, ...otazkyNaTest[p.klic] })),
+	}))
+	.filter((c) => c.otazky.length > 0);
+---
+
+{
+	celky.length > 0 && (
+		<section class="ramecek ont" id="otazky-na-test">
+			<h2><span class="podtrh">📝 Otázky na test</span></h2>
+			<p class="ont-pokyn">
+				Na každou otázku odpověz vlastními slovy, stačí jedna až tři věty. Potom si odpověď zkontroluj. Vzorová
+				odpověď není jediná možná.
+			</p>
+			<div class="ont-ovladani" data-ont-ovladani hidden>
+				<button type="button" class="kviz-tlacitko" data-ont-priprav aria-expanded="false" aria-controls="ont-panel">🖨️ Připravit test k tisku</button>
+				<div class="ont-panel" id="ont-panel" hidden>
+					<p>Nech zaškrtnuté jen otázky, které chceš v testu. Vytisknou se bez odpovědí, s řádky na psaní.</p>
+					<p class="ont-tlacitka">
+						<button type="button" class="ont-male" data-ont-vse>Vybrat vše</button>
+						<button type="button" class="ont-male" data-ont-nic>Zrušit výběr</button>
+						<span role="status" data-ont-pocet />
+						<button type="button" class="kviz-tlacitko" data-ont-tisk>Vytisknout</button>
+					</p>
+				</div>
+			</div>
+			<div class="ont-hlavicka" aria-hidden="true">
+				<p class="ont-nadpis">{nadpis}</p>
+				<p class="ont-udaje">
+					<span>Jméno:</span><span class="ont-linka ont-jmeno" /><span>Třída:</span><span class="ont-linka" />
+				</p>
+			</div>
+			{celky.map((c) => (
+				<>
+					<h3 class="ont-celek">{c.nazev}</h3>
+					<ul class="ont-seznam">
+						{c.otazky.map((o) => (
+							<li class="ont-otazka">
+								<label class="ont-zneni">
+									<input type="checkbox" class="ont-vyber" checked hidden autocomplete="off" />
+									<span>{o.otazka}</span>
+								</label>
+								<details class="ont-odpoved">
+									<summary>Ukázat odpověď</summary>
+									<p>{o.odpoved}</p>
+									<p><strong>Musí zaznít:</strong>{' '}{o.musiZaznit}</p>
+								</details>
+								<a class="ont-odkaz" href={o.odkaz}>Učivo: {o.nazev}</a>
+								<span class="ont-radky" aria-hidden="true"><i /><i /><i /></span>
+							</li>
+						))}
+					</ul>
+				</>
+			))}
+		</section>
+	)
+}
+
+<script>
+	const oddil = document.querySelector<HTMLElement>('.ont');
+	if (oddil) {
+		const najdi = <T extends HTMLElement>(s: string) => oddil.querySelector<T>(s)!;
+		const pole = [...oddil.querySelectorAll<HTMLInputElement>('.ont-vyber')];
+		const priprav = najdi<HTMLButtonElement>('[data-ont-priprav]');
+		const tisk = najdi<HTMLButtonElement>('[data-ont-tisk]');
+		const prepocti = () => {
+			for (const p of pole) p.closest('.ont-otazka')!.classList.toggle('ont-vynechana', !p.checked);
+			const n = pole.filter((p) => p.checked).length;
+			najdi('[data-ont-pocet]').textContent = `Vybráno ${n} z ${pole.length}`;
+			tisk.disabled = n === 0;
+		};
+		const nastav = (stav: boolean) => {
+			for (const p of pole) p.checked = stav;
+			prepocti();
+		};
+		// Mimo přípravu tisku je <label> jen text: klepnutí na otázku nesmí potají měnit výběr.
+		const ukazVyber = (stav: boolean) => {
+			najdi('#ont-panel').hidden = !stav;
+			priprav.setAttribute('aria-expanded', String(stav));
+			oddil.classList.toggle('ont-vybira', stav);
+			for (const p of pole) {
+				p.hidden = !stav;
+				p.disabled = !stav;
+			}
+		};
+		priprav.addEventListener('click', () => ukazVyber(priprav.getAttribute('aria-expanded') !== 'true'));
+		najdi('[data-ont-vse]').addEventListener('click', () => nastav(true));
+		najdi('[data-ont-nic]').addEventListener('click', () => nastav(false));
+		oddil.addEventListener('change', prepocti);
+		// Třída na <body> odliší tisk testu od běžného tisku stránky (Ctrl+P tiskne výklad jako dosud).
+		window.addEventListener('afterprint', () => document.body.classList.remove('tisk-otazek'));
+		tisk.addEventListener('click', () => {
+			document.body.classList.add('tisk-otazek');
+			window.print();
+		});
+		ukazVyber(false);
+		prepocti();
+		najdi('[data-ont-ovladani]').hidden = false;
+	}
+</script>
+
+<style is:global>
+	.ont {
+		counter-reset: ont;
+	}
+	.ont [hidden] {
+		display: none !important;
+	}
+	.ont-pokyn {
+		margin-top: 0;
+	}
+	.ont-panel {
+		margin-top: 1rem;
+	}
+	.ont-tlacitka {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem 1rem;
+	}
+	.ont-male {
+		font: inherit;
+		font-size: 1.05rem;
+		min-height: 2.75rem;
+		padding: 0.3rem 1rem;
+		background: #fff;
+		color: var(--inkoust);
+		border: 2px solid var(--inkoust);
+		border-radius: 12px;
+		cursor: pointer;
+	}
+	.ont-tlacitka .kviz-tlacitko:disabled {
+		background: #fff;
+		color: #5f5b52;
+		cursor: not-allowed;
+	}
+	.ont button:focus-visible,
+	.ont summary:focus-visible,
+	.ont-vyber:focus-visible {
+		outline: 4px solid var(--oranzova);
+		outline-offset: 3px;
+	}
+	.ont-celek {
+		margin: 1.6rem 0 0.4rem;
+	}
+	.ont-seznam {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.ont-otazka {
+		counter-increment: ont;
+		padding: 0.9rem 0;
+		border-top: 2px dotted #b9b4a7;
+	}
+	.ont-zneni {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		font-weight: 700;
+	}
+	.ont-zneni::before {
+		content: counter(ont) '.';
+		flex: none;
+		min-width: 1.5em;
+		color: #a63d00;
+	}
+	.ont-vybira .ont-zneni {
+		cursor: pointer;
+	}
+	.ont-vybira .ont-vynechana .ont-zneni {
+		color: #6b675e;
+		font-weight: 400;
+	}
+	.ont-vyber {
+		flex: none;
+		align-self: flex-start;
+		width: 1.6rem;
+		height: 1.6rem;
+		margin: 0;
+		accent-color: var(--oranzova);
+	}
+	.ont-odpoved {
+		margin: 0.4rem 0;
+	}
+	.ont-odpoved summary {
+		width: fit-content;
+		cursor: pointer;
+		color: #a63d00;
+		font-weight: 700;
+		padding: 0.3rem 0;
+	}
+	.ont-odpoved p {
+		margin: 0.3rem 0;
+	}
+	.ont-odkaz {
+		font-size: 1.1rem;
+		color: #5f5b52;
+	}
+	.ont-hlavicka,
+	.ont-radky {
+		display: none;
+	}
+	@media print {
+		/* Odpověď, výběr a ovládání nepatří na papír při žádném tisku. */
+		.ont-odpoved,
+		.ont-ovladani,
+		.ont-vyber {
+			display: none !important;
+		}
+		/* Běžný tisk stránky: jen výklad, stejně jako bez kvízu. */
+		body:not(.tisk-otazek) .ont {
+			display: none !important;
+		}
+		/* Tisk testu: ze stránky zůstane jen tento oddíl. */
+		body.tisk-otazek main *:not(:has(.ont)):not(.ont):not(.ont *),
+		body.tisk-otazek .ont > h2,
+		body.tisk-otazek .ont-pokyn,
+		body.tisk-otazek .ont-celek,
+		body.tisk-otazek .ont-odkaz,
+		body.tisk-otazek .ont-vynechana {
+			display: none !important;
+		}
+		body.tisk-otazek {
+			font-size: 13pt;
+			line-height: 1.35;
+		}
+		body.tisk-otazek main {
+			max-width: none;
+			padding: 0;
+		}
+		body.tisk-otazek .ont {
+			margin: 0;
+			padding: 0;
+			border: 0;
+			background: none;
+		}
+		body.tisk-otazek .ont-hlavicka {
+			display: block;
+		}
+		.ont-nadpis {
+			margin: 0;
+			font-size: 17pt;
+			font-weight: 700;
+		}
+		.ont-udaje {
+			display: flex;
+			align-items: flex-end;
+			gap: 0.5rem;
+			margin: 7mm 0 4mm;
+		}
+		.ont-linka {
+			flex: 1;
+			border-bottom: 1px solid #000;
+		}
+		.ont-jmeno {
+			flex: 3;
+			margin-right: 6mm;
+		}
+		body.tisk-otazek .ont-otazka {
+			padding: 3mm 0 0;
+			border: 0;
+			break-inside: avoid;
+		}
+		.ont-zneni::before {
+			color: #000;
+		}
+		/* Řádky jsou čáry, ne pozadí: pozadí prohlížeče běžně netisknou. */
+		body.tisk-otazek .ont-radky {
+			display: block;
+		}
+		.ont-radky i {
+			display: block;
+			height: 9mm;
+			border-bottom: 1px solid #777;
+		}
+	}
+</style>

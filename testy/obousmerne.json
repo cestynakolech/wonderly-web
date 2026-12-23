@@ -733,6 +733,12 @@
 			"zdravy": "Šest tipů (vč. dvouslovné shody rozvodné síti), které prošly kontrolou dávek (kosmetická zrcadla, kulová zrcadla, rychlost světla, Newton 1671, joule), mlčí; krok jen s názvy veličin a parafráze bez shodných slov také (dokumentovaná mez). Brána na zdravém dočasném souboru skončí kódem 0; nad skutečnými daty webu (65 laborek) hlásí jen 1 ručně posouzený planý poplach evidovaný v testy/uniky-laborek-zname.json (otisk textu).",
 			"regrese": "První verze (každý ≥3slovný úsek v cíli i krocích, bez ohledu na téma) vracela 11 poplachů nad skutečnými daty, všechny plané (cíl pojmenovávající měřenou veličinu, shoda čísel u transformátoru). Proto: cíl a kroky jen od 6 slov, úsek aspoň s jedním slovem mimo název laborky, tip od 3 slov. \\b se nepoužívá, slova se dělí přes \\p{L}\\p{N}."
 		},
+		"otazky-na-test.mjs": {
+			"test": "testy/otazky-na-test.mjs",
+			"podvrh": "Test si při každém běhu sám podvrhne 11 vad dat (stránka bez otázky, otázka bez stránky, dvě otázky u stránky, stejná otázka dvakrát, neexistující, cizí a opakovaný klíč, shrnutí bez otázek nebo kvízu, neúplné roční shrnutí, špatné pořadí shrnutí) a 4 vady komponenty (odpověď mimo details, rozbalená odpověď, odpověď se tiskne, tisk bez !important); neodhalený podvrh = pád.",
+			"zdravy": "Nad skutečnými daty (113 otázek, 16 shrnutí) a komponentou mlčí, kód 0. S --dist projde i 16 hotových stránek.",
+			"overeno": "2026-12-23"
+		},
 		"kviz-obrazky.mjs": {
 			"test": "testy/kviz-obrazky.mjs",
 			"podvrh": "Prázdný alt, odpověď v alt/src, cizí stránka, cesta mimo public, externí URL, jiný druh obrázku, neplatný objekt a chybějící soubor jsou odmítnuty.",
