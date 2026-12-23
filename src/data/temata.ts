@@ -3913,6 +3913,14 @@ export const temata: Record<string, Tema[]> = {
 							'Zvuk vzniká kmitáním a šíří se látkou jako vlnění.',
 						],
 					},
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Roční shrnutí — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/shrnuti/rocni-shrnuti/rocni-shrnuti-8-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 			],
 		},
