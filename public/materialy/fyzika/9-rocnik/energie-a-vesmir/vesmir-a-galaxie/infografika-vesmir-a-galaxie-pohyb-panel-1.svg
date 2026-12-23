@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="560" viewBox="0 0 460 560" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Protony a neutrony se pohybují odděleně. Pak se některé z nich spojí v jádra helia, každé má dva protony a dva neutrony. Vzniknou dvě jádra helia. Zbylé samotné protony jsou jádra vodíku. Zjednodušeno, není v měřítku. Bez animace: hotová jádra helia v kroužku a samotné protony.">
+<title>Vesmír a galaxie v pohybu 1/3: Vznik prvních jader</title>
+<style>
+/* Předloha: prezentace 9 vesmir_a_jeho_vznik, snímek 3, body 3 a 4; složení jader: PDF 17 s. 7 (vodík) a PDF 18 s. 4 (helium). Podrobně OPORA.md. */
+@keyframes vse { 0% { opacity: 1; } 97.5% { opacity: 1; } 100% { opacity: .3; } }
+.vse { animation: vse 8s linear infinite; }
+@keyframes p2 { 0%{transform:translate(44.8px,132.1px)}3%{transform:translate(39.6px,122.1px)}10.75%{transform:translate(53.5px,96.3px)}13.5%{transform:translate(58.3px,77.7px)}15%{transform:translate(61.4px,87.5px)}23.25%{transform:translate(105.7px,99.1px)}27.75%{transform:translate(116.8px,116.3px)}40.5%{transform:translate(166.3px,133.7px)}50%{transform:translate(137.9px,104px)}57%{transform:translate(108.9px,77.7px)}73.75%{transform:translate(39.5px,141.5px)}100%{transform:translate(148.2px,241.5px)} }
+.p2 { animation: p2 8s linear infinite; }
+@keyframes p3 { 0%{transform:translate(95.9px,213px)}15.5%{transform:translate(39.5px,241.8px)}44.75%{transform:translate(145.8px,296.4px)}46.75%{transform:translate(153.1px,292.9px)}64.25%{transform:translate(39.6px,282.3px)}88.5%{transform:translate(197.7px,267.6px)}100%{transform:translate(136.4px,274.3px)} }
+.p3 { animation: p3 8s linear infinite; }
+@keyframes p4 { 0%{transform:translate(371.1px,248.4px)}22%{transform:translate(294.8px,238.8px)}41.75%{transform:translate(216.4px,163.1px)}56.5%{transform:translate(272.1px,210px)}66.75%{transform:translate(256.2px,231.3px)}67%{transform:translate(256.2px,231px)}74.75%{transform:translate(272.2px,195px)}75%{transform:translate(272.5px,195.2px)}82.25%{transform:translate(274.7px,243.5px)}94.25%{transform:translate(331.1px,295.6px)}94.5%{transform:translate(332.3px,296.3px)}96%{transform:translate(339.3px,289.8px)}100%{transform:translate(346.3px,272.7px)} }
+.p4 { animation: p4 8s linear infinite; }
+@keyframes p5 { 0%{transform:translate(151.6px,130.4px)}3.75%{transform:translate(171.9px,136.4px)}22.75%{transform:translate(180.5px,296.1px)}40.25%{transform:translate(188.3px,149.8px)}40.5%{transform:translate(188.9px,148px)}41.5%{transform:translate(196px,144.5px)}41.75%{transform:translate(196.8px,145.4px)}50%{transform:translate(160.6px,117.5px)}64.75%{transform:translate(112.9px,77.5px)}87.25%{transform:translate(40px,138.4px)}87.5%{transform:translate(39.8px,139.1px)}100%{transform:translate(80.3px,173px)} }
+.p5 { animation: p5 8s linear infinite; }
+@keyframes p6 { 0%{transform:translate(397.4px,160.5px)}9.75%{transform:translate(362.4px,118.1px)}33.25%{transform:translate(282px,241px)}44.75%{transform:translate(276.2px,270.4px)}84.75%{transform:translate(346.2px,296.5px)}96%{transform:translate(366px,289.2px)}100%{transform:translate(384.9px,286.4px)} }
+.p6 { animation: p6 8s linear infinite; }
+@keyframes p7 { 0%{transform:translate(408.1px,292.2px)}2.75%{transform:translate(397.7px,296.5px)}21.75%{transform:translate(326.2px,267px)}56.25%{transform:translate(298px,215.1px)}83.25%{transform:translate(420.3px,204.1px)}100%{transform:translate(344.4px,197.4px)} }
+.p7 { animation: p7 8s linear infinite; }
+@keyframes n0 { 0%{transform:translate(90px,137.9px)}21.5%{transform:translate(123.5px,77.7px)}23.5%{transform:translate(127.2px,82.4px)}43.75%{transform:translate(218.3px,89.7px)}47.75%{transform:translate(224.8px,79.6px)}74.75%{transform:translate(268.5px,147.5px)}100%{transform:translate(320.4px,140.1px)} }
+.n0 { animation: n0 8s linear infinite; }
+@keyframes n1 { 0%{transform:translate(292.4px,81px)}10%{transform:translate(279.8px,77.6px)}43.75%{transform:translate(237.3px,89.7px)}47.75%{transform:translate(243.8px,79.6px)}48%{transform:translate(244.2px,80px)}75%{transform:translate(288px,147.7px)}100%{transform:translate(339.4px,140.1px)} }
+.n1 { animation: n1 8s linear infinite; }
+@keyframes n2 { 0%{transform:translate(204px,97.2px)}3.75%{transform:translate(187.4px,114.7px)}21.25%{transform:translate(196.9px,77.9px)}41.25%{transform:translate(207.8px,120.8px)}41.5%{transform:translate(208.2px,120.8px)}43.75%{transform:translate(218.3px,108.7px)}47.75%{transform:translate(224.8px,98.6px)}74.75%{transform:translate(268.5px,166.5px)}100%{transform:translate(320.4px,159.1px)} }
+.n2 { animation: n2 8s linear infinite; }
+@keyframes n3 { 0%{transform:translate(213px,230.9px)}5.5%{transform:translate(227.5px,244.4px)}15.75%{transform:translate(239.7px,252.1px)}33.75%{transform:translate(249.7px,162.6px)}43.75%{transform:translate(237.3px,108.7px)}47.75%{transform:translate(243.8px,98.6px)}74.75%{transform:translate(287.5px,166.5px)}100%{transform:translate(339.4px,159.1px)} }
+.n3 { animation: n3 8s linear infinite; }
+@keyframes k0 { 0% { opacity: 0; } 45% { opacity: 1; } }
+.k0 { animation: k0 8s step-end infinite; }
+@keyframes kr0 { 0%{transform:translate(228.2px,98.5px)}44%{transform:translate(228.2px,98.5px)}47.75%{transform:translate(234.3px,89.1px)}74.75%{transform:translate(278px,157px)}100%{transform:translate(329.9px,149.6px)} }
+.kr0 { animation: kr0 8s linear infinite; }
+@keyframes n4 { 0%{transform:translate(74.5px,197.7px)}10.75%{transform:translate(54.1px,123px)}14.75%{transform:translate(46.7px,109.6px)}16.25%{transform:translate(40.1px,112.4px)}27.75%{transform:translate(103px,139px)}56.25%{transform:translate(216.8px,275.2px)}67%{transform:translate(228.5px,255.5px)}82.25%{transform:translate(231.7px,252.1px)}88.5%{transform:translate(226.1px,254.3px)}100%{transform:translate(249.9px,255px)} }
+.n4 { animation: n4 8s linear infinite; }
+@keyframes n5 { 0%{transform:translate(395.2px,114.1px)}7%{transform:translate(371.3px,77.5px)}9.75%{transform:translate(361.9px,91.9px)}13%{transform:translate(350.3px,77.7px)}13.25%{transform:translate(349.4px,78.3px)}34%{transform:translate(275.2px,168.7px)}56.25%{transform:translate(235.8px,275.2px)}67%{transform:translate(247.5px,255.5px)}82.25%{transform:translate(250.7px,252.1px)}88.5%{transform:translate(245.1px,254.3px)}100%{transform:translate(268.9px,255px)} }
+.n5 { animation: n5 8s linear infinite; }
+@keyframes n6 { 0%{transform:translate(316.8px,243.2px)}14%{transform:translate(305.9px,296.1px)}22%{transform:translate(298.8px,265.4px)}33.25%{transform:translate(262.5px,259.6px)}46.75%{transform:translate(179.5px,289.5px)}53.75%{transform:translate(206.8px,296.4px)}56.5%{transform:translate(217px,294.3px)}67%{transform:translate(228.5px,274.5px)}82.25%{transform:translate(231.7px,271.1px)}88.5%{transform:translate(226.1px,273.3px)}100%{transform:translate(249.9px,274px)} }
+.n6 { animation: n6 8s linear infinite; }
+@keyframes n7 { 0%{transform:translate(253.5px,246.8px)}5.5%{transform:translate(244.7px,264.6px)}12%{transform:translate(243.4px,296.3px)}15.75%{transform:translate(242.7px,279.1px)}35%{transform:translate(251.4px,296.4px)}44.75%{transform:translate(255.9px,287.8px)}53.75%{transform:translate(240.2px,296.4px)}56.25%{transform:translate(235.8px,294.2px)}67%{transform:translate(247.5px,274.5px)}82.25%{transform:translate(250.7px,271.1px)}88.5%{transform:translate(245.1px,273.3px)}100%{transform:translate(268.9px,274px)} }
+.n7 { animation: n7 8s linear infinite; }
+@keyframes k1 { 0% { opacity: 0; } 57.5% { opacity: 1; } }
+.k1 { animation: k1 8s step-end infinite; }
+@keyframes kr1 { 0%{transform:translate(226.5px,284.8px)}56.5%{transform:translate(226.5px,284.8px)}67%{transform:translate(238px,265px)}82.25%{transform:translate(241.2px,261.6px)}88.5%{transform:translate(235.6px,263.8px)}100%{transform:translate(259.4px,264.5px)} }
+.kr1 { animation: kr1 8s linear infinite; }
+@keyframes ta { 0% { opacity: 1; } 31.5% { opacity: 0; } }
+.ta { animation: ta 8s step-end infinite; }
+@keyframes tb { 0% { opacity: 0; } 31.5% { opacity: 1; } 63% { opacity: 0; } }
+.tb { animation: tb 8s step-end infinite; }
+@keyframes tc { 0% { opacity: 0; } 63% { opacity: 1; } }
+.tc { animation: tc 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .vse, .p2, .p3, .p4, .p5, .p6, .p7, .n0, .n1, .n2, .n3, .k0, .kr0, .n4, .n5, .n6, .n7, .k1, .kr1, .ta, .tb, .tc { animation: none; } }
+</style>
+<rect x="0" y="0" width="460" height="560" fill="#f8f9fa"/>
+<rect x="6" y="6" width="448" height="548" rx="12" fill="#f8f9fa" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="42" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Vznik prvních jader</text>
+<defs><clipPath id="o1"><rect x="24" y="62" width="412" height="250" rx="10"/></clipPath></defs>
+<rect x="24" y="62" width="412" height="250" rx="10" fill="#3b0f0a"/>
+<g class="vse">
+<g class="p2" transform="translate(148.2 241.5)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="p3" transform="translate(136.4 274.3)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="p4" transform="translate(346.3 272.7)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="p5" transform="translate(80.3 173)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="p6" transform="translate(384.9 286.4)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="p7" transform="translate(344.4 197.4)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="n0" transform="translate(320.4 140.1)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="n1" transform="translate(339.4 140.1)"><circle cx="0" cy="0" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/></g>
+<g class="n2" transform="translate(320.4 159.1)"><circle cx="0" cy="0" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/></g>
+<g class="n3" transform="translate(339.4 159.1)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="k0"><g class="kr0" transform="translate(329.9 149.6)"><circle r="28" fill="none" stroke="#ffd43b" stroke-width="3"/></g></g>
+<g class="n4" transform="translate(249.9 255)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="n5" transform="translate(268.9 255)"><circle cx="0" cy="0" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/></g>
+<g class="n6" transform="translate(249.9 274)"><circle cx="0" cy="0" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/></g>
+<g class="n7" transform="translate(268.9 274)"><circle cx="0" cy="0" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-5 0H5M0 -5V5" stroke="#fff" stroke-width="2.4"/></g>
+<g class="k1"><g class="kr1" transform="translate(259.4 264.5)"><circle r="28" fill="none" stroke="#ffd43b" stroke-width="3"/></g></g>
+</g>
+<text class="ta" opacity="0" x="230" y="350" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">Protony a neutrony</text>
+<text class="ta" opacity="0" x="230" y="378" font-size="22" fill="#212529" text-anchor="middle">se pohybují každý zvlášť.</text>
+<text class="tb" opacity="0" x="230" y="350" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">Některé se spojují:</text>
+<text class="tb" opacity="0" x="230" y="378" font-size="22" fill="#212529" text-anchor="middle">vznikají jádra helia.</text>
+<text class="tc" x="230" y="350" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">Vznikla dvě jádra helia.</text>
+<text class="tc" x="230" y="378" font-size="22" fill="#212529" text-anchor="middle">Zbylé protony = jádra vodíku.</text>
+<path d="M24 398H436" stroke="#ced4da" stroke-width="2"/>
+<circle cx="44" cy="424" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M39 424H49M44 419V429" stroke="#fff" stroke-width="2.4"/>
+<text x="64" y="431" font-size="20" fill="#212529">proton</text>
+<circle cx="170" cy="424" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/>
+<text x="190" y="431" font-size="20" fill="#212529">neutron</text>
+<g transform="translate(62 474)"><rect x="-32" y="-32" width="64" height="64" rx="8" fill="#3b0f0a"/><circle r="28" fill="none" stroke="#ffd43b" stroke-width="3"/><circle cx="-9.5" cy="-9.5" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M-14.5 -9.5H-4.5M-9.5 -14.5V-4.5" stroke="#fff" stroke-width="2.4"/><circle cx="9.5" cy="-9.5" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/><circle cx="-9.5" cy="9.5" r="11" fill="#868e96" stroke="#fff" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="11" fill="#e03131" stroke="#fff" stroke-width="1.5"/><path d="M4.5 9.5H14.5M9.5 4.5V14.5" stroke="#fff" stroke-width="2.4"/></g>
+<text x="106" y="468" font-size="20" font-weight="bold" fill="#212529">jádro helia:</text>
+<text x="106" y="493" font-size="20" fill="#212529">2 protony a 2 neutrony</text>
+<text x="230" y="536" font-size="20" fill="#212529" text-anchor="middle">Zjednodušeno, není v měřítku.</text>
+</svg>
