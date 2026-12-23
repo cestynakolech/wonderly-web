@@ -71,6 +71,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'uvod-do-fyziky',
+					uvod: "Proč za tebou na sluníčku chodí stín? Fyzika je věda o přírodě, která hledá odpovědi na takové otázky. Fyzik se nejdřív pozorně dívá, potom dělá pokusy a měří. Teprve pokus ukáže, jestli měl pravdu.",
 					zapis: {"body":["fyzika zkoumá přírodu: pohyb věcí, světlo, teplo","fyzik pozoruje, dělá pokusy a měří","o pravdě rozhoduje pokus, ne domněnka","fyzikální zákony popisují, jak se věci v přírodě chovají","fyziku využíváme k vysvětlení a předvídání dějů"]},
 					nazev: 'Úvod do fyziky — co je fyzika?',
 					obsah: `
@@ -164,6 +165,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'telesa-a-latky',
+					uvod: "Lžíce může být ze dřeva, z kovu nebo z plastu. Lžíce je věc a každé takové věci říká fyzika těleso. To, z čeho je vyrobená, je látka. Těleso přitom nemusí být tvrdé, je jím i kapka deště.",
 					zapis: {"body":["látka je to, z čeho věc je (voda, sklo, železo)","těleso je celá věc s tvarem, třeba stůl, hřebík nebo oblak","těleso může být z jedné nebo z více látek","látky mají vlastnosti: barvu, tvrdost, pružnost…","co umíme změřit (třeba délku nebo hmotnost), je fyzikální veličina"]},
 					nazev: 'Tělesa a látky',
 					interakce: 'teleso-latka',
@@ -240,6 +242,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'casticove-slozeni-latek',
+					uvod: "Ponoř do hrnku s vodou sáček čaje a nemíchej. Voda se kolem něj přesto pomalu obarví. Voda i čaj jsou totiž složené z nepatrných kousíčků, kterým říkáme částice. Částice se pořád hýbou, a tak se samy promíchají.",
 					zapis: {"body":["všechno kolem nás je složené z drobounkých částic","částice se pořád hýbou; zrníčka ve vodě se pohybují, protože do nich částice strkají (Brownův pohyb)","částice se k sobě přitahují a zároveň odpuzují","difuze: částice dvou látek se samy promíchají","když je tepleji, částice se hýbou rychleji"]},
 					nazev: 'Částicové složení látek, Brownův pohyb, difuze',
 					interakce: 'difuze',
@@ -340,6 +343,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'atomy-a-molekuly',
+					uvod: "Z kostek stavebnice postavíš auto, domeček i draka. Podobně jsou věci kolem nás složené z atomů. To jsou kousíčky tak malé, že je neuvidíš ani lupou. Když se atomy spojí k sobě, může vzniknout molekula, třeba molekula vody.",
 					zapis: {"body":["atom je drobný stavební kamínek látek","prvek je látka z jednoho druhu atomů (třeba železo)","molekula vznikne, když se atomy spojí dohromady (třeba molekula vody)","sloučenina je látka z různých druhů atomů pevně spojených","ve směsi jsou různé látky jen promíchané"]},
 					nazev: 'Atomy a molekuly, prvek, sloučenina, směs',
 					interakce: 'atom-molekuly',
@@ -454,6 +458,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'skupenstvi-latek',
+					uvod: "Zmrzlý nanuk drží svůj tvar. Když roztaje, teče a v misce má tvar misky. Voda se umí změnit i v páru a ta se rozletí po celé kuchyni. Látka je to pořád stejná, jen má jinou podobu, a té podobě říkáme skupenství.",
 					zapis: {"body":["tři skupenství: pevné, kapalné, plynné","pevná látka má stálý tvar i objem (objem = místo, které zabírá)","kapalina má stálý objem, tvar mění podle nádoby","plyn nemá stálý tvar ani objem a vyplní celý prostor","látka je stále stejná, liší se uspořádání a pohyb částic"]},
 					interakce: 'skupenstvi',
 					nazev: 'Skupenství látek a jejich vlastnosti',
@@ -553,6 +558,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'vzajemne-pusobeni-teles-sila',
+					uvod: "Přetahuješ se s kamarádem o provaz. Ty táhneš jeho a on zároveň táhne tebe. Když jedna věc druhou táhne nebo na ni tlačí, říkáme, že na ni působí silou. Síla umí věc rozhýbat, zastavit nebo změnit její tvar.",
 					zapis: {"body":["když jedna věc na druhou tlačí nebo ji táhne, působí druhá na ni také","síla může změnit pohyb tělesa nebo jeho tvar","síla působí při dotyku, ale i na dálku (třeba magnet)","sílu měříme siloměrem a značíme ji F; jednotka je newton (N)","sílu kreslíme jako šipku: míří tam, kam síla působí"]},
 					nazev: 'Vzájemné působení těles, síla',
 					interakce: 'vzajemne-pusobeni',
@@ -637,6 +643,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'gravitacni-sila',
+					uvod: "Když ti vyklouzne rohlík z ruky, spadne na zem a nikdy nevyletí ke stropu. Země ho totiž přitahuje k sobě. Přitahuje i tebe, domy a dokonce i Měsíc. Tomuto přitahování říkáme gravitační síla.",
 					zapis: {"body":["Země přitahuje všechno k sobě; proto věci padají dolů","čím větší hmotnost tělesa, tím víc ho Země přitahuje","čím dál od Země, tím je přitahování slabší","přitahování míří dolů, do středu Země","na 1 kg věci působí Země silou asi 10 newtonů (N)"]},
 					nazev: 'Gravitační síla a gravitační pole',
 					interakce: 'planety-vaha',
@@ -760,6 +767,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'delka',
+					uvod: "Rodiče ti možná dělají na rám dveří čárky, aby viděli, jak rosteš. Měří tak tvoji výšku a výška je také délka. Délka říká, jak je něco dlouhé, široké nebo vysoké, a také jak je to někam daleko. Měříme ji třeba pravítkem nebo metrem.",
 					zapis: {"body":["délka: značka l, základní jednotka metr (m)","menší a větší jednotky: kilometr, decimetr, centimetr, milimetr; 1 km = 1 000 m","při převodu na menší jednotku číslo násobíme, na větší dělíme","měřidla: pravítko, svinovací metr, posuvné měřítko","nula stupnice na začátek tělesa, dívat se kolmo"]},
 					nazev: 'Délka',
 					interakce: 'stupnice',
@@ -860,6 +868,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'hmotnost',
+					uvod: "Když doma pečete bábovku, odvážíte si na ni mouku. Váha ukáže, kolik mouky v misce je. Tomu, kolik látky v nějaké věci je, říkáme hmotnost. Má ji každá věc, i lehounké pírko, jen je u něj hodně malá.",
 					zapis: {"body":["hmotnost: značka m, množství látky v tělese","základní jednotka kilogram (kg); 1 kg = 1 000 g","ve fyzice neříkáme „váha tělesa“, váhy hmotnost měří","váhy mají dvě misky, pružinu nebo displej","váhu postavit vodorovně, předmět doprostřed misky"]},
 					nazev: 'Hmotnost',
 					interakce: 'prevody',
@@ -942,6 +951,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'objem',
+					uvod: "Když si vlezeš do plné vany, voda přeteče. Tvoje tělo totiž potřebuje místo a vodu z něj vytlačí. Tomu, kolik místa něco zabírá, říkáme objem. Velký míč má větší objem než malá kulička.",
 					zapis: {"body":["objem je, kolik místa těleso zabírá","objem vody měříme třeba v litrech (l)","kapaliny odměřujeme odměrným válcem","na válec se díváme zpříma, na spodní okraj hladiny","kámen ponoříme do vody: jeho objem je rozdíl údajů na stupnici před ponořením a po něm"]},
 					nazev: 'Objem',
 					interakce: 'valec',
@@ -1021,6 +1031,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'hustota',
+					uvod: "Železný klíč ve vodě klesne ke dnu, ale dřevěný klacík plave. Stejně velký kousek železa totiž váží víc než kousek dřeva. Říkáme, že železo má větší hustotu. Co má větší hustotu než voda, klesá, a co má menší, plave.",
 					zapis: {"body":["hustota říká, kolik váží kousek látky stejné velikosti","železo je při stejné velikosti těžší než dřevo, má větší hustotu","co má větší hustotu než voda, v ní klesne ke dnu","co má menší hustotu než voda, na ní plave","voda: 1 litr váží 1 kg"]},
 					interakce: 'hustota',
 					nazev: 'Hustota',
@@ -1105,6 +1116,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'souhrnne-opakovani-velicin',
+					uvod: "Na prohlídce tě paní doktorka změří, zváží a někdy ti zjistí i teplotu. Na každé měření má jiný přístroj. Tady si zopakuješ, co všechno umíme měřit, čím to měříme a jak výsledek správně zapsat. Kvíz ti ukáže, co už umíš.",
 					zapis: {"body":["délka je, jak je něco dlouhé; měříme v metrech","hmotnost je, kolik je v tělese látky; měříme v kilogramech","objem je, kolik místa těleso zabírá","čas měříme v sekundách, teplotu ve stupních Celsia","sílu měříme v newtonech"]},
 					nazev: 'Souhrnné opakování fyzikálních veličin',
 					interakce: 'opakovani-velicin',
@@ -1205,6 +1217,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'cas-a-jeho-mereni',
+					uvod: "Při schovávané počítáš, aby se ostatní stihli schovat. Tím odměřuješ čas, jenže jednou počítáš rychle a podruhé pomalu. Hodiny jsou přesnější, protože se v nich něco pořád stejně opakuje, třeba se houpe kyvadlo. Dřív lidé měřili čas i pomocí stínu, vody nebo písku.",
 					zapis: {"body":["čas: značka t, základní jednotka sekunda (s)","další jednotky: minuta, hodina, den, rok","1 h = 60 min","u času neposouváme desetinnou čárku","dobu trvání zjistíme tak, že od času konce odečteme čas začátku"]},
 					nazev: 'Čas a jeho měření',
 					interakce: 'ozobot',
@@ -1319,6 +1332,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'teplota-a-jeji-mereni',
+					uvod: "Když si přijdeš ze sněhu umýt ruce, i vlažná voda ti připadá horká. Ruce se totiž dají snadno splést, porovnávají jen s tím, co cítily předtím. Teplota říká, jak je něco teplé nebo studené. Přesně ji zjistíme teploměrem.",
 					zapis: {"body":["teplota říká, jak je těleso teplé nebo studené","rukou teplotu přesně neurčíme, proto máme teploměr","teplota se měří ve stupních Celsia (°C)","v kapalinovém teploměru se tekutina při zahřátí natahuje nahoru","druhy teploměrů: kapalinový, lékařský, digitální s displejem"]},
 					interakce: 'kadinky',
 					interakce2: 'prumer',
@@ -1417,6 +1431,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'teplotni-roztaznost',
+					uvod: "Když jede auto přes velký most, na jeho kraji to někdy drcne. Je tam mezera a stavitelé ji tam nechali schválně. Most se totiž v horku trochu protáhne a v mrazu trochu zkrátí. Podobně se i jiné věci teplem trochu zvětší a chladem zmenší.",
 					zapis: {"body":["když se věc zahřeje, trochu se zvětší","když se ochladí, trochu se zmenší","kovové mosty a koleje v létě a v zimě trochu mění délku","na tom stojí teploměr a termostat (ten hlídá nastavenou teplotu)","mosty a koleje mají mezery, aby se nepoškodily"]},
 					interakce: 'teplomer',
 					interakce2: 'kolejnice',
@@ -1497,6 +1512,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'magneticke-vlastnosti-latek',
+					uvod: "Vagonky dřevěného vláčku drží při sobě díky magnetům. Když ale vagonek otočíš, může se od druhého začít odstrkovat. Konce magnetu totiž nejsou stejné a říkáme jim póly. Stejné póly se odpuzují a opačné se přitahují.",
 					zapis: {"body":["magnet má dva póly (konce, kde nejvíc přitahuje): severní a jižní","stejné póly se odpuzují, opačné se přitahují","magnet přitahuje železo, kobalt a nikl","kolem magnetu je magnetické pole: prostor, kde magnet působí silou","Země se chová jako velký magnet"]},
 					interakce: 'magnet',
 					nazev: 'Magnetické vlastnosti látek, magnetické pole',
@@ -1580,6 +1596,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'elektricke-vlastnosti-latek',
+					uvod: "Když si stáhneš vlněnou čepici, vlasy ti někdy trčí na všechny strany. Při tření se totiž mezi vlasy a čepicí přestěhovaly elektrony, nepatrné částečky, které jsou v každé věci. Vlasům teď elektrony chybějí nebo přebývají, říkáme, že jsou nabité. Všechny jsou nabité stejně, a proto se od sebe odstrkují.",
 					zapis: {"body":["atom má uprostřed jádro a kolem něj drobné elektrony","při tření se elektrony (drobné částice se záporným nábojem) přesunou z věci na věc","náboj je vlastnost částic, kladný nebo záporný; stejné se odpuzují, opačné přitahují","vodiče (kovy) elektřinu vedou, izolanty (plast) ne","nabité těleso se vybije, když vodivé spojení se Zemí odvede náboj"]},
 					nazev: 'Elektrické vlastnosti látek, stavba atomu, elektrické pole',
 					interakce: 'elektrovani',
@@ -1677,6 +1694,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'jednoduche-elektricke-obvody',
+					uvod: "Zapneš autíčko na baterky a ono se rozjede. Uvnitř se totiž spojila cesta dokola: od baterie přes drátky k motorku a zpátky. Nepatrné částečky, které v drátcích už byly, se po ní začnou společně posouvat, a tomu říkáme elektrický proud. Když se cesta přeruší, proud neteče a autíčko zastaví.",
 					zapis: {"body":["při elektrickém proudu se drobné nabité částice společně posouvají drátem","obvod: baterie (zdroj), drátky a žárovka (spotřebič)","proud teče jen tehdy, když je obvod celý spojený","proud měříme přístrojem zvaným ampérmetr","při zkratu teče příliš velký proud; pojistka obvod přeruší"]},
 					interakce: 'obvod',
 					nazev: 'Jednoduché elektrické obvody',
@@ -1770,6 +1788,7 @@ export const temata: Record<string, Tema[]> = {
 			podtemata: [
 				{
 					slug: 'pololetni-shrnuti',
+					uvod: "Když skládáš puzzle, občas se podíváš, jak už obrázek vypadá. Tady se stejným způsobem podíváš na fyziku. Zopakuješ si, z čeho jsou věci, co umí síla, jak se věci měří a jak se chovají magnety a elektřina. Kvíz ti ukáže, které dílky ještě chybí.",
 					zapis: {"body":["látka je to, z čeho je věc; věc samotná je těleso","zrníčka ve vodě se pohybují, protože do nich strkají částice (Brownův pohyb)","sílu značíme F a měříme v newtonech (N)","hustota říká, kolik váží kousek látky stejné velikosti","stejné konce magnetů se odpuzují, opačné se přitahují"]},
 					nazev: 'Pololetní shrnutí',
 					obsah: `
@@ -1845,6 +1864,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'rocni-shrnuti',
+					uvod: "Na konci školního roku si rádi prohlédneme fotky a vzpomínáme, co jsme zažili. Tady si stejně projdeš celý rok fyziky: látky, síly, měření, čas, teplotu, magnety i elektřinu. Kvíz ti pak ukáže, co už umíš a co si ještě zopakovat.",
 					zapis: {"body":["měříme délku, hmotnost, objem, čas, teplotu i sílu","u času platí: 1 hodina je 60 minut","teplotu měříme teploměrem ve stupních Celsia","stejné konce magnetů se odpuzují, opačné se přitahují","obvod: baterie, drátky a žárovka"]},
 					nazev: 'Roční shrnutí',
 					obsah: `
@@ -1889,6 +1909,7 @@ export const temata: Record<string, Tema[]> = {
 				},
 				{
 					slug: 'pokusy',
+					uvod: "Vejce leží ve sklenici s vodou na dně. Když do vody přidáš hodně soli, vejce vyplave nahoru. Takové pokusy tu najdeš a u každého se dozvíš, co uvidíš a proč se to děje. Zkoušej je vždycky s dospělým.",
 					zapis: {"body":["pokusy děláme bezpečně a s dohledem dospělého","dva balónky třené o vlasy se odpuzují","třený balónek přitahuje papírky","v hodně slané vodě vejce vyplave — roztok má větší hustotu než vejce","kov se zahřátím roztáhne"]},
 					nazev: '20 jednoduchých pokusů',
 					interakce: 'pokusy',
