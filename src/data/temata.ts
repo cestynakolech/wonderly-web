@@ -3739,6 +3739,7 @@ export const temata: Record<string, Tema[]> = {
 								cesta: '/media/fyzika/8-rocnik/elektrina/ucinky-proudu-a-bezpecnost/ucinky-proudu-a-bezpecnost-dialog.mp4',
 								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 							},
+							{ druh: 'infografika', nazev: 'Bezpečná výměna žárovky v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/ucinky-proudu-a-bezpecnost/infografika-ucinky-proudu-a-bezpecnost-pohyb-panel-2.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/ucinky-proudu-a-bezpecnost/infografika-ucinky-proudu-a-bezpecnost-pohyb-panel-2.svg'] },
 						],
 						odkazy: [],
 					},
