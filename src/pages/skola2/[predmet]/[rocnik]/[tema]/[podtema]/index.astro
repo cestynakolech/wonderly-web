@@ -6,6 +6,7 @@ import Zamek from '../../../../../../components/skola2/Zamek.astro';
 import Kviz from '../../../../../../components/skola2/Kviz.astro';
 import QrKod from '../../../../../../components/skola2/QrKod.astro';
 import AnimaceVyklad from '../../../../../../components/skola2/AnimaceVyklad.astro';
+import Vzorecky from '../../../../../../components/skola2/Vzorecky.astro';
 import HydraulikaSimulace from '../../../../../../components/skola2/HydraulikaSimulace.astro';
 import StlacitelnostSimulace from '../../../../../../components/skola2/StlacitelnostSimulace.astro';
 import ZnaceniProuduSimulace from '../../../../../../components/skola2/ZnaceniProuduSimulace.astro';
@@ -166,6 +167,7 @@ import TezisteStabilitaSimulace from '../../../../../../components/skola2/Tezist
 import { predmety, rocniky } from '../../../../../../data/predmety';
 import { temata } from '../../../../../../data/temata';
 import { kvizy } from '../../../../../../data/kvizy';
+import { vzorce } from '../../../../../../data/vzorce';
 import { laborky } from '../../../../../../data/laborky';
 import { animace as vsechnyAnimace } from '../../../../../../data/animace';
 
@@ -212,6 +214,7 @@ const maVidea = mat.some(jeVideo);
 const maAudio = mat.some(jeZvuk);
 const maSimulaci = Boolean(podtema.interakce || podtema.interakce2 || podtema.interakce3);
 const rozcestnik = [
+	vzorce[klicKvizu] && { id: 'vzorecky', text: '🧮 Vzorečky' },
 	podtema.zapis && { id: 'zapis', text: '📓 Zápis' },
 	maAnimace && { id: 'animace', text: '🎬 Animace' },
 	maVidea && { id: 'videa', text: '🎬 Videa' },
@@ -287,6 +290,7 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 			</details>
 		)
 	}
+	<Vzorecky klic={klicKvizu} />
 	{
 		podtema.zapis && (
 			<section class="ramecek zapis-sesit" id="zapis">

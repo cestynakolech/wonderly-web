@@ -11,6 +11,12 @@
 		  "regrese": "Změna ai a přidání panely se kontrolují; sousední hotové objekty se nepřebírají. --live dokládá živý W103 proti HEAD.",
 		  "overeno": "2026-10-19"
 		},
+		"vzorce.mjs": {
+			"test": "testy/vzorce.mjs",
+			"podvrh": "Neexistující stránka, podoba, kterou stránka neuvádí, chybná úprava vzorce, výsek delšího vzorce, chybějící i přebývající význam značky, cizí jednotka a nečitelný zápis se najdou.",
+			"zdravy": "Zdravá karta i vzorec za dvojtečkou v zápisu mlčí; skutečná data (src/data/vzorce.ts proti temata.ts) jsou bez nálezu a karet je aspoň 50.",
+			"overeno": "2026-12-23 (node testy/vzorce.mjs, exit 0)"
+		},
 		"inventura-podtematu.mjs": {
 			"test": "testy/inventura-podtematu.mjs",
 			"podvrh": "Na dočasné kopii skriptu v kořeni repozitáře byla odstraněna podmínka, která z videí vylučuje písničky. Regresní test skončil kódem 1: u opticka-cocka použil pisen-opticka-jizda.mp4 jako důkaz videa. Dočasná kopie byla po běhu odstraněna; originál zůstal beze změny.",

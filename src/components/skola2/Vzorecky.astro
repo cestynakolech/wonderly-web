@@ -1,0 +1,310 @@
+---
+/**
+ * Blok „Vzorečky": tlačítko pro každý vzorec stránky, klepnutí otevře velkou kartu v <dialog>.
+ * Data: src/data/vzorce.ts. Kresba: vzorec-karta.ts. Stránka bez vzorců nevykreslí nic.
+ * Karty jsou v <details>, takže bez JavaScriptu se rozbalí přímo na stránce.
+ */
+import { vzorce } from '../../data/vzorce';
+import { jeZlomkovy, obrazVzorce, radekHtml, znakyVeVzorci } from './vzorec-karta';
+
+interface Props {
+	/** predmet/rocnik/tema/podtema */
+	klic: string;
+}
+const { klic } = Astro.props;
+const karty = (vzorce[klic] ?? []).map((v) => ({
+	...v,
+	radek: radekHtml(v.vzorec),
+	zlomkovy: jeZlomkovy(v.vzorec),
+	obraz: obrazVzorce(v),
+	podoby: v.tvary
+		? [v.vzorec, ...v.tvary].map((t) => {
+				const leva = znakyVeVzorci(t)[0];
+				return { html: radekHtml(t), popis: t.startsWith(`${leva} =`) ? v.znacky.find(([z]) => z === leva)?.[1].split(',')[0] : v.nazev };
+			})
+		: [],
+}));
+---
+
+{
+	karty.length > 0 && (
+		<section class="ramecek vzorecky" id="vzorecky">
+			<h2><span class="podtrh">🧮 Vzorečky</span></h2>
+			<p class="vzorecky-pokyn">Klepni na vzorec a otevře se velká karta.</p>
+			<div class="vzorecky-rada">
+				{karty.map((k) => (
+					<details class="vzorec-polozka">
+						<summary class="vzorec-tlacitko">
+							<span class="vzorec-radek" set:html={k.radek} />
+							<span class="vzorec-nazev">{k.nazev}</span>
+						</summary>
+						<div class="vzorec-karta">
+							<h3 class="vzorec-titulek">{k.nazev}</h3>
+							<div class="vzorec-obraz" style={`--sirka:${k.obraz.sirka};--vyska:${k.obraz.vyska};--strop:${k.podoby.length > 3 ? 32 : k.podoby.length ? 38 : 44}vh`} set:html={k.obraz.svg} />
+							{k.zlomkovy && <p class="vzorec-v-radku">zapsáno v řádku: <b set:html={k.radek} /></p>}
+							{k.podoby.length > 0 && (
+								<ul class="vzorec-podoby" aria-label="Podoby vzorce">
+									{k.podoby.map((p) => (
+										<li>
+											<b set:html={p.html} />
+											<span>{p.popis}</span>
+										</li>
+									))}
+								</ul>
+							)}
+							<ul class="vzorec-znacky" aria-label="Význam značek">
+								{k.znacky.map(([z, vyznam, jednotky]) => (
+									<li>
+										<b set:html={radekHtml(z)} /> – {vyznam}
+										{jednotky && <span class="vzorec-jednotky"> ({jednotky})</span>}
+									</li>
+								))}
+							</ul>
+						</div>
+					</details>
+				))}
+			</div>
+			<dialog class="vzorec-okno">
+				<button type="button" class="vzorec-zavrit" aria-label="Zavřít (Esc)">✕</button>
+				<div class="vzorec-misto" />
+			</dialog>
+		</section>
+	)
+}
+
+<script>
+	const okno = document.querySelector<HTMLDialogElement>('dialog.vzorec-okno');
+	if (okno && typeof okno.showModal === 'function') {
+		const misto = okno.querySelector<HTMLElement>('.vzorec-misto')!;
+		let odkud: HTMLElement | null = null;
+		// Karta z okna zpět na své místo. Událost close chodí se zpožděním, proto i před dalším otevřením.
+		let vratKartu = () => {};
+		let otevrenoV = 0;
+		let stiskVenku = false;
+		document.querySelectorAll<HTMLElement>('.vzorec-tlacitko').forEach((tlacitko) => {
+			const polozka = tlacitko.parentElement as HTMLDetailsElement;
+			const karta = polozka.querySelector<HTMLElement>('.vzorec-karta')!;
+			tlacitko.setAttribute('role', 'button');
+			tlacitko.setAttribute('aria-haspopup', 'dialog');
+			tlacitko.addEventListener('click', (e) => {
+				e.preventDefault(); // <details> se nerozbalí, karta se přesune do okna
+				if (okno.open) return;
+				polozka.open = false;
+				vratKartu();
+				vratKartu = () => polozka.append(karta);
+				odkud = tlacitko;
+				misto.replaceChildren(karta);
+				okno.setAttribute('aria-label', karta.querySelector('h3')!.textContent ?? 'Vzorec');
+				okno.showModal();
+				okno.scrollTop = 0;
+				otevrenoV = performance.now();
+			});
+		});
+		okno.querySelector('.vzorec-zavrit')!.addEventListener('click', () => okno.close());
+		// Klepnutí mimo kartu. Druhé klepnutí poklepání dopadne už na otevřené okno — nesmí ho hned zavřít.
+		const mimo = (e: MouseEvent) => {
+			const r = okno.getBoundingClientRect();
+			return e.target === okno && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+		};
+		okno.addEventListener('pointerdown', (e) => (stiskVenku = mimo(e)));
+		okno.addEventListener('click', (e) => {
+			if (stiskVenku && mimo(e) && performance.now() - otevrenoV > 500) okno.close();
+		});
+		okno.addEventListener('close', () => {
+			if (okno.open) return; // mezitím už otevřený další vzorec
+			vratKartu();
+			odkud?.focus();
+		});
+	}
+</script>
+
+<style>
+	.vzorecky-pokyn {
+		margin: 0 0 0.8rem;
+	}
+	.vzorecky-rada {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+	}
+	.vzorec-polozka[open] {
+		flex-basis: 100%;
+	}
+	.vzorec-tlacitko {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15rem;
+		box-sizing: border-box;
+		min-height: 3rem;
+		padding: 0.6rem 1.2rem;
+		list-style: none;
+		text-align: center;
+		background: #fff;
+		border: 2.5px solid #a85a12;
+		border-radius: 12px;
+		box-shadow: 2px 3px 0 rgba(43, 42, 38, 0.14);
+		cursor: pointer;
+		touch-action: manipulation;
+	}
+	.vzorec-tlacitko::-webkit-details-marker {
+		display: none;
+	}
+	.vzorec-tlacitko:hover {
+		background: #fff4e6;
+	}
+	.vzorec-tlacitko:focus-visible,
+	.vzorec-zavrit:focus-visible {
+		outline: 4px solid var(--oranzova);
+		outline-offset: 3px;
+	}
+	.vzorec-radek,
+	.vzorec-karta {
+		font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+	}
+	.vzorec-radek {
+		font-size: 1.15em;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+	.vzorec-nazev {
+		color: #8a4a0e;
+		line-height: 1.25;
+	}
+	.vzorecky :global(sub) {
+		font-size: 0.68em;
+		line-height: 0;
+	}
+	.vzorec-okno {
+		box-sizing: border-box;
+		width: min(68rem, calc(100vw - 1.5rem));
+		max-width: none;
+		max-height: calc(100vh - 1.5rem);
+		max-height: calc(100dvh - 1.5rem);
+		padding: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+		border: 2.5px solid var(--inkoust);
+		border-radius: 14px;
+		background: #f8f9fa;
+		color: #212529;
+	}
+	.vzorec-okno::backdrop {
+		background: rgba(0, 0, 0, 0.6);
+	}
+	.vzorec-zavrit {
+		position: sticky;
+		top: 0.5rem;
+		z-index: 1;
+		display: block;
+		width: 3rem;
+		height: 3rem;
+		margin: 0.5rem 0.5rem -3.5rem auto;
+		padding: 0;
+		font-size: 1.5rem;
+		line-height: 1;
+		color: var(--inkoust);
+		background: #fff;
+		border: 2.5px solid var(--inkoust);
+		border-radius: 50%;
+		cursor: pointer;
+	}
+	.vzorec-karta {
+		padding: 0.7rem 1rem 1rem;
+		font-size: 1.3rem;
+		line-height: 1.4;
+		text-align: center;
+	}
+	.vzorec-titulek {
+		width: fit-content;
+		max-width: calc(100% - 8rem);
+		margin: 0 auto 0.8rem;
+		padding: 0.25rem 1.4rem;
+		font-size: 1.5rem;
+		font-weight: 400;
+		line-height: 1.3;
+		background: #f79a4a;
+		border: 2px solid #c8692a;
+		border-radius: 4px;
+	}
+	/* Obrázek vyplní šířku, ale nepřeroste --strop výšky okna — na tabuli je celá karta vidět bez posouvání. */
+	.vzorec-obraz :global(svg) {
+		display: block;
+		width: min(100%, calc(var(--sirka) * 1.25px), calc(var(--strop) * var(--sirka) / var(--vyska)));
+		height: auto;
+		margin: 0 auto;
+	}
+	.vzorec-v-radku {
+		margin: 0.6rem 0 0;
+	}
+	/* Vzorec se zalomí jen jako celek, ne „I = U : / R". */
+	.vzorec-v-radku b {
+		display: inline-block;
+	}
+	.vzorec-podoby {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.7rem 1rem;
+		margin: 0.8rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.vzorec-podoby li {
+		display: flex;
+		flex-direction: column;
+		padding: 0.4rem 1.1rem;
+		background: #fff;
+		border: 2.5px solid #a85a12;
+		border-radius: 12px;
+	}
+	.vzorec-podoby span {
+		font-size: 1rem;
+		color: #8a4a0e;
+	}
+	.vzorec-znacky {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.2rem 1.8rem;
+		margin: 0.9rem 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.15rem;
+	}
+	.vzorec-jednotky {
+		color: #1864ab;
+		font-weight: 700;
+	}
+	@media (max-width: 640px) {
+		/* Některé stránky jsou na telefonu širší než displej; vystředěné okno by tam ujelo doprava. */
+		.vzorec-okno {
+			margin-left: 0.75rem;
+		}
+		.vzorec-karta {
+			padding: 0.6rem 0.6rem 0.9rem;
+			font-size: 1.1rem;
+		}
+		.vzorec-titulek {
+			max-width: calc(100% - 7.5rem);
+			padding: 0.25rem 0.6rem;
+			font-size: 1.2rem;
+		}
+		.vzorec-podoby li {
+			padding: 0.35rem 0.7rem;
+		}
+		.vzorec-znacky {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.3rem;
+			font-size: 1.05rem;
+			text-align: left;
+		}
+	}
+	/* Do tisku stačí vzorec v zápisu. */
+	@media print {
+		.vzorecky {
+			display: none;
+		}
+	}
+</style>
