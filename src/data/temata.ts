@@ -3496,6 +3496,7 @@ export const temata: Record<string, Tema[]> = {
 								cesta: '/media/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/vznik-elektrickeho-proudu-dialog.mp4',
 								ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 							},
+							{ druh: 'infografika', nazev: 'Vznik elektrického proudu v pohybu', cesta: '/materialy/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/infografika-vznik-elektrickeho-proudu-pohyb-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/infografika-vznik-elektrickeho-proudu-pohyb-panel-1.svg', '/materialy/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/infografika-vznik-elektrickeho-proudu-pohyb-panel-2.svg', '/materialy/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/infografika-vznik-elektrickeho-proudu-pohyb-panel-3.svg'] },
 						],
 					},
 				{

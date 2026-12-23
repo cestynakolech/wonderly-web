@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" width="460" height="600" role="img" aria-label="Vznik elektrického proudu v pohybu 2/3, Proud při blesku: Spodní část mraku je nabitá záporně, země pod ním kladně. Mezi mrakem a zemí působí elektrické pole. Při blesku prochází vzduchem proud: elektrony se pohybují k zemi, kladné ionty k mraku." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Vznik elektrického proudu v pohybu 2/3: Proud při blesku</title>
+<!-- Opora: PDF 20 s. 4 (ionty a volné elektrony ve vzduchu při blesku; pole mezi záporně nabitými mraky a kladně nabitou zemí) a s. 5 (směry); výklad § 2 a 3. Smyčka 8 s. Bez animace zůstává úplný výsledný obraz. -->
+<style>
+@keyframes sc { 0% { opacity: 1; } 95.5% { opacity: 1; } 97% { opacity: 0; } 98% { opacity: 0; } 99.5% { opacity: 1; } 100% { opacity: 1; } }
+.sc { animation: sc 8s linear infinite; }
+@keyframes pole { 0% { opacity: 0; } 14% { opacity: 0; } 20% { opacity: 1; } 95% { opacity: 1; } 98% { opacity: 0; } 100% { opacity: 0; } }
+.pole { animation: pole 8s linear infinite; }
+@keyframes bl { 0% { opacity: 0; } 40% { opacity: 0; } 41% { opacity: 1; } 93% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
+.bl { animation: bl 8s linear infinite; }
+@keyframes e0 { 0% { transform: translate(165px, 162px); } 42% { transform: translate(165px, 162px); } 45% { transform: translate(211px, 186px); } 51% { transform: translate(193px, 235px); } 57% { transform: translate(229px, 290px); } 63% { transform: translate(195px, 345px); } 69% { transform: translate(221px, 408px); } 72% { transform: translate(190px, 434px); } 97.4% { transform: translate(190px, 434px); } 97.5% { transform: translate(165px, 162px); } 100% { transform: translate(165px, 162px); } }
+.e0 { animation: e0 8s linear infinite; }
+@keyframes e1 { 0% { transform: translate(210px, 162px); } 50% { transform: translate(210px, 162px); } 53% { transform: translate(211px, 186px); } 59% { transform: translate(193px, 235px); } 65% { transform: translate(229px, 290px); } 71% { transform: translate(195px, 345px); } 77% { transform: translate(221px, 408px); } 80% { transform: translate(230px, 434px); } 97.4% { transform: translate(230px, 434px); } 97.5% { transform: translate(210px, 162px); } 100% { transform: translate(210px, 162px); } }
+.e1 { animation: e1 8s linear infinite; }
+@keyframes e2 { 0% { transform: translate(255px, 162px); } 58% { transform: translate(255px, 162px); } 61% { transform: translate(211px, 186px); } 67% { transform: translate(193px, 235px); } 73% { transform: translate(229px, 290px); } 79% { transform: translate(195px, 345px); } 85% { transform: translate(221px, 408px); } 88% { transform: translate(270px, 434px); } 97.4% { transform: translate(270px, 434px); } 97.5% { transform: translate(255px, 162px); } 100% { transform: translate(255px, 162px); } }
+.e2 { animation: e2 8s linear infinite; }
+@keyframes vi { 0% { opacity: 0; } 41% { opacity: 0; } 43% { opacity: 1; } 93% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
+.vi { animation: vi 8s linear infinite; }
+@keyframes j0 { 0% { transform: translate(234px, 345px); } 43% { transform: translate(234px, 345px); } 66% { transform: translate(268px, 290px); } 90% { transform: translate(232px, 235px); } 100% { transform: translate(232px, 235px); } }
+.j0 { animation: j0 8s linear infinite; }
+@keyframes j1 { 0% { transform: translate(256px, 396px); } 43% { transform: translate(256px, 396px); } 66% { transform: translate(234px, 345px); } 90% { transform: translate(268px, 290px); } 100% { transform: translate(268px, 290px); } }
+.j1 { animation: j1 8s linear infinite; }
+@keyframes t1 { 0% { opacity: 1; } 20% { opacity: 0; } 97.5% { opacity: 1; } 100% { opacity: 1; } }
+.t1 { animation: t1 8s step-end infinite; }
+@keyframes t2 { 0% { opacity: 0; } 20% { opacity: 1; } 41% { opacity: 0; } 100% { opacity: 0; } }
+.t2 { animation: t2 8s step-end infinite; }
+@keyframes t3 { 0% { opacity: 0; } 41% { opacity: 1; } 97.5% { opacity: 0; } 100% { opacity: 0; } }
+.t3 { animation: t3 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .sc, .pole, .bl, .e0, .e1, .e2, .vi, .j0, .j1, .t1, .t2, .t3 { animation: none; } }
+</style>
+<defs>
+<g id="p"><circle r="14" fill="#c92a2a" stroke="#212529" stroke-width="1.5"/><path d="M-7 0H7M0 -7V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="m"><circle r="14" fill="#1864ab" stroke="#212529" stroke-width="1.5"/><path d="M-7 0H7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="e"><circle r="10" fill="#1864ab" stroke="#0b3d6e" stroke-width="1.5"/><path d="M-5 0H5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+<rect width="460" height="600" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="580" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="48" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Proud při blesku</text>
+<rect x="24" y="66" width="412" height="372" fill="#dee7f0"/>
+<rect x="24" y="420" width="412" height="66" fill="#d3b88c"/>
+<path d="M24 420H436" stroke="#5c4a2a" stroke-width="3"/>
+<path d="M96 178Q56 176 60 142Q62 114 98 114Q108 80 152 88Q180 68 216 84Q256 66 288 88Q332 76 348 110Q396 108 400 144Q400 178 362 178Z" fill="#adb5bd" stroke="#495057" stroke-width="3"/>
+<text x="230" y="120" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">mrak</text>
+<text x="56" y="474" font-size="20" font-weight="bold" fill="#212529" text-anchor="start">země</text>
+<g class="pole" opacity="1"><path d="M64 410V204" stroke="#212529" stroke-width="4" stroke-dasharray="12 7"/><path d="M64 186L55 207H73Z" fill="#212529"/><path d="M120 410V204" stroke="#212529" stroke-width="4" stroke-dasharray="12 7"/><path d="M120 186L111 207H129Z" fill="#212529"/><path d="M326 410V204" stroke="#212529" stroke-width="4" stroke-dasharray="12 7"/><path d="M326 186L317 207H335Z" fill="#212529"/><text x="384" y="296" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">elektrické</text><text x="384" y="322" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">pole</text></g>
+<clipPath id="vz"><rect x="24" y="179" width="412" height="240"/></clipPath>
+<g class="bl" opacity="1"><polyline clip-path="url(#vz)" points="230,178 212,235 248,290 214,345 240,420" fill="none" stroke="#fff3bf" stroke-width="62" stroke-linejoin="round"/><polyline points="230,178 212,235 248,290 214,345 240,420" fill="none" stroke="#212529" stroke-width="11" stroke-linejoin="miter"/><polyline points="230,178 212,235 248,290 214,345 240,420" fill="none" stroke="#ffd43b" stroke-width="7" stroke-linejoin="miter"/></g>
+<g class="sc" opacity="1">
+<use href="#e" x="120" y="162"/>
+<use href="#e" x="300" y="162"/>
+<use href="#e" x="345" y="162"/>
+<use href="#p" x="150" y="467"/>
+<use href="#p" x="190" y="467"/>
+<use href="#p" x="230" y="467"/>
+<use href="#p" x="270" y="467"/>
+<use href="#p" x="310" y="467"/>
+<use href="#p" x="350" y="467"/>
+<g class="e0" transform="translate(210.7 416.7)"><use href="#e"/></g>
+<g class="e1" transform="translate(200.7 335.8)"><use href="#e"/></g>
+<g class="e2" transform="translate(211 262.5)"><use href="#e"/></g>
+<g class="vi" opacity="1">
+<g class="j0" transform="translate(262 280.8)"><use href="#p"/></g>
+<g class="j1" transform="translate(239.7 335.8)"><use href="#p"/></g>
+</g></g>
+<g class="t1" opacity="0"><text x="230" y="522" font-size="20" fill="#212529" text-anchor="middle">Mrak je dole nabitý záporně,</text><text x="230" y="549" font-size="20" fill="#212529" text-anchor="middle">země pod ním kladně.</text></g>
+<g class="t2" opacity="0"><text x="230" y="522" font-size="20" fill="#212529" text-anchor="middle">Mezi mrakem a zemí</text><text x="230" y="549" font-size="20" fill="#212529" text-anchor="middle">působí elektrické pole.</text></g>
+<g class="t3" opacity="1"><text x="230" y="518" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">Při blesku prochází vzduchem proud:</text><text x="230" y="545" font-size="20" fill="#212529" text-anchor="middle">elektrony se pohybují k zemi,</text><text x="230" y="572" font-size="20" fill="#212529" text-anchor="middle">kladné ionty k mraku.</text></g>
+</svg>

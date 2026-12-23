@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" width="460" height="600" role="img" aria-label="Vznik elektrického proudu v pohybu 1/3, Sůl se rozpouští ve vodě: Na dně nádoby s vodou leží zrnko soli složené z kladných a záporných iontů. Ionty se ze zrnka postupně uvolňují a rozptylují se do vody. Volné ionty mohou v roztoku přenášet elektrický proud." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Vznik elektrického proudu v pohybu 1/3: Sůl se rozpouští ve vodě</title>
+<!-- Opora: PDF 20 s. 3 (ionty vzniklé rozpuštěním solí ve vodě); výklad § 2 a Pro zvídavé (ionty už byly v krystalu soli). Smyčka 8 s. Bez animace zůstává úplný výsledný obraz. -->
+<style>
+@keyframes sc { 0% { opacity: 1; } 95.5% { opacity: 1; } 97% { opacity: 0; } 98% { opacity: 0; } 99.5% { opacity: 1; } 100% { opacity: 1; } }
+.sc { animation: sc 8s linear infinite; }
+@keyframes i0 { 0% { transform: translate(186.5px, 403px); } 18% { transform: translate(186.5px, 403px); } 36% { transform: translate(108px, 262px); } 97.4% { transform: translate(108px, 262px); } 97.5% { transform: translate(186.5px, 403px); } 100% { transform: translate(186.5px, 403px); } }
+.i0 { animation: i0 8s linear infinite; }
+@keyframes i1 { 0% { transform: translate(273.5px, 403px); } 22% { transform: translate(273.5px, 403px); } 40% { transform: translate(352px, 250px); } 97.4% { transform: translate(352px, 250px); } 97.5% { transform: translate(273.5px, 403px); } 100% { transform: translate(273.5px, 403px); } }
+.i1 { animation: i1 8s linear infinite; }
+@keyframes i2 { 0% { transform: translate(215.5px, 403px); } 30% { transform: translate(215.5px, 403px); } 48% { transform: translate(182px, 212px); } 97.4% { transform: translate(182px, 212px); } 97.5% { transform: translate(215.5px, 403px); } 100% { transform: translate(215.5px, 403px); } }
+.i2 { animation: i2 8s linear infinite; }
+@keyframes i3 { 0% { transform: translate(244.5px, 403px); } 34% { transform: translate(244.5px, 403px); } 52% { transform: translate(286px, 206px); } 97.4% { transform: translate(286px, 206px); } 97.5% { transform: translate(244.5px, 403px); } 100% { transform: translate(244.5px, 403px); } }
+.i3 { animation: i3 8s linear infinite; }
+@keyframes i4 { 0% { transform: translate(186.5px, 432px); } 42% { transform: translate(186.5px, 432px); } 60% { transform: translate(104px, 372px); } 97.4% { transform: translate(104px, 372px); } 97.5% { transform: translate(186.5px, 432px); } 100% { transform: translate(186.5px, 432px); } }
+.i4 { animation: i4 8s linear infinite; }
+@keyframes i5 { 0% { transform: translate(273.5px, 432px); } 46% { transform: translate(273.5px, 432px); } 64% { transform: translate(354px, 362px); } 97.4% { transform: translate(354px, 362px); } 97.5% { transform: translate(273.5px, 432px); } 100% { transform: translate(273.5px, 432px); } }
+.i5 { animation: i5 8s linear infinite; }
+@keyframes i6 { 0% { transform: translate(215.5px, 432px); } 54% { transform: translate(215.5px, 432px); } 72% { transform: translate(192px, 314px); } 97.4% { transform: translate(192px, 314px); } 97.5% { transform: translate(215.5px, 432px); } 100% { transform: translate(215.5px, 432px); } }
+.i6 { animation: i6 8s linear infinite; }
+@keyframes i7 { 0% { transform: translate(244.5px, 432px); } 58% { transform: translate(244.5px, 432px); } 76% { transform: translate(272px, 322px); } 97.4% { transform: translate(272px, 322px); } 97.5% { transform: translate(244.5px, 432px); } 100% { transform: translate(244.5px, 432px); } }
+.i7 { animation: i7 8s linear infinite; }
+@keyframes t1 { 0% { opacity: 1; } 18% { opacity: 0; } 97.5% { opacity: 1; } 100% { opacity: 1; } }
+.t1 { animation: t1 8s step-end infinite; }
+@keyframes t2 { 0% { opacity: 0; } 18% { opacity: 1; } 76% { opacity: 0; } 100% { opacity: 0; } }
+.t2 { animation: t2 8s step-end infinite; }
+@keyframes t3 { 0% { opacity: 0; } 76% { opacity: 1; } 97.5% { opacity: 0; } 100% { opacity: 0; } }
+.t3 { animation: t3 8s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .sc, .i0, .i1, .i2, .i3, .i4, .i5, .i6, .i7, .t1, .t2, .t3 { animation: none; } }
+</style>
+<defs>
+<g id="p"><circle r="14" fill="#c92a2a" stroke="#212529" stroke-width="1.5"/><path d="M-7 0H7M0 -7V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="m"><circle r="14" fill="#1864ab" stroke="#212529" stroke-width="1.5"/><path d="M-7 0H7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<g id="e"><circle r="10" fill="#1864ab" stroke="#0b3d6e" stroke-width="1.5"/><path d="M-5 0H5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+<rect width="460" height="600" fill="#f8f9fa"/>
+<rect x="10" y="10" width="440" height="580" rx="12" fill="#fff" stroke="#ced4da" stroke-width="2"/>
+<text x="230" y="48" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Sůl se rozpouští ve vodě</text>
+<path d="M66 165H394V432Q394 446 380 446H80Q66 446 66 432Z" fill="#e7f5ff"/>
+<path d="M66 165H394" stroke="#1c7ed6" stroke-width="2"/>
+<path d="M64 110V432Q64 448 80 448H380Q396 448 396 432V110" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round"/>
+<text x="84" y="192" font-size="20" fill="#212529" text-anchor="start">voda</text>
+<g class="sc" opacity="1">
+<g class="i0" transform="translate(108 262)"><use href="#p"/></g>
+<g class="i1" transform="translate(352 250)"><use href="#m"/></g>
+<g class="i2" transform="translate(182 212)"><use href="#m"/></g>
+<g class="i3" transform="translate(286 206)"><use href="#p"/></g>
+<g class="i4" transform="translate(104 372)"><use href="#m"/></g>
+<g class="i5" transform="translate(354 362)"><use href="#p"/></g>
+<g class="i6" transform="translate(192 314)"><use href="#p"/></g>
+<g class="i7" transform="translate(272 322)"><use href="#m"/></g>
+</g>
+<use href="#p" x="84" y="480"/>
+<text x="106" y="487" font-size="20" fill="#212529" text-anchor="start">kladný iont</text>
+<use href="#m" x="262" y="480"/>
+<text x="284" y="487" font-size="20" fill="#212529" text-anchor="start">záporný iont</text>
+<g class="t1" opacity="0"><text x="230" y="530" font-size="20" fill="#212529" text-anchor="middle">Zrnko soli je složené z kladných</text><text x="230" y="557" font-size="20" fill="#212529" text-anchor="middle">a záporných iontů.</text></g>
+<g class="t2" opacity="0"><text x="230" y="530" font-size="20" fill="#212529" text-anchor="middle">Sůl se ve vodě rozpouští:</text><text x="230" y="557" font-size="20" fill="#212529" text-anchor="middle">ionty se z ní uvolňují.</text></g>
+<g class="t3" opacity="1"><text x="230" y="530" font-size="20" fill="#212529" text-anchor="middle">Volné ionty mohou v roztoku</text><text x="230" y="557" font-size="20" fill="#212529" text-anchor="middle">přenášet elektrický proud.</text></g>
+</svg>
