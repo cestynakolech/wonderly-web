@@ -1759,6 +1759,7 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/jednoduche-elektricke-obvody-dialog2.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{ druh: 'infografika', nazev: 'Jednoduché elektrické obvody v pohybu', cesta: '/materialy/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/infografika-jednoduche-elektricke-obvody-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/infografika-jednoduche-elektricke-obvody-pohyb-panel-1.svg', '/materialy/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/infografika-jednoduche-elektricke-obvody-pohyb-panel-2.svg'] },
 					],
 				},
 			],
