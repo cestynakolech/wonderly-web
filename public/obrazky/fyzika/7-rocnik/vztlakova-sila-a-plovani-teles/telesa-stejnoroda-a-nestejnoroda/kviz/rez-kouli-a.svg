@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle cx="120" cy="70" r="62" fill="#96d5c8" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="120" cy="70" r="42" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <text x="120" y="77" font-size="19" font-weight="bold" fill="#2b2a26" text-anchor="middle">vzduch</text>
+  <path d="M120,122 L120,148" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <text x="120" y="169" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">sklo</text>
+</svg>

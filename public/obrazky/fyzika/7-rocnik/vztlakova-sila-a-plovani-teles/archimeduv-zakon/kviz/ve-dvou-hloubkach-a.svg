@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="16" y="64" width="92" height="106" fill="#a5d8ff" />
+  <path d="M16,64 L108,64" stroke="#1971c2" stroke-width="3" stroke-linecap="round" />
+  <path d="M16,50 V170 H108 V50" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" />
+  <path d="M62,36 L62,72" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <path d="M52.4,72 H73.2 L81.2,86.4 L74.8,104 H49.2 L42.8,89.6 Z" fill="#868e96" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="35" y="4" width="54" height="32" rx="5" fill="#fff3bf" stroke="#2b2a26" stroke-width="3" />
+  <text x="62" y="28" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">3 N</text>
+  <rect x="132" y="64" width="92" height="106" fill="#a5d8ff" />
+  <path d="M132,64 L224,64" stroke="#1971c2" stroke-width="3" stroke-linecap="round" />
+  <path d="M132,50 V170 H224 V50" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" />
+  <path d="M178,36 L178,126" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <path d="M168.4,126 H189.2 L197.2,140.4 L190.8,158 H165.2 L158.8,143.6 Z" fill="#868e96" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="151" y="4" width="54" height="32" rx="5" fill="#fff3bf" stroke="#2b2a26" stroke-width="3" />
+  <text x="178" y="28" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">2 N</text>
+</svg>

@@ -3136,6 +3136,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Na vzduchu působí na tělesa také vztlaková síla. Proč stoupá balon?', odpovedi: ['nadlehčuje ho vztlak vzduchu', 'táhne ho k sobě Měsíc a hvězdy', 'vítr fouká vzhůru'], vysvetleni: 'Archimédův zákon platí i v plynech — řidší náplň = balón stoupá.' },
 		{ text: 'Kdo zákon o nadlehčování popsal?', odpovedi: ['Archimédés', 'Isaac Newton', 'Blaise Pascal'], vysvetleni: 'Archimédés (287–212 př. n. l.), učenec ze starověkého Řecka.' },
 		{ text: 'Proč se výsledky opakovaného měření vztlaku mírně lišily (0,9–1,1 N)?', odpovedi: ['každé měření má nepřesnosti', 'fyzika neplatí pokaždé stejně', 'voda měnila hustotu skokově'], vysvetleni: 'Každá metoda má nepřesnosti — proto se počítá průměr více měření.' },
+		{
+			text: 'Chceme siloměrem změřit, jak velkou vztlakovou silou působí voda na celý ponořený kámen. Na kterém obrázku měříme správně?',
+			odpovedi: ['Celý kámen visí ve vodě nade dnem.', 'Celý kámen je ve vodě a leží na dně, provázek je volný.', 'Kámen visí tak, že je ve vodě jen jeho spodní část.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/mereni-vztlaku-b.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/mereni-vztlaku-a.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/mereni-vztlaku-c.svg'],
+			vysvetleni: 'Kámen na dně podpírá i dno, takže by siloměr ukázal příliš málo. Kámen, který zčásti vyčnívá, ještě není ponořený celý.',
+		},
+		{
+			text: 'Stejný kámen visí na siloměru nejdřív těsně pod hladinou a potom hluboko ve stejné vodě. Na kterém obrázku jsou správné údaje siloměrů?',
+			odpovedi: ['Těsně pod hladinou 3 N, hluboko také 3 N.', 'Těsně pod hladinou 3 N, hluboko jen 2 N.', 'Těsně pod hladinou 3 N, hluboko až 4 N.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/ve-dvou-hloubkach-c.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/ve-dvou-hloubkach-a.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/ve-dvou-hloubkach-b.svg'],
+			vysvetleni: 'Vztlak závisí jen na tom, kolik z kamene je pod vodou a v jaké je kapalině. Obojí je tu stejné, na hloubce nezáleží.',
+		},
+		{
+			text: 'Dřevěný špalek plove na hladině a nehýbe se. Na kterém obrázku jsou správně nakreslené síly, které na něj působí?',
+			odpovedi: ['Šipka vzhůru je stejně dlouhá jako šipka dolů.', 'Šipka vzhůru je delší než šipka dolů.', 'Šipka vzhůru je kratší než šipka dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/plovouci-spalek-a.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/plovouci-spalek-b.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon/kviz/plovouci-spalek-c.svg'],
+			vysvetleni: 'Špalek už se nevynořuje ani neponořuje. Delší šipka by znamenala, že se dá do pohybu.',
+		},
 	],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak': [
 		{ text: 'Co je atmosféra?', odpovedi: ['plynný obal Země', 'vrstva oceánů', 'magnetické pole Země'], vysvetleni: 'Atmosféra je vzduchový obal Země, sahá do výšky stovek kilometrů.' },
@@ -3343,6 +3361,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Podle jakého vzorce počítáme průměrnou hustotu?', odpovedi: ['ρp = m : V', 'ρp = m · V', 'ρp = V : m'], vysvetleni: 'Průměrná hustota = hmotnost celého tělesa děleno objem celého tělesa.' },
 		{ text: 'Proč potápěč napustí do vesty vzduch?', odpovedi: ['zvětší objem a sníží hustotu', 'zvětší hmotnost a klesne', 'zahřeje se mu tím tělo'], vysvetleni: 'Objem vesty se zvětší, hmotnost skoro ne — průměrná hustota klesne a potápěč stoupá.' },
 		{ text: 'Kolikrát je hustota vody (1 000 kg/m³) větší než hustota vzduchu (asi 1,2 kg/m³)?', odpovedi: ['přibližně tisíckrát', 'přibližně stokrát', 'přibližně desetkrát'], vysvetleni: '1 000 : 1,2 ≈ 833, zaokrouhleně asi tisíckrát — voda je řádově tisíckrát hustší než vzduch.' },
+		{
+			text: 'Tři koule z neprůhledného skla vypadají zvenku stejně, proto jsme je rozřízli. Která z nich je stejnorodé těleso?',
+			odpovedi: ['Skleněná koule bez dutiny.', 'Skleněná koule s dutinou, ve které je vzduch.', 'Skleněná koule s kovovým jádrem.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/rez-kouli-c.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/rez-kouli-a.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/rez-kouli-b.svg'],
+			vysvetleni: 'Zvenku to poznat nejde. Podívej se, co všechno je na řezu popsané.',
+		},
+		{
+			text: 'Tři uzavřené ocelové koule jsou zvenku stejně velké. Na řezu je ocel tmavá a vzduch bílý. Jen jedna z koulí ve vodě plove. Která?',
+			odpovedi: ['Koule s velmi tenkou stěnou.', 'Koule se silnou stěnou.', 'Koule s malou dutinou uprostřed.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/ocelove-koule-b.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/ocelove-koule-c.svg', '/obrazky/fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda/kviz/ocelove-koule-a.svg'],
+			vysvetleni: 'Všechny koule zaberou ve vodě stejně místa, ale nejsou stejně těžké. Dutina uvnitř sama nestačí, když je kolem ní pořád moc oceli.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla': [
 		{ text: 'Díky čemu vidíme obraz tělesa v zrcadle?', odpovedi: ['odrazu světla od zrcadla', 'lomu světla uvnitř zrcadla', 'pohlcení světla zrcadlem'], vysvetleni: 'Světlo se od zrcadla odrazí podle zákona odrazu a vytvoří obraz.' },
@@ -4736,6 +4766,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč se cisterna s benzínem před vypuštěním uzemňuje?', odpovedi: ['aby nepřeskočila jiskra', 'aby benzín rychleji vytekl', 'aby se benzín neohřál'], vysvetleni: 'Při přesunu elektronů může přeskočit jiskra a u hořlavin hrozí vznícení.' },
 		{ text: 'Dvě nabitá tělesa od sebe oddálíme. Jak se změní elektrická síla mezi nimi?', odpovedi: ['zmenší se', 'zvětší se', 'nezmění se'], vysvetleni: 'Elektrická síla mezi tělesy je tím menší, čím větší je jejich vzdálenost.' },
 		{ text: 'Kolik coulombů je náboj 5 mC?', odpovedi: ['0,005 C', '0,05 C', '5000 C'], vysvetleni: '1 mC = 0,001 C, takže Q = 5 · 0,001 C = 0,005 C.' },
+		{
+			text: 'Kuličky jsou na všech obrázcích stejně daleko od sebe. Víc značek znamená větší náboj. Kde se kuličky přitahují nejsilněji?',
+			odpovedi: ['Vlevo tři značky minus, vpravo tři značky plus.', 'Vlevo jedna značka minus, vpravo jedna značka plus.', 'Vlevo tři značky minus, vpravo také tři značky minus.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/sila-dvou-kulicek-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/sila-dvou-kulicek-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/sila-dvou-kulicek-b.svg'],
+			vysvetleni: 'Nejdřív najdi obrázky, na kterých se kuličky vůbec přitahují. Teprve potom porovnávej počet značek.',
+		},
+		{
+			text: 'Tělesa A a B byla neutrální. Potom si mezi sebou předala elektrony a těleso A má teď kladný náboj. Na kterém obrázku je správně nakreslený náboj obou těles?',
+			odpovedi: ['Na A tři značky plus, na B tři značky minus.', 'Na A tři značky plus, na B také tři značky plus.', 'Na A tři značky plus, na B žádná značka.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/predane-elektrony-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/predane-elektrony-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/predane-elektrony-a.svg'],
+			vysvetleni: 'Elektrony při tom nikam nezmizely. Co jedno těleso odevzdalo, to druhé přijalo.',
+		},
+		{
+			text: 'Talířku elektroskopu jsme se dotkli záporně nabitou kuličkou. Jak vypadá elektroskop po dotyku? Ručička je oranžová.',
+			odpovedi: ['Ručička je odkloněná, na ní i na tyčce jsou značky minus.', 'Ručička je odkloněná, na ní jsou značky plus a na tyčce minus.', 'Ručička je u tyčky, na ní i na tyčce jsou značky minus.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/elektroskop-po-dotyku-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/elektroskop-po-dotyku-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-naboj/kviz/elektroskop-po-dotyku-c.svg'],
+			vysvetleni: 'Ručička je s tyčkou vodivě spojená, proto se náboj z kuličky dostane na obě. Pak na sebe tyčka a ručička působí silou.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricke-pole': [
 		{ text: 'Kde vzniká elektrické pole?', odpovedi: ['kolem nabitého tělesa', 'jen kolem kovových těles', 'uvnitř vodičů, nikde jinde'], vysvetleni: 'Každé nabité těleso má kolem sebe elektrické pole.' },

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M84,174 L156,174" stroke="#2b2a26" stroke-width="6" stroke-linecap="round" />
+  <circle cx="120" cy="102" r="68" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <rect x="108" y="28" width="24" height="14" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <path d="M88,12 L152,12" stroke="#495057" stroke-width="7" stroke-linecap="round" />
+  <path d="M120,12 L120,154" stroke="#495057" stroke-width="9" stroke-linecap="round" />
+  <path d="M120,56 L120,148" stroke="#e8590c" stroke-width="7" stroke-linecap="round" />
+  <circle cx="120" cy="102" r="5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <path d="M93,66 L109,66" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M131,142 L147,142" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M129,60 L145,60" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M95,144 L111,144" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+</svg>
