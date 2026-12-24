@@ -1,5 +1,14 @@
 <svg viewBox="0 1075 460 671" width="460" height="671" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Druhy energie: mechanická (pohybová a polohová), chemická (paliva, trávení), elektrická (vedou ji dráty), magnetická (magnet), světelná (světlo Slunce), jaderná (v jádru Slunce) a tepelná (zahřátá pára)." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Energie a její přeměny 3/5: Druhy energie</title>
+	<style>
+		.p3-koule { animation: p3-koule 4s linear infinite; }
+		.p3-paprsky { transform-box: view-box; transform-origin: 330px 1488px; animation: p3-paprsky 2s linear infinite; }
+		.p3-para { animation: p3-para 2s linear infinite; }
+		@keyframes p3-koule { 0% { transform: translateX(-31px); opacity: 0; } 8%, 92% { opacity: 1; } 100% { transform: translateX(32px); opacity: 0; } }
+		@keyframes p3-paprsky { 0% { transform: scale(0.55); opacity: 1; } 75% { transform: scale(1); opacity: 1; } 99.9% { transform: scale(1); opacity: 0; } 100% { transform: scale(0.55); opacity: 0; } }
+		@keyframes p3-para { 0% { transform: translateY(3px); opacity: 0; } 35%, 65% { opacity: 1; } 100% { transform: translateY(-3px); opacity: 0; } }
+		@media (prefers-reduced-motion: reduce) { .p3-koule, .p3-paprsky, .p3-para { animation: none; } }
+	</style>
 	<!-- Panel 3/5 výřezu z infografika-energie-a-jeji-premeny.svg (souřadnice beze změny, jen viewBox). -->
 	<rect x="0" y="1075" width="460" height="671" fill="#f3f1ea" />
 	<g id="panel-3">
@@ -14,11 +23,11 @@
 	<rect x="34" y="1150" width="392" height="140" rx="10" fill="#ffffff" stroke="#ced4da" stroke-width="2" />
 	<text x="230" y="1180" text-anchor="middle" font-size="22" font-weight="bold" fill="#2b2a26">mechanická</text>
 	<rect x="60" y="1254" width="140" height="5" fill="#adb5bd" />
-	<line x1="98" y1="1230" x2="126" y2="1230" stroke="#495057" stroke-width="3" stroke-linecap="round" />
+	<g class="p3-koule"><line x1="98" y1="1230" x2="126" y2="1230" stroke="#495057" stroke-width="3" stroke-linecap="round" />
 	<line x1="92" y1="1238" x2="126" y2="1238" stroke="#495057" stroke-width="3" stroke-linecap="round" />
 	<line x1="98" y1="1246" x2="126" y2="1246" stroke="#495057" stroke-width="3" stroke-linecap="round" />
 	<circle cx="150" cy="1238" r="16" fill="#e03131" stroke="#2b2a26" stroke-width="2" />
-	<circle cx="145" cy="1232" r="4" fill="#ffc9c9" />
+	<circle cx="145" cy="1232" r="4" fill="#ffc9c9" /></g>
 	<text x="130" y="1280" text-anchor="middle" font-size="21" fill="#2b2a26">pohybová</text>
 	<rect x="404" y="1196" width="10" height="64" fill="#ced4da" stroke="#2b2a26" stroke-width="1.5" />
 	<rect x="290" y="1254" width="114" height="5" fill="#adb5bd" />
@@ -59,7 +68,7 @@
 
 	<!-- světelná -->
 	<rect x="234" y="1442" width="192" height="130" rx="10" fill="#ffffff" stroke="#ced4da" stroke-width="2" />
-	<g stroke="#f59f00" stroke-width="3" stroke-linecap="round">
+	<g class="p3-paprsky" stroke="#f59f00" stroke-width="3" stroke-linecap="round">
 		<line x1="348" y1="1488" x2="355" y2="1488" /><line x1="342.7" y1="1500.7" x2="347.7" y2="1505.7" />
 		<line x1="330" y1="1506" x2="330" y2="1513" /><line x1="317.3" y1="1500.7" x2="312.3" y2="1505.7" />
 		<line x1="312" y1="1488" x2="305" y2="1488" /><line x1="317.3" y1="1475.3" x2="312.3" y2="1470.3" />
@@ -94,7 +103,7 @@
 	<rect x="308" y="1600" width="44" height="4" fill="#adb5bd" stroke="#2b2a26" stroke-width="1" />
 	<line x1="303" y1="1610" x2="310" y2="1610" stroke="#2b2a26" stroke-width="3" />
 	<line x1="350" y1="1610" x2="357" y2="1610" stroke="#2b2a26" stroke-width="3" />
-	<path d="M 322 1597 q -4 -5 0 -10 M 338 1597 q -4 -5 0 -10" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round" />
+	<path class="p3-para" d="M 322 1597 q -4 -5 0 -10 M 338 1597 q -4 -5 0 -10" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round" />
 	<text x="330" y="1674" text-anchor="middle" font-size="22" font-weight="bold" fill="#2b2a26">tepelná</text>
 	<text x="330" y="1700" text-anchor="middle" font-size="21" fill="#495057">zahřátá pára</text>
 

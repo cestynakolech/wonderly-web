@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2262 460 638" width="460" height="638" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Jak spočítat Ep: práce vykonaná při zvednutí se v tělese uloží jako Ep. Ep = m · g · h, m hmotnost v kilogramech, h výška v metrech, g = 10 N/kg, Ep energie v joulech. Zvedneme těleso m do výšky h; ze vzorce m = Ep : (g · h) a h = Ep : (m · g).">
 	<title>Pohybová a polohová energie 5/6: Jak spočítat Ep</title>
+	<style>
+		.p5-teleso { animation: p5-teleso 8s linear infinite; }
+		@keyframes p5-teleso { 0%, 8% { transform: translate(-190px, 119px); opacity: 1; animation-timing-function: ease-in-out; } 46% { transform: translate(-190px, -4px); animation-timing-function: ease-in-out; } 60% { transform: translate(0, -4px); animation-timing-function: ease-in-out; } 63%, 90% { transform: translate(0, 0); opacity: 1; } 93% { transform: translate(0, 0); opacity: 0; } 93.1% { transform: translate(-190px, 119px); opacity: 0; } 97%, 100% { transform: translate(-190px, 119px); opacity: 1; } }
+		.p5-ruka { animation: p5-ruka 8s linear infinite; }
+		@keyframes p5-ruka { 0%, 4% { opacity: 0; } 7%, 64% { opacity: 1; } 67%, 100% { opacity: 0; } }
+		@media (prefers-reduced-motion: reduce) { .p5-teleso, .p5-ruka { animation: none; } }
+	</style>
 	<!-- Panel 5/6 výřezu z infografika-pohybova-a-polohova-energie.svg (souřadnice beze změny, jen viewBox; postup PANELY-NAVOD.md). -->
 	<defs>
 		<linearGradient id="ocel" x1="0" y1="0" x2="1" y2="0">
@@ -11,6 +18,7 @@
 			<stop offset="0" stop-color="#e3b778" />
 			<stop offset="1" stop-color="#c08a4a" />
 		</linearGradient>
+		<clipPath id="p5-orez"><rect x="21" y="2273" width="418" height="610" /></clipPath>
 	</defs>
 	<rect x="0" y="2262" width="460" height="638" fill="#f3f1ea" />
 	<g id="panel-5" data-vyrez="14 2266 438 630">
@@ -51,10 +59,11 @@
 		<rect x="378" y="2816" width="20" height="5" fill="#495057" />
 	</g>
 	<!-- těleso (cihla) na lešení — bez čísel (příklad s čísly je jen v „Pro zvídavé“, do taháku nepatří) -->
-	<rect x="290" y="2682" width="52" height="18" rx="1" fill="#c0492b" stroke="#2b2a26" stroke-width="2" />
+	<g class="p5-teleso"><rect x="290" y="2682" width="52" height="18" rx="1" fill="#c0492b" stroke="#2b2a26" stroke-width="2" />
 	<line x1="292" y1="2691" x2="340" y2="2691" stroke="#e8a48f" stroke-width="1.5" />
 	<line x1="306" y1="2684" x2="306" y2="2690" stroke="#e8a48f" stroke-width="1.5" /><line x1="326" y1="2692" x2="326" y2="2698" stroke="#e8a48f" stroke-width="1.5" />
-	<text x="316" y="2672" text-anchor="middle" font-size="21" font-weight="bold" fill="#2b2a26">m</text>
+	<text x="316" y="2672" text-anchor="middle" font-size="21" font-weight="bold" fill="#2b2a26">m</text></g>
+	<g clip-path="url(#p5-orez)"><g class="p5-teleso"><g class="p5-ruka" opacity="0"><g transform="translate(596 584) scale(-1 1)"><path d="M 322 2088 L 418 2088 L 418 2114 L 322 2112 Z" fill="#f1c27d" stroke="#2b2a26" stroke-width="2" /><path d="M 372 2084 L 800 2084 L 800 2119 L 372 2116 Z" fill="#82c91e" stroke="#2b2a26" stroke-width="2" /><line x1="380" y1="2086" x2="380" y2="2115" stroke="#5c940d" stroke-width="2" /><path d="M 300 2084 Q 300 2078 308 2078 L 326 2078 Q 334 2078 334 2088 L 334 2108 Q 334 2116 326 2116 L 306 2116 Q 298 2116 298 2108 Z" fill="#f1c27d" stroke="#2b2a26" stroke-width="2" /><path d="M 306 2086 L 306 2110 M 314 2085 L 314 2111 M 322 2085 L 322 2111" stroke="#c48a4a" stroke-width="1.5" /><path d="M 300 2090 Q 292 2094 298 2100" fill="none" stroke="#2b2a26" stroke-width="1.5" /></g></g></g></g>
 	<!-- výška lešení -->
 	<line x1="200" y1="2700" x2="226" y2="2700" stroke="#1864ab" stroke-width="2" stroke-dasharray="5 4" />
 	<line x1="206" y1="2712" x2="206" y2="2808" stroke="#1864ab" stroke-width="3" />
