@@ -210,5 +210,24 @@ const zamknuto = predmet.slug !== 'fyzika';
 			font-size: 2rem;
 			margin: 0;
 		}
+		/* linky jako skutečné čáry: pozadí se bez volby „Grafika na pozadí“ netiskne */
+		.odpovedni-radky {
+			background: none;
+		}
+		.odpovedni-radky::before,
+		.odpovedni-radky::after {
+			content: '';
+			display: block;
+			box-sizing: border-box;
+			height: calc(1.55rem + 1px);
+			border-bottom: 1px solid var(--ztlumena);
+		}
+		/* široká tabulka se musí vejít na papír, jinak se uřízne vpravo */
+		.laborka .laborka-tabulka th,
+		.laborka .laborka-tabulka td {
+			padding-left: 0.2rem;
+			padding-right: 0.2rem;
+			font-size: 0.8em;
+		}
 	}
 </style>
