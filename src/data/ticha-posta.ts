@@ -714,6 +714,11 @@ export const SADY: SadaPojmu[] = [
 			{ pojem: 'Mléčná dráha na obloze', vysvetleni: 'Světlý pás na noční obloze je pohled podél hlavní roviny naší galaxie.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie' },
 			{ pojem: 'černá díra', vysvetleni: 'Má tak silnou gravitaci, že z ní neunikne ani světlo.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie' },
 			{ pojem: 'setkání dvou galaxií', vysvetleni: 'Mléčná dráha a Andromeda se k sobě blíží, jejich hvězdy se ale skoro jistě nesrazí.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie' },
+			{ pojem: 'letící raketa', vysvetleni: 'Raketa tlačí plyny dozadu a plyny ji tlačí dopředu stejně velkou silou.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/kosmonautika' },
+			{ pojem: 'družice obíhá Zemi', vysvetleni: 'Družice k Zemi stále padá, ale letí tak rychle, že ji pořád míjí.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/kosmonautika' },
+			{ pojem: 'kosmonaut se vznáší', vysvetleni: 'Stanice i kosmonaut padají kolem Země společně, gravitace tam ale nechybí.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/kosmonautika' },
+			{ pojem: 'člověk na Měsíci', vysvetleni: 'Neil Armstrong z mise Apollo 11 vstoupil na Měsíc jako první člověk.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/kosmonautika' },
+			{ pojem: 'navigace v autě', vysvetleni: 'Autu pomáhají určit polohu družice, které obíhají kolem Země.', stranka: 'fyzika/9-rocnik/energie-a-vesmir/kosmonautika' },
 		],
 	},
 ];

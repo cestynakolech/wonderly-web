@@ -575,6 +575,11 @@ export const otazkyNaTest: Record<string, OtazkaNaTest> = {
 		odpoved: "Vesmír se rozpíná. Na začátku byl velmi malý, hustý a horký a velkým třeskem se začal zvětšovat.",
 		musiZaznit: "Vesmír se rozpíná, začátek je velký třesk.",
 	},
+	'fyzika/9-rocnik/energie-a-vesmir/kosmonautika': {
+		otazka: "Kosmonaut na stanici ISS pustí z ruky tužku a ta nespadne na podlahu. Spolužák tvrdí, že tam není gravitace. Má pravdu? Vysvětli.",
+		odpoved: "Nemá. Gravitace je tam jen o málo slabší než na Zemi. Stanice, kosmonaut i tužka padají kolem Země společně, a proto se tužka vznáší.",
+		musiZaznit: "Gravitace nechybí, všechno padá společně.",
+	},
 };
 
 /** Stránka shrnutí → stránky učiva, jejichž otázky ukáže (v pořadí webu). */
@@ -839,5 +844,6 @@ export const otazkyShrnuti: Record<string, string[]> = {
 		'fyzika/9-rocnik/energie-a-vesmir/obnovitelne-a-neobnovitelne-zdroje',
 		'fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava',
 		'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie',
+		'fyzika/9-rocnik/energie-a-vesmir/kosmonautika',
 	],
 };
