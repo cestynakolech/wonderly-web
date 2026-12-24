@@ -4713,6 +4713,12 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/elektromagneticke-vlny-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{
+							druh: 'video',
+							nazev: 'Elektromagnetické vlny — 2. díl',
+							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/elektromagneticke-vlny-dialog2.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
