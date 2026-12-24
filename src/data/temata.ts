@@ -1735,6 +1735,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>chemické značky: vodík H, kyslík O, železo Fe; molekula vody H₂O</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Čtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/6-rocnik/shrnuti/ctvrtletni-shrnuti/ctvrtletni-shrnuti-6-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'pololetni-shrnuti',
