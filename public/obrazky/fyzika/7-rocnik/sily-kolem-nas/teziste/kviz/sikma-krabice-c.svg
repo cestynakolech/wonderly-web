@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="10,172 230,172 230,55.0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <g stroke="#7a4a1c" stroke-width="3" stroke-linejoin="round" transform="translate(125 110.9) rotate(-28)"><rect x="-45" y="-47.5" width="90" height="46" fill="#e0a96d" /></g>
+  <circle cx="114.2" cy="90.5" r="7" fill="#2b2a26" stroke="#ffffff" stroke-width="2" />
+</svg>

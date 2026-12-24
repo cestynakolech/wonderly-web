@@ -2836,6 +2836,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Pod kterým bodem musíme těleso podepřít, aby zůstalo v klidu?', odpovedi: ['přesně pod jeho těžištěm', 'pod nejširším místem', 'pod libovolným bodem tělesa'], vysvetleni: 'Jinak by těleso začala překlápět tíhová síla a těleso by padalo.' },
 		{ text: 'Kteří sportovci musí ovládat rovnováhu těla a práci s těžištěm?', odpovedi: ['gymnasté a akrobati', 'šachisté při partii', 'plavci pod hladinou'], vysvetleni: 'Těžiště lidského těla se mění podle polohy. Umění rovnováhy musí ovládat artisté, gymnasté, akrobati, skokani na lyžích a další.' },
 		{ text: 'Kdo má těžiště těla o trochu níž?', odpovedi: ['ženy, mají větší pánev', 'muži, mají větší ramena', 'u obou je ve stejné výšce'], vysvetleni: 'U žen leží těžiště asi v 55 % výšky těla, u mužů asi v 57 %.' },
+		{
+			text: 'Tři krabice postavíme na stejně šikmou desku. Nekloužou po ní. Tečka ukazuje těžiště krabice. Která krabice se převrátí?',
+			odpovedi: ['Vysoká úzká krabice, tečka je uprostřed její výšky.', 'Vysoká úzká krabice s tmavým dnem, tečka je nízko u dna.', 'Nízká široká krabice, tečka je uprostřed její výšky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/sikma-krabice-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/sikma-krabice-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/sikma-krabice-c.svg'],
+			vysvetleni: 'Krabice se může překlopit přes svou spodní hranu. U vysoké krabice s tečkou uprostřed převáží část, která přes hranu přečnívá, a krabice se převrátí. U zbylých dvou převáží část, která nepřečnívá, a proto zůstanou stát.',
+		},
+		{
+			text: 'Stejný plech třikrát zavěsíme na provázek za stejný roh. Tečka ukazuje jeho těžiště. Na kterém obrázku zůstane viset v klidu?',
+			odpovedi: ['Trojúhelník na provázku, tečka je svisle pod závěsem.', 'Trojúhelník na provázku, spodní hrana je vodorovná a tečka je vpravo od závěsu.', 'Trojúhelník na provázku, nejdelší hrana je svislá a tečka je vlevo od závěsu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/zaveseny-plech-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/zaveseny-plech-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/zaveseny-plech-b.svg'],
+			vysvetleni: 'Plech se po zavěšení houpe, dokud není tečka přesně svisle pod provázkem. Na poloze hran nezáleží. Na zbylých obrázcích je tečka stranou, a plech se proto ještě pootočí.',
+		},
+		{
+			text: 'Kartáč smetáku je těžší než jeho rukojeť. Kde musíš smeták podepřít prstem, aby zůstal vodorovně v klidu?',
+			odpovedi: ['Vodorovný smeták, prst je blízko kartáče.', 'Vodorovný smeták, prst je uprostřed celé délky.', 'Vodorovný smeták, prst je u volného konce rukojeti.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/smetak-na-prstu-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/smetak-na-prstu-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/teziste/kviz/smetak-na-prstu-c.svg'],
+			vysvetleni: 'Na jedné straně prstu je krátká a těžká část s kartáčem, na druhé dlouhá a lehká rukojeť. Obě strany se vyváží, jen když je prst blízko kartáče. Když je prst jinde, smeták se překlopí.',
+		},
 	],
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': [
 		{ text: 'Čím je tření způsobeno?', odpovedi: ['drobnými nerovnostmi stýkajících se povrchů', 'tím, že povrchy jsou vždy dokonale rovné', 'zahříváním povrchů při vzájemném pohybu'], vysvetleni: 'Drobné nerovnosti povrchů brání volnému posouvání těles.' },
@@ -3872,6 +3890,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Která z těchto látek taje při teplotě 327 °C?',
 			odpovedi: ['olovo', 'zlato', 'ocel'],
 			vysvetleni: 'Olovo taje už při 327 °C, kdežto zlato a ocel tají až při více než tisíci stupních.',
+		},
+		{
+			text: 'Led o teplotě −20 °C zahříváme, až celý roztaje a voda z něj má 20 °C. Který graf ukazuje, jak se teplota měnila?',
+			odpovedi: ['Graf: teplota stoupá z −20 °C, je chvíli stálá na 0 °C a pak stoupá na 20 °C.', 'Graf: teplota stoupá z −20 °C na 20 °C rovnoměrně, bez zastavení.', 'Graf: teplota je nejdřív chvíli stálá na −20 °C a pak stoupá bez zastavení až na 20 °C.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/graf-ledu-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/graf-ledu-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/graf-ledu-b.svg'],
+			vysvetleni: 'Nejdřív se ohřívá led, potom led taje a nakonec se ohřívá voda. Správný graf má proto tři různé části. Při −20 °C led ještě netaje.',
+		},
+		{
+			text: 'Kousek cínu v uzavřené nádobě právě celý roztál. Na kterém obrázku jsou správně nakreslené jeho částice?',
+			odpovedi: ['Částice jsou blízko u sebe nepravidelně a pokrývají dno.', 'Částice jsou těsně u sebe v pravidelných řadách a tvoří kvádr.', 'Částice jsou daleko od sebe a jsou rozptýlené po celé nádobě.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/castice-cinu-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/castice-cinu-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/castice-cinu-a.svg'],
+			vysvetleni: 'Částice už netvoří pravidelné řady, ale pořád zůstávají blízko u sebe. Kdyby byly daleko od sebe po celé nádobě, byl by to plyn.',
+		},
+		{
+			text: 'Kostka ledu taje na teplé plotně. Na kterém obrázku šipka správně ukazuje, kudy přechází teplo, které led potřebuje k tání?',
+			odpovedi: ['Led na plotně, šipka tepla míří z plotny do ledu.', 'Led na plotně, šipka tepla míří z ledu dolů do plotny.', 'Led na plotně, šipka tepla míří z ledu vzhůru do vzduchu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/led-na-plotne-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/led-na-plotne-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani/kviz/led-na-plotne-b.svg'],
+			vysvetleni: 'K tání musíme ledu teplo dodávat. Teplejší plotna ho předává studenějšímu ledu. Led při tání teplo neodevzdává ani plotně, ani vzduchu.',
 		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti': [
@@ -4942,6 +4978,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Magnet stojí a my k němu přisuneme cívku připojenou k ampérmetru. Co ampérmetr ukáže?', odpovedi: ['výchylku, protože se pole v cívce mění', 'nulu, protože se magnet nehýbe', 'nulu, protože cívka nemá zdroj'], vysvetleni: 'Nezáleží na tom, co se hýbe: magnet, nebo cívka. Důležité je, že se pole v cívce mění.' },
 		{ text: 'K čemu slouží indukční pec?', odpovedi: ['k tavení kovů pomocí indukovaných proudů', 'k výrobě trvalých permanentních magnetů pro motory', 'k přesnému měření velikosti magnetického pole'], vysvetleni: 'Rychle měnící se pole indukuje v kovu vířivé proudy, které ho odporem zahřejí až k roztavení.' },
 		{ text: 'Jak souvisí zapalovací cívka v motoru s elektromagnetickou indukcí?', odpovedi: ['Rychlou změnou proudu v ní se indukuje vysoké napětí pro jiskru.', 'Cívka jen vede proud z baterie přímo na svíčku úplně beze změny.', 'Cívka svíčku chladí, aby motor nepřehříval.'], vysvetleni: 'Proud v primárním vinutí se prudce přeruší, pole se rychle změní a ve druhém vinutí se indukuje vysoké napětí pro jiskru na svíčce.' },
+		{
+			text: 'Cívka je připojená k ampérmetru, který má nulu uprostřed. Šipka pod magnetem ukazuje jeho pohyb. Na kterém obrázku je ručička nakreslená správně?',
+			odpovedi: ['Magnet se pohybuje k cívce, ručička je vychýlená.', 'Magnet u cívky stojí, ručička je vychýlená.', 'Magnet se pohybuje k cívce, ručička ukazuje na nulu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/civka-a-ampermetr-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/civka-a-ampermetr-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/civka-a-ampermetr-c.svg'],
+			vysvetleni: 'Magnet se k cívce právě blíží, a ručička se proto vychýlila. Na zbylých obrázcích poloha ručičky neodpovídá tomu, co magnet dělá.',
+		},
+		{
+			text: 'Když magnet zasouváme do cívky severním pólem (N) napřed, ručička ampérmetru se vychýlí doprava. Při kterém pokusu se stejnou cívkou se vychýlí také doprava?',
+			odpovedi: ['Magnet je k cívce otočený pólem S a vysouváme ho.', 'Magnet je k cívce otočený pólem N a vysouváme ho.', 'Magnet je k cívce otočený pólem S a zasouváme ho.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/smer-a-poly-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/smer-a-poly-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/smer-a-poly-c.svg'],
+			vysvetleni: 'Proti prvnímu pokusu se tu změnily dvě věci najednou: pohyb magnetu i pól u cívky. Jejich vlivy se vyruší. Na zbylých obrázcích se změnila jen jedna z nich.',
+		},
+		{
+			text: 'Šipky ukazují pohyb a stejně dlouhé šipky znamenají stejnou rychlost. Co je bez šipky, to stojí. Na kterém obrázku se v cívce žádné napětí neindukuje?',
+			odpovedi: ['Magnet i cívka se pohybují doprava, šipky jsou stejně dlouhé.', 'Magnet se pohybuje doprava k cívce, cívka stojí a šipku nemá.', 'Cívka se pohybuje doleva k magnetu, magnet stojí a šipku nemá.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/co-se-pohybuje-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/co-se-pohybuje-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce/kviz/co-se-pohybuje-b.svg'],
+			vysvetleni: 'Magnet i cívka jedou stejně rychle stejným směrem, a proto se jejich vzdálenost nemění. Na zbylých obrázcích se vzdálenost magnetu a cívky zmenšuje.',
+		},
 	],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': [
 		{ text: 'Co se stane v cívce, když se u ní otáčí magnet?', odpovedi: ['indukuje se proud, který pravidelně mění směr', 'vznikne proud, který teče pořád jen jedním směrem', 'magnet v cívce způsobuje zahřátí namísto proudu'], vysvetleni: 'Otáčející se magnet u cívky neustále mění pole, a proto se v ní indukuje proud, který střídá směr.' },
