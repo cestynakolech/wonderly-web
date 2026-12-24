@@ -1442,12 +1442,6 @@ export const temata: Record<string, Tema[]> = {
 						{ druh: 'infografika', nazev: 'Teplotní roztažnost v pohybu', cesta: '/materialy/fyzika/6-rocnik/teplota/teplotni-roztaznost/infografika-teplotni-roztaznost-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/teplota/teplotni-roztaznost/infografika-teplotni-roztaznost-pohyb-panel-1.svg'] },
 						{
 							druh: 'video',
-							nazev: 'Polemika 1: Zahřátí a ochlazení mění rozměry 🎬',
-							cesta: '/media/fyzika/6-rocnik/teplota/teplotni-roztaznost/polemika-roztaznost-1.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata kreslí program podle zadaných hodnot.',
-						},
-						{
-							druh: 'video',
 							nazev: 'Podkást POLEMIKA: Teplotní roztažnost (díl 1 ze 2) — 1. díl',
 							cesta: '/media/fyzika/6-rocnik/teplota/teplotni-roztaznost/teplotni-roztaznost-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
