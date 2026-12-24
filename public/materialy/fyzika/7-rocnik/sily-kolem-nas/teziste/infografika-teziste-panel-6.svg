@@ -87,8 +87,8 @@
 		</clipPath>
 		<!-- tíhová síla (panel 6): počátek = T -->
 		<g id="d-fg6">
-			<line x1="0" y1="0" x2="0" y2="22" stroke="#c92a2a" stroke-width="5" />
-			<polygon points="0,36 -7,22 7,22" fill="#c92a2a" />
+			<line x1="0" y1="0" x2="0" y2="18" stroke="#c92a2a" stroke-width="5" />
+			<polygon points="0,32 -7,18 7,18" fill="#c92a2a" />
 		</g>
 		<!-- svislice vratké tyče končí na podlaze -->
 		<clipPath id="p6-podlaha" clipPathUnits="userSpaceOnUse"><rect x="320" y="2500" width="118" height="161" /></clipPath>

@@ -1,5 +1,20 @@
 <svg viewBox="0 120 460 521" width="460" height="521" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Výslednice sil: víc sil nahradí jediná síla se stejným účinkem, výslednice F. Šipka síly 30 N u krabice začíná v působišti, míří ve směru síly a délka odpovídá velikosti síly; měřítko 1 dílek = 10 N (v sešitě 1 cm), v obrázcích 2, 3 a 5 stejné měřítko." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Skládání sil 1/5: Výslednice sil</title>
+	<style>
+		/* kopie šipky sjede k měřítku pod ní: délka 3 dílky = 30 N; původní šipka zůstává v působišti */
+		.kopie { opacity: 0; animation: kopie 8s ease-in-out infinite; }
+		@keyframes kopie { 0%, 12% { opacity: 0; transform: translateY(0); } 16% { opacity: 0.6; transform: translateY(0); } 42%, 84% { opacity: 0.6; transform: translateY(87px); } 92%, 100% { opacity: 0; transform: translateY(87px); } }
+		/* dílky měřítka se postupně zvýrazní: 10, 20, 30 N */
+		.d1, .d2, .d3 { opacity: 0; animation: d1 8s linear infinite; }
+		.d2 { animation-name: d2; }
+		.d3 { animation-name: d3; }
+		@keyframes d1 { 0%, 46% { opacity: 0; } 49%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+		@keyframes d2 { 0%, 54% { opacity: 0; } 57%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+		@keyframes d3 { 0%, 62% { opacity: 0; } 65%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+		@media (prefers-reduced-motion: reduce) {
+			.kopie, .d1, .d2, .d3 { animation: none; }
+		}
+	</style>
 	<!-- Panel 1/5 výřezu z infografika-skladani-sil.svg (souřadnice beze změny, jen viewBox). -->
 	<defs>
 		<linearGradient id="krabice" x1="0" y1="0" x2="1" y2="1">
@@ -30,14 +45,19 @@
 		<!-- působiště a šipka 30 N = 3 dílky = 90 px -->
 		<!-- popisek působiště vedle křížku s odkazovou čárou -->
 		<path d="M 199 214 L 119 201" fill="none" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3" />
-		<text x="202" y="228" font-size="21" fill="#495057">působiště</text>
+		<text x="202" y="228" font-size="21" fill="#282c30">působiště</text>
 		<line x1="110" y1="195" x2="186" y2="195" stroke="#2b2a26" stroke-width="5" />
 		<polygon points="200,195 186,188 186,202" fill="#2b2a26" />
 		<path d="M 102 187 L 118 203 M 118 187 L 102 203" stroke="#495057" stroke-width="3.5" stroke-linecap="round" />
 		<text x="212" y="202" font-size="22" font-weight="bold" fill="#2b2a26">30 N</text>
 
+		<!-- kopie šipky jen pro animaci -->
+		<g class="kopie"><line x1="110" y1="195" x2="186" y2="195" stroke="#2b2a26" stroke-width="5" /><polygon points="200,195 186,188 186,202" fill="#2b2a26" /></g>
 		<!-- pravítko: 3 dílky po 10 N -->
 		<rect x="110" y="292" width="90" height="16" fill="#ffe8a3" stroke="#2b2a26" stroke-width="2" />
+		<rect class="d1" x="111" y="293" width="28" height="14" fill="#ffc94d" />
+		<rect class="d2" x="141" y="293" width="28" height="14" fill="#ffc94d" />
+		<rect class="d3" x="171" y="293" width="28" height="14" fill="#ffc94d" />
 		<path d="M 140 292 V 308 M 170 292 V 308" stroke="#2b2a26" stroke-width="2" />
 		<text x="110" y="336" text-anchor="middle" font-size="21" fill="#2b2a26">0</text>
 		<text x="200" y="336" text-anchor="middle" font-size="21" font-weight="bold" fill="#2b2a26">30 N</text>
