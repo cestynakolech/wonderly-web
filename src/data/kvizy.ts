@@ -4642,6 +4642,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['Tuhnutí.', 'Desublimace vodní páry.', 'Vypařování kapaliny.'],
 			vysvetleni: 'Při zmrznutí kapalné vody vzniká led tuhnutím.',
 		},
+		{
+			text: 'Na kterém obrázku šipky správně ukazují, jak voda v přírodě obíhá?',
+			odpovedi: ['Od moře vzhůru k oblaku, z oblaku dolů na hory, řekou dolů k moři.', 'Z oblaku dolů k moři, z oblaku dolů na hory, řekou dolů k moři.', 'Z oblaku dolů k moři, řekou vzhůru na hory, z hor vzhůru k oblaku.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/obeh-vody-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/obeh-vody-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/obeh-vody-a.svg'],
+			vysvetleni: 'Sleduj jednu kapku celou cestu dokola. Řeka teče vždy z kopce a do oblaku se voda musí nejdřív nějak dostat.',
+		},
+		{
+			text: 'Tři nádoby s rovnými stěnami stály venku, každá při jiném dešti. Vedle každé je stejné pravítko. Při kterém dešti spadlo nejvíc milimetrů srážek?',
+			odpovedi: ['Úzká nádoba, voda sahá ke třetí čárce.', 'Středně široká nádoba, voda sahá ke druhé čárce.', 'Široká nádoba, voda sahá k první čárce.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/tri-deste-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/tri-deste-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode/kviz/tri-deste-b.svg'],
+			vysvetleni: 'Do široké nádoby naprší při stejném dešti víc vody, ta se ale rozlije po větším dně. Šířka nádoby proto o dešti nic neříká.',
+		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny': [
 		{ text: 'Co je lavina?', odpovedi: ['sníh, který se utrhne a rychle sjede ze svahu', 'sníh, který při mrazu hustě padá z oblaků', 'sníh, který na jaře na svahu pomalu roztaje'], vysvetleni: 'Dá se do pohybu velké množství sněhu najednou, podobně jako když sníh sjede ze šikmé střechy.' },
@@ -5636,6 +5648,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Z čeho se skládá komutátor a kde je upevněný?', odpovedi: ['z kovového prstence ze dvou částí, na hřídeli rotoru', 'ze dvou pevných magnetů na vnější straně statoru', 'z plastového pouzdra s cívkou uvnitř statoru'], vysvetleni: 'Komutátor se otáčí spolu s rotorem a jeho poloviny si po půlotáčce vymění místa.' },
 		{ text: 'S čím jsou spojené kartáčky elektromotoru?', odpovedi: ['se zdrojem, každý s jinou svorkou', 'spolu navzájem, oba se stejnou svorkou', 'se statorem, každý s jedním magnetem'], vysvetleni: 'Kartáčky jsou plíšky, které přiléhají k otáčejícímu se komutátoru a přivádějí do cívky proud ze zdroje.' },
 		{ text: 'Kde najdeme střídavý jednofázový elektromotor?', odpovedi: ['v pračce a ventilátoru', 'v tramvaji a elektrické lokomotivě', 'v průmyslovém stroji o velkém výkonu'], vysvetleni: 'Jednofázové motory jsou v domácích spotřebičích; velké průmyslové stroje pohánějí jiné střídavé motory.' },
+		{
+			text: 'Vodič mezi póly magnetu vidíme od konce a proud v něm teče k nám (tečka v kroužku). Na kterém obrázku je správně nakreslená magnetická síla F?',
+			odpovedi: ['Šipka F míří doleva.', 'Šipka F míří doprava.', 'Šipka F míří nahoru.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/vodic-mezi-poly-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/vodic-mezi-poly-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/vodic-mezi-poly-b.svg'],
+			vysvetleni: 'Pozor, magnet je tu obráceně než na obrázku ve výkladu. Indukční čáry vedou zdola nahoru.',
+		},
+		{
+			text: 'Rotorem motoru teče proud. Písmena N a S označují póly. Na kterém obrázku se rotor začne otáčet ve směru hodinových ručiček?',
+			odpovedi: ['Konec N rotoru je vlevo nahoře, konec S vpravo dole.', 'Konec N rotoru je vlevo dole, konec S vpravo nahoře.', 'Konec S rotoru je vlevo nahoře, konec N vpravo dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/rotor-magnet-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/rotor-magnet-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/rotor-magnet-c.svg'],
+			vysvetleni: 'Sleduj konec rotoru, který je blíž k levému magnetu. Stejné póly se odpuzují, různé se přitahují.',
+		},
+		{
+			text: 'Obrázky ukazují motor připojený k baterii ve třech chvílích jedné otáčky. Ve které chvíli cívkou neteče proud?',
+			odpovedi: ['Cívka je svisle, mezery kroužku jsou vlevo a vpravo.', 'Cívka je vodorovně, mezery kroužku jsou nahoře a dole.', 'Cívka je šikmo, mezery kroužku jsou také šikmo.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/chvile-otacky-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/chvile-otacky-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor/kviz/chvile-otacky-b.svg'],
+			vysvetleni: 'Projdi prstem cestu od baterie k cívce a zpátky. Kde je v cestě mezera, tam je obvod přerušený.',
+		},
 	],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/transformator': [
 		{ text: 'Transformátor zvýší napětí pro zapalovací svíčku v motoru auta na 45 000 V. K čemu je tak vysoké napětí potřeba?', odpovedi: ['proskočí jiskra a zapálí směs par se vzduchem', 'roztočí klikový hřídel a tím nastartuje motor', 'dobije autobaterii, aby vydržela delší dobu'], vysvetleni: 'Vysoké napětí vytvoří jiskru mezi elektrodami svíčky a ta zapálí stlačenou směs benzínových par se vzduchem.' },
@@ -5659,6 +5689,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kde transformátor napětí snižuje?', odpovedi: ['v nabíječce notebooku', 'v Teslově transformátoru', 'v obyčejné žárovce'], vysvetleni: 'Nabíječka přemění napětí ze zásuvky na menší, které potřebuje zařízení.' },
 		{ text: 'Proč se při svařování obloukem napětí sníží na 10–50 V?', odpovedi: ['aby vzrostl proud a zahřál elektrody', 'aby oblouk nebyl vidět a svářeč neoslepl', 'aby se výkon zmenšil a elektrody zůstaly studené'], vysvetleni: 'Napětí se sníží a proud zvětší; velký proud elektrody rozžhaví a vznikne jasný oblouk.' },
 		{ text: 'Kolik závitů má sekundární cívka pistolové páječky?', odpovedi: ['jeden', 'sto', 'tisíc'], vysvetleni: 'Sekundární cívku tvoří jediný závit, kterým teče velmi velký proud a ten roztaví cín.' },
+		{
+			text: 'Na levé (primární) cívce je střídavé napětí 10 V. Na kterém obrázku bude na pravé (sekundární) cívce napětí 20 V?',
+			odpovedi: ['Vlevo jsou 3 závity, vpravo 6 závitů.', 'Vlevo jsou 3 závity, vpravo 9 závitů.', 'Vlevo je 6 závitů, vpravo 3 závity.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/civky-na-jadre-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/civky-na-jadre-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/civky-na-jadre-c.svg'],
+			vysvetleni: 'Z 10 V na 20 V se napětí zdvojnásobí. Spočítej závity obou cívek a porovnej, kolikrát se liší.',
+		},
+		{
+			text: 'Transformátor snižuje napětí. Čárkovaná křivka je napětí na primární cívce, plná křivka napětí na sekundární cívce. Který graf je správně?',
+			odpovedi: ['Plná křivka má nižší vlny a je jich stejně jako u čárkované.', 'Plná křivka má nižší vlny a je jich méně než u čárkované.', 'Plná křivka má stejně vysoké vlny a je jich méně než u čárkované.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/dve-krivky-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/dve-krivky-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/transformator/kviz/dve-krivky-b.svg'],
+			vysvetleni: 'Frekvence se v transformátoru nemění, proto se za stejný čas vejde stejný počet vln. Snížení napětí poznáš podle jejich výšky.',
+		},
 	],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie': [
 		{ text: 'Kolik cívek má alternátor, který v elektrárně vyrábí trojfázový proud?', odpovedi: ['tři cívky, v každé vzniká jedna fáze', 'jednu cívku, z níž vedou všechny tři vodiče', 'dvě cívky, třetí fázi vytvoří transformátor'], vysvetleni: 'Alternátor má tři cívky a v každé se indukuje jedna fáze, dohromady vznikne trojfázový proud.' },

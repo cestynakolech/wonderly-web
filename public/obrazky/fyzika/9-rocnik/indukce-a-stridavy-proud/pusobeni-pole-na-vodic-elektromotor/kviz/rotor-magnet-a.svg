@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="4" y="30" width="36" height="120" rx="4" fill="#e03131" stroke="#2b2a26" stroke-width="3" />
+  <text x="22" y="99" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <rect x="200" y="30" width="36" height="120" rx="4" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text x="218" y="99" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <polygon points="128.6,102.3 76.2,139.0 59.0,114.4 111.4,77.7" fill="#e03131" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="111.4,77.7 163.8,41.0 181.0,65.6 128.6,102.3" fill="#1971c2" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="84" y="123.2" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <text x="156" y="72.8" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <circle cx="120" cy="90" r="11" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+</svg>

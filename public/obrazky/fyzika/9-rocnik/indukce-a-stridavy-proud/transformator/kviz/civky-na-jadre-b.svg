@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="52" y="6" width="136" height="138" rx="0" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <rect x="82" y="28" width="76" height="94" rx="0" fill="#f8f9fa" stroke="#2b2a26" stroke-width="3" />
+  <polyline points="44,67 90,63" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="44,77 90,73" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="44,87 90,83" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M44,67 L22,67" stroke="#c2410c" stroke-width="4" />
+  <path d="M44,87 L22,87" stroke="#c2410c" stroke-width="4" />
+  <polyline points="150,37 196,33" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,47 196,43" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,57 196,53" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,67 196,63" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,77 196,73" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,87 196,83" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,97 196,93" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,107 196,103" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="150,117 196,113" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M196,33 L218,33" stroke="#c2410c" stroke-width="4" />
+  <path d="M196,113 L218,113" stroke="#c2410c" stroke-width="4" />
+  <text x="52" y="170" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">10 V</text>
+  <text x="188" y="171" font-size="26" font-weight="bold" fill="#2b2a26" text-anchor="middle">?</text>
+</svg>
