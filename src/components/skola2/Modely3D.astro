@@ -1,0 +1,50 @@
+---
+/**
+ * 3D modely podtématu — jedna komponenta pro všechny modely, který kam patří, říká src/data/modely3d.ts.
+ *
+ * Stránka ji vykreslí jen tam, kde model je: jen tam je i její styl (vložený přímo sem, ne do
+ * společného souboru stylů) a její skript. Knihovna three.js (licence MIT, stroje3d/web/LICENSE-three.txt)
+ * a tvary modelu se stáhnou z tohoto webu, až když je model blízko záběru.
+ * Složky jadro/ a modely/<slug>/ jsou nezměněné kopie od autorů modelů (výměna = kopie složky),
+ * vše, co patří webu, je ve stroje3d/web/.
+ * Bez WebGL nebo bez JavaScriptu zůstane obrázek řezu s popisem dílů. Netiskne se (třída .simulace).
+ */
+import { sablona } from './stroje3d/jadro/sablona.js';
+import styl from './stroje3d/jadro/styl.css?inline';
+import stylWebu from './stroje3d/web/web.css?inline';
+import licence from './stroje3d/web/LICENSE-three.txt?raw';
+
+interface Props {
+	/** Názvy složek ve stroje3d/modely/, případně s nastavením: 'slozka--nastaveni' */
+	slugy: string[];
+}
+const popisy = import.meta.glob<any>('./stroje3d/modely/*/popis.js', { eager: true });
+const styly = import.meta.glob<string>('./stroje3d/modely/*/styl.css', { eager: true, query: '?inline', import: 'default' });
+const modely = Astro.props.slugy.map((slug) => {
+	const [slozka, nastaveni] = slug.split('--'), modul = popisy[`./stroje3d/modely/${slozka}/popis.js`];
+	const popis = nastaveni ? modul?.popisPro?.(nastaveni) : modul?.popis;
+	if (!popis) throw new Error(`3D model „${slug}“ ze src/data/modely3d.ts nemá popis ve stroje3d/modely/${slozka}/popis.js`);
+	return popis;
+});
+// vlastní styl modelu, každý jednou
+const stylModelu = [...new Set(Astro.props.slugy.map((s) => styly[`./stroje3d/modely/${s.split('--')[0]}/styl.css`] ?? ''))].join('');
+---
+
+<span id="model-3d" class="kotva"></span>
+{/* Licence MIT má jít s knihovnou; při sestavení se z kódu ztratí, proto je tady. */}
+<Fragment set:html={`<!-- three.js: ${licence.trim()} -->`} />
+<style is:inline set:html={styl + stylWebu + stylModelu}></style>
+{modely.map((popis) => <Fragment set:html={sablona(popis)} />)}
+
+<script>
+	import { pripoj } from './stroje3d/web/nacteni.js';
+
+	const stavby = import.meta.glob<any>('./stroje3d/modely/*/model.js');
+	for (const el of document.querySelectorAll<HTMLElement>('[data-m3]')) {
+		const [slozka, nastaveni] = el.dataset.m3!.split('--');
+		pripoj(el, () => import('./stroje3d/jadro/ovladani.js'), async () => {
+			const m = await stavby[`./stroje3d/modely/${slozka}/model.js`]();
+			return nastaveni ? m.modelPro(nastaveni) : m.model;
+		});
+	}
+</script>

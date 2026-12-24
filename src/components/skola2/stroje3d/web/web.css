@@ -1,0 +1,8 @@
+/* Doplněk webu ke stylu jádra (jadro/styl.css), vkládá se hned za něj. Každý selektor začíná .m3 (hlídá test). */
+.m3 .m3-hlavni { min-width: 0; }
+.m3-cekam { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; pointer-events: none; }
+/* bílé plochy mají vlastní tmavý text, takže jsou čitelné na světlém i tmavém pozadí stránky */
+.m3 :is(.m3-scena, .m3-karta) { color: #2b2a26; color-scheme: light; }
+@media (max-width: 999px) {
+	.m3-hlavni { grid-template-columns: minmax(0, 1fr); } /* široký řádek tlačítek nesmí roztáhnout plátno */
+}

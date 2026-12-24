@@ -20,7 +20,8 @@
     "@fontsource/caveat": "^5.2.8",
     "@fontsource/patrick-hand": "^5.2.8",
     "astro": "^6.4.5",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@babel/parser": "7.29.7",

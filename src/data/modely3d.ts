@@ -1,0 +1,13 @@
+/**
+ * 3D modely na stránkách podtémat.
+ * Klíč = predmet/rocnik/tema/podtema, stejně jako v kvizy.ts; hodnota = složky modelů
+ * v src/components/skola2/stroje3d/modely/ v pořadí, v jakém se na stránce ukážou.
+ *
+ * Model s více nastaveními: 'slozka--nastaveni' (popis.js pak má popisPro, model.js modelPro).
+ *
+ * Nový model = nová složka + jeden řádek (nebo slug) tady. Nic dalšího se nezapojuje;
+ * úplnost hlídá testy/simulace/modely-3d.mjs.
+ */
+export const modely3d: Record<string, string[]> = {
+	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
+};

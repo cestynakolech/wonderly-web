@@ -8,6 +8,7 @@ import QrKod from '../../../../../../components/skola2/QrKod.astro';
 import AnimaceVyklad from '../../../../../../components/skola2/AnimaceVyklad.astro';
 import Vzorecky from '../../../../../../components/skola2/Vzorecky.astro';
 import OtazkyNaTest from '../../../../../../components/skola2/OtazkyNaTest.astro';
+import Modely3D from '../../../../../../components/skola2/Modely3D.astro';
 import HydraulikaSimulace from '../../../../../../components/skola2/HydraulikaSimulace.astro';
 import StlacitelnostSimulace from '../../../../../../components/skola2/StlacitelnostSimulace.astro';
 import ZnaceniProuduSimulace from '../../../../../../components/skola2/ZnaceniProuduSimulace.astro';
@@ -172,6 +173,7 @@ import { kvizy } from '../../../../../../data/kvizy';
 import { vzorce } from '../../../../../../data/vzorce';
 import { otazkyShrnuti } from '../../../../../../data/otazky-na-test';
 import { laborky } from '../../../../../../data/laborky';
+import { modely3d } from '../../../../../../data/modely3d';
 import { animace as vsechnyAnimace } from '../../../../../../data/animace';
 
 export function getStaticPaths() {
@@ -198,6 +200,7 @@ const zamknuto = predmet.slug !== 'fyzika';
 const klicKvizu = `${predmet.slug}/${rocnik.slug}/${tema.slug}/${podtema.slug}`;
 const otazky = kvizy[klicKvizu];
 const laborka = laborky[klicKvizu];
+const modely = modely3d[klicKvizu];
 const absolutniUrl = `https://lab.wonderly.cz/${klicKvizu}/`;
 
 // sousední podtémata v rámci tématu — dolní navigace „← předchozí / další →"
@@ -224,6 +227,7 @@ const rozcestnik = [
 	maInfografiky && { id: 'infografiky', text: '🖼️ Infografiky' },
 	maAudio && { id: 'audio', text: '🎧 Písnička / podkast' },
 	maSimulaci && { id: 'simulace', text: '🧩 Simulace' },
+	modely && { id: 'model-3d', text: '🧊 3D model' },
 	laborka && { id: 'laborka', text: '🧪 Laborka' },
 	otazky && { id: 'kviz', text: '✏️ Kvíz' },
 	otazkyShrnuti[klicKvizu] && { id: 'otazky-na-test', text: '📝 Otázky na test' },
@@ -609,6 +613,7 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 	{podtema.interakce2 === 'teziste-stabilita' && <TezisteStabilitaSimulace />}
 	{podtema.interakce2 === 'znaceni-proudu' && <ZnaceniProuduSimulace />}
 	{podtema.interakce3 === 'hydraulika-strikacky' && <HydraulikaStrikackySimulace />}
+	{modely && <Modely3D slugy={modely} />}
 	{laborka && (
 		<section class="ramecek laborka-pozvanka" id="laborka">
 			<h2><span class="podtrh">🧪 Laboratorní práce</span></h2>
