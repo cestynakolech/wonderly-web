@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="458" viewBox="0 0 375 458" role="img" aria-labelledby="title desc"><title id="title">Stupně lavinového nebezpečí</title><desc id="desc">Pět pruhů nad sebou, směrem nahoru delších a tmavších. 1 nízké, 2 mírné, 3 značné, 4 vysoké, 5 velmi vysoké. Ani stupeň 1 neznamená úplné bezpečí.</desc><defs></defs><g font-family="Arial, sans-serif"><rect width="375" height="458" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Stupně lavinového nebezpečí</text>
+<rect x="16" y="324" width="190" height="58" fill="#ffd8a8" rx="6" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="44" y="363" font-size="30" font-weight="bold" text-anchor="middle" fill="#2b2a26">1</text>
+<text x="72" y="361" font-size="21" font-weight="bold" fill="#2b2a26">nízké</text>
+<rect x="16" y="256" width="230" height="58" fill="#ffc078" rx="6" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="44" y="295" font-size="30" font-weight="bold" text-anchor="middle" fill="#2b2a26">2</text>
+<text x="72" y="293" font-size="21" font-weight="bold" fill="#2b2a26">mírné</text>
+<rect x="16" y="188" width="270" height="58" fill="#ff922b" rx="6" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="44" y="227" font-size="30" font-weight="bold" text-anchor="middle" fill="#2b2a26">3</text>
+<text x="72" y="225" font-size="21" font-weight="bold" fill="#2b2a26">značné</text>
+<rect x="16" y="120" width="310" height="58" fill="#c92a2a" rx="6" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="44" y="159" font-size="30" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<text x="72" y="157" font-size="21" font-weight="bold" fill="#fff">vysoké</text>
+<rect x="16" y="52" width="350" height="58" fill="#6b1414" rx="6" stroke="#2b2a26" stroke-width="1.5"/>
+<text x="44" y="91" font-size="30" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<text x="72" y="89" font-size="21" font-weight="bold" fill="#fff">velmi vysoké</text>
+<text x="16" y="414" font-size="20" font-weight="bold" fill="#2b2a26">Ani stupeň 1 neznamená</text>
+<text x="16" y="439" font-size="20" font-weight="bold" fill="#2b2a26">úplné bezpečí.</text></g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="624" viewBox="0 0 375 624" role="img" aria-labelledby="title desc"><title id="title">Tah a tření na svahu</title><desc id="desc">Stejný kus sněhu na mírnějším a na strmějším svahu. Tíhová síla je v obou případech stejná a míří svisle dolů. Na strmějším svahu je šipka tahu po svahu dolů delší a šipka největšího tření proti němu kratší. Sníh se může utrhnout i na mírnějším svahu.</desc><defs><linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient></defs><g font-family="Arial, sans-serif"><rect width="375" height="624" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Tah a tření na svahu</text>
+<clipPath id="o10"><rect x="8" y="54" width="359" height="232" rx="8"/></clipPath><g clip-path="url(#o10)">
+<rect x="8" y="54" width="359" height="232" fill="url(#nb)"/>
+<g transform="translate(175 166) rotate(20)">
+<rect x="-400" y="0" width="800" height="500" fill="#4a5560"/>
+<rect x="-400" y="-7" width="800" height="7.4" fill="#fff"/>
+<rect x="-62" y="-33" width="124" height="27" fill="#e3eff8" stroke="#5f8fb0" stroke-width="2" rx="3"/>
+</g>
+<g transform="translate(180.13 151.9) rotate(90)"><path d="M0,-2 H92 V-5 L104,0 L92,5 V2 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+<g transform="translate(180.13 151.9) rotate(20)"><path d="M0,-4.5 H19.57 V-11.25 L35.57,0 L19.57,11.25 V4.5 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+<g transform="translate(175 163) rotate(200)"><path d="M0,-4.5 H26.05 V-11.25 L41.05,0 L26.05,11.25 V4.5 H0 Z" fill="#7a4f01" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+</g>
+<text x="20" y="276" font-size="19" font-weight="bold" fill="#fff">mírnější svah</text>
+<text x="171.13" y="254.9" font-size="18" font-weight="bold" text-anchor="end" fill="#fff">tíhová síla</text>
+<text x="231.56" y="142.07" font-size="20" font-weight="bold" fill="#a61e1e">tah</text>
+<text x="171.13" y="187.96" font-size="20" font-weight="bold" text-anchor="end" fill="#ffe0b5">největší tření</text>
+<clipPath id="o11"><rect x="8" y="300" width="359" height="232" rx="8"/></clipPath><g clip-path="url(#o11)">
+<rect x="8" y="300" width="359" height="232" fill="url(#nb)"/>
+<g transform="translate(175 412) rotate(40)">
+<rect x="-400" y="0" width="800" height="500" fill="#4a5560"/>
+<rect x="-400" y="-7" width="800" height="7.4" fill="#fff"/>
+<rect x="-62" y="-33" width="124" height="27" fill="#e3eff8" stroke="#5f8fb0" stroke-width="2" rx="3"/>
+</g>
+<g transform="translate(184.64 400.51) rotate(90)"><path d="M0,-2 H92 V-5 L104,0 L92,5 V2 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+<g transform="translate(184.64 400.51) rotate(40)"><path d="M0,-4.5 H50.85 V-11.25 L66.85,0 L50.85,11.25 V4.5 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+<g transform="translate(175 409) rotate(220)"><path d="M0,-4.5 H18.46 V-11.25 L33.46,0 L18.46,11.25 V4.5 H0 Z" fill="#7a4f01" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+</g>
+<text x="20" y="522" font-size="19" font-weight="bold" fill="#fff">strmější svah</text>
+<text x="175.64" y="496.51" font-size="18" font-weight="bold" text-anchor="end" fill="#fff">tíhová síla</text>
+<text x="253.85" y="409.48" font-size="20" font-weight="bold" fill="#a61e1e">tah</text>
+<text x="175.64" y="438.49" font-size="20" font-weight="bold" text-anchor="end" fill="#ffe0b5">největší tření</text>
+<text x="16" y="560" font-size="19" fill="#2b2a26">Na strmějším svahu je tah větší</text>
+<text x="16" y="584" font-size="19" fill="#2b2a26">a tření menší. Utrhnout se ale</text>
+<text x="16" y="608" font-size="19" fill="#2b2a26">může sníh i na mírnějším svahu.</text></g></svg>

@@ -365,6 +365,11 @@ export const otazkyNaTest: Record<string, OtazkaNaTest> = {
 		odpoved: "Voda z kaluže se vypaří do vzduchu. Ve výšce se pára ochladí a změní se v kapičky, ze kterých je oblak, a ty pak spadnou jako déšť.",
 		musiZaznit: "Vypaření, ochlazení a zkapalnění, déšť.",
 	},
+	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny': {
+		otazka: "Sníh na svahu ležel několik dní. Pak napadlo hodně nového sněhu a spadla lavina. Vysvětli, proč se sníh utrhl.",
+		odpoved: "Nový sníh přidal tíhu, a tím zvětšil tah po svahu dolů. Soudržnost a tření už sníh neudržely, a proto se utrhl.",
+		musiZaznit: "Tah dolů převážil nad soudržností a třením.",
+	},
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': {
 		otazka: "Po česání se vlasy lepí na hřeben, ale navzájem se odstrkují. Jak to vysvětlíš?",
 		odpoved: "Při česání přešly elektrony z vlasů na hřeben. Hřeben je nabitý záporně a vlasy kladně, proto se přitahují. Vlasy mají všechny stejný náboj, proto se odpuzují.",
@@ -770,6 +775,7 @@ export const otazkyShrnuti: Record<string, string[]> = {
 		'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var',
 		'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace',
 		'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode',
+		'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny',
 		'fyzika/8-rocnik/elektrina/elektricky-naboj',
 		'fyzika/8-rocnik/elektrina/elektricke-pole',
 		'fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu',

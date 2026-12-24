@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="456" viewBox="0 0 375 456" role="img" aria-labelledby="title desc"><title id="title">Prachová lavina</title><desc id="desc">Zasněžený svah bez lidí a bez domů. Dolů po něm jede velký bílý oblak zvířeného suchého sněhu, směrem dolů je širší a vyšší. Šipka po svahu dolů, nápis až 300 km/h.</desc><defs><linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient></defs><g font-family="Arial, sans-serif"><rect width="375" height="456" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Prachová lavina</text>
+<clipPath id="o4"><rect x="8" y="50" width="359" height="330" rx="8"/></clipPath><g clip-path="url(#o4)">
+<rect x="8" y="50" width="359" height="330" fill="url(#nb)"/>
+<path d="M8,150 L70,84 L118,128 L190,66 L262,140 L310,104 L367,160 V380 H8 Z" fill="#b9cedd"/>
+<path d="M8,120 L60,96 L110,150 L190,226 L280,300 L367,346 V380 H8 Z" fill="#fff" stroke="#8fb3cc" stroke-width="2"/>
+<path d="M30,190 l22,-24 l24,22 l-14,16 z M90,268 l26,-20 l26,24 l-20,14 z M40,300 l18,-16 l22,20 z" fill="#4a5560"/>
+<circle cx="121.78" cy="124.18" r="11.83" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="110.52" cy="125.67" r="11.83" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="126.07" cy="127.42" r="12.62" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="121.84" cy="135.06" r="12.28" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="146.63" cy="135.87" r="13.61" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="121.78" cy="139.28" r="11.9" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="111.15" cy="139.87" r="11.35" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="151.28" cy="139.94" r="14.28" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="136.23" cy="140.39" r="13.14" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="130.85" cy="142.33" r="12.59" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="143.54" cy="145.34" r="14.05" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="158.92" cy="148.66" r="15.02" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="148.58" cy="150.69" r="14.59" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="114.37" cy="150.75" r="12.23" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="174.71" cy="152.38" r="16.02" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="117.47" cy="153.38" r="12.4" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="132.84" cy="158.89" r="13.16" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="135.2" cy="161.66" r="13.35" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="140.72" cy="167.15" r="14.02" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="143.64" cy="167.63" r="13.43" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="153.47" cy="167.67" r="14.77" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="160.69" cy="169.06" r="15.22" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="146.05" cy="177.06" r="14.07" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="177.4" cy="181.69" r="15.62" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="185.55" cy="183.82" r="16.75" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="155.18" cy="184.25" r="14.99" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="203.69" cy="184.39" r="18.16" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="226.54" cy="186.42" r="19.91" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="180.14" cy="187.22" r="16.32" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="161.03" cy="188.16" r="15.08" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="204.87" cy="190.1" r="17.54" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="239.91" cy="190.75" r="20.55" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="177.45" cy="191.6" r="15.79" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="241.91" cy="194.77" r="20.24" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="220.72" cy="196.11" r="18.72" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="192.73" cy="198.3" r="17.38" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="220.41" cy="203.6" r="18.92" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="193.05" cy="204.61" r="16.81" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="238.42" cy="205.23" r="19.88" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="198.13" cy="205.5" r="17.23" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="207.67" cy="208.98" r="18.18" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="218.39" cy="210.86" r="18.82" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="255.77" cy="212.92" r="21.47" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="255.85" cy="213.67" r="21.58" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="203.86" cy="214.01" r="17.47" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="257" cy="215.05" r="21.59" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="267.61" cy="215.15" r="21.9" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="231.54" cy="217.34" r="20.23" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="236.74" cy="217.64" r="20.09" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="212.7" cy="219" r="18.6" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="280.02" cy="219.77" r="23.46" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="290.63" cy="221.88" r="23.59" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="251.15" cy="222.06" r="20.92" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="218.33" cy="230.86" r="18.61" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="256.56" cy="233.11" r="21.5" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="289.56" cy="236.38" r="23.78" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="217.62" cy="238.05" r="19.01" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="228.05" cy="238.35" r="19.52" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="240.94" cy="238.38" r="20.25" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="297.79" cy="238.7" r="23.97" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="223.09" cy="239.87" r="19.08" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="291.04" cy="247.04" r="23.5" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="264.86" cy="254.77" r="22.04" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="237.4" cy="256.93" r="20.47" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="291.52" cy="259.38" r="23.91" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="291.92" cy="262.31" r="23.46" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="280.51" cy="262.96" r="23.05" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="252.73" cy="268.67" r="21.28" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="263.44" cy="270.4" r="22.39" fill="#ffffff" stroke="#9db9cc" stroke-width="1.2"/>
+<circle cx="258.64" cy="272.88" r="21.88" fill="#e6eff6" stroke="#9db9cc" stroke-width="1.2"/>
+</g>
+<g transform="translate(214 120) rotate(41)"><path d="M0,-3.5 H76 V-8.75 L92,0 L76,8.75 V3.5 H0 Z" fill="#17324d" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+<text x="226" y="86" font-size="21" font-weight="bold" fill="#17324d">až 300 km/h</text>
+<text x="16" y="412" font-size="19" fill="#2b2a26">Suchý sníh někdy zvíří velký oblak.</text>
+<text x="16" y="438" font-size="19" fill="#2b2a26">To je <tspan font-weight="bold">prachová lavina</tspan>.</text></g></svg>

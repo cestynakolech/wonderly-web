@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="438" viewBox="0 0 375 438" role="img" aria-labelledby="title desc"><title id="title">Polohová energie sněhu</title><desc id="desc">Kus sněhu o hmotnosti 1 000 kg leží nahoře na svahu ve výšce h = 100 m nad údolím. Pod obrázkem je výpočet: polohová energie je 1 000 krát 10 krát 100, tedy 1 000 000 joulů.</desc><defs><linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient></defs><g font-family="Arial, sans-serif"><rect width="375" height="438" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Polohová energie sněhu</text>
+<clipPath id="o5"><rect x="8" y="50" width="359" height="270" rx="8"/></clipPath><g clip-path="url(#o5)">
+<rect x="8" y="50" width="359" height="270" fill="url(#nb)"/>
+<path d="M8,96 L96,120 L290,290 H367 V320 H8 Z" fill="#4a5560"/>
+<path d="M8,96 L96,120 L290,290 H367" fill="none" stroke="#fff" stroke-width="8"/>
+<g transform="translate(66 111) rotate(15)">
+<rect x="-32" y="-37" width="64" height="33" fill="#fff" stroke="#5f8fb0" stroke-width="2.5" rx="4"/>
+</g></g>
+<path d="M104,111 H318 M280,290 H330" fill="none" stroke="#1864ab" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M310,125 V276" fill="none" stroke="#1864ab" stroke-width="3"/>
+<path d="M310,113 l-7,14 h14 Z M310,288 l-7,-14 h14 Z" fill="#1864ab"/>
+<text x="300" y="196" font-size="20" font-weight="bold" text-anchor="end" fill="#1864ab">h = 100 m</text>
+<text x="118" y="80" font-size="20" font-weight="bold" fill="#17324d">m = 1 000 kg</text>
+<text x="187" y="356" font-size="22" font-weight="bold" text-anchor="middle" fill="#1864ab">E<tspan font-size="18" dy="5">p</tspan><tspan dy="-5"> = m · g · h</tspan></text>
+<text x="187" y="388" font-size="21" text-anchor="middle" fill="#2b2a26">E<tspan font-size="18" dy="5">p</tspan><tspan dy="-5"> = 1 000 · 10 · 100</tspan></text>
+<text x="187" y="420" font-size="22" font-weight="bold" text-anchor="middle" fill="#2b2a26">E<tspan font-size="18" dy="5">p</tspan><tspan dy="-5"> = 1 000 000 J</tspan></text></g></svg>

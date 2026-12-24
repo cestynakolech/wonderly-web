@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="624" viewBox="0 0 375 624" role="img" aria-labelledby="title desc"><title id="title">Když lavina někoho strhla</title><desc id="desc">Postup: zůstaň na bezpečném místě, na místo, kam lavina spadla, nechoď, zapamatuj si, kde jsi člověka viděl naposledy, hned volej Horskou službu 1210. Když se nedovoláš, volej 112 nebo záchranku 155. Řekni, co se stalo, kde, kdy a kolika lidem, a poslouchej pokyny.</desc><defs></defs><g font-family="Arial, sans-serif"><rect width="375" height="624" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Když lavina někoho strhla</text>
+<text x="16" y="66" font-size="19" fill="#2b2a26">1. Zůstaň na bezpečném místě.</text>
+<text x="16" y="92" font-size="19" font-weight="bold" fill="#2b2a26">Na místo, kam lavina spadla,</text>
+<text x="16" y="116" font-size="19" font-weight="bold" fill="#2b2a26">nechoď.</text>
+<text x="16" y="150" font-size="19" fill="#2b2a26">2. Zapamatuj si, kde jsi</text>
+<text x="16" y="174" font-size="19" fill="#2b2a26">člověka viděl naposledy.</text>
+<text x="16" y="206" font-size="19" fill="#2b2a26">3. Hned volej Horskou službu:</text>
+<rect x="112" y="222" width="150" height="196" fill="#2b2a26" rx="18"/>
+<rect x="120" y="240" width="134" height="158" fill="#e7f1f8" rx="4"/>
+<text x="187" y="296" font-size="46" font-weight="bold" text-anchor="middle" fill="#a61e1e">1210</text>
+<text x="187" y="326" font-size="19" text-anchor="middle" fill="#2b2a26">Horská služba</text>
+<g transform="translate(187 364)"><circle r="19" fill="#1e6b34"/><path transform="scale(1.4)" d="M-7,-4 q-1,-4 3,-4 l2,4 l-2,2 q1,4 4,5 l2,-2 l4,2 q0,4 -4,3 q-8,-1 -9,-10 Z" fill="#fff"/></g>
+<text x="16" y="450" font-size="19" fill="#2b2a26">Když se nedovoláš:</text>
+<rect x="16" y="462" width="112" height="54" fill="#fff" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="72" y="499" font-size="30" font-weight="bold" text-anchor="middle" fill="#a61e1e">112</text>
+<rect x="142" y="462" width="217" height="54" fill="#fff" rx="8" stroke="#2b2a26" stroke-width="2"/>
+<text x="162" y="499" font-size="30" font-weight="bold" fill="#a61e1e">155</text>
+<text x="228" y="496" font-size="20" fill="#2b2a26">záchranka</text>
+<text x="16" y="550" font-size="19" fill="#2b2a26">4. Řekni, co se stalo, kde, kdy</text>
+<text x="16" y="574" font-size="19" fill="#2b2a26">a kolika lidem.</text>
+<text x="16" y="606" font-size="19" fill="#2b2a26">5. Poslouchej pokyny.</text></g></svg>

@@ -4383,6 +4383,29 @@ export const kvizy: Record<string, Otazka[]> = {
 			vysvetleni: 'Při zmrznutí kapalné vody vzniká led tuhnutím.',
 		},
 	],
+	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny': [
+		{ text: 'Co je lavina?', odpovedi: ['sníh, který se utrhne a rychle sjede ze svahu', 'sníh, který při mrazu hustě padá z oblaků', 'sníh, který na jaře na svahu pomalu roztaje'], vysvetleni: 'Dá se do pohybu velké množství sněhu najednou, podobně jako když sníh sjede ze šikmé střechy.' },
+		{ text: 'Která síla táhne sníh po svahu dolů?', odpovedi: ['část tíhové síly', 'vztlaková síla vzduchu', 'magnetická síla Země'], vysvetleni: 'Země přitahuje sníh stejně jako všechna ostatní tělesa.' },
+		{ text: 'Které dvě věci drží sníh na svahu, aby nesjel?', odpovedi: ['soudržnost a tření', 'soudržnost a vítr', 'vítr a tření'], vysvetleni: 'Krystalky jsou k sobě přimrzlé a sníh nemůže volně klouzat po tom, co je pod ním. Vítr sníh na svahu nedrží.' },
+		{ text: 'Kdy se sníh na svahu utrhne?', odpovedi: ['když tah dolů převáží', 'když tah dolů zeslábne', 'když tah dolů zmizí'], vysvetleni: 'Sníh leží na místě jen do té doby, dokud ho síly proti pohybu udrží.' },
+		{ text: 'Porovnej sníh na mírném a na strmém svahu. Co platí na strmém?', odpovedi: ['tah dolů je větší a tření menší', 'tah dolů je menší a tření větší', 'tah dolů i tření jsou stejné'], vysvetleni: 'Na strmém svahu se proto sníh dá do pohybu snáz.' },
+		{ text: 'Na svazích s jakým sklonem padají laviny hlavně?', odpovedi: ['30° a víc', 'kolem 10°', 'kolem 5°'], vysvetleni: 'Někdy se lavina utrhne i na mírnějším svahu. Podle sklonu proto nejde říct, že je svah bezpečný.' },
+		{ text: 'Kam až může lavina dojet?', odpovedi: ['až na rovinu pod svahem', 'jen do poloviny svahu', 'jen na konec strmé části'], vysvetleni: 'Rozjetý sníh se nezastaví hned. Brzdí postupně, a proto může být nebezpečno i pod svahem.' },
+		{ text: 'Proč leží sníh na horách ve vrstvách?', odpovedi: ['napadal postupně, ne najednou', 'mráz ho rozdělil na tenké pláty', 'slunce ho rozdělilo na pásy'], vysvetleni: 'Při každém dalším sněžení přibude nahoře nový sníh.' },
+		{ text: 'Venku už dlouho mrzne. Kde bývá sníh teplejší?', odpovedi: ['dole u země', 'nahoře na povrchu', 'všude stejně'], vysvetleni: 'Povrch sněhu se dotýká mrazivého vzduchu, spodní sníh je před ním schovaný.' },
+		{ text: 'Led ve sněhu se mění na vodní páru a ta se o kousek výš mění zpátky na led. Které dva děje to jsou?', odpovedi: ['sublimace a desublimace', 'vypařování a kapalnění', 'tání a potom tuhnutí'], vysvetleni: 'Kapalná voda při nich vůbec nevzniká.' },
+		{ text: 'Po delším mrazu se ve sněhu může vytvořit slabá vrstva. Jaká zrnka v ní jsou?', odpovedi: ['větší a špatně u sebe drží', 'menší a pevně k sobě přimrzlá', 'mokrá a slepená vodou'], vysvetleni: 'Zrnka narostla z vodní páry, která ve sněhu stoupala vzhůru.' },
+		{ text: 'Přišla obleva a sníh na svahu taje. Co udělá voda ve sněhu?', odpovedi: ['oslabí spojení mezi krystalky', 'spojí krystalky pevněji k sobě', 'promění krystalky v suchý prach'], vysvetleni: 'Mokré krystalky už k sobě nejsou tak dobře přimrzlé.' },
+		{ text: 'Proč může déšť spustit lavinu?', odpovedi: ['přidá tíhu a zároveň sníh oslabí', 'přidá tíhu, ale sníh zpevní', 'ubere tíhu a zároveň sníh zpevní'], vysvetleni: 'Déšť působí dvěma způsoby najednou, proto je tak nebezpečný.' },
+		{ text: 'Vítr v horách přenáší sníh. Kde ho navane hodně?', odpovedi: ['na závětrné straně hory', 'na návětrné straně hory', 'na obou stranách stejně'], vysvetleni: 'Závětrná strana je ta, na kterou vítr přímo nefouká. Sníh se tam ukládá.' },
+		{ text: 'Jak se utrhne desková lavina?', odpovedi: ['praskne slabá vrstva a deska nad ní sjede', 'praskne půda a sníh se propadne do země', 'deska sněhu roztaje a steče jako voda'], vysvetleni: 'Deska je pevnější sníh, který drží pohromadě. Proto sjede celá.' },
+		{ text: 'Jak začíná lavina z volného sněhu?', odpovedi: ['v jednom bodě a cestou se rozšiřuje', 'po celé šířce svahu a cestou se zužuje', 'dole pod svahem a postupuje vzhůru'], vysvetleni: 'Sypký sníh při sjezdu strhává další sníh kolem sebe.' },
+		{ text: 'Co sjede ze svahu při základové lavině?', odpovedi: ['všechen sníh až k zemi', 'jen horní vrstva sněhu', 'jen sníh navátý větrem'], vysvetleni: 'Sníh může klouzat třeba po hladké trávě.' },
+		{ text: 'Kus sněhu o hmotnosti 500 kg leží ve výšce 20 m (g = 10 N/kg). Jaká je jeho polohová energie?', odpovedi: ['100 000 J', '10 000 J', '5 000 J'], vysvetleni: 'Ep = m · g · h = 500 · 10 · 20 = 100 000 J. 10 000 J vyjde, když se zapomene na g, 5 000 J když se zapomene na výšku.' },
+		{ text: 'Jak se mění energie sněhu, když lavina sjíždí ze svahu?', odpovedi: ['polohová na pohybovou a část na vnitřní', 'pohybová na polohovou a část na vnitřní', 'vnitřní na polohovou a část na pohybovou'], vysvetleni: 'Výška sněhu klesá a jeho rychlost roste. Za vnitřní energii může tření.' },
+		{ text: 'Předpověď hlásí lavinové nebezpečí stupně 1. Co to znamená?', odpovedi: ['nebezpečí je nízké, lavina ale spadnout může', 'nebezpečí je velmi vysoké, vyšší už není', 'nebezpečí je značné, je uprostřed stupnice'], vysvetleni: 'Stupnice jde od 1 do 5 a nejhorší je 5. Ani stupeň 1 neznamená úplné bezpečí.' },
+		{ text: 'Vidíš, že lavina někoho strhla. Co uděláš jako první?', odpovedi: ['zůstanu v bezpečí a zavolám pomoc', 'vběhnu tam, kam lavina spadla', 'počkám, jestli se vrátí sám'], vysvetleni: 'Na místo, kam lavina spadla, nechoď. Hned volej Horskou službu 1210. Když se nedovoláš, volej 112 nebo záchranku 155.' },
+	],
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': [
 		{ text: 'Co je příčinou silového působení mezi zelektrovanými tělesy?', odpovedi: ['elektrický náboj', 'teplota', 'hmotnost'], vysvetleni: 'Elektrický náboj způsobuje elektrickou sílu.' },
 		{ text: 'Jak se jmenuje nejmenší možný náboj, který má jeden elektron nebo proton?', odpovedi: ['elementární náboj', 'neutrální náboj', 'coulombův náboj'], vysvetleni: 'Elementární náboj e = 1,6 · 10⁻¹⁹ C; náboj každého tělesa je vždy jeho násobkem.' },
@@ -6250,14 +6273,16 @@ kvizy['fyzika/8-rocnik/shrnuti/pololetni-shrnuti'] = slozSouhrnnyKviz(
 	'8-rocnik',
 	['mechanicka-prace-a-vykon', 'energie', 'tepelne-motory', 'teplo-a-zmeny-skupenstvi'],
 	24,
+	'fyzika',
+	['laviny'],
 );
 kvizy['fyzika/8-rocnik/shrnuti/rocni-shrnuti'] = slozSouhrnnyKviz(
 	'8-rocnik',
 	['mechanicka-prace-a-vykon', 'energie', 'tepelne-motory', 'teplo-a-zmeny-skupenstvi', 'elektrina', 'zvuk'],
-	// strop musí být >= počtu podtémat ročníku (37 po přidání ucinnost + alternativni-motory
-	// 23. 9. 2026), jinak se poslední témata do ročního opakování NIKDY nedostanou —
+	// strop musí být >= počtu podtémat ročníku (40 po přidání laviny
+	// 24. 12. 2026), jinak se poslední témata do ročního opakování NIKDY nedostanou —
 	// otázky se berou po kolech
-	39,
+	40,
 );
 kvizy['fyzika/9-rocnik/shrnuti/pololetni-shrnuti'] = slozSouhrnnyKviz(
 	'9-rocnik',

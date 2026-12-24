@@ -1,0 +1,69 @@
+<svg viewBox="0 0 460 700" width="460" height="700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tři malé scény za sebou. Desková lavina: slabá vrstva praskne a celá deska pevnějšího sněhu nad ní sjede. Lavina z volného sněhu: začne v jednom bodě a cestou se rozšiřuje. Základová lavina: sjede všechen sníh až k zemi, zůstane holá tráva." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+	<title>Laviny 4/5: Tři druhy lavin</title>
+	<defs><linearGradient id="l4n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient><clipPath id="l4c1"><rect x="30" y="76" width="212" height="172" rx="8"/></clipPath><clipPath id="l4c2"><rect x="30" y="266" width="212" height="172" rx="8"/></clipPath><clipPath id="l4c3"><rect x="30" y="456" width="212" height="172" rx="8"/></clipPath></defs>
+	<style>
+		.l4-res { animation: l4-res 8s linear infinite; }
+		@keyframes l4-res { 0% { opacity:1 } 86.25% { opacity:1 } 89.38% { opacity:0 } 92.5% { opacity:0 } 100% { opacity:1 } }
+		.l4-deska { transform:translateX(26px); animation: l4-deska 8s linear infinite; }
+		@keyframes l4-deska { 0% { transform:translateX(0px) } 18.75% { transform:translateX(0px); animation-timing-function: cubic-bezier(0.3333,0,0.6667,0.3333) } 36.25% { transform:translateX(330px) } 90% { transform:translateX(330px) } 90.62% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+		.l4-praskla { animation: l4-praskla 8s linear infinite; }
+		@keyframes l4-praskla { 0% { transform:scaleX(0) } 7.5% { transform:scaleX(0) } 17.5% { transform:scaleX(1) } 90% { transform:scaleX(1) } 90.62% { transform:scaleX(0) } 100% { transform:scaleX(0) } }
+		.l4-siri { transform:scale(0.62); animation: l4-siri 8s linear infinite; }
+		@keyframes l4-siri { 0% { transform:scale(0) } 38.75% { transform:scale(0); animation-timing-function: cubic-bezier(0.3333,0,0.6667,0.3333) } 58.75% { transform:scale(1) } 90% { transform:scale(1) } 90.62% { transform:scale(0) } 100% { transform:scale(0) } }
+		.l4-zaklad { transform:translateX(26px); animation: l4-zaklad 8s linear infinite; }
+		@keyframes l4-zaklad { 0% { transform:translateX(0px) } 62.5% { transform:translateX(0px); animation-timing-function: cubic-bezier(0.3333,0,0.6667,0.3333) } 80% { transform:translateX(330px) } 90% { transform:translateX(330px) } 90.62% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+		@media (prefers-reduced-motion: reduce) { .l4-res, .l4-deska, .l4-praskla, .l4-siri, .l4-zaklad { animation: none; } }
+	</style>
+	<rect x="0" y="0" width="460" height="700" fill="#f8f9fa"/>
+	<g id="panel-4">
+		<rect x="26" y="16" width="420" height="676" rx="12" fill="#dee2e6"/>
+		<rect x="20" y="10" width="420" height="676" rx="12" fill="#fbfaf6" stroke="#ced4da" stroke-width="2"/>
+		<circle cx="52" cy="44" r="17" fill="#2b2a26"/>
+		<text x="52" y="52" font-size="21" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+		<text x="80" y="53" font-size="25" font-weight="bold" fill="#2b2a26">Tři druhy lavin</text>
+		<g clip-path="url(#l4c1)">
+		<rect x="30" y="76" width="212" height="172" fill="url(#l4n)"/>
+		<g transform="translate(30 138) rotate(35)">
+		<rect x="-90" y="0" width="500" height="300" fill="#4a5560"/>
+		<rect x="-90" y="-16" width="500" height="16.4" fill="#cfe1ee" stroke="#8fb3cc"/>
+		<rect x="-90" y="-23" width="500" height="7.4" fill="#ffd8a8" stroke="#c77700" stroke-width="1"/>
+		<g class="l4-res">
+		<rect x="-90" y="-49" width="140.6" height="26" fill="#fff"/>
+		<path d="M-90,-49 H50" fill="none" stroke="#6f9dbd" stroke-width="1.5"/>
+		<g class="l4-deska"><rect x="50" y="-49" width="420" height="26" fill="#fff"/><path d="M50,-49 H470" fill="none" stroke="#6f9dbd" stroke-width="1.5"/></g>
+		<g transform="translate(250 -20)"><g class="l4-praskla"><path d="M0,0 L-4,3 L-12,-3 L-20,3 L-28,-3 L-36,3 L-44,-3 L-52,3 L-60,-3 L-68,3 L-76,-3 L-84,3 L-92,-3 L-100,3 L-108,-3 L-116,3 L-124,-3 L-132,3 L-140,-3 L-148,3 L-156,-3 L-164,3 L-172,-3 L-180,3 L-188,-3 L-196,3" fill="none" stroke="#c92a2a" stroke-width="3"/></g></g></g></g></g>
+		<text x="254" y="100" font-size="22" font-weight="bold" fill="#2b2a26">desková</text>
+		<text x="254" y="130" font-size="20" fill="#2b2a26">slabá vrstva</text>
+		<text x="254" y="156" font-size="20" fill="#2b2a26">praskne a celá</text>
+		<text x="254" y="182" font-size="20" fill="#2b2a26">deska pevnějšího</text>
+		<text x="254" y="208" font-size="20" fill="#2b2a26">sněhu nad ní</text>
+		<text x="254" y="234" font-size="20" fill="#2b2a26">sjede</text>
+		<g clip-path="url(#l4c2)">
+		<rect x="30" y="266" width="212" height="172" fill="url(#l4n)"/>
+		<path d="M30,332 L78,300 L128,280 L176,302 L242,336 V438 H30 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+		<path d="M60,338 l9,-9 l9,9 z M200,358 l11,-11 l11,11 z M48,386 l10,-9 l12,9 z" fill="#4a5560"/>
+		<g class="l4-res"><g transform="translate(130 300)"><g class="l4-siri"><path d="M0,0 L-52,136 H52 Z" fill="#c5d9e8" stroke="#6f9dbd" stroke-width="1.5"/><g fill="#f4f9fc" stroke="#6f9dbd" stroke-width="1.5"><circle cx="-52" cy="138.14" r="9.18"/><circle cx="-43.3" cy="139.33" r="9.42"/><circle cx="-34.6" cy="141.63" r="7.26"/><circle cx="-25.9" cy="136.12" r="10.35"/><circle cx="-17.2" cy="138.33" r="7.94"/><circle cx="-8.5" cy="144.96" r="8.88"/><circle cx="0.2" cy="143.53" r="8.91"/><circle cx="8.9" cy="141.75" r="7.6"/><circle cx="17.6" cy="141.71" r="10.47"/><circle cx="26.3" cy="140.71" r="9.97"/><circle cx="35" cy="142.04" r="7.26"/><circle cx="43.7" cy="142.82" r="9.36"/><circle cx="52.4" cy="138.71" r="7.12"/></g></g></g></g></g>
+		<text x="254" y="290" font-size="22" font-weight="bold" fill="#2b2a26">z volného sněhu</text>
+		<text x="254" y="320" font-size="20" fill="#2b2a26">začne v jednom</text>
+		<text x="254" y="346" font-size="20" fill="#2b2a26">bodě a cestou</text>
+		<text x="254" y="372" font-size="20" fill="#2b2a26">se rozšiřuje</text>
+		<text x="254" y="406" font-size="20" fill="#495057">(pohled zepředu)</text>
+		<g clip-path="url(#l4c3)">
+		<rect x="30" y="456" width="212" height="172" fill="url(#l4n)"/>
+		<g transform="translate(30 518) rotate(35)">
+		<rect x="-90" y="0" width="500" height="300" fill="#6b4f34"/>
+		<path d="M-80,0 l-2,-7 M-71,0 l0,-7 M-62,0 l2,-7 M-53,0 l-2,-7 M-44,0 l0,-7 M-35,0 l2,-7 M-26,0 l-2,-7 M-17,0 l0,-7 M-8,0 l2,-7 M1,0 l-2,-7 M10,0 l0,-7 M19,0 l2,-7 M28,0 l-2,-7 M37,0 l0,-7 M46,0 l2,-7 M55,0 l-2,-7 M64,0 l0,-7 M73,0 l2,-7 M82,0 l-2,-7 M91,0 l0,-7 M100,0 l2,-7 M109,0 l-2,-7 M118,0 l0,-7 M127,0 l2,-7 M136,0 l-2,-7 M145,0 l0,-7 M154,0 l2,-7 M163,0 l-2,-7 M172,0 l0,-7 M181,0 l2,-7 M190,0 l-2,-7 M199,0 l0,-7 M208,0 l2,-7 M217,0 l-2,-7 M226,0 l0,-7 M235,0 l2,-7 M244,0 l-2,-7 M253,0 l0,-7 M262,0 l2,-7 M271,0 l-2,-7 M280,0 l0,-7 M289,0 l2,-7 M298,0 l-2,-7 M307,0 l0,-7 M316,0 l2,-7 M325,0 l-2,-7 M334,0 l0,-7 M343,0 l2,-7 M352,0 l-2,-7 M361,0 l0,-7 M370,0 l2,-7 M379,0 l-2,-7" fill="none" stroke="#3f7d20" stroke-width="2.5" stroke-linecap="round"/>
+		<rect x="-90" y="-3" width="500" height="6" fill="#4f8f2b"/>
+		<g class="l4-res">
+		<rect x="-90" y="-49" width="140.6" height="47" fill="#fff"/>
+		<path d="M-90,-49 H50" fill="none" stroke="#6f9dbd" stroke-width="1.5"/>
+		<g class="l4-zaklad"><rect x="50" y="-49" width="420" height="47" fill="#fff"/><path d="M50,-49 H470" fill="none" stroke="#6f9dbd" stroke-width="1.5"/></g></g></g></g>
+		<text x="254" y="480" font-size="22" font-weight="bold" fill="#2b2a26">základová</text>
+		<text x="254" y="510" font-size="20" fill="#2b2a26">sjede všechen</text>
+		<text x="254" y="536" font-size="20" fill="#2b2a26">sníh až k zemi,</text>
+		<text x="254" y="562" font-size="20" fill="#2b2a26">třeba po hladké</text>
+		<text x="254" y="588" font-size="20" fill="#2b2a26">trávě</text>
+		<rect x="34" y="646" width="22" height="14" fill="#ffd8a8" stroke="#c77700"/>
+		<text x="64" y="660" font-size="20" fill="#2b2a26">slabá vrstva</text>
+	</g>
+</svg>

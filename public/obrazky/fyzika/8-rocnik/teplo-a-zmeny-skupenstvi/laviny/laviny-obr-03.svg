@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="576" viewBox="0 0 375 576" role="img" aria-labelledby="title desc"><title id="title">Co může lavinu spustit</title><desc id="desc">Pět příčin pod sebou. Nový sníh zvětší tíhu. Vítr navane sníh na závětrnou stranu. Déšť přidá tíhu a sníh oslabí. Výrazné oteplení sníh oslabí. Člověk přidá zátěž, na obrázku jsou stopy ve sněhu a šipka dolů.</desc><defs><linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient></defs><g font-family="Arial, sans-serif"><rect width="375" height="576" fill="#fff"/><text x="187" y="33" font-size="21" text-anchor="middle" fill="#17324d">Co může lavinu spustit</text>
+<clipPath id="o30"><rect x="10" y="50" width="132" height="94" rx="8"/></clipPath><g clip-path="url(#o30)">
+<rect x="10" y="50" width="132" height="94" fill="url(#nb)"/>
+<path d="M10,94 L142,134 V144 H10 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+<g fill="#fff" stroke="#5f7f96" stroke-width="1.5"><path d="M44,88 a12,12 0 0 1 4,-23 a16,16 0 0 1 30,-2 a13,13 0 0 1 22,9 a9,9 0 0 1 0,16 Z"/></g>
+<circle cx="40" cy="96" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="50" cy="97" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="60" cy="110" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="70" cy="107" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="80" cy="104" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="90" cy="101" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="100" cy="98" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="110" cy="115" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+<circle cx="120" cy="112" r="3" fill="#fff" stroke="#74a9cf" stroke-width="1"/>
+</g>
+<rect x="10" y="50" width="132" height="94" fill="none" rx="8" stroke="#8fb3cc" stroke-width="1.5"/>
+<text x="154" y="94" font-size="20" font-weight="bold" fill="#17324d">nový sníh</text>
+<text x="154" y="120" font-size="19" fill="#2b2a26">zvětší tíhu</text>
+<clipPath id="o31"><rect x="10" y="154" width="132" height="94" rx="8"/></clipPath><g clip-path="url(#o31)">
+<rect x="10" y="154" width="132" height="94" fill="url(#nb)"/>
+<path d="M10,248 L64,192 C74,178 104,190 142,226 V248 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+<path d="M10,248 L64,194 L118,248 Z" fill="#4a5560"/>
+<path d="M18,202 C40,192 54,174 76,172 S118,176 126,188" fill="none" stroke="#3b6f94" stroke-width="3" stroke-linecap="round"/>
+<path d="M118,186 L128,191 L128,179 Z" fill="#3b6f94"/>
+</g>
+<rect x="10" y="154" width="132" height="94" fill="none" rx="8" stroke="#8fb3cc" stroke-width="1.5"/>
+<text x="154" y="188" font-size="20" font-weight="bold" fill="#17324d">vítr</text>
+<text x="154" y="214" font-size="19" fill="#2b2a26">navane sníh na</text>
+<text x="154" y="238" font-size="19" fill="#2b2a26">závětrnou stranu</text>
+<clipPath id="o32"><rect x="10" y="258" width="132" height="94" rx="8"/></clipPath><g clip-path="url(#o32)">
+<rect x="10" y="258" width="132" height="94" fill="#8fa3b3"/>
+<path d="M10,302 L142,342 V352 H10 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+<g fill="#e4ebf0" stroke="#5f7f96" stroke-width="1.5"><path d="M44,296 a12,12 0 0 1 4,-23 a16,16 0 0 1 30,-2 a13,13 0 0 1 22,9 a9,9 0 0 1 0,16 Z"/></g>
+<path d="M40,300 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M50,317 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M60,314 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M70,311 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M80,308 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M90,305 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M100,302 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M110,319 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M120,316 l-3,11" fill="none" stroke="#0b4f83" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<rect x="10" y="258" width="132" height="94" fill="none" rx="8" stroke="#8fb3cc" stroke-width="1.5"/>
+<text x="154" y="292" font-size="20" font-weight="bold" fill="#17324d">déšť</text>
+<text x="154" y="318" font-size="19" fill="#2b2a26">přidá tíhu</text>
+<text x="154" y="342" font-size="19" fill="#2b2a26">a sníh oslabí</text>
+<clipPath id="o33"><rect x="10" y="362" width="132" height="94" rx="8"/></clipPath><g clip-path="url(#o33)">
+<rect x="10" y="362" width="132" height="94" fill="url(#nb)"/>
+<path d="M10,406 L142,446 V456 H10 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+<circle cx="104" cy="392" r="15" fill="#ffd43b" stroke="#b46b00" stroke-width="2"/>
+<path d="M124,392 L130,392" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M118.14,406.14 L122.38,410.38" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M104,412 L104,418" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M89.86,406.14 L85.62,410.38" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M84,392 L78,392" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M89.86,377.86 L85.62,373.62" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M104,372 L104,366" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M118.14,377.86 L122.38,373.62" fill="none" stroke="#b46b00" stroke-width="3"/>
+<path d="M30,423.06 q-5,9 0,12 q5,-3 0,-12 Z" fill="#339af0" stroke="#0b4f83" stroke-width="1"/>
+<path d="M56,430.94 q-5,9 0,12 q5,-3 0,-12 Z" fill="#339af0" stroke="#0b4f83" stroke-width="1"/>
+<path d="M82,438.82 q-5,9 0,12 q5,-3 0,-12 Z" fill="#339af0" stroke="#0b4f83" stroke-width="1"/>
+<path d="M110,447.3 q-5,9 0,12 q5,-3 0,-12 Z" fill="#339af0" stroke="#0b4f83" stroke-width="1"/>
+</g>
+<rect x="10" y="362" width="132" height="94" fill="none" rx="8" stroke="#8fb3cc" stroke-width="1.5"/>
+<text x="154" y="406" font-size="20" font-weight="bold" fill="#17324d">výrazné oteplení</text>
+<text x="154" y="432" font-size="19" fill="#2b2a26">sníh oslabí</text>
+<clipPath id="o34"><rect x="10" y="466" width="132" height="94" rx="8"/></clipPath><g clip-path="url(#o34)">
+<rect x="10" y="466" width="132" height="94" fill="url(#nb)"/>
+<path d="M10,510 L142,550 V560 H10 Z" fill="#fff" stroke="#8fb3cc" stroke-width="1.5"/>
+<path d="M20,515.03 l9,3 M38,520.48 l9,3 M56,525.94 l9,3 M74,531.39 l9,3 M92,536.85 l9,3 M110,542.3 l9,3 M128,547.75 l9,3 " fill="none" stroke="#5f7f96" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(76 474) rotate(90)"><path d="M0,-4.5 H36 V-11.25 L52,0 L36,11.25 V4.5 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+</g>
+<rect x="10" y="466" width="132" height="94" fill="none" rx="8" stroke="#8fb3cc" stroke-width="1.5"/>
+<text x="154" y="510" font-size="20" font-weight="bold" fill="#17324d">člověk</text>
+<text x="154" y="536" font-size="19" fill="#2b2a26">přidá zátěž</text></g></svg>

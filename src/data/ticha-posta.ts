@@ -522,6 +522,10 @@ export const SADY: SadaPojmu[] = [
 			{ pojem: 'sněhová vločka', vysvetleni: 'Vodní pára se mění přímo v ledové krystalky a ty rostou ve vločku.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode' },
 			{ pojem: 'srážkoměr', vysvetleni: 'Srážkoměr zachytává déšť a výška vody v milimetrech ukáže, kolik napršelo.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode' },
 			{ pojem: 'tající sněhulák', vysvetleni: 'Při oteplení se sníh táním mění na kapalnou vodu.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode' },
+			{ pojem: 'sněhová lavina', vysvetleni: 'Sníh se utrhne, když tah dolů po svahu převáží nad jeho soudržností a třením.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny' },
+			{ pojem: 'sníh sjíždí ze střechy', vysvetleni: 'Sníh ze šikmé střechy sjede najednou, podobně se na horách utrhne lavina.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny' },
+			{ pojem: 'vítr navívá sníh', vysvetleni: 'Vítr navane hodně sněhu na závětrnou stranu hory, a tím může spustit lavinu.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny' },
+			{ pojem: 'výstražná tabule v horách', vysvetleni: 'Výstražné tabule a zákazy vstupu na horách vždy respektujeme.', stranka: 'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny' },
 		],
 	},
 	{

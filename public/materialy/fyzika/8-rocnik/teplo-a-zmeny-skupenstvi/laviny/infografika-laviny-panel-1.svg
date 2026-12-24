@@ -1,0 +1,68 @@
+<svg viewBox="0 0 460 752" width="460" height="752" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Řez svahem se sněhem. Tíhová síla míří svisle dolů, její část táhne sníh po svahu dolů. Proti tahu působí soudržnost a tření. Sněží, vrstva sněhu roste: tah roste rychle, tření pomaleji, soudržnost zůstává stejná. Když tah převáží, sníh se utrhne a zrychluje dolů. Dva pruhy pod obrázkem porovnávají tah a největší držení." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+	<title>Laviny 1/5: Kdy se sníh utrhne</title>
+	<defs><linearGradient id="l1n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee"/><stop offset="1" stop-color="#e3f2fb"/></linearGradient><clipPath id="l1c"><rect x="30" y="104" width="400" height="376" rx="8"/></clipPath></defs>
+	<style>
+		.l1-res { animation: l1-res 8s linear infinite; }
+		@keyframes l1-res { 0% { opacity:1 } 86.25% { opacity:1 } 89.38% { opacity:0 } 92.5% { opacity:0 } 100% { opacity:1 } }
+		.l1-v3 { animation: l1-v3 8s linear infinite; }
+		@keyframes l1-v3 { 0% { transform:scaleY(0) } 12.5% { transform:scaleY(0) } 27.5% { transform:scaleY(1) } 90% { transform:scaleY(1) } 90.62% { transform:scaleY(0) } 100% { transform:scaleY(0) } }
+		.l1-v4 { animation: l1-v4 8s linear infinite; }
+		@keyframes l1-v4 { 0% { transform:scaleY(0) } 37.5% { transform:scaleY(0) } 45% { transform:scaleY(1) } 90% { transform:scaleY(1) } 90.62% { transform:scaleY(0) } 100% { transform:scaleY(0) } }
+		.l1-sila { animation: l1-sila 8s linear infinite; }
+		@keyframes l1-sila { 0% { transform:scale(0.5) } 12.5% { transform:scale(0.5) } 27.5% { transform:scale(0.75) } 37.5% { transform:scale(0.75) } 45% { transform:scale(1) } 90% { transform:scale(1) } 90.62% { transform:scale(0.5) } 100% { transform:scale(0.5) } }
+		.l1-pruh { animation: l1-pruh 8s linear infinite; }
+		@keyframes l1-pruh { 0% { transform:scaleX(0.5) } 12.5% { transform:scaleX(0.5) } 27.5% { transform:scaleX(0.75) } 37.5% { transform:scaleX(0.75) } 45% { transform:scaleX(1) } 90% { transform:scaleX(1) } 90.62% { transform:scaleX(0.5) } 100% { transform:scaleX(0.5) } }
+		.l1-dolu { animation: l1-dolu 8s linear infinite; }
+		@keyframes l1-dolu { 0% { transform:translateX(0px) } 45% { transform:translateX(0px); animation-timing-function: cubic-bezier(0.3333,0,0.6667,0.3333) } 68.75% { transform:translateX(640px) } 90% { transform:translateX(640px) } 90.62% { transform:translateX(0px) } 100% { transform:translateX(0px) } }
+		.l1-trhlina { animation: l1-trhlina 8s linear infinite; }
+		@keyframes l1-trhlina { 0% { opacity:0 } 41.25% { opacity:0 } 43.75% { opacity:1 } 46.88% { opacity:1 } 48.12% { opacity:0 } 100% { opacity:0 } }
+		.l1-snezi { animation: l1-snezi 8s linear infinite; }
+		@keyframes l1-snezi { 0% { opacity:0 } 7.5% { opacity:0 } 11.25% { opacity:1 } 26.25% { opacity:1 } 30% { opacity:0 } 33.75% { opacity:0 } 37.5% { opacity:1 } 43.75% { opacity:1 } 47.5% { opacity:0 } 100% { opacity:0 } }
+		.l1-pada { animation: l1-pada 2s linear infinite; }
+		@keyframes l1-pada { 0% { transform:translateY(-130px) } 100% { transform:translateY(130px) } }
+		.l1-soud { animation: l1-soud 8s linear infinite; }
+		@keyframes l1-soud { 0% { opacity:1 } 41.25% { opacity:1 } 45% { opacity:0 } 90% { opacity:0 } 90.62% { opacity:1 } 100% { opacity:1 } }
+		@media (prefers-reduced-motion: reduce) { .l1-res, .l1-v3, .l1-v4, .l1-sila, .l1-pruh, .l1-dolu, .l1-trhlina, .l1-snezi, .l1-pada, .l1-soud { animation: none; } }
+	</style>
+	<rect x="0" y="0" width="460" height="752" fill="#f8f9fa"/>
+	<g id="panel-1">
+		<rect x="26" y="16" width="420" height="728" rx="12" fill="#dee2e6"/>
+		<rect x="20" y="10" width="420" height="728" rx="12" fill="#fbfaf6" stroke="#ced4da" stroke-width="2"/>
+		<circle cx="52" cy="44" r="17" fill="#2b2a26"/>
+		<text x="52" y="52" font-size="21" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+		<text x="80" y="53" font-size="25" font-weight="bold" fill="#2b2a26">Kdy se sníh utrhne</text>
+		<text x="34" y="88" font-size="20" fill="#2b2a26">Část <tspan font-weight="bold" fill="#c92a2a">tíhové síly</tspan> táhne sníh po svahu dolů.</text>
+		<g clip-path="url(#l1c)">
+		<rect x="30" y="104" width="400" height="376" fill="url(#l1n)"/>
+		<path d="M30,250 L95,150 L140,205 L215,125 L290,230 L345,175 L430,290 V480 H30 Z" fill="#c3d6e4"/>
+		<g class="l1-snezi"><g transform="translate(40 0)"><g class="l1-pada" style="animation-delay:-0.47s"><circle cx="0" cy="170" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(56 0)"><g class="l1-pada" style="animation-delay:-0.21s"><circle cx="0" cy="178" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(73 0)"><g class="l1-pada" style="animation-delay:-0.79s"><circle cx="0" cy="186" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(90 0)"><g class="l1-pada" style="animation-delay:-0.31s"><circle cx="0" cy="194" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(106 0)"><g class="l1-pada" style="animation-delay:-0.13s"><circle cx="0" cy="202" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(122 0)"><g class="l1-pada" style="animation-delay:-0.80s"><circle cx="0" cy="210" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(139 0)"><g class="l1-pada" style="animation-delay:-1.84s"><circle cx="0" cy="218" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(156 0)"><g class="l1-pada" style="animation-delay:-1.60s"><circle cx="0" cy="226" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(172 0)"><g class="l1-pada" style="animation-delay:-1.53s"><circle cx="0" cy="234" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(188 0)"><g class="l1-pada" style="animation-delay:-0.44s"><circle cx="0" cy="242" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(205 0)"><g class="l1-pada" style="animation-delay:-1.07s"><circle cx="0" cy="250" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(222 0)"><g class="l1-pada" style="animation-delay:-0.55s"><circle cx="0" cy="258" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(238 0)"><g class="l1-pada" style="animation-delay:-0.35s"><circle cx="0" cy="266" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(254 0)"><g class="l1-pada" style="animation-delay:-0.21s"><circle cx="0" cy="274" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(271 0)"><g class="l1-pada" style="animation-delay:-0.43s"><circle cx="0" cy="282" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(288 0)"><g class="l1-pada" style="animation-delay:-1.85s"><circle cx="0" cy="290" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(304 0)"><g class="l1-pada" style="animation-delay:-1.66s"><circle cx="0" cy="298" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(320 0)"><g class="l1-pada" style="animation-delay:-1.61s"><circle cx="0" cy="306" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(337 0)"><g class="l1-pada" style="animation-delay:-1.60s"><circle cx="0" cy="314" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(354 0)"><g class="l1-pada" style="animation-delay:-0.39s"><circle cx="0" cy="322" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(370 0)"><g class="l1-pada" style="animation-delay:-0.62s"><circle cx="0" cy="330" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(386 0)"><g class="l1-pada" style="animation-delay:-1.25s"><circle cx="0" cy="338" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(403 0)"><g class="l1-pada" style="animation-delay:-1.46s"><circle cx="0" cy="346" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g><g transform="translate(420 0)"><g class="l1-pada" style="animation-delay:-1.71s"><circle cx="0" cy="354" r="2.6" fill="#fff" stroke="#74a9cf" stroke-width="1"/></g></g></g>
+		<g transform="translate(30 205) rotate(35)">
+		<rect x="-150" y="0" width="900" height="420" fill="#4a5560"/>
+		<rect x="-150" y="-10" width="900" height="10.4" fill="#c9dcea" stroke="#9dbfd8" stroke-width="1"/>
+		<g class="l1-res"><g transform="translate(0 -10)"><rect x="-150" y="-14" width="220.6" height="14.4" fill="#dcebf7"/><path d="M-150,-14 H70.6" fill="none" stroke="#9dbfd8" stroke-width="1"/></g><g transform="translate(0 -24)"><rect x="-150" y="-14" width="220.6" height="14.4" fill="#eaf3fa"/><path d="M-150,-14 H70.6" fill="none" stroke="#9dbfd8" stroke-width="1"/></g><g transform="translate(0 -38)"><g class="l1-v3"><rect x="-150" y="-14" width="220.6" height="14.4" fill="#f5f9fc"/><path d="M-150,-14 H70.6" fill="none" stroke="#9dbfd8" stroke-width="1"/></g></g><g transform="translate(0 -52)"><g class="l1-v4"><rect x="-150" y="-14" width="220.6" height="14.4" fill="#ffffff"/><path d="M-150,-14 H70.6" fill="none" stroke="#9dbfd8" stroke-width="1"/></g></g><g class="l1-dolu"><g transform="translate(0 -10)"><rect x="70" y="-14" width="700" height="14.4" fill="#dcebf7"/><path d="M70,-14 H770" fill="none" stroke="#9dbfd8" stroke-width="1"/></g><g transform="translate(0 -24)"><rect x="70" y="-14" width="700" height="14.4" fill="#eaf3fa"/><path d="M70,-14 H770" fill="none" stroke="#9dbfd8" stroke-width="1"/></g><g transform="translate(0 -38)"><g class="l1-v3"><rect x="70" y="-14" width="700" height="14.4" fill="#f5f9fc"/><path d="M70,-14 H770" fill="none" stroke="#9dbfd8" stroke-width="1"/></g></g><g transform="translate(0 -52)"><g class="l1-v4"><rect x="70" y="-14" width="700" height="14.4" fill="#ffffff"/><path d="M70,-14 H770" fill="none" stroke="#9dbfd8" stroke-width="1"/></g></g></g>
+		<path class="l1-trhlina" d="M70,-66 L66,-52 L73,-40 L67,-26 L70,-10 H330" fill="none" stroke="#2b2a26" stroke-width="3"/></g></g>
+		<g class="l1-res"><g transform="translate(256.58 317.27) rotate(35)"><g class="l1-dolu"><g transform="rotate(-35)">
+		<g class="l1-sila">
+		<g transform="translate(0 0) rotate(90)"><path d="M0,-2.5 H130 V-6.25 L144,0 L130,6.25 V2.5 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+		<g transform="translate(0 0) rotate(35)"><path d="M0,-5 H64.6 V-12.5 L82.6,0 L64.6,12.5 V5 H0 Z" fill="#c92a2a" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+		<path d="M0,144 L67.66,47.37" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" fill="none"/></g>
+		<text x="-12" y="70" font-size="20" font-weight="bold" text-anchor="end" fill="#fff">tíhová síla</text>
+		<text x="46" y="-14" font-size="22" font-weight="bold" fill="#c92a2a" stroke="#fff" stroke-width="4" paint-order="stroke">tah</text>
+		<g transform="rotate(35) translate(-8 26)"><g class="l1-soud">
+		<g transform="translate(0 0) rotate(180)"><path d="M0,-4 H27.31 V-10 L41.31,0 L27.31,10 V4 H0 Z" fill="#0b7285" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+		</g>
+		<g transform="translate(-41.31 0)"><g class="l1-sila">
+		<g transform="translate(0 0) rotate(180)"><path d="M0,-4 H21.39 V-10 L35.39,0 L21.39,10 V4 H0 Z" fill="#7a4f01" stroke="#fff" stroke-width="1" paint-order="stroke"/></g>
+		</g></g></g>
+		</g></g></g></g></g>
+		<text x="34" y="512" font-size="20" font-weight="bold" fill="#c92a2a">tah po svahu dolů</text>
+		<g class="l1-res"><g transform="translate(34 522)"><g class="l1-pruh"><rect x="0" y="0" width="264.3" height="32" fill="#c92a2a"/></g></g></g>
+		<text x="34" y="584" font-size="20" font-weight="bold" fill="#2b2a26">proti němu drží nejvýš</text>
+		<g class="l1-res"><rect x="34" y="594" width="132.18" height="32" fill="#0b7285"/><g transform="translate(166.18 594)"><g class="l1-pruh"><rect x="0" y="0" width="113.24" height="32" fill="#7a4f01"/></g></g></g>
+		<text x="42" y="617" font-size="20" font-weight="bold" fill="#fff">soudržnost</text>
+		<text x="171.18" y="617" font-size="20" font-weight="bold" fill="#fff">tření</text>
+		<text x="34" y="662" font-size="20" fill="#2b2a26">Nový sníh zvětší tíhu.</text>
+		<text x="34" y="690" font-size="20" fill="#2b2a26">Když <tspan font-weight="bold" fill="#c92a2a">tah</tspan> dolů převáží,</text>
+		<text x="34" y="718" font-size="20" font-weight="bold" fill="#2b2a26">sníh se utrhne.</text>
+	</g>
+</svg>
