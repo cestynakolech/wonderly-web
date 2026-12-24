@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="4.0,150.0 48.0,84.0 74.0,120.0 98.0,96.0 134.0,150.0" fill="#dee2e6" stroke="#868e96" stroke-width="2" stroke-linejoin="round" />
+  <rect x="-5" y="150" width="250" height="40" rx="0" fill="#b2f2bb" stroke="#2b2a26" stroke-width="3" />
+  <text x="120" y="24" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">nížina</text>
+  <path d="M113,113 h-12 v10 h12" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <path d="M187,113 h12 v10 h-12" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <rect x="113" y="101" width="74" height="48" rx="0" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <rect x="115" y="115" width="70" height="32" fill="#74c0fc" />
+  <circle cx="126" cy="140" r="3" fill="#ffffff" />
+  <circle cx="140" cy="129" r="4" fill="#ffffff" />
+  <circle cx="154" cy="139" r="3" fill="#ffffff" />
+  <circle cx="164" cy="124" r="5" fill="#ffffff" />
+  <circle cx="176" cy="135" r="4" fill="#ffffff" />
+  <rect x="106" y="89" width="88" height="13" rx="4" fill="#868e96" stroke="#2b2a26" stroke-width="3" />
+  <rect x="142" y="77" width="16" height="12" rx="0" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M106,95 L106,109" stroke="#2b2a26" stroke-width="5" />
+  <path d="M194,95 L194,109" stroke="#2b2a26" stroke-width="5" />
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="0" y="50" width="240" height="130" fill="#c9a27e" />
+  <rect x="0" y="50" width="240" height="58" fill="#dbe4ee" />
+  <path d="M0,50 L240,50" stroke="#2b2a26" stroke-width="3" />
+  <path d="M0,108 L240,108" stroke="#2b2a26" stroke-width="3" stroke-dasharray="9 7" />
+  <text x="232" y="86" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="end">zmrzlá půda</text>
+  <circle cx="46" cy="145" r="16" fill="#74c0fc" stroke="#2b2a26" stroke-width="6" />
+</svg>

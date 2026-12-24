@@ -2545,6 +2545,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['zůstane stejně velká', 'zvětší se na dvojnásobek', 'zmenší se na polovinu'],
 			vysvetleni: 'Obsahy obou pístů se násobí stejným číslem, takže se jejich poměr nezmění.',
 		},
+		{
+			text: 'Dva písty jsou spojené kapalinou a na pravém stojí auto, pokaždé stejné. Na kterém obrázku ho udržíš nejmenší silou? Širší píst má větší obsah.',
+			odpovedi: ['Tlačíš na úzký píst, auto stojí na širokém.', 'Tlačíš na píst, který je stejně široký jako píst pod autem.', 'Tlačíš na široký píst, auto stojí na úzkém.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/zvedak-na-auto-b.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/zvedak-na-auto-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/zvedak-na-auto-c.svg'],
+			vysvetleni: 'Na každém obrázku porovnej oba písty. Píst pod autem má být co nejširší a píst, na který tlačíš, co nejužší.',
+		},
+		{
+			text: 'Dvě spojené stříkačky jsou plné vody. Oba písty byly na čárkované čáře, potom jsme úzký píst zatlačili dolů. Na kterém obrázku se široký píst posunul správně?',
+			odpovedi: ['Úzký píst klesl, široký píst stoupl o menší kus.', 'Úzký píst klesl, široký píst stoupl o stejný kus.', 'Úzký píst klesl, široký píst stoupl o větší kus.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/dve-strikacky-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/dve-strikacky-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/dve-strikacky-b.svg'],
+			vysvetleni: 'Do široké stříkačky přiteče jen tolik vody, kolik jí odteče z úzké. V široké stříkačce tato voda vytvoří nižší sloupec.',
+		},
+		{
+			text: 'Sklenici s vodou nakloníme, držíme ji a počkáme, až se voda uklidní. Na kterém obrázku je hladina nakreslená správně?',
+			odpovedi: ['Nakloněná sklenice, hladina je vodorovná.', 'Nakloněná sklenice, hladina je rovnoběžná s jejím dnem.', 'Nakloněná sklenice, hladina je šikmá a výš je u pravé stěny.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/naklonena-sklenice-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/naklonena-sklenice-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon/kviz/naklonena-sklenice-b.svg'],
+			vysvetleni: 'Hladina vody v klidu je vždy vodorovná. Neřídí se tím, jak je nakloněné dno nebo stěny sklenice.',
+		},
 	],
 	'fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak': [
 		{
@@ -2651,6 +2669,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Jaký je rozdíl hydrostatických tlaků v hloubce 2 m a 10 m ve vodě (ρ = 1 000 kg/m³, g = 10 N/kg)?',
 			odpovedi: ['80 000 Pa', '8 000 Pa', '800 000 Pa'],
 			vysvetleni: 'Rozdíl hloubek je 10 − 2 = 8 m. Rozdíl tlaků vychází 8 · 1 000 · 10 = 80 000 Pa.',
+		},
+		{
+			text: 'Do konvic opatrně naléváme vodu. Kterou konvici můžeme naplnit až po horní okraj?',
+			odpovedi: ['Konec hubice je stejně vysoko jako okraj.', 'Konec hubice je o něco níž než horní okraj konvice.', 'Konec hubice je nízko, asi v polovině výšky konvice.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/konvice-s-hubici-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/konvice-s-hubici-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/konvice-s-hubici-b.svg'],
+			vysvetleni: 'Když je konec hubice níž než horní okraj, voda hubicí vyteče dřív, než se konvice naplní. Proto má konvice hubici vytaženou až nahoru.',
+		},
+		{
+			text: 'Voda z umyvadla odtekla. Ve které trubce jí kousek zůstane stát?',
+			odpovedi: ['Trubka vede dolů, kousek nahoru a zase dolů.', 'Trubka vede dolů, pak šikmo dolů a znovu dolů.', 'Trubka vede od umyvadla celou cestu rovně dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/trubka-pod-umyvadlem-b.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/trubka-pod-umyvadlem-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/trubka-pod-umyvadlem-a.svg'],
+			vysvetleni: 'Tam, kde trubka vede stále dolů, voda odteče, i když je trubka ohnutá. Zůstane jen v ohybu, za kterým trubka kousek stoupá.',
+		},
+		{
+			text: 'Hadice s vodou má tvar U a oba konce jsou otevřené. Pravý konec zvedneme výš a počkáme, až se voda uklidní. Na kterém obrázku je voda nakreslená správně?',
+			odpovedi: ['Hadice U, obě hladiny jsou v jedné rovině.', 'Hadice U, hladina vpravo je výš než hladina vlevo.', 'Hadice U, hladina vpravo je níž než hladina vlevo.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/zvednuta-hadice-b.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/zvednuta-hadice-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak/kviz/zvednuta-hadice-c.svg'],
+			vysvetleni: 'Zvedli jsme konec hadice, ne vodu. Ta se v hadici volně přelévá, a na tom, který konec hadice je výš, proto nezáleží.',
 		},
 	],
 	'fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa': [
@@ -4016,6 +4052,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['klesnou ke dnu nádoby', 'budou plavat na hladině', 'zůstanou viset uprostřed'],
 			vysvetleni: 'Pevný vosk je těžší než stejný objem tekutého vosku, proto klesne.',
 		},
+		{
+			text: 'V potrubí stojí voda. Půda v zimě promrzla až po čárkovanou čáru. Na kterém obrázku voda v potrubí nezmrzne?',
+			odpovedi: ['Potrubí leží pod čárkovanou čárou.', 'Potrubí leží mělce, uvnitř zmrzlé půdy.', 'Potrubí leží na povrchu země.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/potrubi-v-zime-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/potrubi-v-zime-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/potrubi-v-zime-b.svg'],
+			vysvetleni: 'Potrubí musí ležet hlouběji, než kam mráz pronikl. Tenká vrstva půdy nad trubkou nestačí.',
+		},
+		{
+			text: 'Voda o teplotě 20 °C stojí venku na mrazu, až z ní vznikne led o teplotě −20 °C. Který graf ukazuje, jak se teplota měnila?',
+			odpovedi: ['Graf: teplota klesá z 20 °C, je chvíli stálá na 0 °C a pak klesá na −20 °C.', 'Graf: teplota je nejdřív chvíli stálá na 20 °C a pak klesá bez zastavení až na −20 °C.', 'Graf: teplota klesá bez zastavení z 20 °C až na −20 °C a tam je chvíli stálá.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/voda-na-mrazu-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/voda-na-mrazu-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti/kviz/voda-na-mrazu-c.svg'],
+			vysvetleni: 'Nejdřív se ochlazuje voda, potom voda tuhne a nakonec se ochlazuje led. Při 20 °C voda ještě netuhne a při −20 °C už je z ní led.',
+		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani': [
 		{
@@ -4229,6 +4277,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Která z těchto látek vře při nejnižší teplotě?',
 			odpovedi: ['Ether.', 'Aceton.', 'Líh.'],
 			vysvetleni: 'Ether vře už kolem 35 °C, tedy nejníž z uvedených látek.',
+		},
+		{
+			text: 'Ze směsi v baňce chceme odvést páru trubicí do kádinky. Na kterém obrázku je kahan na správném místě?',
+			odpovedi: ['Kahan hoří pod baňkou se směsí.', 'Kahan hoří pod kádinkou na konci trubice.', 'Kahan hoří pod trubicí mezi baňkou a kádinkou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/kam-s-kahanem-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/kam-s-kahanem-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/kam-s-kahanem-b.svg'],
+			vysvetleni: 'Pára má vznikat ze směsi v baňce, a proto musíme zahřívat právě ji. Kahan pod trubicí nebo pod kádinkou by směs k varu nepřivedl.',
+		},
+		{
+			text: 'Ve všech třech hrncích je čistá voda a vře. Ve kterém má nejvyšší teplotu?',
+			odpovedi: ['Pevně uzavřený tlakový hrnec v nížině.', 'Otevřený hrnec s vodou v nížině.', 'Otevřený hrnec s vodou vysoko v horách.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/tri-hrnce-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/tri-hrnce-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/tri-hrnce-b.svg'],
+			vysvetleni: 'Pevně uzavřený hrnec nepouští páru volně ven. Pára se v něm hromadí a tlačí na hladinu, a voda v něm proto vře až při vyšší teplotě než v obou otevřených hrncích.',
+		},
+		{
+			text: 'V uzavřené nádobě se všechna voda varem přeměnila na páru. Který obrázek správně ukazuje částice páry?',
+			odpovedi: ['Částice jsou daleko od sebe po celé nádobě.', 'Částice jsou nahromaděné jen v horní části nádoby.', 'Částice jsou zvětšené a leží blízko sebe na dně nádoby.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/castice-pary-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/castice-pary-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var/kviz/castice-pary-a.svg'],
+			vysvetleni: 'Částice se rozletí po celé nádobě, nejen do její horní části. Zůstanou přitom stejně velké, varem se nezvětší.',
 		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace': [
@@ -5019,6 +5085,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co roztáčí otáčející se část alternátoru v elektrocentrále?', odpovedi: ['spalovací motor', 'vodní turbína', 'sluneční světlo'], vysvetleni: 'V elektrocentrále ji roztáčí spalovací, často naftový motor. Používá se tam, kde není rozvodná síť.' },
 		{ text: 'Jaký proud dává dynamo podle definice z výkladu?', odpovedi: ['stejnosměrný', 'střídavý', 'oba druhy současně'], vysvetleni: 'Podle výkladu je dynamo generátor s komutátorem, který dává stejnosměrný proud. Malé dynamo na kole je ve skutečnosti alternátor.' },
 		{ text: 'V jaké elektrárně se alternátor nepoužívá?', odpovedi: ['ve sluneční (solární)', 've větrné s třílistou vrtulí', 've vodní na velké přehradě'], vysvetleni: 'Alternátor mají všechny elektrárny kromě solárních. V ostatních ho roztáčí turbíny.' },
+		{
+			text: 'Na kterém grafu proud mění jen svou velikost, ale ne směr?',
+			odpovedi: ['Graf proudu: řada stejných oblouků nad osou času.', 'Graf proudu: vlnovka střídavě nad osou času a pod ní.', 'Graf proudu: vodorovná čára nad osou času.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/proud-a-smer-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/proud-a-smer-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/proud-a-smer-b.svg'],
+			vysvetleni: 'U grafu z oblouků proud sílí a slábne, ale teče pořád stejným směrem. U vlnovky se mění i směr. U vodorovné čáry se nemění ani velikost, ani směr.',
+		},
+		{
+			text: 'Graf ukazuje proud v cívce. Tečka označuje jeden okamžik. Na kterém obrázku v tomto okamžiku cívkou žádný proud neteče?',
+			odpovedi: ['Vlnovka, tečka leží na ose času.', 'Vlnovka, tečka leží v nejnižším bodě křivky.', 'Vlnovka, tečka leží v nejvyšším bodě křivky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/okamzik-v-grafu-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/okamzik-v-grafu-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/okamzik-v-grafu-c.svg'],
+			vysvetleni: 'Na ose času má proud hodnotu nula, a proto hledáme tečku, která leží na ose. V nejnižším bodě křivky proud teče, i když to tak na první pohled nevypadá.',
+		},
+		{
+			text: 'Magnet se otáčí uprostřed mezi stejnými cívkami, které jsou rozmístěné dokola. Který graf ukazuje napětí na jednotlivých cívkách?',
+			odpovedi: ['Stejně vysoké vlnovky, každá je o kus posunutá v čase.', 'Různě vysoké vlnovky, které stoupají a klesají zároveň.', 'Jen jedna vlnovka společná pro všechny cívky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/tri-civky-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/tri-civky-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator/kviz/tri-civky-c.svg'],
+			vysvetleni: 'Magnet míjí cívky postupně, jednu po druhé. Napětí jsou proto stejně velká, ale každé je o kus posunuté v čase.',
+		},
 	],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu': [
 		{ text: 'Jak se jmenuje proud, který z baterky teče pořád jedním směrem?', odpovedi: ['stejnosměrný proud', 'střídavý proud', 'sinusový proud'], vysvetleni: 'Název vychází z toho, že směr proudu zůstává stále stejný.' },

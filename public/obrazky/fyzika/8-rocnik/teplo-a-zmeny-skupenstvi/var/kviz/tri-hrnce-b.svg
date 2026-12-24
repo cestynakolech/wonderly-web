@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="-6.0,184.0 74.0,122.0 166.0,122.0 246.0,184.0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="120" y="24" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">vysoké hory</text>
+  <path d="M83,85 h-12 v10 h12" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <path d="M157,85 h12 v10 h-12" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <rect x="83" y="73" width="74" height="48" rx="0" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <rect x="85" y="87" width="70" height="32" fill="#74c0fc" />
+  <circle cx="96" cy="112" r="3" fill="#ffffff" />
+  <circle cx="110" cy="101" r="4" fill="#ffffff" />
+  <circle cx="124" cy="111" r="3" fill="#ffffff" />
+  <circle cx="134" cy="96" r="5" fill="#ffffff" />
+  <circle cx="146" cy="107" r="4" fill="#ffffff" />
+  <path d="M102,67 q-7,-7 0,-14 q7,-7 0,-14" fill="none" stroke="#868e96" stroke-width="3" />
+  <path d="M120,67 q-7,-7 0,-14 q7,-7 0,-14" fill="none" stroke="#868e96" stroke-width="3" />
+  <path d="M138,67 q-7,-7 0,-14 q7,-7 0,-14" fill="none" stroke="#868e96" stroke-width="3" />
+</svg>

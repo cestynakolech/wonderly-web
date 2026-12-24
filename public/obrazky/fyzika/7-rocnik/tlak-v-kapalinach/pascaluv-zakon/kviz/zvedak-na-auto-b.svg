@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M16,88 H44 V134 H116 V88 H224 V164 H16 Z" fill="#74c0fc" />
+  <path d="M16,56 V164 H224 V56 M44,56 V134 H116 V56" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="17.5" y="78" width="25" height="10" fill="#495057" />
+  <rect x="117.5" y="78" width="105" height="10" fill="#495057" />
+  <path d="M170,78 L170,50" stroke="#495057" stroke-width="10" />
+  <rect x="130" y="46" width="80" height="6" fill="#495057" />
+  <path d="M136,40 v-12 h12 l9,-13 h24 l11,13 h12 v12 Z" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="151" cy="40" r="6" fill="#2b2a26" />
+  <circle cx="189" cy="40" r="6" fill="#2b2a26" />
+  <polygon points="26.5,26.0 26.5,57.0 19.0,57.0 30.0,76.0 41.0,57.0 33.5,57.0 33.5,26.0" fill="#e8590c" />
+</svg>

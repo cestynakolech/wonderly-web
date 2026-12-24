@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M20,12 H160 Q156,42 112,42 H68 Q24,42 20,12 Z" fill="#ffffff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M90,43 V76 L186,120 V190" fill="none" stroke="#2b2a26" stroke-width="26" stroke-linejoin="round" />
+  <path d="M90,43 V76 L186,120 V190" fill="none" stroke="#dee2e6" stroke-width="19" stroke-linejoin="round" />
+</svg>

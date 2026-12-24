@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M62,42 H228" stroke="#868e96" stroke-width="2" stroke-dasharray="4 5" />
+  <text x="54" y="49" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">20</text>
+  <path d="M62,87 H228" stroke="#868e96" stroke-width="2" stroke-dasharray="4 5" />
+  <text x="54" y="94" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">0</text>
+  <path d="M62,132 H228" stroke="#868e96" stroke-width="2" stroke-dasharray="4 5" />
+  <text x="54" y="139" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">−20</text>
+  <path d="M62,150 V10 M62,150 H232" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="62,4 57,15 67,15" fill="#2b2a26" />
+  <polygon points="238,150 227,145 227,155" fill="#2b2a26" />
+  <text x="72" y="22" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="start">teplota (°C)</text>
+  <text x="232" y="173" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">čas</text>
+  <polyline points="62,42 106,87 188,87 212,132" fill="none" stroke="#e8590c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+</svg>
