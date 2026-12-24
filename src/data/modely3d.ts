@@ -27,6 +27,8 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani': ['hladina'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace': ['hladina--kondenzace'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': ['hrnec'],
+	'fyzika/8-rocnik/zvuk/kmitani-a-vlneni': ['zvukova-vlna--kmitani'],
+	'fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni': ['zvukova-vlna'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach': ['elektrolyza'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti': ['suchy-clanek'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
