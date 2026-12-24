@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="116" y="50" width="8" height="112" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <rect x="88" y="160" width="64" height="10" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <path d="M98,50 V72" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="85" y="72" width="26" height="25" rx="2" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <rect x="85" y="99" width="26" height="25" rx="2" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <path d="M208,50 V72" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="195" y="72" width="26" height="25" rx="2" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <rect x="20" y="42" width="200" height="11" rx="0" fill="#e3b98a" stroke="#2b2a26" stroke-width="3" />
+  <path d="M98,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="98" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">1</text>
+  <path d="M142,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="142" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">1</text>
+  <path d="M76,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="76" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">2</text>
+  <path d="M164,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="164" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">2</text>
+  <path d="M54,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="54" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">3</text>
+  <path d="M186,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="186" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">3</text>
+  <path d="M32,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="32" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">4</text>
+  <path d="M208,42 V53" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="208" y="34" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">4</text>
+  <circle cx="120.0" cy="47.5" r="7" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+</svg>

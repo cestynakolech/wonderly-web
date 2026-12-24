@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M20,14 H220" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M60,42 Q60,16 70,16 Q80,16 80,42" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <polygon points="51.0,42.0 89.0,42.0 92.0,82.0 48.0,82.0" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="65.5,62.0 65.5,70.0 57.0,70.0 70.0,87.0 83.0,70.0 74.5,70.0 74.5,62.0" fill="#c2410c" />
+  <path d="M59,62 H81" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M59,87 H81" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="70" y="172" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">1 kg</text>
+  <path d="M160,42 Q160,16 170,16 Q180,16 180,42" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <polygon points="143.0,42.0 197.0,42.0 200.0,82.0 140.0,82.0" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="165.5,62.0 165.5,120.0 157.0,120.0 170.0,137.0 183.0,120.0 174.5,120.0 174.5,62.0" fill="#c2410c" />
+  <path d="M159,62 H181" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M159,87 H181" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M159,112 H181" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M159,137 H181" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="170" y="172" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">3 kg</text>
+</svg>

@@ -2803,6 +2803,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Zelektrizované pravítko přitahuje papírky. Jaká síla působí?', odpovedi: ['elektrická', 'magnetická', 'vztlaková'], vysvetleni: 'Zelektrizovaná tělesa působí elektrickou silou.' },
 		{ text: 'Jaká síla působí v napnutém laně jeřábu?', odpovedi: ['tahová', 'tlaková', 'magnetická'], vysvetleni: 'Napnuté lano táhne břemeno vzhůru.' },
 		{ text: 'Člověk roztlačuje auto a jeho pohyb se mění. Jaké je to působení?', odpovedi: ['dynamické', 'statické', 'rovnovážné'], vysvetleni: 'Auto se rozjíždí, jeho pohyb se tedy mění.' },
+		{
+			text: 'Bednu táhneme doleva silou 200 N. Jeden dílek šipky znamená 50 N. Který obrázek je správný?',
+			odpovedi: ['Šipka síly míří doleva a má 4 dílky.', 'Šipka síly míří doprava a má 4 dílky.', 'Šipka síly míří doleva a má 2 dílky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/bedna-a-sila-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/bedna-a-sila-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/bedna-a-sila-c.svg'],
+			vysvetleni: 'Dílek znamená 50 N a 200 : 50 = 4. Nestačí ale jen správný počet dílků, šipka musí také ukazovat tam, kam bednu táhneme.',
+		},
+		{
+			text: 'Na každém obrázku na sebe dvě tělesa působí silou. Kde působí na dálku?',
+			odpovedi: ['Dva magnety na stole, mezi nimi je mezera.', 'Chlapec táhne sáňky na hodně dlouhém provaze.', 'Tenisová raketa odpaluje míček.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/sila-na-dalku-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/sila-na-dalku-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/sila-na-dalku-b.svg'],
+			vysvetleni: 'Magnety nic nespojuje, a přesto na sebe působí. Chlapec je od sáněk také daleko, ale táhne je provazem. Raketa se míčku dotýká.',
+		},
+		{
+			text: 'Na kterém obrázku síla mění pohyb tělesa, na které působí?',
+			odpovedi: ['Síť branky zachytí letící míč.', 'Chlapec se opírá rukama do cihlové zdi.', 'Vzpěrač drží velkou činku nad hlavou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/zmena-pohybu-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/zmena-pohybu-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/sila/kviz/zmena-pohybu-b.svg'],
+			vysvetleni: 'Síť letící míč zabrzdí. Zeď ani činka se nerozjedou, i když na ně lidé působí velkou silou.',
+		},
 	],
 	'fyzika/7-rocnik/sily-kolem-nas/skladani-sil': [
 		{ text: 'Co je výslednice sil?', odpovedi: ['jedna síla se stejným účinkem jako všechny dohromady', 'nejsilnější z několika sil působících na těleso', 'síla, která každé těleso okamžitě zastaví'], vysvetleni: 'Výslednice je jedna síla, která nahradí všechny síly působící na těleso.' },
@@ -2849,6 +2867,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Neseš těžké břemeno. Proč cítíš na rukou tíhu?', odpovedi: ['Země břemeno přitahuje a ono proto tlačí na ruce', 'břemeno přitahuje Zemi silněji, než ona přitahuje jeho', 'na břemeno působí tlak vzduchu, který ho tlačí k rukám'], vysvetleni: 'Břemeno je přitahováno k Zemi, a proto tlačí na naše ruce. Podle toho cítíme, jak je těžké.' },
 		{ text: 'Na jakém principu fungují váhy?', odpovedi: ['měří tíhovou sílu, stupnici mají v kilogramech', 'měří přímo hmotnost, na tíhové síle nezáleží', 'měří odpor vzduchu, který brání pádu misky'], vysvetleni: 'Váhy měří sílu, kterou těleso tlačí na misku, a přepočtem podle g ukazují kilogramy.' },
 		{ text: 'Co ukáže váha, na které stojí kosmonaut ve stavu beztíže?', odpovedi: ['nic, protože kosmonaut na váhu netlačí', 'stejnou hodnotu jako na Zemi, jen s menší chybou', 'zápornou hodnotu, protože se vznáší nahoru'], vysvetleni: 'Ve stavu beztíže těleso na nic netlačí, a váha proto nenaměří nic.' },
+		{
+			text: 'Nad šikmým svahem držíme provázek se závažím a počkáme, až se přestane houpat. Který obrázek je správný?',
+			odpovedi: ['Provázek visí rovně dolů.', 'Provázek je odkloněný doprava, po svahu dolů.', 'Provázek je odkloněný doleva, kolmo ke svahu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/olovnice-nad-svahem-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/olovnice-nad-svahem-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/olovnice-nad-svahem-b.svg'],
+			vysvetleni: 'Závaží visí rovně dolů, ať je svah pod ním jakkoli šikmý. Kolmo ke svahu by provázek visel jen tehdy, kdyby země pod ním byla vodorovná.',
+		},
+		{
+			text: 'Kámen jsme hodili šikmo vzhůru a právě ještě stoupá. Na kterém obrázku je správně nakreslená gravitační síla, která na něj působí?',
+			odpovedi: ['Šipka síly míří od kamene rovně dolů.', 'Šipka síly míří od kamene šikmo vzhůru, kam kámen letí.', 'Šipka síly míří od kamene šikmo dolů, zpátky po dráze.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/hozeny-kamen-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/hozeny-kamen-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/hozeny-kamen-b.svg'],
+			vysvetleni: 'Země kámen přitahuje po celou dobu letu, i když ještě stoupá. Na tom, kterým směrem kámen právě letí, nezáleží.',
+		},
+		{
+			text: 'Na háčcích visí dvě tašky o hmotnosti 1 kg a 3 kg. Jeden dílek šipky znamená 10 N. Na kterém obrázku jsou gravitační síly nakreslené správně?',
+			odpovedi: ['Taška 1 kg má šipku s 1 dílkem, taška 3 kg se 3 dílky.', 'Taška 1 kg má šipku se 3 dílky, taška 3 kg také se 3 dílky.', 'Taška 1 kg má šipku s 1 dílkem, taška 3 kg se 2 dílky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/dve-tasky-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/dve-tasky-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila/kviz/dve-tasky-c.svg'],
+			vysvetleni: 'Tašku o hmotnosti 1 kg přitahuje Země silou 10 N, tašku o hmotnosti 3 kg silou 30 N. To je 1 dílek a 3 dílky.',
+		},
 	],
 	'fyzika/7-rocnik/sily-kolem-nas/teziste': [
 		{ text: 'Co je těžiště tělesa?', odpovedi: ['působiště tíhové síly', 'nejtěžší část celého tělesa', 'střed povrchu tělesa'], vysvetleni: 'Tíhová síla působí na těleso jako celek v jednom bodě. Ten bod je těžiště, jako by v něm byla soustředěná celá hmotnost.' },
@@ -3000,6 +3036,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'K čemu slouží momentový klíč?', odpovedi: ['dotáhne šroub přesně na předepsaný moment síly', 'změří, jak rychle se šroub otáčí za sekundu', 'vyrovná šroub, aby seděl přesně svisle v matici'], vysvetleni: 'Používá se třeba na šrouby kol auta, aby se matice a šrouby nepoškodily přílišným utažením ani se nepovolily.' },
 		{ text: 'Proč musí sval na paži táhnout mnohem větší silou, než jakou zvedáme v ruce?', odpovedi: ['jeho rameno síly u loketního kloubu je velmi krátké', 'jeho rameno síly je delší než rameno břemene v ruce', 'loketní kloub při zvedání předmětu mění osu otáčení'], vysvetleni: 'Sval působí blízko osy v lokti, břemeno je v ruce mnohem dál.' },
 		{ text: 'Kde je při kousání největší síla stisku?', odpovedi: ['na zadních stoličkách', 'na předních řezácích', 'stejně velká všude'], vysvetleni: 'Čelisti jsou páka a zadní zuby jsou blíž čelistním kloubům, tedy ose.' },
+		{
+			text: 'Páku držíme vodorovně a pak ji pustíme. Všechna závaží na obrázcích jsou stejná. Která páka zůstane v rovnováze?',
+			odpovedi: ['Vlevo dvě závaží na 2. dílku, vpravo jedno na 4. dílku.', 'Vlevo dvě závaží na 3. dílku, vpravo jedno na 4. dílku.', 'Vlevo dvě závaží na 1. dílku, vpravo jedno na 4. dílku.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/zavazi-na-pace-c.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/zavazi-na-pace-a.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/zavazi-na-pace-b.svg'],
+			vysvetleni: 'Visí-li dvě závaží na 3. dílku, klesne levá strana. Visí-li na 1. dílku, klesne pravá strana. Ověř si to výpočtem podle vzorce pro rovnováhu na páce.',
+		},
+		{
+			text: 'Kámen chceme nadzvednout tyčí. Na kterém obrázku nám k tomu stačí nejmenší síla ruky?',
+			odpovedi: ['Podpěra je pod tyčí těsně u kamene.', 'Podpěra je pod tyčí asi uprostřed mezi kamenem a rukou.', 'Podpěra je pod tyčí blízko ruky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/podpera-pod-tyci-a.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/podpera-pod-tyci-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/podpera-pod-tyci-c.svg'],
+			vysvetleni: 'Podpěra těsně u kamene pomůže nejvíc. Čím blíž k ruce ji posuneme, tím větší silou musíme tlačit.',
+		},
+		{
+			text: 'Páčidlem vytahujeme hřebík z prkna. Na kterém obrázku je správně vyznačená osa otáčení O?',
+			odpovedi: ['Bod O je v ohybu, kterým se páčidlo opírá o prkno.', 'Bod O je na konci páčidla, který drží hlavičku hřebíku.', 'Bod O je na horním konci páčidla, za který táhne ruka.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/osa-pacidla-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/osa-pacidla-c.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky/kviz/osa-pacidla-a.svg'],
+			vysvetleni: 'Páčidlo se ohybem opírá o prkno a v tomto místě se neposouvá. Konec s hřebíkem i konec v ruce se přitom pohybují.',
+		},
 	],
 	'fyzika/7-rocnik/jednoduche-stroje/klin': [
 		{ text: 'Co je klín?', odpovedi: ['dvě nakloněné roviny přiložené zády k sobě', 'tuhá tyč otáčivá kolem pevné osy uprostřed', 'kolo připevněné pevně k otáčející se hřídeli'], vysvetleni: 'Šikmé plochy klínu se sbíhají do ostří — jako dvě nakloněné roviny k sobě.' },

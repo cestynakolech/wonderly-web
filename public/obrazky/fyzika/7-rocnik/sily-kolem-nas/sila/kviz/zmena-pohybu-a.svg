@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="158" width="250" height="32" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <rect x="166" y="14" width="50" height="144" rx="0" fill="#e8a08a" stroke="#2b2a26" stroke-width="3" />
+  <path d="M166,38 H216" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M166,62 H216" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M166,86 H216" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M166,110 H216" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M166,134 H216" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M178,14 v24 M204,14 v24" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M191,38 v24 " fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M178,62 v24 M204,62 v24" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M191,86 v24 " fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M178,110 v24 M204,110 v24" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M191,134 v24 " fill="none" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M96,112 L56,158" fill="none" stroke="#495057" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M96,112 L84,158" fill="none" stroke="#495057" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M96,112 L114,78" fill="none" stroke="#1971c2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M112,84 L160,76" fill="none" stroke="#8a4b1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M112,90 L160,96" fill="none" stroke="#8a4b1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="120.3" cy="59.0" r="13" fill="#ffd8a8" stroke="#2b2a26" stroke-width="3" />
+</svg>

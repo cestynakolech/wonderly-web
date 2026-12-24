@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="164" width="250" height="26" rx="0" fill="#b2f2bb" stroke="#2b2a26" stroke-width="3" />
+  <polyline points="20,160.0 24,151.4 28,143.2 32,135.2 36,127.6 40,120.3 44,113.3 48,106.7 52,100.3 56,94.3 60,88.6 64,83.2 68,78.1 72,73.4 76,68.9 80,64.8 84,61.0 88,57.5 92,54.3 96,51.5 100,48.9 104,46.7 108,44.8 112,43.2 116,41.9 120,41.0 124,40.4 128,40.0 132,40.0 136,40.4 140,41.0 144,41.9 148,43.2 152,44.8 156,46.7 160,48.9 164,51.5 168,54.3 172,57.5 176,61.0 180,64.8 184,68.9 188,73.4 192,78.1 196,83.2 200,88.6 204,94.3 208,100.3 212,106.7 216,113.3 220,120.3 224,127.6 228,135.2 232,143.2" fill="none" stroke="#868e96" stroke-width="3" stroke-dasharray="7 7" />
+  <polygon points="236.0,152.0 221.0,143.0 233.0,136.0" fill="#868e96" stroke="#868e96" stroke-width="1" stroke-linejoin="round" />
+  <polygon points="71.0,68.5 37.1,107.4 31.1,102.1 27.0,125.1 49.2,117.9 43.1,112.6 77.0,73.7" fill="#c2410c" />
+  <polygon points="62.0,74.0 66.0,62.0 78.0,59.0 87.0,68.0 84.0,80.0 71.0,83.0" fill="#868e96" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="20" y="82" font-size="24" font-weight="bold" fill="#c2410c" text-anchor="middle">F<tspan font-size="16" dy="5">g</tspan></text>
+</svg>

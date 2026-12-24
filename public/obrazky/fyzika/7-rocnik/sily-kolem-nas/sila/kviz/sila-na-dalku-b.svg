@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M84,112 L48,168" fill="none" stroke="#2b2a26" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M84,112 L48,168" fill="none" stroke="#e3b98a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <g transform="rotate(32 104 74)"><ellipse cx="104" cy="74" rx="30" ry="42" fill="#ffffff" stroke="#c92a2a" stroke-width="7" /><path d="M92,38 V110 M104,33 V115 M116,38 V110 M76,62 H132 M75,76 H133 M77,90 H131" stroke="#868e96" stroke-width="2" /></g>
+  <circle cx="110.0" cy="66.0" r="16" fill="#d8f25c" stroke="#2b2a26" stroke-width="3" />
+</svg>

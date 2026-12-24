@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="160" width="250" height="30" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="180.0,124.0 160.0,160.0 200.0,160.0" fill="#868e96" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="16.0,112.0 12.0,84.0 26.0,60.0 52.0,54.0 70.0,72.0 74.0,112.0" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="10" y="112" width="222" height="11" rx="0" fill="#e3b98a" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="202.5,48.0 202.5,89.0 195.0,89.0 206.0,108.0 217.0,89.0 209.5,89.0 209.5,48.0" fill="#c2410c" />
+  <text x="206" y="38" font-size="22" font-weight="bold" fill="#c2410c" text-anchor="middle">ruka</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="130" width="250" height="60" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <rect x="22" y="88" width="36" height="40" rx="0" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text x="40" y="116" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <rect x="58" y="88" width="36" height="40" rx="0" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <text x="76" y="116" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <rect x="146" y="88" width="36" height="40" rx="0" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <text x="164" y="116" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <rect x="182" y="88" width="36" height="40" rx="0" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text x="200" y="116" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+</svg>
