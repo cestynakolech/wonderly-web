@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="668" viewBox="0 0 600 668" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Barevný pás od červené po fialovou leží mezi infračerveným a ultrafialovým zářením, na krajích je 760 nm a 390 nm. Pod ním červená vlna s nejdelší vlnovou délkou a fialová s nejkratší, asi poloviční.">
+<title>Viditelné světlo</title>
+<defs><linearGradient id="duha"><stop offset="0" stop-color="#d00000"/><stop offset=".25" stop-color="#f08c00"/><stop offset=".42" stop-color="#ffe066"/><stop offset=".6" stop-color="#2f9e44"/><stop offset=".8" stop-color="#1c7ed6"/><stop offset="1" stop-color="#5f0f8f"/></linearGradient></defs>
+<rect x="3" y="3" width="594" height="662" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">Viditelné světlo</text>
+<text x="300" y="84" font-size="25" fill="#212529" text-anchor="middle">jen tuto část spektra vidíme</text>
+<g transform="translate(300 122) scale(1)">
+<path d="M-34 0Q0 -30 34 0Q0 30 -34 0z" fill="#fff" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="13" fill="#1c7ed6" stroke="#212529" stroke-width="2"/>
+<circle cx="0" cy="0" r="6" fill="#212529" stroke="none" stroke-width="2"/>
+<circle cx="4" cy="-4" r="2.5" fill="#fff" stroke="none" stroke-width="2"/>
+</g>
+<rect x="24" y="158" width="552" height="84" rx="6" fill="#dee2e6" stroke="#212529" stroke-width="3"/>
+<rect x="150" y="158" width="300" height="84" rx="0" fill="url(#duha)" stroke="#212529" stroke-width="3"/>
+<text x="87" y="194" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">infra-</text>
+<text x="87" y="222" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">červené</text>
+<text x="513" y="194" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">ultra-</text>
+<text x="513" y="222" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">fialové</text>
+<path d="M150 242L150 258" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 242L450 258" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="284" font-size="26" font-weight="bold" fill="#212529" text-anchor="middle">760 nm</text>
+<text x="450" y="284" font-size="26" font-weight="bold" fill="#212529" text-anchor="middle">390 nm</text>
+<text x="300" y="334" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="middle">červená: nejdelší vlnová délka</text>
+<path d="M34 390c27.68 -40.00 48.32 -40.00 76.00 0c27.68 40.00 48.32 40.00 76.00 0c27.68 -40.00 48.32 -40.00 76.00 0c27.68 40.00 48.32 40.00 76.00 0c27.68 -40.00 48.32 -40.00 76.00 0c27.68 40.00 48.32 40.00 76.00 0c27.68 -40.00 48.32 -40.00 76.00 0" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 440L235 440" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 440L235 433.9L235 446.1z" fill="#212529"/>
+<path d="M300 440L365 440" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376 440L365 446.1L365 433.9z" fill="#212529"/>
+<path d="M224 364L224 446" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M376 364L376 446" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="390" y="448" font-size="24" font-weight="bold" fill="#212529" text-anchor="start">760 nm</text>
+<text x="300" y="490" font-size="25" font-weight="bold" fill="#6a1b9a" text-anchor="middle">fialová: nejkratší vlnová délka</text>
+<path d="M34 546c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0c14.20 40.00 24.80 40.00 39.00 0c14.20 -40.00 24.80 -40.00 39.00 0" fill="none" stroke="#6a1b9a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.5 596L142.5 596" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M131.5 596L142.5 590L142.5 602z" fill="#212529"/>
+<path d="M170.5 596L198.5 596" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209.5 596L198.5 602L198.5 590z" fill="#212529"/>
+<path d="M131.5 520L131.5 602" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M209.5 520L209.5 602" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="223.5" y="604" font-size="24" font-weight="bold" fill="#212529" text-anchor="start">390 nm</text>
+<text x="300" y="646" font-size="24" fill="#212529" text-anchor="middle">Vlny jsou mnohokrát zvětšené.</text>
+</svg>

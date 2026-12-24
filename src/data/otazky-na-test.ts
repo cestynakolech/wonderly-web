@@ -565,6 +565,11 @@ export const otazkyNaTest: Record<string, OtazkaNaTest> = {
 		odpoved: "Rozhoduje, jak rychle se zdroj doplňuje. Pokácený les zase doroste, ale uhlí vznikalo miliony let, takže nám jednou dojde.",
 		musiZaznit: "Rozhoduje rychlost obnovování.",
 	},
+	'fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny': {
+		otazka: "Rozhlasové vysílání i rentgenové záření jsou elektromagnetické vlny. Co mají společného a čím se liší?",
+		odpoved: "V obou se mění elektrické a magnetické pole a ve vakuu letí stejně rychle. Rentgenové záření má mnohem kratší vlnovou délku, a proto má vyšší frekvenci.",
+		musiZaznit: "Stejná rychlost ve vakuu, jiná vlnová délka a frekvence.",
+	},
 	'fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava': {
 		otazka: "Kosmická loď by chtěla přistát na Marsu a potom na Jupiteru. Kde se jí to může podařit a kde ne? Vysvětli proč.",
 		odpoved: "Na Marsu přistát může, protože je to kamenná planeta s pevným povrchem. Jupiter je plynný a pevný povrch nemá, takže tam není na čem přistát.",
@@ -842,6 +847,7 @@ export const otazkyShrnuti: Record<string, string[]> = {
 		'fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce',
 		'fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna',
 		'fyzika/9-rocnik/energie-a-vesmir/obnovitelne-a-neobnovitelne-zdroje',
+		'fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny',
 		'fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava',
 		'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie',
 		'fyzika/9-rocnik/energie-a-vesmir/kosmonautika',

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="798" viewBox="0 0 600 798" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Tři obrázky téhož kopce s domem za ním. Dlouhá rádiová vlna rozhlasu se za kopec dostane. Kratší televizní vlna tam proniká hůř, za kopcem je slabá. Světlo se za kopec nedostane a za kopcem je stín.">
+<title>Vlny a kopec</title>
+<!-- Pohyb: vlnoplochy se šíří stejnou rychlostí. Bez pohybu zůstávají rozložené po celé scéně. -->
+<style>
+.kr0 { animation: kr0 48s linear infinite; }
+@keyframes kr0 { from { transform: scale(0); } to { transform: scale(1); } }
+.kz0 { animation: kz0 28s linear infinite; }
+@keyframes kz0 { from { transform: scale(0); } to { transform: scale(1); } }
+.kr1 { animation: kr1 46.154s linear infinite; }
+@keyframes kr1 { from { transform: scale(0); } to { transform: scale(1); } }
+.kz1 { animation: kz1 27.692s linear infinite; }
+@keyframes kz1 { from { transform: scale(0); } to { transform: scale(1); } }
+.b9t0_828 { animation: b9t0_828 0.828s linear infinite; }
+@keyframes b9t0_828 { to { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .kr0, .kz0, .kr1, .kz1, .b9t0_828 { animation: none; } }
+</style>
+<defs><clipPath id="h0"><path d="M24 2H576V32.8L300 66V186H24z"/></clipPath><clipPath id="s0"><path d="M300 66L576 32.8V186H300z"/></clipPath><clipPath id="h1"><path d="M24 2H576V32.8L300 66V186H24z"/></clipPath><clipPath id="s1"><path d="M300 66L576 32.8V186H300z"/></clipPath><clipPath id="k1"><rect x="0" y="-10" width="457.2" height="20"/></clipPath><clipPath id="k2"><rect x="0" y="-10" width="455.3" height="20"/></clipPath></defs>
+<rect x="3" y="3" width="594" height="792" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">Vlny a kopec</text>
+<g transform="translate(0 62)">
+<rect x="22" y="0" width="556" height="220" rx="10" fill="#e7f5ff" stroke="#868e96" stroke-width="2"/>
+<g clip-path="url(#h0)"><g transform="translate(84 92)"><circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.0417)" vector-effect="non-scaling-stroke" style="animation-delay:-2.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.1250)" vector-effect="non-scaling-stroke" style="animation-delay:-6.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.2083)" vector-effect="non-scaling-stroke" style="animation-delay:-10.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.2917)" vector-effect="non-scaling-stroke" style="animation-delay:-14.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.3750)" vector-effect="non-scaling-stroke" style="animation-delay:-18.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.4583)" vector-effect="non-scaling-stroke" style="animation-delay:-22.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.5417)" vector-effect="non-scaling-stroke" style="animation-delay:-26.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.6250)" vector-effect="non-scaling-stroke" style="animation-delay:-30.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.7083)" vector-effect="non-scaling-stroke" style="animation-delay:-34.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.7917)" vector-effect="non-scaling-stroke" style="animation-delay:-38.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.8750)" vector-effect="non-scaling-stroke" style="animation-delay:-42.000s"/>
+<circle cx="0" cy="0" r="522.1" fill="none" stroke="#1864ab" stroke-width="4" class="kr0" transform="scale(0.9583)" vector-effect="non-scaling-stroke" style="animation-delay:-46.000s"/>
+</g></g>
+<g clip-path="url(#s0)"><g transform="translate(300 66)"><circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.0714)" vector-effect="non-scaling-stroke" style="animation-delay:-2.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.2143)" vector-effect="non-scaling-stroke" style="animation-delay:-6.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.3571)" vector-effect="non-scaling-stroke" style="animation-delay:-10.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.5000)" vector-effect="non-scaling-stroke" style="animation-delay:-14.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.6429)" vector-effect="non-scaling-stroke" style="animation-delay:-18.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.7857)" vector-effect="non-scaling-stroke" style="animation-delay:-22.000s"/>
+<circle cx="0" cy="0" r="304.6" fill="none" stroke="#1864ab" stroke-width="4" class="kz0" transform="scale(0.9286)" vector-effect="non-scaling-stroke" style="animation-delay:-26.000s"/>
+</g></g>
+<path d="M170 186Q240 176 270 96Q300 36 330 96Q360 176 430 186z" fill="#51a35f" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186H576V210a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#69db7c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186L576 186" fill="none" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(84 186) scale(1)">
+<path d="M-16 0L0 -94" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 0L0 -94" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 0L16 0" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 0L11.5 -26.3" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11.5 -26.3L11.5 -26.3" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11.5 -26.3L7.7 -48.9" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7.7 -48.9L7.7 -48.9" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7.7 -48.9L4.5 -67.7" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-4.5 -67.7L4.5 -67.7" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-94" r="6" fill="#e03131" stroke="#212529" stroke-width="2"/>
+</g>
+<g transform="translate(510 186) scale(0.8)">
+<rect x="-34" y="-46" width="68" height="46" rx="0" fill="#ffe8cc" stroke="#212529" stroke-width="2.5"/>
+<path d="M-42 -46L0 -80L42 -46z" fill="#c0563b" stroke="#212529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="-34" width="18" height="18" rx="0" fill="#a5d8ff" stroke="#212529" stroke-width="2"/>
+<rect x="6" y="-28" width="17" height="28" rx="0" fill="#8d5524" stroke="#212529" stroke-width="2"/>
+<path d="M20 -64L20 -92" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 -90L29 -90" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -83L27 -83" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="32" y="8" width="330" height="34" rx="6" fill="#ffffff" stroke="#1864ab" stroke-width="2" opacity=".96"/>
+<text x="197" y="33" font-size="24" font-weight="bold" fill="#1864ab" text-anchor="middle">rozhlas: dlouhá vlna</text>
+</g>
+<text x="300" y="274" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">za kopec se dostane</text>
+<g transform="translate(0 294)">
+<rect x="22" y="0" width="556" height="220" rx="10" fill="#e7f5ff" stroke="#868e96" stroke-width="2"/>
+<g clip-path="url(#h1)"><g transform="translate(84 92)"><circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.0167)" vector-effect="non-scaling-stroke" style="animation-delay:-0.769s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.0500)" vector-effect="non-scaling-stroke" style="animation-delay:-2.308s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.0833)" vector-effect="non-scaling-stroke" style="animation-delay:-3.846s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.1167)" vector-effect="non-scaling-stroke" style="animation-delay:-5.385s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.1500)" vector-effect="non-scaling-stroke" style="animation-delay:-6.923s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.1833)" vector-effect="non-scaling-stroke" style="animation-delay:-8.462s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.2167)" vector-effect="non-scaling-stroke" style="animation-delay:-10.000s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.2500)" vector-effect="non-scaling-stroke" style="animation-delay:-11.538s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.2833)" vector-effect="non-scaling-stroke" style="animation-delay:-13.077s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.3167)" vector-effect="non-scaling-stroke" style="animation-delay:-14.615s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.3500)" vector-effect="non-scaling-stroke" style="animation-delay:-16.154s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.3833)" vector-effect="non-scaling-stroke" style="animation-delay:-17.692s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.4167)" vector-effect="non-scaling-stroke" style="animation-delay:-19.231s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.4500)" vector-effect="non-scaling-stroke" style="animation-delay:-20.769s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.4833)" vector-effect="non-scaling-stroke" style="animation-delay:-22.308s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.5167)" vector-effect="non-scaling-stroke" style="animation-delay:-23.846s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.5500)" vector-effect="non-scaling-stroke" style="animation-delay:-25.385s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.5833)" vector-effect="non-scaling-stroke" style="animation-delay:-26.923s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.6167)" vector-effect="non-scaling-stroke" style="animation-delay:-28.462s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.6500)" vector-effect="non-scaling-stroke" style="animation-delay:-30.000s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.6833)" vector-effect="non-scaling-stroke" style="animation-delay:-31.538s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.7167)" vector-effect="non-scaling-stroke" style="animation-delay:-33.077s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.7500)" vector-effect="non-scaling-stroke" style="animation-delay:-34.615s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.7833)" vector-effect="non-scaling-stroke" style="animation-delay:-36.154s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.8167)" vector-effect="non-scaling-stroke" style="animation-delay:-37.692s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.8500)" vector-effect="non-scaling-stroke" style="animation-delay:-39.231s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.8833)" vector-effect="non-scaling-stroke" style="animation-delay:-40.769s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.9167)" vector-effect="non-scaling-stroke" style="animation-delay:-42.308s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.9500)" vector-effect="non-scaling-stroke" style="animation-delay:-43.846s"/>
+<circle cx="0" cy="0" r="502.1" fill="none" stroke="#0b6070" stroke-width="2.6" class="kr1" transform="scale(0.9833)" vector-effect="non-scaling-stroke" style="animation-delay:-45.385s"/>
+</g></g>
+<g clip-path="url(#s1)" opacity=".45"><g transform="translate(300 66)"><circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.0278)" vector-effect="non-scaling-stroke" style="animation-delay:-0.769s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.0833)" vector-effect="non-scaling-stroke" style="animation-delay:-2.308s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.1389)" vector-effect="non-scaling-stroke" style="animation-delay:-3.846s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.1944)" vector-effect="non-scaling-stroke" style="animation-delay:-5.385s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.2500)" vector-effect="non-scaling-stroke" style="animation-delay:-6.923s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.3056)" vector-effect="non-scaling-stroke" style="animation-delay:-8.462s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.3611)" vector-effect="non-scaling-stroke" style="animation-delay:-10.000s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.4167)" vector-effect="non-scaling-stroke" style="animation-delay:-11.538s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.4722)" vector-effect="non-scaling-stroke" style="animation-delay:-13.077s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.5278)" vector-effect="non-scaling-stroke" style="animation-delay:-14.615s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.5833)" vector-effect="non-scaling-stroke" style="animation-delay:-16.154s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.6389)" vector-effect="non-scaling-stroke" style="animation-delay:-17.692s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.6944)" vector-effect="non-scaling-stroke" style="animation-delay:-19.231s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.7500)" vector-effect="non-scaling-stroke" style="animation-delay:-20.769s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.8056)" vector-effect="non-scaling-stroke" style="animation-delay:-22.308s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.8611)" vector-effect="non-scaling-stroke" style="animation-delay:-23.846s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.9167)" vector-effect="non-scaling-stroke" style="animation-delay:-25.385s"/>
+<circle cx="0" cy="0" r="301.2" fill="none" stroke="#0b6070" stroke-width="1.6" class="kz1" transform="scale(0.9722)" vector-effect="non-scaling-stroke" style="animation-delay:-26.923s"/>
+</g></g>
+<path d="M170 186Q240 176 270 96Q300 36 330 96Q360 176 430 186z" fill="#51a35f" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186H576V210a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#69db7c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186L576 186" fill="none" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(84 186) scale(1)">
+<path d="M-16 0L0 -94" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 0L0 -94" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 0L16 0" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 0L11.5 -26.3" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11.5 -26.3L11.5 -26.3" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11.5 -26.3L7.7 -48.9" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7.7 -48.9L7.7 -48.9" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7.7 -48.9L4.5 -67.7" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-4.5 -67.7L4.5 -67.7" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-94" r="6" fill="#e03131" stroke="#212529" stroke-width="2"/>
+</g>
+<g transform="translate(510 186) scale(0.8)">
+<rect x="-34" y="-46" width="68" height="46" rx="0" fill="#ffe8cc" stroke="#212529" stroke-width="2.5"/>
+<path d="M-42 -46L0 -80L42 -46z" fill="#c0563b" stroke="#212529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="-34" width="18" height="18" rx="0" fill="#a5d8ff" stroke="#212529" stroke-width="2"/>
+<rect x="6" y="-28" width="17" height="28" rx="0" fill="#8d5524" stroke="#212529" stroke-width="2"/>
+<path d="M20 -64L20 -92" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 -90L29 -90" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -83L27 -83" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="32" y="8" width="330" height="34" rx="6" fill="#ffffff" stroke="#0b6070" stroke-width="2" opacity=".96"/>
+<text x="197" y="33" font-size="24" font-weight="bold" fill="#0b6070" text-anchor="middle">televize: kratší vlna</text>
+</g>
+<text x="300" y="506" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">za kopec proniká hůř</text>
+<g transform="translate(0 526)">
+<rect x="22" y="0" width="556" height="220" rx="10" fill="#e7f5ff" stroke="#868e96" stroke-width="2"/>
+<path d="M300 66L576 32.8V186H300z" fill="#5c677d" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 186Q240 176 270 96Q300 36 330 96Q360 176 430 186z" fill="#51a35f" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186H576V210a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#69db7c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 186L576 186" fill="none" stroke="#2b6b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="100" width="12" height="86" rx="0" fill="#495057" stroke="#212529" stroke-width="2"/>
+<path d="M60 78h26l14 -8v44l-14 -8h-26z" fill="#ffd43b" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(108 82.4) rotate(-8.7)" clip-path="url(#k1)"><path d="M-9 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0" fill="none" stroke="#8a5a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="b9t0_828"/></g>
+<g transform="translate(108 92) rotate(-6.9)" clip-path="url(#k2)"><path d="M-9 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0c1.64 -5.33 2.86 -5.33 4.50 0c1.64 5.33 2.86 5.33 4.50 0" fill="none" stroke="#8a5a00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="b9t0_828"/></g>
+<g transform="translate(510 186) scale(0.8)">
+<rect x="-34" y="-46" width="68" height="46" rx="0" fill="#ffe8cc" stroke="#212529" stroke-width="2.5"/>
+<path d="M-42 -46L0 -80L42 -46z" fill="#c0563b" stroke="#212529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="-34" width="18" height="18" rx="0" fill="#a5d8ff" stroke="#212529" stroke-width="2"/>
+<rect x="6" y="-28" width="17" height="28" rx="0" fill="#8d5524" stroke="#212529" stroke-width="2"/>
+<path d="M20 -64L20 -92" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 -90L29 -90" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -83L27 -83" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="32" y="8" width="330" height="34" rx="6" fill="#ffffff" stroke="#8a5a00" stroke-width="2" opacity=".96"/>
+<text x="197" y="33" font-size="24" font-weight="bold" fill="#8a5a00" text-anchor="middle">světlo: velmi krátká vlna</text>
+</g>
+<text x="300" y="738" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">za kopcem je stín</text>
+<text x="300" y="776" font-size="24" fill="#212529" text-anchor="middle">Délky vln na obrázku nejsou v měřítku.</text>
+</svg>

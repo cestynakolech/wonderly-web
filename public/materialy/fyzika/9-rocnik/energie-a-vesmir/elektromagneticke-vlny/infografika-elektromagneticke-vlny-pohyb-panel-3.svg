@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="588" viewBox="0 0 460 588" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Radar na zemi vyšle mikrovlny k letadlu. Mikrovlny se od letadla odrazí a vrátí se k radaru. Pak se na obrazovce objeví bod, radar poznal letadlo. Zpomaleno, není v měřítku.">
+<title>Elektromagnetické vlny v pohybu 3/3: Jak radar pozná letadlo</title>
+<!-- Opora: výklad, bod Mikrovlny. Vlna letí tam i zpět stejně rychle, odraz začíná při dopadu čela. Letadlo stojí: za dobu letu vlny se téměř nepohne. Smyčka 8 s. -->
+<style>
+.tam { animation: tam 8s linear infinite; }
+@keyframes tam { 0%, 3.75% { transform: translateX(-70px); opacity: 1; } 46.25%, 100% { transform: translateX(300.2px); opacity: 1; } }
+.zpet { animation: zpet 8s linear infinite; }
+@keyframes zpet { 0%, 38.21% { transform: translateX(300.2px); opacity: 1; } 80.71%, 100% { transform: translateX(-70px); opacity: 1; } }
+.bod { animation: bod 8s linear infinite; }
+@keyframes bod { 0%, 72.68% { opacity: 0; } 74.55%, 96% { opacity: 1; } 100% { opacity: 0; } }
+.r1 { animation: r1 8s linear infinite; }
+@keyframes r1 { 0%, 3.75% { opacity: 0; } 5.62%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.r2 { animation: r2 8s linear infinite; }
+@keyframes r2 { 0%, 38.21% { opacity: 0; } 40.09%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.r3 { animation: r3 8s linear infinite; }
+@keyframes r3 { 0%, 72.68% { opacity: 0; } 74.55%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tam, .zpet, .bod, .r1, .r2, .r3 { animation: none; } }
+</style>
+<defs><clipPath id="dr"><rect x="0" y="-30" width="300.2" height="60"/></clipPath></defs>
+<rect x="0" y="0" width="460" height="588" rx="0" fill="#f8f9fa" stroke="none" stroke-width="2"/>
+<rect x="26" y="22" width="420" height="552" rx="10" fill="#2b2a26" stroke="none" stroke-width="2"/>
+<rect x="20" y="16" width="420" height="552" rx="10" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2.5"/>
+<circle cx="52" cy="50" r="17" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2"/>
+<text x="52" y="57" font-size="21" font-weight="bold" fill="#b8460b" text-anchor="middle">3</text>
+<text x="80" y="59" font-size="26" font-weight="bold" fill="#212529" text-anchor="start">Jak radar pozná letadlo</text>
+<rect x="32" y="82" width="396" height="326" rx="0" fill="#e7f1fa" stroke="none" stroke-width="2"/>
+<rect x="32" y="398" width="396" height="30" rx="0" fill="#69db7c" stroke="none" stroke-width="2"/>
+<path d="M32 398L428 398" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(84 128) scale(1)">
+<path d="M-34 10a12 12 0 0 1 4 -23a18 18 0 0 1 33 -5a14 14 0 0 1 25 10a10 10 0 0 1 2 18z" fill="#ffffff" stroke="#a9bccb" stroke-width="2"/></g>
+<g transform="translate(206 116) scale(1)">
+<path d="M-34 10a12 12 0 0 1 4 -23a18 18 0 0 1 33 -5a14 14 0 0 1 25 10a10 10 0 0 1 2 18z" fill="#ffffff" stroke="#a9bccb" stroke-width="2"/></g>
+<g transform="translate(112 344) rotate(-38.8)"><g clip-path="url(#dr)"><g transform="translate(0 -13)"><g transform="translate(150 0)" class="tam"><path d="M0 0c2.37 -12.00 4.13 -12.00 6.50 0c2.37 12.00 4.13 12.00 6.50 0c2.37 -12.00 4.13 -12.00 6.50 0c2.37 12.00 4.13 12.00 6.50 0c2.37 -12.00 4.13 -12.00 6.50 0c2.37 12.00 4.13 12.00 6.50 0c2.37 -12.00 4.13 -12.00 6.50 0c2.37 12.00 4.13 12.00 6.50 0" fill="none" stroke="#0b6070" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 0L57 0" fill="none" stroke="#0b6070" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 0L57 7.2L57 -7.2z" fill="#0b6070"/>
+</g></g><g transform="translate(0 13)"><g transform="translate(70 0)" class="zpet"><path d="M18 0c2.37 -9.33 4.13 -9.33 6.50 0c2.37 9.33 4.13 9.33 6.50 0c2.37 -9.33 4.13 -9.33 6.50 0c2.37 9.33 4.13 9.33 6.50 0c2.37 -9.33 4.13 -9.33 6.50 0c2.37 9.33 4.13 9.33 6.50 0c2.37 -9.33 4.13 -9.33 6.50 0c2.37 9.33 4.13 9.33 6.50 0" fill="none" stroke="#b8460b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 0L13 0" fill="none" stroke="#b8460b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L13 -7.2L13 7.2z" fill="#b8460b"/>
+</g></g></g></g>
+<g transform="translate(352 148)"><path d="M-52 4Q-50 -9 -30 -10H34L52 -30H62L56 -2Q54 9 38 9H-34Q-50 9 -52 4z" fill="#f1f3f5" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 2L22 28H34L18 2z" fill="#adb5bd" stroke="#212529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 -4L64 -8H70L58 2z" fill="#adb5bd" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-24" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+<circle cx="-14" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+<circle cx="-4" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+<circle cx="6" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+<circle cx="16" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+<circle cx="26" cy="-3" r="2.6" fill="#1c7ed6" stroke="none" stroke-width="2"/>
+</g>
+<path d="M84 398L96 352H112L124 398z" fill="#868e96" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(106 348) rotate(-38.8)"><path d="M10 -44Q-22 0 10 44z" fill="#dee2e6" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 0L24 0" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24" cy="0" r="5" fill="#c92a2a" stroke="#212529" stroke-width="2"/>
+</g>
+<rect x="252" y="266" width="164" height="124" rx="8" fill="#495057" stroke="#212529" stroke-width="3"/>
+<circle cx="334" cy="328" r="50" fill="#0b3d2e" stroke="#212529" stroke-width="2"/>
+<circle cx="334" cy="328" r="17" fill="none" stroke="#51cf66" stroke-width="1.5"/>
+<circle cx="334" cy="328" r="34" fill="none" stroke="#51cf66" stroke-width="1.5"/>
+<path d="M284 328L384 328" fill="none" stroke="#51cf66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334 278L334 378" fill="none" stroke="#51cf66" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="390" width="32" height="10" rx="0" fill="#212529" stroke="none" stroke-width="2"/>
+<g class="bod"><circle cx="354" cy="306" r="8" fill="#fff3bf" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="352" y="118" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">letadlo</text>
+<text x="178" y="422" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">radar</text>
+<text x="334" y="422" font-size="20" font-weight="bold" fill="#212529" text-anchor="middle">obrazovka</text>
+<text x="60" y="462" font-size="22" font-weight="bold" fill="#0b6070" text-anchor="start" class="r1">1. radar vyšle mikrovlny</text>
+<text x="60" y="492" font-size="22" font-weight="bold" fill="#b8460b" text-anchor="start" class="r2">2. od letadla se odrazí</text>
+<text x="60" y="522" font-size="22" font-weight="bold" fill="#212529" text-anchor="start" class="r3">3. radar pozná letadlo</text>
+<text x="230" y="554" font-size="20" fill="#212529" text-anchor="middle">Zpomaleno, není v měřítku.</text>
+</svg>

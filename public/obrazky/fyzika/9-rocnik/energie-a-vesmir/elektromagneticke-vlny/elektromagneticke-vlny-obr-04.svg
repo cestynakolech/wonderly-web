@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="672" viewBox="0 0 600 672" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Vysílač posílá rádiovou vlnu k rádiu. Pod tím čtyři skupiny rádiových vln od nejdelších: dlouhé 30 000 až 1 000 m, střední 600 až 150 m, krátké 50 až 15 m, velmi krátké 15 až 1 m.">
+<title>Čtyři skupiny rádiových vln</title>
+<rect x="3" y="3" width="594" height="666" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">Čtyři skupiny rádiových vln</text>
+<rect x="22" y="66" width="556" height="190" rx="10" fill="#e7f5ff" stroke="#868e96" stroke-width="2"/>
+<path d="M24 224Q300 206 576 224V246a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#69db7c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(90 224) scale(1)">
+<path d="M-21.8 0L0 -128" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.8 0L0 -128" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-21.8 0L21.8 0" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-21.8 0L15.7 -35.8" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15.7 -35.8L15.7 -35.8" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15.7 -35.8L10.4 -66.6" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10.4 -66.6L10.4 -66.6" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10.4 -66.6L6.1 -92.2" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.1 -92.2L6.1 -92.2" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-128" r="6" fill="#e03131" stroke="#212529" stroke-width="2"/>
+</g>
+<path d="M104 118c16.39 -29.33 28.61 -29.33 45.00 0c16.39 29.33 28.61 29.33 45.00 0c16.39 -29.33 28.61 -29.33 45.00 0c16.39 29.33 28.61 29.33 45.00 0c16.39 -29.33 28.61 -29.33 45.00 0c16.39 29.33 28.61 29.33 45.00 0c16.39 -29.33 28.61 -29.33 45.00 0c16.39 29.33 28.61 29.33 45.00 0" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M464 118L473 118" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M486 118L473 125.2L473 110.8z" fill="#1864ab"/>
+<rect x="456" y="206" width="100" height="10" rx="0" fill="#8d5524" stroke="#212529" stroke-width="2"/>
+<path d="M468 216L468 230" fill="none" stroke="#6f4518" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M544 216L544 230" fill="none" stroke="#6f4518" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(506 176) scale(0.68)">
+<path d="M38 -34L62 -78" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="-78" r="4" fill="#495057" stroke="none" stroke-width="2"/>
+<rect x="-62" y="-36" width="124" height="74" rx="10" fill="#c9793a" stroke="#212529" stroke-width="3"/>
+<circle cx="-28" cy="2" r="25" fill="#4a3728" stroke="#212529" stroke-width="2.5"/>
+<path d="M-44 -8L-12 -8" fill="none" stroke="#d9b98c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-44 2L-12 2" fill="none" stroke="#d9b98c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-44 12L-12 12" fill="none" stroke="#d9b98c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="-24" width="44" height="18" rx="3" fill="#fff3bf" stroke="#212529" stroke-width="2"/>
+<path d="M26 -23L26 -8" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="18" cy="16" r="8" fill="#f1f3f5" stroke="#212529" stroke-width="2"/>
+<circle cx="42" cy="16" r="8" fill="#f1f3f5" stroke="#212529" stroke-width="2"/>
+<rect x="-50" y="38" width="16" height="6" rx="0" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="34" y="38" width="16" height="6" rx="0" fill="#212529" stroke="none" stroke-width="2"/>
+</g>
+<text x="182" y="196" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">vysílač</text>
+<text x="400" y="196" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">rádio</text>
+<rect x="22" y="270" width="556" height="80" rx="10" fill="#ffffff" stroke="#1864ab" stroke-width="2.5"/>
+<text x="44" y="304" font-size="26" font-weight="bold" fill="#1864ab" text-anchor="start">dlouhé</text>
+<text x="44" y="335" font-size="24" fill="#212529" text-anchor="start">30 000 až 1 000 m</text>
+<path d="M340 310c38.24 -29.33 66.76 -29.33 105.00 0c38.24 29.33 66.76 29.33 105.00 0" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="358" width="556" height="80" rx="10" fill="#ffffff" stroke="#1864ab" stroke-width="2.5"/>
+<text x="44" y="392" font-size="26" font-weight="bold" fill="#1864ab" text-anchor="start">střední</text>
+<text x="44" y="423" font-size="24" fill="#212529" text-anchor="start">600 až 150 m</text>
+<path d="M340 398c19.12 -29.33 33.38 -29.33 52.50 0c19.12 29.33 33.38 29.33 52.50 0c19.12 -29.33 33.38 -29.33 52.50 0c19.12 29.33 33.38 29.33 52.50 0" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="446" width="556" height="80" rx="10" fill="#ffffff" stroke="#1864ab" stroke-width="2.5"/>
+<text x="44" y="480" font-size="26" font-weight="bold" fill="#1864ab" text-anchor="start">krátké</text>
+<text x="44" y="511" font-size="24" fill="#212529" text-anchor="start">50 až 15 m</text>
+<path d="M340 486c9.56 -29.33 16.69 -29.33 26.25 0c9.56 29.33 16.69 29.33 26.25 0c9.56 -29.33 16.69 -29.33 26.25 0c9.56 29.33 16.69 29.33 26.25 0c9.56 -29.33 16.69 -29.33 26.25 0c9.56 29.33 16.69 29.33 26.25 0c9.56 -29.33 16.69 -29.33 26.25 0c9.56 29.33 16.69 29.33 26.25 0" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="534" width="556" height="80" rx="10" fill="#ffffff" stroke="#1864ab" stroke-width="2.5"/>
+<text x="44" y="568" font-size="26" font-weight="bold" fill="#1864ab" text-anchor="start">velmi krátké</text>
+<text x="44" y="599" font-size="24" fill="#212529" text-anchor="start">15 až 1 m</text>
+<path d="M340 574c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0c4.78 -29.33 8.34 -29.33 13.12 0c4.78 29.33 8.34 29.33 13.12 0" fill="none" stroke="#1864ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="650" font-size="24" fill="#212529" text-anchor="middle">Délky vln na obrázku nejsou v měřítku.</text>
+</svg>

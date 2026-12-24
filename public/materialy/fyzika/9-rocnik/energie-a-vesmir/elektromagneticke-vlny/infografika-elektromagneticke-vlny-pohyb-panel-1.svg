@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="548" viewBox="0 0 460 548" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Vlna běží doprava. Elektrické pole kmitá svisle, magnetické vodorovně, obě kolmo na směr šíření. Silné šipky v jednom místě ukazují, že obě pole rostou a klesají společně. Zpomaleno.">
+<title>Elektromagnetické vlny v pohybu 1/3: Dvě pole v jedné vlně</title>
+<!-- Opora: výklad, oddíl Co je elektromagnetická vlna. Obě křivky mají stejnou fázi, E x B míří ve směru šíření. Smyčka 8 s = jedna perioda. -->
+<style>
+.beh { animation: beh 8s linear infinite; }
+@keyframes beh { to { transform: translateX(138px); } }
+.sila { animation: sila 8s linear infinite; }
+@keyframes sila { 0% { transform: scale(1.0000); } 3.125% { transform: scale(0.9808); } 6.25% { transform: scale(0.9239); } 9.375% { transform: scale(0.8315); } 12.5% { transform: scale(0.7071); } 15.625% { transform: scale(0.5556); } 18.75% { transform: scale(0.3827); } 21.875% { transform: scale(0.1951); } 25% { transform: scale(0.0000); } 28.125% { transform: scale(-0.1951); } 31.25% { transform: scale(-0.3827); } 34.375% { transform: scale(-0.5556); } 37.5% { transform: scale(-0.7071); } 40.625% { transform: scale(-0.8315); } 43.75% { transform: scale(-0.9239); } 46.875% { transform: scale(-0.9808); } 50% { transform: scale(-1.0000); } 53.125% { transform: scale(-0.9808); } 56.25% { transform: scale(-0.9239); } 59.375% { transform: scale(-0.8315); } 62.5% { transform: scale(-0.7071); } 65.625% { transform: scale(-0.5556); } 68.75% { transform: scale(-0.3827); } 71.875% { transform: scale(-0.1951); } 75% { transform: scale(-0.0000); } 78.125% { transform: scale(0.1951); } 81.25% { transform: scale(0.3827); } 84.375% { transform: scale(0.5556); } 87.5% { transform: scale(0.7071); } 90.625% { transform: scale(0.8315); } 93.75% { transform: scale(0.9239); } 96.875% { transform: scale(0.9808); } 100% { transform: scale(1.0000); } }
+@media (prefers-reduced-motion: reduce) { .beh, .sila { animation: none; } }
+</style>
+<defs><clipPath id="ce"><rect x="92" y="154" width="276" height="192"/></clipPath><clipPath id="cb"><path d="M32.5 298L308.5 298L427.5 202L151.5 202z"/></clipPath></defs>
+<rect x="0" y="0" width="460" height="548" rx="0" fill="#f8f9fa" stroke="none" stroke-width="2"/>
+<rect x="26" y="22" width="420" height="512" rx="10" fill="#2b2a26" stroke="none" stroke-width="2"/>
+<rect x="20" y="16" width="420" height="512" rx="10" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2.5"/>
+<circle cx="52" cy="50" r="17" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2"/>
+<text x="52" y="57" font-size="21" font-weight="bold" fill="#b8460b" text-anchor="middle">1</text>
+<text x="80" y="59" font-size="26" font-weight="bold" fill="#212529" text-anchor="start">Dvě pole v jedné vlně</text>
+<path d="M37.4 294L313.4 294L422.6 206L146.6 206z" fill="#dbe9f8" stroke="#9db9d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 162H368V338H92z" fill="#fbe3e3" stroke="#dba6a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".6"/>
+<g clip-path="url(#cb)"><g class="beh"><path d="M-57.5 250L-104.8 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-34.5 250L-81.8 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 250L58.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.5 250L81.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.5 250L33.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 250L56.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149.5 250L196.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172.5 250L219.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.5 250L171.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M241.5 250L194.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.5 250L334.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310.5 250L357.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356.5 250L309.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M379.5 250L332.2 288.1" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425.5 250L472.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M448.5 250L495.8 211.9" fill="none" stroke="#1864ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-80.5 250C-128.1 308.7 -109.4 308.7 -11.5 250C86.4 191.3 105.1 191.3 57.5 250C9.9 308.7 28.6 308.7 126.5 250C224.4 191.3 243.1 191.3 195.5 250C147.9 308.7 166.6 308.7 264.5 250C362.4 191.3 381.1 191.3 333.5 250C285.9 308.7 304.6 308.7 402.5 250C500.4 191.3 519.1 191.3 471.5 250" fill="none" stroke="#1864ab" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 7"/>
+</g></g>
+<path d="M42 250L415 250" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428 250L415 257.1L415 242.8z" fill="#212529"/>
+<g clip-path="url(#ce)"><g class="beh"><path d="M-57.5 250L-57.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-34.5 250L-34.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.5 250L11.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.5 250L34.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.5 250L80.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 250L103.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149.5 250L149.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172.5 250L172.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.5 250L218.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M241.5 250L241.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.5 250L287.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310.5 250L310.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356.5 250L356.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M379.5 250L379.5 173.8" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425.5 250L425.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M448.5 250L448.5 326.2" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-80.5 250C-55.4 132.7 -36.6 132.7 -11.5 250C13.6 367.3 32.4 367.3 57.5 250C82.6 132.7 101.4 132.7 126.5 250C151.6 367.3 170.4 367.3 195.5 250C220.6 132.7 239.4 132.7 264.5 250C289.6 367.3 308.4 367.3 333.5 250C358.6 132.7 377.4 132.7 402.5 250C427.6 367.3 446.4 367.3 471.5 250" fill="none" stroke="#c92a2a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+<g transform="translate(230 250)"><g class="sila"><path d="M0 0L-39 31.4" fill="none" stroke="#1864ab" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-54.6 44L-45.9 22.9L-32.1 40z" fill="#1864ab"/>
+<path d="M0 0L0 -66" fill="none" stroke="#c92a2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -88L12.1 -66L-12.1 -66z" fill="#c92a2a"/>
+</g></g>
+<circle cx="230" cy="250" r="5" fill="#212529" stroke="none" stroke-width="2"/>
+<text x="230" y="112" font-size="24" font-weight="bold" fill="#c92a2a" text-anchor="middle">elektrické pole</text>
+<text x="230" y="142" font-size="20" fill="#c92a2a" text-anchor="middle">(plná čára)</text>
+<text x="230" y="372" font-size="24" font-weight="bold" fill="#1864ab" text-anchor="middle">magnetické pole</text>
+<text x="230" y="400" font-size="20" fill="#1864ab" text-anchor="middle">(čárkovaná čára)</text>
+<path d="M40 420L420 420" fill="none" stroke="#ced4da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="452" font-size="22" font-weight="bold" fill="#212529" text-anchor="middle">Obě pole se mění společně.</text>
+<text x="230" y="484" font-size="22" fill="#212529" text-anchor="middle">Vlna se šíří a přenáší energii.</text>
+<text x="230" y="514" font-size="20" fill="#212529" text-anchor="middle">Zpomaleno, není v měřítku.</text>
+</svg>

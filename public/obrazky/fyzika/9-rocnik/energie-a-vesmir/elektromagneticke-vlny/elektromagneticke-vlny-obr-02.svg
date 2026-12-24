@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="696" viewBox="0 0 600 696" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Dva grafy pod sebou. Horní vlna je delší a má nižší frekvenci, dolní má poloviční vlnovou délku a dvojnásobnou frekvenci. Vlnová délka lambda je vyznačená mezi dvěma sousedními vrcholy. Obě vlny letí stejně rychle, platí f = c : λ.">
+<title>Délka vlny a frekvence</title>
+<rect x="3" y="3" width="594" height="690" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">Délka vlny a frekvence</text>
+<text x="40" y="90" font-size="25" font-weight="bold" fill="#1864ab" text-anchor="start">delší vlna</text>
+<text x="568" y="90" font-size="25" font-weight="bold" fill="#1864ab" text-anchor="end">nižší frekvence</text>
+<path d="M50 268L50 119" fill="none" stroke="#495057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 106L57.1 119L42.9 119z" fill="#495057"/>
+<path d="M50 190L559 190" fill="none" stroke="#495057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 190L559 197.2L559 182.8z" fill="#495057"/>
+<path d="M50 190c43.70 -66.67 76.30 -66.67 120.00 0c43.70 66.67 76.30 66.67 120.00 0c43.70 -66.67 76.30 -66.67 120.00 0c43.70 66.67 76.30 66.67 120.00 0" fill="none" stroke="#1864ab" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 140L110 112" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M350 140L350 112" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M230 120L121 120" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 120L121 114L121 126z" fill="#212529"/>
+<path d="M230 120L339 120" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 120L339 126L339 114z" fill="#212529"/>
+<circle cx="110" cy="140" r="6" fill="#1864ab" stroke="#212529" stroke-width="2"/>
+<circle cx="350" cy="140" r="6" fill="#1864ab" stroke="#212529" stroke-width="2"/>
+<text x="362" y="129" font-size="27" font-weight="bold" fill="#212529" text-anchor="start">λ</text>
+<text x="568" y="272" font-size="22" fill="#212529" text-anchor="end">vzdálenost</text>
+<text x="62" y="272" font-size="22" fill="#212529" text-anchor="start">pole</text>
+<text x="40" y="340" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="start">kratší vlna</text>
+<text x="568" y="340" font-size="25" font-weight="bold" fill="#c92a2a" text-anchor="end">vyšší frekvence</text>
+<path d="M50 518L50 369" fill="none" stroke="#495057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 356L57.1 369L42.9 369z" fill="#495057"/>
+<path d="M50 440L559 440" fill="none" stroke="#495057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 440L559 447.1L559 432.9z" fill="#495057"/>
+<path d="M50 440c21.85 -66.67 38.15 -66.67 60.00 0c21.85 66.67 38.15 66.67 60.00 0c21.85 -66.67 38.15 -66.67 60.00 0c21.85 66.67 38.15 66.67 60.00 0c21.85 -66.67 38.15 -66.67 60.00 0c21.85 66.67 38.15 66.67 60.00 0c21.85 -66.67 38.15 -66.67 60.00 0c21.85 66.67 38.15 66.67 60.00 0" fill="none" stroke="#c92a2a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 390L80 362" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M200 390L200 362" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M140 370L91 370" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 370L91 363.9L91 376.1z" fill="#212529"/>
+<path d="M140 370L189 370" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 370L189 376.1L189 363.9z" fill="#212529"/>
+<circle cx="80" cy="390" r="6" fill="#c92a2a" stroke="#212529" stroke-width="2"/>
+<circle cx="200" cy="390" r="6" fill="#c92a2a" stroke="#212529" stroke-width="2"/>
+<text x="212" y="379" font-size="27" font-weight="bold" fill="#212529" text-anchor="start">λ</text>
+<text x="568" y="522" font-size="22" fill="#212529" text-anchor="end">vzdálenost</text>
+<text x="62" y="522" font-size="22" fill="#212529" text-anchor="start">pole</text>
+<rect x="40" y="548" width="520" height="128" rx="12" fill="#fff9db" stroke="#e67700" stroke-width="2.5"/>
+<text x="300" y="588" font-size="32" font-weight="bold" fill="#212529" text-anchor="middle">f = c : λ</text>
+<text x="300" y="624" font-size="24" fill="#212529" text-anchor="middle">Obě vlny letí stejně rychle.</text>
+<text x="300" y="656" font-size="24" fill="#212529" text-anchor="middle">Poloviční délka, dvojnásobná frekvence.</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="748" viewBox="0 0 600 748" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Ze Slunce letí UV záření k Zemi. Velkou část pohltí vrstva ozonu vysoko v atmosféře, slabší zbytek projde. Člověk se před ním chrání stínem slunečníku, oblečením, brýlemi s UV filtrem a opalovacím krémem.">
+<title>Ochrana před UV zářením</title>
+<!-- Pohyb: záření letí od Slunce, většina končí v ozonu. Bez pohybu zůstává úplný obrázek. -->
+<style>
+.b15t1 { animation: b15t1 1s linear infinite; }
+@keyframes b15t1 { to { transform: translateX(15px); } }
+@media (prefers-reduced-motion: reduce) { .b15t1 { animation: none; } }
+</style>
+<defs><clipPath id="k1"><rect x="0" y="-12" width="221.7" height="24"/></clipPath><clipPath id="k2"><rect x="0" y="-12" width="152" height="24"/></clipPath><clipPath id="k3"><rect x="0" y="-12" width="82.6" height="24"/></clipPath><clipPath id="k4"><rect x="0" y="-12" width="138.8" height="24"/></clipPath><clipPath id="k5"><rect x="0" y="-12" width="190.5" height="24"/></clipPath><clipPath id="k6"><rect x="0" y="-12" width="90" height="24"/></clipPath><clipPath id="k7"><rect x="0" y="-11" width="135.8" height="22"/></clipPath><clipPath id="k8"><rect x="0" y="-12" width="105" height="24"/></clipPath><clipPath id="k9"><rect x="0" y="-11" width="342.1" height="22"/></clipPath></defs>
+<rect x="3" y="3" width="594" height="742" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">Ochrana před UV zářením</text>
+<rect x="22" y="66" width="556" height="560" rx="10" fill="#d0ebff" stroke="#868e96" stroke-width="2"/>
+<g transform="translate(300 126) scale(1)">
+<path d="M40 0L51 0" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.6 20L44.2 25.5" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 34.6L25.5 44.2" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.000 40L0.000 51" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 34.6L-25.5 44.2" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-34.6 20L-44.2 25.5" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-40 0.000L-51 0.000" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-34.6 -20L-44.2 -25.5" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 -34.6L-25.5 -44.2" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -40L0 -51" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -34.6L25.5 -44.2" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.6 -20L44.2 -25.5" fill="none" stroke="#e67700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="34" fill="#ffd43b" stroke="#e67700" stroke-width="3"/>
+</g>
+<text x="104" y="112" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Slunce</text>
+<text x="476" y="112" font-size="25" font-weight="bold" fill="#5f3dc4" text-anchor="middle">UV záření</text>
+<rect x="24" y="246" width="552" height="58" rx="0" fill="#a5b4fc" stroke="none" stroke-width="2"/>
+<circle cx="40" cy="258" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="87" cy="277" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="134" cy="260" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="181" cy="279" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="228" cy="262" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="275" cy="281" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="322" cy="264" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="369" cy="283" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="416" cy="266" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="463" cy="285" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="510" cy="268" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="557" cy="287" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="74" cy="270" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="121" cy="289" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="168" cy="272" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="215" cy="291" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="262" cy="274" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="309" cy="293" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="356" cy="276" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="403" cy="259" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="450" cy="278" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="497" cy="261" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="544" cy="280" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="61" cy="263" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="108" cy="282" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="155" cy="265" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="202" cy="284" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="249" cy="267" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="296" cy="286" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="343" cy="269" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="390" cy="288" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="437" cy="271" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="484" cy="290" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<circle cx="531" cy="273" r="3.5" fill="#4c5fd5" stroke="none" stroke-width="2"/>
+<path d="M24 560Q300 540 576 560V616a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#ffe8a3" stroke="#c99a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(268 180) rotate(158.295)" clip-path="url(#k1)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(278 180) rotate(147.355)" clip-path="url(#k2)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(308 180) rotate(83.047)" clip-path="url(#k3)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(328 180) rotate(36.209)" clip-path="url(#k4)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(338 180) rotate(25.489)" clip-path="url(#k5)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(288 184) rotate(112.932)" clip-path="url(#k6)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(252.932 266.887) rotate(112.932)" clip-path="url(#k7)"><path d="M-15 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(318 180) rotate(56.31)" clip-path="url(#k8)"><path d="M-15 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0c2.73 -8.00 4.77 -8.00 7.50 0c2.73 8.00 4.77 8.00 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<g transform="translate(376.244 267.365) rotate(56.31)" clip-path="url(#k9)"><path d="M-15 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0c2.73 -6.67 4.77 -6.67 7.50 0c2.73 6.67 4.77 6.67 7.50 0" fill="none" stroke="#5f3dc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="b15t1"/></g>
+<rect x="30" y="270" width="176" height="32" rx="6" fill="#ffffff" stroke="#4c5fd5" stroke-width="2"/>
+<text x="118" y="295" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">vrstva ozonu</text>
+<ellipse cx="152" cy="578" rx="112" ry="11" fill="#cfae5b"/><path d="M170 392L170 578" fill="none" stroke="#6f4518" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 440Q60 384 170 382Q280 384 290 440Q250 424 210 440Q170 424 130 440Q90 424 50 440z" fill="#e8590c" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="204" y="536" width="13" height="34" rx="0" fill="#ffd8a8" stroke="#212529" stroke-width="2"/>
+<rect x="222" y="536" width="13" height="34" rx="0" fill="#ffd8a8" stroke="#212529" stroke-width="2"/>
+<rect x="198" y="568" width="20" height="8" rx="3" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="222" y="568" width="20" height="8" rx="3" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="200" y="520" width="39" height="24" rx="3" fill="#364fc7" stroke="#212529" stroke-width="2.5"/>
+<rect x="196" y="482" width="47" height="44" rx="8" fill="#2f9e44" stroke="#212529" stroke-width="2.5"/>
+<circle cx="219" cy="464" r="17" fill="#ffd8a8" stroke="#212529" stroke-width="2.5"/>
+<path d="M202 462a17 17 0 0 1 34 0q-17 -8 -34 0z" fill="#6f4518" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="206" y="463" width="12" height="8" rx="3" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="221" y="463" width="12" height="8" rx="3" fill="#212529" stroke="none" stroke-width="2"/>
+<path d="M216 465L223 465" fill="none" stroke="#212529" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 492L188 520" fill="none" stroke="#212529" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 492L188 520" fill="none" stroke="#37b24d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239 492L252 520" fill="none" stroke="#212529" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M239 492L252 520" fill="none" stroke="#37b24d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="536" width="26" height="40" rx="4" fill="#ffffff" stroke="#212529" stroke-width="2.5"/>
+<rect x="318" y="526" width="14" height="11" rx="0" fill="#e8590c" stroke="#212529" stroke-width="2"/>
+<path d="M316 556L334 556" fill="none" stroke="#e8590c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="480" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">stín</text>
+<text x="300" y="470" font-size="22" font-weight="bold" fill="#212529" text-anchor="start">brýle s UV filtrem</text>
+<path d="M295 463L240 466" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="512" font-size="22" font-weight="bold" fill="#212529" text-anchor="start">oblečení</text>
+<path d="M295 505L250 502" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="566" font-size="22" font-weight="bold" fill="#212529" text-anchor="start">opalovací krém</text>
+<text x="300" y="662" font-size="25" font-weight="bold" fill="#212529" text-anchor="middle">Velkou část UV záření pohltí ozon.</text>
+<text x="300" y="694" font-size="25" fill="#212529" text-anchor="middle">Před zbytkem se chráníme sami.</text>
+<text x="300" y="726" font-size="24" fill="#212529" text-anchor="middle">Obrázek není v měřítku.</text>
+</svg>

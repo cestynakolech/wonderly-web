@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="748" viewBox="0 0 600 748" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Nahoře mikrovlnná trouba v řezu, uvnitř se ohřívá miska s jídlem a vlna měří asi 12 cm. Dole vysílač posílá mikrovlny k mobilu a k televizi.">
+<title>K čemu slouží mikrovlny</title>
+<rect x="3" y="3" width="594" height="742" rx="14" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+<text x="300" y="44" font-size="29" font-weight="bold" fill="#212529" text-anchor="middle">K čemu slouží mikrovlny</text>
+<rect x="22" y="66" width="556" height="320" rx="10" fill="#ffffff" stroke="#868e96" stroke-width="2"/>
+<text x="300" y="100" font-size="26" font-weight="bold" fill="#0b6070" text-anchor="middle">ohřívají jídlo</text>
+<rect x="52" y="122" width="470" height="220" rx="10" fill="#dee2e6" stroke="#212529" stroke-width="3"/>
+<rect x="68" y="138" width="330" height="188" rx="4" fill="#fff9db" stroke="#212529" stroke-width="3"/>
+<rect x="84" y="342" width="26" height="10" rx="0" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="466" y="342" width="26" height="10" rx="0" fill="#212529" stroke="none" stroke-width="2"/>
+<rect x="416" y="142" width="88" height="36" rx="4" fill="#212529" stroke="none" stroke-width="2"/>
+<circle cx="460" cy="226" r="24" fill="#868e96" stroke="#212529" stroke-width="3"/>
+<path d="M460 226L460 208" fill="none" stroke="#212529" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="420" y="282" width="80" height="32" rx="5" fill="#868e96" stroke="#212529" stroke-width="2.5"/>
+<path d="M68 218c24.04 -29.33 41.96 -29.33 66.00 0c24.04 29.33 41.96 29.33 66.00 0c24.04 -29.33 41.96 -29.33 66.00 0c24.04 29.33 41.96 29.33 66.00 0c24.04 -29.33 41.96 -29.33 66.00 0" fill="none" stroke="#0b6070" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 196L101 172" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M233 196L233 172" fill="none" stroke="#212529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M167 178L112 178" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 178L112 171.9L112 184.1z" fill="#212529"/>
+<path d="M167 178L222 178" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 178L222 184.1L222 171.9z" fill="#212529"/>
+<text x="167" y="167" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">asi 12 cm</text>
+<ellipse cx="233" cy="312" rx="110" ry="9" fill="#adb5bd" stroke="#212529" stroke-width="2"/><path d="M173 262h120q-4 46 -30 46h-60q-26 0 -30 -46z" fill="#e8590c" stroke="#212529" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="233" cy="262" rx="60" ry="10" fill="#ffc078" stroke="#212529" stroke-width="3"/><text x="300" y="376" font-size="23" fill="#212529" text-anchor="middle">mikrovlnná trouba</text>
+<rect x="22" y="400" width="556" height="296" rx="10" fill="#e7f5ff" stroke="#868e96" stroke-width="2"/>
+<path d="M24 636H576V686a8 8 0 0 1 -8 8H32a8 8 0 0 1 -8 -8z" fill="#69db7c" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="434" font-size="26" font-weight="bold" fill="#0b6070" text-anchor="middle">přenášejí signál</text>
+<g transform="translate(300 636) scale(1)">
+<path d="M-28.9 0L0 -170" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.9 0L0 -170" fill="none" stroke="#343a40" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-28.9 0L28.9 0" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-28.9 0L20.8 -47.6" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20.8 -47.6L20.8 -47.6" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20.8 -47.6L13.9 -88.4" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13.9 -88.4L13.9 -88.4" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13.9 -88.4L8.1 -122.4" fill="none" stroke="#343a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8.1 -122.4L8.1 -122.4" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-170" r="6" fill="#e03131" stroke="#212529" stroke-width="2"/>
+</g>
+<path d="M0 0c4.73 -13.33 8.27 -13.33 13.00 0c4.73 13.33 8.27 13.33 13.00 0c4.73 -13.33 8.27 -13.33 13.00 0c4.73 13.33 8.27 13.33 13.00 0c4.73 -13.33 8.27 -13.33 13.00 0c4.73 13.33 8.27 13.33 13.00 0c4.73 -13.33 8.27 -13.33 13.00 0c4.73 13.33 8.27 13.33 13.00 0c4.73 -13.33 8.27 -13.33 13.00 0c4.73 13.33 8.27 13.33 13.00 0" fill="none" stroke="#0b6070" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(284 474) rotate(147)"/>
+<path d="M0 0c6.56 -16.00 11.44 -16.00 18.00 0c6.56 16.00 11.44 16.00 18.00 0c6.56 -16.00 11.44 -16.00 18.00 0c6.56 16.00 11.44 16.00 18.00 0c6.56 -16.00 11.44 -16.00 18.00 0c6.56 16.00 11.44 16.00 18.00 0" fill="none" stroke="#0b6070" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(316 474) rotate(35)"/>
+<g transform="translate(128 588) scale(1.1)">
+<rect x="-21" y="-40" width="42" height="80" rx="7" fill="#212529" stroke="#212529" stroke-width="2"/>
+<rect x="-16" y="-31" width="32" height="56" rx="2" fill="#d0ebff" stroke="none" stroke-width="2"/>
+<path d="M-10 -22h20a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12l-6 6v-6h-2a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3z" fill="#fff" stroke="#1864ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="32" r="4" fill="#adb5bd" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(472 583) scale(1.05)">
+<rect x="-62" y="-42" width="124" height="76" rx="5" fill="#212529" stroke="#212529" stroke-width="2"/>
+<rect x="-55" y="-35" width="110" height="62" rx="0" fill="#a5d8ff" stroke="none" stroke-width="2"/>
+<path d="M-55 27l34 -30l22 18l20 -14l34 26z" fill="#51cf66" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34" cy="-20" r="8" fill="#ffd43b" stroke="none" stroke-width="2"/>
+<rect x="-6" y="34" width="12" height="12" rx="0" fill="#495057" stroke="none" stroke-width="2"/>
+<rect x="-30" y="45" width="60" height="6" rx="2" fill="#495057" stroke="none" stroke-width="2"/>
+</g>
+<text x="128" y="670" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">mobil</text>
+<text x="300" y="670" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">vysílač</text>
+<text x="472" y="670" font-size="24" font-weight="bold" fill="#212529" text-anchor="middle">televize</text>
+<text x="300" y="726" font-size="24" fill="#212529" text-anchor="middle">Vlny u vysílače nejsou v měřítku.</text>
+</svg>
