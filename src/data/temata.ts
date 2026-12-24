@@ -1478,12 +1478,6 @@ export const temata: Record<string, Tema[]> = {
 						},
 						{
 							druh: 'video',
-							nazev: 'Polemika 2: roztažnost v praxi a jejích potížích 🎬',
-							cesta: '/media/fyzika/6-rocnik/teplota/teplotni-roztaznost/polemika-roztaznost-2.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata kreslí program podle zadaných hodnot.',
-						},
-						{
-							druh: 'video',
 							nazev: 'Podkást POLEMIKA: Teplotní roztažnost (díl 1 ze 2) — 1. díl',
 							cesta: '/media/fyzika/6-rocnik/teplota/teplotni-roztaznost/teplotni-roztaznost-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
