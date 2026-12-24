@@ -1,6 +1,6 @@
 ---
-// Interaktivní fáze Měsíce: vlevo pohled shora (Slunce svítí zleva, Měsíc obíhá
-// Zemi — přivrácená polovina k Slunci je VŽDY osvětlená), vpravo pohled ze Země
+// Interaktivní fáze Měsíce: vlevo pohled shora, od severu (Slunce svítí zleva, Měsíc obíhá
+// Zemi proti směru hodinových ručiček — přivrácená polovina k Slunci je VŽDY osvětlená), vpravo pohled ze Země
 // (jakou část osvětlené poloviny vidíme). Osvětlená část k = (1 − cos φ) / 2.
 // Česká pomůcka: Dorůstá jako D, Couvá jako C.
 ---
@@ -8,7 +8,7 @@
 <section class="ramecek simulace">
 	<h2><span class="podtrh">Proč má Měsíc fáze? 🕹️</span></h2>
 	<p>Měsíc <strong>sám nesvítí</strong> — jen odráží sluneční světlo. Polovina přivrácená ke Slunci je osvětlená pořád; my ze Země ale vidíme <strong>jen část</strong> této poloviny. Posuvníkem obíhej Měsícem kolem Země.</p>
-	<svg id="mes-svg" viewBox="0 0 520 340" role="img" aria-label="Pohled shora na oběh Měsíce kolem Země a výsledná fáze při pohledu ze Země">
+	<svg id="mes-svg" viewBox="0 0 520 340" role="img" aria-label="Pohled shora, od severu, na oběh Měsíce kolem Země proti směru hodinových ručiček a výsledná fáze při pohledu ze Země">
 		<rect x="0" y="0" width="520" height="340" fill="#101426" />
 		<!-- sluneční paprsky zleva -->
 		<g stroke="#ffd43b" stroke-width="3">
@@ -70,9 +70,9 @@
 	function prekresli() {
 		const f = +slider.value;
 		out.textContent = f + '°';
-		// pohled shora: φ=0 → Měsíc mezi Zemí a Sluncem (vlevo)
+		// pohled shora: φ=0 → Měsíc mezi Zemí a Sluncem (vlevo), φ=90 → dole (první čtvrť)
 		const mx = EX - ORBITA * Math.cos(rad(f));
-		const my = EY - ORBITA * Math.sin(rad(f));
+		const my = EY + ORBITA * Math.sin(rad(f));
 		mesic.setAttribute('transform', `translate(${mx.toFixed(1)} ${my.toFixed(1)})`);
 
 		// pohled ze Země: osvětlená část k = (1 − cos φ)/2, terminátor rx = R·cos φ
