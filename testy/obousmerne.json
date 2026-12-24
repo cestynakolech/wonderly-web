@@ -4,6 +4,12 @@
 	"_spusteni": "node testy/obousmerne.mjs — vypíše stav a spustí všechny registrované testy.",
 	"bezDokladu": 0,
 	"meridla": {
+		"simulace/laviny.mjs": {
+			"test": "testy/simulace/laviny.mjs (spouští testy/vsechny-simulace.mjs)",
+			"podvrh": "Na kopii mimo repo dvanáct podvrhů, všechny odhaleny: utržení už při rovnosti, tření se sněhem neroste, tření na strmějším svahu roste, šipka držení míří dolů, nápis „Je tu bezpečno“, zelená tabulka, chybějící upozornění u mírného svahu, pruh jiné délky než číslo, rovnoměrný pohyb místo zrychleného, součet energií přibývá, omezený pohyb se ignoruje, stará animace běží dál po změně. Mutační test bez přeživších.",
+			"zdravy": "Nad hotovou komponentou prochází všech 637 kontrol, exit 0.",
+			"overeno": "2026-12-24"
+		},
 		"vzorce.mjs": {
 			"test": "testy/vzorce.mjs",
 			"podvrh": "Neexistující stránka, podoba, kterou stránka neuvádí, chybná úprava vzorce, výsek delšího vzorce, chybějící i přebývající význam značky, cizí jednotka a nečitelný zápis se najdou.",

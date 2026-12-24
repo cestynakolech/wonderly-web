@@ -1,0 +1,332 @@
+---
+// Laviny (F8, laviny): udrží se sníh, nebo tah dolů převáží?
+//
+// Žák mění sklon, množství sněhu a spojení vrstev. Pod svahem se porovnává tah dolů
+// s tím, kolik sníh nejvýš udrží (soudržnost a tření). Utrhne se, jen když je tah VĚTŠÍ.
+//
+// Model v dílcích, vždy celá čísla (nejsou to newtony ani naměřené hodnoty):
+//   jedna vrstva sněhu váží 15 dílků a sklon se kreslí tak, aby tah = 15 · sin(sklon)
+//   tah roste se sklonem i se sněhem, tření roste se sněhem pomaleji a se sklonem klesá,
+//   soudržnost závisí jen na spojení vrstev
+// Po utržení soudržnost zmizí a zbude tření: podle něj se dělí i energie při sjezdu.
+//
+// BEZPEČNOST: žádný stav nesmí vypadat jako bezpečný svah (žádná zelená, žádné „drží, v pořádku“).
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Udrží se sníh na svahu? 🕹️</span></h2>
+	<p>Část tíhové síly <strong class="lav-tah">táhne</strong> sníh po svahu dolů. Měň svah a sníh a hledej, kdy tah převáží.</p>
+	<div class="lav-plocha">
+		<div class="lav-ovladani">
+			<div class="lav-radek" role="group" aria-labelledby="lav-l1">
+				<span class="lav-nazev" id="lav-l1">Sklon svahu</span>
+				<button type="button" class="lav-tl" id="lav-sklon-0" aria-pressed="false">mírný</button>
+				<button type="button" class="lav-tl" id="lav-sklon-1" aria-pressed="true">střední</button>
+				<button type="button" class="lav-tl" id="lav-sklon-2" aria-pressed="false">strmý</button>
+			</div>
+			<div class="lav-radek" role="group" aria-labelledby="lav-l2">
+				<span class="lav-nazev" id="lav-l2">Kolik vrstev sněhu napadlo</span>
+				<button type="button" class="lav-tl" id="lav-snih-1" aria-pressed="true">1</button>
+				<button type="button" class="lav-tl" id="lav-snih-2" aria-pressed="false">2</button>
+				<button type="button" class="lav-tl" id="lav-snih-3" aria-pressed="false">3</button>
+				<button type="button" class="lav-tl" id="lav-snih-4" aria-pressed="false">4</button>
+			</div>
+			<div class="lav-radek" role="group" aria-labelledby="lav-l3">
+				<span class="lav-nazev" id="lav-l3">Spojení vrstev</span>
+				<button type="button" class="lav-tl" id="lav-spoj-0" aria-pressed="false">pevné</button>
+				<button type="button" class="lav-tl" id="lav-spoj-1" aria-pressed="true">slabá vrstva</button>
+				<button type="button" class="lav-tl" id="lav-spoj-2" aria-pressed="false">mokré</button>
+			</div>
+		</div>
+		<svg id="lav-svg" viewBox="0 0 360 440" role="img" aria-label="Řez zasněženým svahem. Červená šipka táhne sníh po svahu dolů, opačná šipka ukazuje, kolik ho nejvýš udrží. Pruhy pod svahem obě velikosti porovnávají.">
+			<defs>
+				<linearGradient id="lav-nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3ee" /><stop offset="1" stop-color="#e3f2fb" /></linearGradient>
+				<clipPath id="lav-vyrez"><rect x="0" y="0" width="360" height="340" /></clipPath>
+				<clipPath id="lav-sklo"><circle cx="306" cy="56" r="44" /></clipPath>
+			</defs>
+			<g clip-path="url(#lav-vyrez)">
+				<rect x="0" y="0" width="360" height="340" fill="url(#lav-nebe)" />
+				<path d="M0 170 L70 84 L118 140 L190 66 L262 150 L310 112 L360 160 V340 H0 Z" fill="#c3d6e4" />
+				<g id="lav-svah">
+					<rect x="-400" y="0" width="900" height="600" fill="#4a5560" />
+					<rect x="-400" y="-12" width="900" height="12.4" fill="#cfe1ee" stroke="#8fb3cc" stroke-width="1" />
+					<rect id="lav-styk" x="-400" y="-20" width="900" height="8" />
+					<g id="lav-stoji"></g>
+					<rect id="lav-obrys" x="-130" fill="none" stroke="#2b2a26" stroke-width="2" stroke-dasharray="7 6" width="700" display="none" />
+					<g id="lav-jede"></g>
+					<path id="lav-trhlina" fill="none" stroke="#2b2a26" stroke-width="3" display="none" />
+					<g id="lav-sily">
+						<polygon id="lav-soudrznost" fill="#0b7285" stroke="#ffffff" stroke-width="1" />
+						<polygon id="lav-treni" fill="#7a4f01" stroke="#ffffff" stroke-width="1" />
+						<polygon id="lav-sipka-tah" fill="#c92a2a" stroke="#ffffff" stroke-width="1" />
+						<g id="lav-popis-tah"><rect x="-5" y="-16" width="38" height="22" rx="5" fill="#ffffff" /><text x="14" text-anchor="middle" font-size="19" font-weight="bold" fill="#c92a2a">tah</text></g>
+						<text id="lav-popis-drzi" text-anchor="end" font-size="17" font-weight="bold" fill="#ffffff">drží nejvýš</text>
+					</g>
+				</g>
+				<!-- spojení vrstev zvětšené lupou -->
+				<circle cx="306" cy="56" r="44" fill="#eef5fa" />
+				<g id="lav-zrnka" clip-path="url(#lav-sklo)"></g>
+				<circle cx="306" cy="56" r="44" fill="none" stroke="#2b2a26" stroke-width="4" />
+				<text x="256" y="24" text-anchor="end" font-size="16" font-weight="bold" fill="#0b3d63">spojení zblízka</text>
+				<!-- výsledek -->
+				<rect id="lav-tabule" x="8" y="284" width="262" height="50" rx="8" stroke="#2b2a26" stroke-width="2" />
+				<text id="lav-napis1" x="18" y="305" font-size="18" font-weight="bold"></text>
+				<text id="lav-napis2" x="18" y="326" font-size="15" font-weight="bold"></text>
+			</g>
+			<rect x="0" y="340" width="360" height="260" fill="#fbfaf6" />
+			<line x1="0" y1="340" x2="360" y2="340" stroke="#2b2a26" stroke-width="2" />
+
+			<text x="10" y="360" font-size="17" font-weight="bold" fill="#c92a2a">tah po svahu dolů</text>
+			<rect id="lav-pruh-tah" x="10" y="367" height="21" fill="#c92a2a" />
+			<text id="lav-cislo-tah" y="384" font-size="18" font-weight="bold" fill="#c92a2a"></text>
+			<rect id="lav-pruh-soudrznost" x="10" y="391" height="21" fill="#0b7285" />
+			<rect id="lav-pruh-treni" y="391" height="21" fill="#7a4f01" />
+			<text id="lav-cislo-drzi" y="408" font-size="18" font-weight="bold" fill="#2b2a26"></text>
+			<path id="lav-dilky" fill="none" stroke="#ffffff" stroke-width="1" />
+			<text x="10" y="431" font-size="17" font-weight="bold" fill="#2b2a26">drží nejvýš: <tspan fill="#0b7285">soudržnost</tspan> + <tspan fill="#7a4f01">největší tření</tspan></text>
+
+			<g id="lav-energie" display="none">
+				<text x="10" y="468" font-size="17" font-weight="bold" fill="#2b2a26">Kolik je které energie při sjezdu:</text>
+				<g fill="#e9ecef" stroke="#868e96" stroke-width="1" stroke-dasharray="4 3">
+					<rect x="40" y="478" width="50" height="80" /><rect x="155" y="478" width="50" height="80" /><rect x="270" y="478" width="50" height="80" />
+				</g>
+				<rect id="lav-e-polohova" x="40" width="50" fill="#1864ab" />
+				<rect id="lav-e-pohybova" x="155" width="50" fill="#a84300" />
+				<rect id="lav-e-vnitrni" x="270" width="50" fill="#5f3dc4" />
+				<line x1="10" y1="558" x2="350" y2="558" stroke="#2b2a26" stroke-width="2" />
+				<text x="65" y="578" text-anchor="middle" font-size="17" font-weight="bold" fill="#1864ab">polohová</text>
+				<text x="180" y="578" text-anchor="middle" font-size="17" font-weight="bold" fill="#a84300">pohybová</text>
+				<text x="295" y="578" text-anchor="middle" font-size="17" font-weight="bold" fill="#5f3dc4">vnitřní</text>
+			</g>
+		</svg>
+		<div class="lav-text">
+			<p id="lav-stav" aria-live="polite"></p>
+			<p><button type="button" class="lav-tl lav-znovu" id="lav-znovu">↺ Začni znovu</button></p>
+		</div>
+	</div>
+	<p class="lav-pozn"><strong>Zjednodušený model.</strong> Dílky v pruzích jsou jen na porovnání, nejsou to newtony. Skutečný svah takhle posoudit nejde, řiď se Horskou službou.</p>
+</section>
+
+<script>
+	// Dílky modelu: [mírný, střední, strmý] na jednu vrstvu sněhu, [pevné, slabá vrstva, mokré]
+	const TIHA = 15;
+	const TAH = [6, 8, 10];
+	const TRENI = [3, 2, 1];
+	const SOUDRZNOST = [21, 9, 3];
+
+	const VETY = [
+		'Krystalky jsou k sobě pevně přimrzlé.',
+		'Ve slabé vrstvě jsou větší zrnka, která u sebe špatně drží.',
+		'Voda oslabila spojení mezi krystalky. Déšť by navíc přidal i tíhu.',
+	];
+	const BARVY_STYKU = [['#cfe1ee', '#8fb3cc'], ['#ffd8a8', '#c77700'], ['#74c0fc', '#1864ab']];
+	const BARVY_VRSTEV = [['#dcebf7', '#eaf3fa', '#f5f9fc', '#ffffff'], ['#dcebf7', '#eaf3fa', '#f5f9fc', '#ffffff'], ['#a9cbe3', '#b5d3e8', '#c1dbed', '#cde3f1']];
+
+	const NA_DILEK_SIPKA = 4;      // délka šipky na jeden dílek
+	const NA_DILEK_PRUH = 8;       // délka pruhu na jeden dílek
+	const VRSTVA = 14;             // tloušťka vrstvy sněhu
+	const ODTRH = -130;            // místo trhliny na svahu
+	const CESTA = 520;             // po téhle dráze je utržený sníh celý mimo obrázek
+	const PRASKA_MS = 900;
+	const SLOUPEC = 80;
+
+	const el = (id) => document.getElementById(id);
+	const cislo = (x) => String(Math.round(x * 100) / 100);
+	const nastav = (id, atributy) => { for (const k in atributy) el(id).setAttribute(k, String(atributy[k])); };
+
+	let sklon, snih, spoj;
+	let beh = {};                  // značka běhu: starý snímek po změně nastavení nic nekreslí
+
+	// ČISTÁ FUNKCE: tah a největší držení v dílcích
+	function sily(s, n, v) {
+		const tah = TAH[s] * n;
+		const treni = TRENI[s] * n;
+		const drzi = SOUDRZNOST[v] + treni;
+		return { tah, treni, drzi, utrhne: tah > drzi };
+	}
+	el('lav-svg').__sily = sily;
+
+	// Úsek od–do šipky celkové délky L; smer 1 = po svahu dolů, -1 = vzhůru, y = osa šipky
+	function usek(od, po, L, smer, y) {
+		const hrot = Math.min(16, L * 0.6);
+		const krk = L - hrot;
+		const b = [];
+		if (od < krk) b.push([od, 5], [Math.min(po, krk), 5]);
+		if (po > krk) for (const m of [Math.max(od, krk), po]) b.push([m, (11 * (L - m)) / hrot]);
+		return [...b, ...b.map(([x, w]) => [x, -w]).reverse()]
+			.map(([x, w]) => `${cislo(smer * x)},${cislo(y - w)}`).join(' ');
+	}
+
+	// Jen vodorovné čáry: svislý šev by prozradil místo trhliny dřív, než sníh praskne
+	const vrstvy = (x, sirka) => BARVY_VRSTEV[spoj].slice(0, snih).map((barva, k) =>
+		`<rect x="${x}" y="${-34 - VRSTVA * k}" width="${sirka}" height="14.4" fill="${barva}" /><path d="M${x} ${-34 - VRSTVA * k}h${sirka}" stroke="#8fb3cc" stroke-width="1" />`).join('');
+
+	// Zrnka pod lupou: pevné = drobná a těsně u sebe, slabá vrstva = větší s mezerami, mokré = drobná ve vodě
+	function zrnka() {
+		const r = [7, 13, 7][spoj];
+		const krok = [13, 30, 19][spoj];
+		let k = spoj === 2 ? '<rect x="260" y="10" width="92" height="92" fill="#74c0fc" />' : '';
+		for (let rada = 0; rada < 104 / krok; rada++) {
+			for (let i = 0; i < 120 / krok; i++) {
+				const x = 256 + i * krok + (rada % 2) * (krok / 2), y = 8 + rada * krok;
+				const rohy = [0, 60, 120, 180, 240, 300].map((u) => `${cislo(x + r * Math.cos((u * Math.PI) / 180))},${cislo(y + r * Math.sin((u * Math.PI) / 180))}`);
+				k += `<polygon points="${rohy.join(' ')}" fill="#ffffff" stroke="#4a7fa8" stroke-width="1.5" />`;
+			}
+		}
+		return k;
+	}
+
+	function hlaska(f, faze) {
+		const { tah, drzi, utrhne } = f;
+		if (!utrhne) {
+			return (tah === drzi
+				? `Tah ${tah} je stejný jako největší držení ${drzi}. Stačí málo a tah převáží. `
+				: `Tah ${tah} je zatím menší než největší držení ${drzi}. `)
+				+ VETY[spoj] + ' Sníh se ale může utrhnout: stačí nový sníh, výrazné oteplení nebo jediný lyžař.'
+				+ (sklon === 0 ? ' Ani mírný svah není jistota. Lavina sem může dojet shora.' : '');
+		}
+		const zacatek = `Tah ${tah} je větší než největší držení ${drzi}, proto se sníh utrhl. `;
+		return faze === 'dole'
+			? zacatek + VETY[spoj] + ' Při sjezdu se polohová energie měnila na pohybovou a část třením na vnitřní. Lavina může dojet až na rovinu pod svahem.'
+			: zacatek + 'Sleduj, jak se při sjezdu mění energie.';
+	}
+
+	// Posun utrženého sněhu a rozdělení energie: pod sněhem působí už jen tření
+	function kresliPosun(draha) {
+		const podil = draha / CESTA;
+		const polohova = SLOUPEC * (1 - podil);
+		const vnitrni = (SLOUPEC * podil * TRENI[sklon]) / TAH[sklon];
+		const pohybova = SLOUPEC - polohova - vnitrni;
+		nastav('lav-jede', { transform: `translate(${cislo(draha)} 0)` });
+		nastav('lav-sily', { transform: `translate(${cislo(draha)} 0)` });
+		for (const [id, v] of [['lav-e-polohova', polohova], ['lav-e-pohybova', pohybova], ['lav-e-vnitrni', vnitrni]]) {
+			nastav(id, { height: cislo(v), y: cislo(558 - v) });
+		}
+	}
+
+	// faze: lezi | praska | jede | dole
+	function kresli(faze) {
+		const f = sily(sklon, snih, spoj);
+		const uhel = cislo((Math.asin(TAH[sklon] / TIHA) * 180) / Math.PI);
+		const vrch = -20 - VRSTVA * snih;
+		const drziSe = faze === 'lezi' || faze === 'praska';
+
+		for (let i = 0; i < 3; i++) {
+			nastav('lav-sklon-' + i, { 'aria-pressed': i === sklon });
+			nastav('lav-spoj-' + i, { 'aria-pressed': i === spoj });
+		}
+		for (let i = 1; i <= 4; i++) nastav('lav-snih-' + i, { 'aria-pressed': i === snih });
+
+		// svah a sníh
+		nastav('lav-svah', { transform: `translate(160 190) rotate(${uhel})` });
+		nastav('lav-styk', { fill: BARVY_STYKU[spoj][0], stroke: BARVY_STYKU[spoj][1] });
+		el('lav-stoji').innerHTML = vrstvy(-400, 270);
+		el('lav-jede').innerHTML = vrstvy(ODTRH, 700);
+		nastav('lav-jede', { display: faze === 'dole' ? 'none' : 'inline' });
+		nastav('lav-obrys', { y: vrch, height: VRSTVA * snih, display: faze === 'dole' ? 'inline' : 'none' });
+		nastav('lav-trhlina', { d: `M${ODTRH} ${vrch} l5 ${VRSTVA * snih / 2} l-5 ${VRSTVA * snih / 2} H400`, display: faze === 'praska' ? 'inline' : 'none' });
+		el('lav-zrnka').innerHTML = zrnka();
+
+		// šipky: tah z prostředku sněhu dolů, držení v místě styku vzhůru
+		const L = (drziSe ? f.drzi : f.treni) * NA_DILEK_SIPKA;
+		const hranice = L - f.treni * NA_DILEK_SIPKA;
+		nastav('lav-sily', { display: faze === 'dole' ? 'none' : 'inline' });
+		nastav('lav-sipka-tah', { points: usek(0, f.tah * NA_DILEK_SIPKA, f.tah * NA_DILEK_SIPKA, 1, vrch / 2 - 10) });
+		nastav('lav-soudrznost', { points: drziSe ? usek(0, hranice, L, -1, -16) : '' });
+		nastav('lav-treni', { points: usek(hranice, L, L, -1, -16) });
+		nastav('lav-popis-tah', { transform: `translate(10 ${vrch - 10}) rotate(-${uhel})` });
+		nastav('lav-popis-drzi', { transform: `translate(-10 34) rotate(-${uhel})` });
+		el('lav-popis-drzi').textContent = drziSe ? 'drží nejvýš' : '';
+
+		// výsledek ve scéně
+		nastav('lav-tabule', { fill: f.utrhne ? '#c92a2a' : '#fff3bf' });
+		for (const id of ['lav-napis1', 'lav-napis2']) nastav(id, { fill: f.utrhne ? '#ffffff' : '#2b2a26' });
+		el('lav-napis1').textContent = f.utrhne ? 'Sníh se utrhl!' : 'Zatím leží.';
+		el('lav-napis2').textContent = f.utrhne ? 'Tah dolů převážil.' : 'To neznamená, že je tu bezpečno.';
+
+		// pruhy
+		const d = NA_DILEK_PRUH;
+		const konecSoudrznosti = 10 + SOUDRZNOST[spoj] * d;
+		nastav('lav-pruh-tah', { width: f.tah * d });
+		nastav('lav-pruh-soudrznost', { width: SOUDRZNOST[spoj] * d });
+		nastav('lav-pruh-treni', { x: konecSoudrznosti, width: f.treni * d });
+		nastav('lav-cislo-tah', { x: 15 + f.tah * d });
+		nastav('lav-cislo-drzi', { x: 15 + f.drzi * d });
+		el('lav-cislo-tah').textContent = String(f.tah);
+		el('lav-cislo-drzi').textContent = String(f.drzi);
+		const rysky = (kolik, y) => Array.from({ length: kolik }, (_, i) => `M${10 + i * d} ${y}v21`).join('');
+		nastav('lav-dilky', { d: rysky(f.tah, 367) + rysky(f.drzi, 391) });
+
+		// energie jen když se sníh trhá, sjíždí nebo sjel
+		nastav('lav-energie', { display: f.utrhne ? 'inline' : 'none' });
+		nastav('lav-svg', { viewBox: `0 0 360 ${f.utrhne ? 590 : 440}` });
+		kresliPosun(faze === 'dole' ? CESTA : 0);
+		el('lav-stav').textContent = hlaska(f, faze);
+	}
+
+	function zmena() {
+		beh = {};
+		if (!sily(sklon, snih, spoj).utrhne) { kresli('lezi'); return; }
+		// omezený pohyb: rovnou výsledek
+		if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { kresli('dole'); return; }
+		kresli('praska');
+		const muj = beh;
+		const zacatek = performance.now();
+		// Rovnoměrně zrychlený pohyb; zrychlení je úměrné rozdílu tahu a tření, na strmém svahu trvá 1 600 ms.
+		const trvani = 1600 * Math.sqrt((TAH[2] - TRENI[2]) / (TAH[sklon] - TRENI[sklon]));
+		let jede = false;
+		const snimek = () => {
+			if (muj !== beh) return;
+			const t = performance.now() - zacatek - PRASKA_MS;
+			if (t >= trvani) { kresli('dole'); return; }
+			if (t >= 0) {
+				if (!jede) { jede = true; kresli('jede'); }
+				kresliPosun(CESTA * (t / trvani) ** 2);
+			}
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	}
+
+	function odZacatku() {
+		sklon = 1;
+		snih = 1;
+		spoj = 1;
+		zmena();
+	}
+
+	for (let i = 0; i < 3; i++) {
+		el('lav-sklon-' + i).addEventListener('click', () => { sklon = i; zmena(); });
+		el('lav-spoj-' + i).addEventListener('click', () => { spoj = i; zmena(); });
+	}
+	for (let i = 1; i <= 4; i++) el('lav-snih-' + i).addEventListener('click', () => { snih = i; zmena(); });
+	el('lav-znovu').addEventListener('click', odZacatku);
+	odZacatku();
+</script>
+
+<style>
+	.lav-plocha { display: grid; gap: 0.8rem 1.4rem; grid-template-columns: minmax(0, 1fr); }
+	#lav-svg { display: block; box-sizing: border-box; width: 100%; max-width: 520px; border: 3px solid #2b2a26; border-radius: 12px; background: #fbfaf6; }
+	.lav-radek { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.6rem; }
+	.lav-nazev { flex: 1 0 100%; font-weight: 700; }
+	.lav-tl { font: inherit; font-weight: 700; min-height: 44px; min-width: 48px; padding: 0.3rem 0.8rem; border: 3px solid #2b2a26; border-radius: 10px; background: #ffffff; color: #2b2a26; cursor: pointer; touch-action: manipulation; }
+	.lav-tl[aria-pressed='true'] { background: #ffd43b; }
+	.lav-tl:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	.lav-tah { color: #c92a2a; }
+	#lav-stav { font-weight: 700; margin-top: 0; }
+	/* telefon: scéna přes celou šířku displeje, ať jsou nápisy čitelné */
+	@media (max-width: 640px) {
+		#lav-svg { width: calc(100vw - 16px); max-width: none; margin-left: calc(50% - 50vw + 8px); }
+		/* každá volba v jednom řádku, aby byl svah vidět zároveň s tlačítky */
+		.lav-radek { gap: 0.15rem 0.35rem; margin-bottom: 0.35rem; }
+		.lav-nazev { font-size: 1rem; line-height: 1.2; }
+		.lav-ovladani .lav-tl { flex: 1 1 auto; min-width: 44px; padding: 0.2rem 0.3rem; font-size: 1rem; line-height: 1.2; }
+	}
+	/* tabule a počítač: ovládání vedle svahu, ať je vidět příčina i následek */
+	@media (min-width: 900px) {
+		.lav-plocha { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-rows: auto 1fr; }
+		.lav-ovladani { grid-column: 1; grid-row: 1; }
+		.lav-text { grid-column: 1; grid-row: 2; }
+		#lav-svg { grid-column: 2; grid-row: 1 / span 2; }
+	}
+</style>

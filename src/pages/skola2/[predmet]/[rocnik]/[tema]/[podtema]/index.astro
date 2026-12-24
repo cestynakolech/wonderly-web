@@ -103,6 +103,7 @@ import ArchimedesSimulace from '../../../../../../components/skola2/ArchimedesSi
 import KalorimetrSimulace from '../../../../../../components/skola2/KalorimetrSimulace.astro';
 import HospodareniSTeplemSimulace from '../../../../../../components/skola2/HospodareniSTeplemSimulace.astro';
 import UvodDoFyzikySimulace from '../../../../../../components/skola2/UvodDoFyzikySimulace.astro';
+import LavinySimulace from '../../../../../../components/skola2/LavinySimulace.astro';
 import BeztizeVahaSimulace from '../../../../../../components/skola2/BeztizeVahaSimulace.astro';
 import SkateparkSimulace from '../../../../../../components/skola2/SkateparkSimulace.astro';
 import IndukceSimulace from '../../../../../../components/skola2/IndukceSimulace.astro';
@@ -547,6 +548,7 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 	{podtema.interakce === 'kalorimetr' && <KalorimetrSimulace />}
 	{podtema.interakce === 'hospodareni-s-teplem' && <HospodareniSTeplemSimulace />}
 	{podtema.interakce === 'uvod-do-fyziky' && <UvodDoFyzikySimulace />}
+	{podtema.interakce === 'laviny' && <LavinySimulace />}
 	{podtema.interakce === 'kosmonautika' && <BeztizeVahaSimulace />}
 	{podtema.interakce === 'skatepark' && <SkateparkSimulace />}
 	{podtema.interakce === 'indukce' && <IndukceSimulace />}
