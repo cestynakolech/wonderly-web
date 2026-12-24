@@ -14,6 +14,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon': ['hydraulicky-zvedak'],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda': ['ponorka'],
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
+	'fyzika/8-rocnik/elektrina/elektricke-pole': ['elektricke-pole'],
 	'fyzika/8-rocnik/tepelne-motory/spalovaci-motory': ['spalovaci-motor'],
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': ['atom'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode': ['kolobeh-vody'],
