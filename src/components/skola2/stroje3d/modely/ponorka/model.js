@@ -36,6 +36,8 @@ let scenaApi = null, korenUi = null;
 function postav(n) {
 	const materialy = [], zaklad = n.material; n = { ...n, material: (id, b, o) => { const m = zaklad(id, b, o); materialy.push([id, m]); return m; } };
 	const telesa = Object.fromEntries(['trup', 'nadrze', 'voda', 'vzduch'].map((id) => [id, n.skupina(id)]));
+	// při rozložení jede každá nádrž i se svým obsahem na svou stranu
+	const strany = Object.fromEntries(['nadrze', 'voda', 'vzduch'].map((id) => [id, Object.fromEntries([-1, 1].map((s) => [s, n.skupina(id, { v: telesa[id], rozlozeni: [s * F.ROZLOZENI.nadrze[0], 0, 0] })]))]));
 	const pojmenuj = (nazev, m) => { m.name = nazev; return m; };
 
 	// ── trup: dutý, v řezu bez přední poloviny ──
@@ -60,23 +62,27 @@ function postav(n) {
 	const plechN = n.material('nadrze', barva('nadrze'), { kov: 0.25, drsnost: 0.5 }), otvor = n.material('nadrze', '#0b4a86', { kov: 0, drsnost: 0.7 }), rN = F.polomer(F.STENA, F.PLAST), OTVOR = 1.35;
 	for (const s of [-1, 1]) {
 		const p = [...F.obrys(F.PLAST, F.STENA - F.PREPAZKA, F.A - F.PLAST), ...F.obrys(F.VLOZKA, F.STENA, F.A - F.VLOZKA).reverse(), [F.STENA, 0], [F.STENA - F.PREPAZKA, 0]].map(([x, r]) => [s * x, r]);
-		n.rotacni('nadrze', p, plechN, { v: telesa.nadrze, rez: true, dilku: 96 });
+		n.rotacni('nadrze', p, plechN, { v: strany.nadrze[s], rez: true, dilku: 96 });
 		// otvor dole, kterým teče voda
-		n.pridej('nadrze', box(s * OTVOR - 0.08, s * OTVOR + 0.08, -F.polomer(OTVOR) - 0.015, -F.polomer(OTVOR, F.VLOZKA) + 0.01, -0.08, 0.012), otvor, { v: telesa.nadrze });
+		n.pridej('nadrze', box(s * OTVOR - 0.08, s * OTVOR + 0.08, -F.polomer(OTVOR) - 0.015, -F.polomer(OTVOR, F.VLOZKA) + 0.01, -0.08, 0.012), otvor, { v: strany.nadrze[s] });
 	}
 	const obsah = {}, pruhledne = [];
 	for (const [id, kryti] of [['voda', 0.9], ['vzduch', 0.62]]) {
 		const m = n.material(id, barva(id), { kov: 0, drsnost: 0.5, oboustranny: true }); pruhledne.push([m, kryti]);
 		m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -8; // obsah leží přesně na stěně nádrže, bez posunu by zrnil
-		obsah[id] = [-1, 1].map((s) => { const g = novyObsah(); nastavObsah(g, s, -1, 1); const o = pojmenuj(`${id}-${s < 0 ? 'vzadu' : 'vpredu'}`, n.pridej(id, g, m, { v: telesa[id] })); o.renderOrder = 3; return { s, o }; });
+		obsah[id] = [-1, 1].map((s) => { const g = novyObsah(); nastavObsah(g, s, -1, 1); const o = pojmenuj(`${id}-${s < 0 ? 'vzadu' : 'vpredu'}`, n.pridej(id, g, m, { v: strany[id][s] })); o.renderOrder = 3; return { s, o }; });
 	}
+
+	// trup se při rozložení rozevře na přední a zadní půlku, zvedne se nad nádrže a zase se zavře
+	const pulkyTrupu = []; v.traverse((o) => { if (!o.isMesh) return; o.geometry.computeBoundingBox(); const { min, max } = o.geometry.boundingBox; pulkyTrupu.push([o, o.material !== kov && max.z > 0.02 && min.z > -0.02 ? 1 : -1]); });
+	const plynule = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
 
 	// ── voda kolem a dno; v řezu bez přední poloviny ──
 	const voda = n.material('more', '#4dabf7', { kov: 0, drsnost: 0.6 }); voda.side = BackSide; pruhledne.push([voda, 0.55]);
 	const moreRez = pojmenuj('more-rez', n.pridej('more', box(-W, W, F.DNO + 0.015, 0, -D, 0), voda)), moreCele = pojmenuj('more-cele', n.pridej('more', box(-W, W, F.DNO + 0.015, 0, -D, D), voda));
 	moreRez.renderOrder = moreCele.renderOrder = 1;
 	const pisek = new MeshBasicMaterial({ color: '#d9c08a' }), pisekRez = new MeshBasicMaterial({ color: '#b89a5e' });
-	n.efekt(new Mesh(box(-W, W, F.DNO - 0.22, F.DNO, -D, 0), [pisekRez, pisekRez, pisek, pisekRez, pisekRez, pisekRez]));
+	const pisekVzadu = n.efekt(new Mesh(box(-W, W, F.DNO - 0.22, F.DNO, -D, 0), [pisekRez, pisekRez, pisek, pisekRez, pisekRez, pisekRez]));
 	const pisekVpredu = n.efekt(new Mesh(box(-W, W, F.DNO - 0.22, F.DNO, 0, D), [pisekRez, pisekRez, pisek, pisekRez, pisekRez, pisekRez]));
 	// hladina: má výřez tam, kde z vody kouká ponorka, aby nebyla vidět uvnitř trupu
 	const X = 160, stanice = Array.from({ length: X }, (_, i) => -W + (2 * W * i) / (X - 1)), hladM = new MeshBasicMaterial({ color: '#339af0', transparent: true, opacity: 0.45, depthWrite: false, side: DoubleSide });
@@ -116,42 +122,50 @@ function postav(n) {
 		for (const k in nove) if (pole[k].textContent !== nove[k]) pole[k].textContent = nove[k];
 	}
 
-	let minule = null, hladinaTed = null;
+	const dno = [pisek, pisekRez]; let minule = null, hladinaTed = null, stala = true;
 	return function obnov(s) {
+		const roz = s.rozlozeni, slozeno = roz < 0.02, rozlozeno = roz > 0.98, okoli = Math.max(0, 1 - roz * 5); // voda kolem a dno při rozkládání zmizí
+		if (rozlozeno && s.vykon > 0) { const t = s.faze * F.DOBA, t2 = F.dalsiRuch(t, stala); if (t2 !== t) { s.cykly += (t2 - t) / F.DOBA; s.faze = s.cykly % 1; } }
+		stala = !(s.vykon > 0);
 		const p = F.ponorka(s.faze), hybe = s.vykon > 0 || (minule !== null && s.cykly !== minule); minule = s.cykly;
 		const k = model.kroky[s.krok], vKroku = !!k && s.faze >= k.faze[0] - 1e-6 && s.faze <= k.stoj + 1e-6;
 		// šipky a jejich popisky jen za chodu a v právě ukazovaném kroku; při dojíždění na začátek kroku a po Zastavit ne
-		const ukaz = k ? vKroku : s.vykon > 0;
-		for (const g of Object.values(telesa)) g.position.y = p.y;
+		const ukaz = (slozeno || rozlozeno) && (k ? vKroku : s.vykon > 0);
+		for (const g of Object.values(telesa)) g.position.y = p.y * (1 - roz);
+		telesa.trup.position.y += F.ROZLOZENI.trup[1] * (plynule(0.15, 0.85, roz) - roz);
+		const rozevreni = 1.2 * plynule(0, 0.2, roz) * (1 - plynule(0.8, 1, roz)); for (const [o, strana] of pulkyTrupu) o.position.z = strana * rozevreni;
 		if (hladinaTed !== p.hladina) {
 			hladinaTed = p.hladina;
 			for (const { s: str, o } of obsah.voda) { o.visible = p.f > 0; if (o.visible) nastavObsah(o.geometry, str, -1, p.hladina); }
 			for (const { s: str, o } of obsah.vzduch) { o.visible = p.f < 1; if (o.visible) nastavObsah(o.geometry, str, p.hladina, 1); }
 		}
 		// jádro nevybrané díly silně zešedí; v krocích stačí méně a voda ani vzduch nesmějí zoranžovět
-		for (const [m, kryti] of pruhledne) { if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } m.opacity = kryti; m.depthWrite = m !== voda; }
+		for (const [m, kryti] of pruhledne) { if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } m.opacity = m === voda ? kryti * okoli : kryti; m.depthWrite = m !== voda; }
+		hladM.opacity = 0.45 * okoli; for (const m of dno) { m.transparent = okoli < 1; m.opacity = okoli; }
 		for (const [id, m] of scenaApi ? [...scenaApi.dily].flatMap(([i, d]) => d.materialy.map((x) => [i, x])) : materialy) { if (s.krok >= 0 && !s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, 0.15); if (id === 'voda' || id === 'vzduch' || id === 'more') m.emissiveIntensity = 0; }
-		moreRez.visible = s.rez; moreCele.visible = pisekVpredu.visible = !s.rez;
+		moreRez.visible = s.rez && okoli > 0; moreCele.visible = !s.rez && okoli > 0; pisekVzadu.visible = okoli > 0; pisekVpredu.visible = !s.rez && okoli > 0;
 		// hladina kolem ponorky
 		let x0 = null, x1 = null;
 		const pul = stanice.map((x) => { const z = F.polosirka(x, -p.y); if (z > 0) { x0 ??= x; x1 = x; } return z; });
-		for (const { s: str, g, o } of hladiny) { o.visible = str < 0 || !s.rez; const a = g.attributes.position; stanice.forEach((x, i) => { a.setXYZ(2 * i, x, 0, str * Math.min(D, pul[i])); a.setXYZ(2 * i + 1, x, 0, str * D); }); hotovo(g); }
-		for (const [i, [a, b]] of [[-W, x0 ?? W], [x1 ?? W, W]].entries()) { cary[i].visible = b - a > 0.01; cary[i].position.set(a, 0, s.rez ? 0 : D); cary[i].scale.x = Math.max(0.01, b - a); if (!s.rez) { cary[i].visible = i === 0; cary[i].scale.x = 2 * W; } }
+		for (const { s: str, g, o } of hladiny) { o.visible = okoli > 0 && (str < 0 || !s.rez); const a = g.attributes.position; stanice.forEach((x, i) => { a.setXYZ(2 * i, x, 0, str * Math.min(D, pul[i])); a.setXYZ(2 * i + 1, x, 0, str * D); }); hotovo(g); }
+		for (const [i, [a, b]] of [[-W, x0 ?? W], [x1 ?? W, W]].entries()) { cary[i].visible = b - a > 0.01; cary[i].position.set(a, 0, s.rez ? 0 : D); cary[i].scale.x = Math.max(0.01, b - a); if (!s.rez) { cary[i].visible = i === 0; cary[i].scale.x = 2 * W; } if (!slozeno) cary[i].visible = false; }
 
+		const yN = p.y * (1 - roz) + F.ROZLOZENI.nadrze[1] * roz, xN = OTVOR + F.ROZLOZENI.nadrze[0] * roz; // kde jsou teď nádrže
 		const tece = ukaz && hybe && Math.abs(p.tok) > 0.01; proud.visible = tece;
 		if (tece) {
-			const dovnitr = p.tok > 0, dno = p.y - F.polomer(OTVOR), DRAHA = 0.75; kv.setFromUnitVectors(NAHORU, dovnitr ? NAHORU : DOLU);
-			for (let i = 0; i < 2 * VN; i++) { const q = (((i % VN) / VN + p.t * 0.7) % 1), y = dovnitr ? dno - DRAHA * (1 - q) : dno - DRAHA * q; mer.setScalar(Math.min(1, q / 0.15, (1 - q) / 0.15) * Math.min(1, 0.4 + Math.abs(p.tok) * 3)); proud.setMatrixAt(i, m4.compose(bod.set(i < VN ? -OTVOR : OTVOR, y - 0.1, 0.08), kv, mer)); }
+			const dovnitr = p.tok > 0, dole = yN - F.polomer(OTVOR), DRAHA = 0.75; kv.setFromUnitVectors(NAHORU, dovnitr ? NAHORU : DOLU);
+			for (let i = 0; i < 2 * VN; i++) { const q = (((i % VN) / VN + p.t * 0.7) % 1), y = dovnitr ? dole - DRAHA * (1 - q) : dole - DRAHA * q; mer.setScalar(Math.min(1, q / 0.15, (1 - q) / 0.15) * Math.min(1, 0.4 + Math.abs(p.tok) * 3)); proud.setMatrixAt(i, m4.compose(bod.set(i < VN ? -xN : xN, y - 0.1, 0.08), kv, mer)); }
 			proud.instanceMatrix.needsUpdate = true;
 		}
 		lP.vid = tece; lP.text = p.tok > 0 ? 'voda přitéká' : 'voda odtéká';
-		tihova.g.visible = vztlakova.g.visible = lT.vid = lV.vid = ukaz;
+		tihova.g.visible = vztlakova.g.visible = lT.vid = lV.vid = ukaz && slozeno;
 		tihova.g.position.set(0, p.y, 0.05); vztlakova.g.position.set(0, p.y, 0.05); tihova.delka(DELKA * p.tihova); vztlakova.delka(DELKA * p.vztlakova);
 		lT.misto.set(0.12, p.y - DELKA * p.tihova + 0.1, 0.05); lV.misto.set(-0.12, p.y + DELKA * p.vztlakova - 0.05, 0.05);
-		if (tece) lP.misto.set(-OTVOR - 0.3, p.y - 1.55, 0);
+		if (tece) lP.misto.set(-xN - 0.3 - 0.9 * roz, yN - 1.55 + 0.2 * roz, 0);
 		// vybraný díl v nádržích právě není: řekne to popisek, jinak by voda i vzduch vypadaly stejně
-		const chybi = s.krok >= 0 ? '' : s.vybrane.includes('voda') && p.f <= 0 ? 'voda tu teď není' : s.vybrane.includes('vzduch') && p.f >= 1 ? 'vzduch tu teď není' : '';
-		lN.vid = !!chybi; lN.text = chybi; lN.misto.set(1.45, p.y, 0.05);
+		const chybi = s.krok >= 0 ? '' : s.vybrane.includes('voda') && p.f <= 0 ? 'voda tu teď není' : s.vybrane.includes('vzduch') && p.f >= 1 ? 'vzduch tu teď není' : s.vybrane.includes('more') && !slozeno ? 'voda je kolem složené ponorky' : '';
+		lN.vid = !!chybi; lN.text = chybi; if (s.vybrane.includes('more')) lN.misto.set(0, yN - 2.2, 0.05); else lN.misto.set(xN + 0.1, yN, 0.05);
+		korenUi?.classList.toggle('bez-voda', p.f <= 0); korenUi?.classList.toggle('bez-vzduch', p.f >= 1); // co v nádržích není, nemá jmenovku
 		popisky(); panel(p); model.ted = p;
 		return hybe && !(s.vykon > 0); // po dojetí kroku ještě jeden snímek v klidu, aby nezůstaly svítit šipky proudu
 	};
@@ -159,7 +173,10 @@ function postav(n) {
 
 export const model = {
 	...popis, postav, rychlost: NASOBEK / F.DOBA, otacekNaCyklus: NASOBEK,
-	zaber: () => [[-W, F.DNO - 0.22, -D * 0.6], [W, scenaApi && scenaApi.renderer.domElement.clientWidth < 500 ? 1.9 : 1.35, scenaApi && !scenaApi.stav.rez ? D : 0]],
+	zaber() { // složená ponorka s vodou kolem, rozložená jen díly
+		const t = scenaApi?.stav.rozlozeni ?? 0, mezi = (a, b) => a.map((x, i) => x + (b[i] - x) * t);
+		return [mezi([-W, F.DNO - 0.22, -D * 0.6], [-3.55, -2.75, -0.4]), mezi([W, scenaApi && scenaApi.renderer.domElement.clientWidth < 500 ? 1.9 : 1.35, scenaApi && !scenaApi.stav.rez ? D : 0], [3.55, 2.67, 0.4])];
+	},
 	pripoj({ koren, scena }) { korenUi = koren; scenaApi = scena; scena.budik(); },
 	uklid() { korenUi = scenaApi = null; },
 };

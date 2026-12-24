@@ -5,6 +5,8 @@ export const PLAST = 0.05, VLOZKA = 0.09, PREPAZKA = 0.05; // tloušťka trupu, 
 export const VEZ = { r: 0.42, od: 0.78, vrch: 1.32, zkos: 0.08 };
 export const KORMIDLO = { x0: -2.5, x1: -1.95, vyska: 0.62, sirka: 0.72, tl: 0.05 };
 export const DNO = -4.1, SIRKA = 3.3, HLOUBKA = 1.5; // výřez moře
+// kam díly odjedou při rozložení: trup nahoru, nádrže dolů a každá na svou stranu
+export const ROZLOZENI = { trup: [0, 1.35, 0], nadrze: [1.2, -1.3, 0] };
 // čísla pro děti (stejná jako ve výkladu, oddíl Pro zvídavé): 5 m³, 4 000 kg s prázdnými a 6 000 kg s plnými nádržemi
 export const OBJEM = 5, PRAZDNA = 4000, PLNA = 6000, VODA = 1000;
 
@@ -49,6 +51,11 @@ export const KLID = (() => { let a = -R0, b = R0; for (let i = 0; i < 50; i++) {
 const G = 1.6, ODPOR = 0.8, UNASENA = 0.5, DT = 0.005, DRAHA = [KLID];
 { let y = KLID, v = 0; for (let i = 1; i <= DOBA / DT; i++) { const m = hmota(naplneni((i - 1) * DT)); v += (((ponoreno(y) - m) * G) / (m + UNASENA) - ODPOR * v) * DT; y += v * DT; DRAHA.push(y); } }
 const ZBYTEK = DRAHA.at(-1) - KLID; // nepatrné dohoupání na konci děje, rozpustí se v poslední vteřině
+
+/** Rozložená ponorka nepluje, jen napouští a vypouští: kdy se v nádržích něco děje (sekundy). */
+const RUCH = [[3.2, 9], [11.7, 13.5], [22.2, 25]];
+/** Kam v ději přeskočit, když se v nádržích nic neděje; start = právě se spustilo, změna má být vidět hned. Jinak totéž t. */
+export const dalsiRuch = (t, start) => { for (const [od, doKdy] of RUCH) { if (t < od) return od; if (t < (start ? doKdy - 0.5 : doKdy + 1)) return t; } return DOBA + RUCH[0][0]; };
 
 /** Vše o ponorce ve fázi 0 až 1. Závisí jen na fázi, proto platí i při přeskakování kroků. */
 export function ponorka(faze) {
