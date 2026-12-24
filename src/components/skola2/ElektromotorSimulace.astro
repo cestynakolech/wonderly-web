@@ -168,15 +168,15 @@
 
 	function kresliMotor(s) {
 		const I = kresliSpolecne();
-		const kA = { x: CX + R * Math.cos(s.theta), y: CY - R * Math.sin(s.theta) };
-		const kB = { x: CX - R * Math.cos(s.theta), y: CY + R * Math.sin(s.theta) };
+		const kA = { x: CX + R * Math.cos(s.theta), y: CY + R * Math.sin(s.theta) };
+		const kB = { x: CX - R * Math.cos(s.theta), y: CY - R * Math.sin(s.theta) };
 		nastav('emo-tyc', { x1: kA.x, y1: kA.y, x2: kB.x, y2: kB.y });
 		nastav('emo-konec-a', { cx: kA.x, cy: kA.y }); nastav('emo-konec-b', { cx: kB.x, cy: kB.y });
 		// levý konec má vždy ⊙ (komutátor to zařídí) → síla nahoru; pravý ⊗ → dolů
 		const aVlevo = kA.x <= kB.x;
 		g('emo-sym-a').textContent = aVlevo ? '⊙' : '⊗'; nastav('emo-sym-a', { x: kA.x, y: kA.y + 6 });
 		g('emo-sym-b').textContent = aVlevo ? '⊗' : '⊙'; nastav('emo-sym-b', { x: kB.x, y: kB.y + 6 });
-		const delka = Math.max(I, 0) * 14;
+		const delka = Math.max(I, 0) * 8;
 		for (const [gid, k, nahoru] of [['emo-f-a', kA, aVlevo], ['emo-f-b', kB, !aVlevo]]) {
 			const el = g(gid), cara = el.children[0], hrot = el.children[1];
 			el.setAttribute('visibility', I > 0 ? 'inherit' : 'hidden');
@@ -185,7 +185,7 @@
 			hrot.setAttribute('points', nahoru ? `${k.x - 10},${y2} ${k.x + 10},${y2} ${k.x},${y2 - 16}` : `${k.x - 10},${y2} ${k.x + 10},${y2} ${k.x},${y2 + 16}`);
 		}
 		// mezera komutátoru rotuje s tyčí
-		nastav('emo-kom-mezera', { x1: CX + 14 * Math.cos(s.theta + Math.PI / 2), y1: CY - 14 * Math.sin(s.theta + Math.PI / 2), x2: CX - 14 * Math.cos(s.theta + Math.PI / 2), y2: CY + 14 * Math.sin(s.theta + Math.PI / 2) });
+		nastav('emo-kom-mezera', { x1: CX + 14 * Math.cos(s.theta + Math.PI / 2), y1: CY + 14 * Math.sin(s.theta + Math.PI / 2), x2: CX - 14 * Math.cos(s.theta + Math.PI / 2), y2: CY - 14 * Math.sin(s.theta + Math.PI / 2) });
 		g('emo-prepnuti').textContent = s.prepina && I > 0 ? '⚡ komutátor právě obrací směr proudu!' : '';
 		g('emo-info1').textContent = I === 0 ? 'bez proudu' : `proud ${I} A`;
 		g('emo-info2').textContent = I === 0 ? 'motor stojí' : `dvojice sil otáčí rotorem`;
