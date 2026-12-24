@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 1452 460 506" width="460" height="506" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Teplo není teplota. Teplota t je okamžitý stav tělesa, měříme ji teploměrem, jednotka °C, vědci používají kelvin. Teplo Q je předávaná energie, přímo ho neměříme, dopočítáme ho, jednotka J. Změna vnitřní energie se projeví změnou teploty.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 1452 460 506" width="460" height="506" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Teplo není teplota. Teplota t je okamžitý stav tělesa, měříme ji teploměrem, jednotka °C, vědci používají kelvin. Teplo Q je předávaná energie, přímo ho neměříme, dopočítáme ho, jednotka J. Změna vnitřní energie se projeví změnou teploty nebo skupenství.">
 	<title>Tepelná výměna a teplo 3/6: Teplo není teplota</title>
 	<!-- Panel 3/6 výřezu z infografika-tepelna-vymena-a-teplo.svg (souřadnice beze změny, jen viewBox). -->
 	<style>
@@ -56,6 +56,6 @@
 		<text x="125" y="378" font-size="21" fill="#2b2a26" text-anchor="middle">(vědci K)</text>
 		<text x="335" y="378" font-size="21" fill="#2b2a26" text-anchor="middle">jednotka J</text>
 		<text x="26" y="438" font-size="22" fill="#2b2a26">Změna vnitřní energie se projeví</text>
-		<text x="26" y="466" font-size="22" fill="#2b2a26">změnou teploty.</text>
+		<text x="26" y="466" font-size="22" fill="#2b2a26">změnou teploty nebo skupenství.</text>
 	</g>
 </svg>

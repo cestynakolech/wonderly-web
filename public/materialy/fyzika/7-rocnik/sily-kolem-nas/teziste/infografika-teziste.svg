@@ -113,8 +113,8 @@
 		</clipPath>
 		<!-- tíhová síla (panel 6): počátek = T -->
 		<g id="d-fg6">
-			<line x1="0" y1="0" x2="0" y2="22" stroke="#c92a2a" stroke-width="5" />
-			<polygon points="0,36 -7,22 7,22" fill="#c92a2a" />
+			<line x1="0" y1="0" x2="0" y2="18" stroke="#c92a2a" stroke-width="5" />
+			<polygon points="0,32 -7,18 7,18" fill="#c92a2a" />
 		</g>
 	</defs>
 	<rect width="460" height="2830" fill="#f3f1ea" />
@@ -272,7 +272,7 @@
 		<path d="M 328 1395 L 342 1395 L 335 1413 Z" fill="#495057" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" />
 		<circle cx="335" cy="1230" r="5" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
 		<path d="M 329 1289 L 341 1301 M 341 1289 L 329 1301" stroke="#2b2a26" stroke-width="3" />
-		<text x="344" y="1290" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<text x="344" y="1289" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
 
 		<text x="110" y="1442" text-anchor="middle" font-size="21" fill="#2b2a26">první závěs</text>
 		<text x="335" y="1442" text-anchor="middle" font-size="21" fill="#2b2a26">druhý závěs</text>
