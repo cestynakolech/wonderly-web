@@ -9,5 +9,6 @@
  * úplnost hlídá testy/simulace/modely-3d.mjs.
  */
 export const modely3d: Record<string, string[]> = {
+	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
 };
