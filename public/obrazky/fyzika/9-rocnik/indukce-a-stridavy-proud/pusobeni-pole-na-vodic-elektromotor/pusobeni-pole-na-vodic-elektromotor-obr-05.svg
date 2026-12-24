@@ -26,8 +26,8 @@
 <path d="M174.5,162.9 A16.12,16.12 0 0 0 144.4,173.9 L151.6,172.1 A8.68,8.68 0 0 1 167.8,166.2 z" fill="#f08c00" stroke="#a85a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="176.1" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
 <rect x="129.0" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
-<text x="202.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
-<text x="118.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="194.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="126.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
 <text x="15.0" y="320.0" font-size="20" fill="#2b2a26" text-anchor="start">1. Proud teče, cívka je</text>
 <text x="15.0" y="346.0" font-size="20" fill="#2b2a26" text-anchor="start">elektromagnet (červený konec</text>
 <text x="15.0" y="372.0" font-size="20" fill="#2b2a26" text-anchor="start">je N). Stejné póly N se</text>
@@ -43,8 +43,8 @@
 <path d="M482.5,154.1 A16.12,16.12 0 0 0 474.2,185.0 L476.9,178.1 A8.68,8.68 0 0 1 481.4,161.4 z" fill="#f08c00" stroke="#a85a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="496.1" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
 <rect x="449.0" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
-<text x="522.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
-<text x="438.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="514.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="446.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
 <text x="335.0" y="320.0" font-size="20" fill="#2b2a26" text-anchor="start">2. Odpuzování pokračuje,</text>
 <text x="335.0" y="346.0" font-size="20" fill="#2b2a26" text-anchor="start">rotor se otáčí dál.</text>
 <path d="M740.2,98.8 A93.0,93.0 0 0 0 740.2,241.2 L753.0,226.0 A73.16,73.16 0 0 1 753.0,114.0 z" fill="#e03131" stroke="#a61e1e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -57,8 +57,8 @@
 <path d="M783.9,168.9 A16.12,16.12 0 0 0 815.5,174.4 L808.3,172.4 A8.68,8.68 0 0 1 791.3,169.4 z" fill="#f08c00" stroke="#a85a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="816.1" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
 <rect x="769.0" y="165.7" width="14.9" height="8.7" rx="2" fill="#343a40" stroke="#2b2a26" stroke-width="2"/>
-<text x="842.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
-<text x="758.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="834.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">−</text>
+<text x="766.0" y="210.0" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">+</text>
 <text x="655.0" y="320.0" font-size="20" fill="#2b2a26" text-anchor="start">3. Poloviny komutátoru se</text>
 <text x="655.0" y="346.0" font-size="20" fill="#2b2a26" text-anchor="start">odpojí od kartáčků, proud</text>
 <text x="655.0" y="372.0" font-size="20" fill="#2b2a26" text-anchor="start">neteče. Rotor se točí dál</text>
