@@ -4686,6 +4686,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"body": ["kosmonautika se zabývá lety do vesmíru", "raketa tlačí plyny dozadu, plyny tlačí raketu dopředu (akce a reakce)", "raketa letí i ve vakuu, kyslík na hoření si veze s sebou", "družice stále padá, ale je tak rychlá, že Zemi míjí", "vesmírná stanice ISS létá asi 400 km nad Zemí", "stav beztíže: stanice i lidé padají společně", "pozor: gravitace na ISS nechybí", "první ve vesmíru byl Gagarin, první na Měsíci Armstrong, první Čechoslovák ve vesmíru Remek"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Kosmonautika v pohybu', cesta: '/materialy/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/infografika-kosmonautika-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/infografika-kosmonautika-pohyb-panel-1.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/infografika-kosmonautika-pohyb-panel-2.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/infografika-kosmonautika-pohyb-panel-3.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/infografika-kosmonautika-pohyb-panel-4.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Kosmonautika — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kosmonautika-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
