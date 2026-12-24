@@ -35,10 +35,13 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 	const renderer = new WebGLRenderer({ canvas: platno, antialias: true, alpha: true });
 	renderer.toneMapping = NeutralToneMapping;
 	const scena = new Scene(), kamera = new PerspectiveCamera(26, 1, 0.1, 300);
-	const pmrem = new PMREMGenerator(renderer);
-	scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+	const prostredi = () => { // odrazy se počítají na grafické kartě: po její ztrátě a obnově znovu, jinak model ztmavne
+		const pmrem = new PMREMGenerator(renderer);
+		scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+		pmrem.dispose();
+	};
+	prostredi();
 	scena.environmentIntensity = 0.75;
-	pmrem.dispose();
 	const slunce = new DirectionalLight('#ffffff', 1.9);
 	slunce.position.set(-4, 8, 7);
 	scena.add(slunce, new HemisphereLight('#ffffff', '#b9a98c', 0.7));
@@ -324,7 +327,7 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 	ovl.addEventListener('change', dalsi);
 	ovl.addEventListener('start', dalsi);
 
-	const krokPodleFaze = () => model.kroky.findIndex((k) => k.faze && s.faze >= k.faze[0] && s.faze < k.faze[1]);
+	const krokPodleFaze = () => model.kroky.findIndex((k) => k.faze && (k.varianta ?? s.varianta) === s.varianta && s.faze >= k.faze[0] && s.faze < k.faze[1]);
 
 	function velikost() {
 		const w = platno.clientWidth, h = platno.clientHeight;
@@ -339,12 +342,14 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 	pozorVelikost.observe(platno);
 	const pozorVidet = new IntersectionObserver((z) => { viditelne = z[z.length - 1].isIntersecting; posledni = 0; if (viditelne) budik(); });
 	pozorVidet.observe(platno);
-	platno.addEventListener('webglcontextrestored', budik);
+	platno.addEventListener('webglcontextrestored', () => { prostredi(); budik(); });
 
 	// ── klepnutí ────────────────────────────────────────────────────────────
 	const paprsek = new Raycaster(), mys = new Vector2();
+	// skryté tvary (i ty, které schoval model) klepnutí nechytají; pomocné plochy z `tukaci` ano
+	const kresliSe = (o) => { for (; o; o = o.parent) if (!o.visible && !o.userData.neviditelny) return false; return true; };
 	function dilNa(x, y) {
-		const cile = kTuknuti.filter((m) => videt(dej(m.userData.dil)) && !(s.rez && predniMeshe.includes(m)));
+		const cile = kTuknuti.filter((m) => kresliSe(m) && !(s.rez && predniMeshe.includes(m)));
 		// platí to, co je v tom místě opravdu vidět; pak pomocná plocha; nakonec těsné okolí prstu
 		const zasah = (x1, y1, pomocne) => {
 			mys.set((x1 / sirka) * 2 - 1, 1 - (y1 / vyska) * 2);
@@ -362,6 +367,7 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 		if (id === s.varianta || !model.varianty?.some((v) => v.id === id)) return;
 		if ((krok(s.krok)?.varianta ?? id) !== id) { s.krok = -1; usek = null; } // krok patří jiné variantě
 		s.varianta = id;
+		if (s.krok >= 0) s.vybrane = [...krok(s.krok).dily]; // krok trvá dál: svítí díly, o kterých mluví v nové variantě
 		s.vybrane = s.vybrane.filter((x) => videt(dej(x)));
 		for (const { d, el } of jmenovky) el.querySelector('i').textContent = dil(d).nazev;
 		if (!rucne) sleduj = true;
@@ -403,7 +409,7 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 			const az = Math.atan2(v.x, v.z) + dAz * STUPEN, vy = Math.min(1.4, Math.max(-1.4, Math.asin(v.y / r) + dVys * STUPEN));
 			kamera.position.copy(ovl.target).add(v.set(Math.sin(az) * Math.cos(vy), Math.sin(vy), Math.cos(az) * Math.cos(vy)).multiplyScalar(r)); budik();
 		},
-		zrus() { zrusena = true; cancelAnimationFrame(id); pozorVelikost.disconnect(); pozorVidet.disconnect(); ovl.dispose(); vrstva.remove(); renderer.dispose(); },
+		zrus() { zrusena = true; cancelAnimationFrame(id); pozorVelikost.disconnect(); pozorVidet.disconnect(); ovl.dispose(); vrstva.remove(); renderer.dispose(); model.uklid?.(); },
 	};
 	vzhled();
 	velikost();

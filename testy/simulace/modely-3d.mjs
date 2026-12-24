@@ -6,7 +6,7 @@
 //  1. mapa: klíč je skutečné podtéma, model má složku s popis.js a model.js, nic není dvakrát,
 //  2. popis.js: povinné texty, jedinečné díly, kroky a „odkryj“ ukazují na díly, které existují, obrázek bez WebGL,
 //  3. nic z cizích serverů: žádná adresa http ve zdroji, import jen z three a z vlastních souborů,
-//  4. styl: každý selektor začíná .m3 (model nesmí změnit zbytek stránky),
+//  4. styl: každý selektor začíná .m3 a každý @keyframes m3- (model nesmí změnit zbytek stránky),
 //  5. three přesnou verzí a s licencí, stránka vykreslí komponentu jen tam, kde model je.
 // Pohyb, klepnutí a vzhled měří prohlížeč (over-web.mjs u podkladů modelu), ne tento test.
 //
@@ -73,8 +73,13 @@ function vady({ mapa, podtemata, modely, soubory, styl, balicek, licence, strank
 		for (const m of text.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g)) if (!/^(\.{1,2}\/|three$|three\/addons\/)/.test(m[1])) v.push(`${cesta}: nedovolený import ${m[1]}`);
 	}
 	if (!/export function spust\(koren, model\b/.test(soubory.get('jadro/ovladani.js') ?? '') || !/\bzrus\(\)/.test(soubory.get('jadro/scena.js') ?? '')) v.push('jádro nemá spust(koren, model) a zrus(), na kterých stojí web/nacteni.js');
+	if (!/\bzrus\(\) \{[^\n]*\bmodel\.uklid\?\.\(\)/.test(soubory.get('jadro/scena.js') ?? '')) v.push('jádro při uvolnění nevolá model.uklid()');
 	let pravidel = 0;
-	postcss.parse(styl).walkRules((r) => { pravidel++; for (const s of r.selectors) if (!/^\.m3(?![\w])/.test(s)) v.push(`styl: selektor „${s}“ nezačíná .m3`); });
+	// uvnitř @keyframes nejsou selektory, ale místa v čase (from, to, 50%); název platí pro celou stránku, proto začíná m3
+	const vPohybu = (r) => r.parent.type === 'atrule' && /keyframes$/i.test(r.parent.name);
+	const sheet = postcss.parse(styl);
+	sheet.walkAtRules(/keyframes$/i, (r) => { if (!/^m3-/.test(r.params)) v.push(`styl: @keyframes „${r.params}“ nezačíná m3-`); });
+	sheet.walkRules((r) => { if (vPohybu(r)) return; pravidel++; for (const s of r.selectors) if (!/^\.m3(?![\w])/.test(s)) v.push(`styl: selektor „${s}“ nezačíná .m3`); });
 	if (!pravidel) v.push('styl je prázdný');
 	if (!/^\d+\.\d+\.\d+$/.test(balicek.dependencies?.three ?? '')) v.push('three není v package.json přesnou verzí');
 	if (!/MIT License[\s\S]*three\.js authors[\s\S]*Permission is hereby granted/.test(licence)) v.push('chybí plné znění licence three.js');
@@ -113,6 +118,9 @@ const nalez = vady(data);
 over('skutečné zapojení bez vad', !nalez.length, nalez.join(' | '));
 for (const s of modely.keys()) if (!zapojene.has(s)) console.log(`   model ${s} má složku, ale není v src/data/modely3d.ts`);
 
+const pohyb = vady({ ...data, styl: `${data.styl}\n@keyframes m3-tep { from { opacity: 0; } 50% { opacity: .5; } to { opacity: 1; } }` });
+over('zdravý styl s @keyframes projde', !pohyb.length, pohyb.join(' | '));
+
 const [klic] = Object.keys(data.mapa), [slug, popis] = [...modely][0];
 const sPopisem = (zmena) => ({ ...data, modely: new Map([[slug, { ...popis, ...zmena }]]), mapa: { [klic]: [slug] } });
 const seSouborem = (text) => ({ ...data, soubory: new Map([['x.js', text]]) });
@@ -132,10 +140,12 @@ for (const [co, podvrh, ceka] of [
 	['neznámé nastavení', { ...data, mapa: { [klic]: [`${slug}--neni`] } }, 'nemá složku'],
 	['bez náhradního obrázku', sPopisem({ nahrada: () => '' }), 'nevrací obrázek'],
 	['jádro bez zrus()', { ...data, soubory: new Map([...data.soubory, ['jadro/scena.js', '']]) }, 'jádro nemá'],
+	['jádro bez úklidu modelu', { ...data, soubory: new Map([...data.soubory, ['jadro/scena.js', 'zrus() {}']]) }, 'nevolá model.uklid'],
 	['cizí server', seSouborem("fetch('https://cdn.priklad.cz/a.js')"), 'cizího serveru'],
 	['cizí balíček', seSouborem("import x from 'gsap';"), 'nedovolený import'],
 	['styl na celou stránku', { ...data, styl: `${data.styl}\nbutton { color: red; }` }, 'nezačíná .m3'],
 	['styl podobného jména', { ...data, styl: '.m3x { color: red; }' }, 'nezačíná .m3'],
+	['pohyb s cizím jménem', { ...data, styl: `${data.styl}\n@keyframes tep { to { opacity: 1; } }` }, 'nezačíná m3-'],
 	['nepřesná verze', { ...data, balicek: { dependencies: { three: '^0.188.0' } } }, 'přesnou verzí'],
 	['bez licence', { ...data, licence: 'MIT' }, 'licence'],
 	['nezapojená stránka', { ...data, stranka: '' }, 'nevykresluje'],

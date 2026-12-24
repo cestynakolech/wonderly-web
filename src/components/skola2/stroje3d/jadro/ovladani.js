@@ -30,7 +30,7 @@ export function spust(koren, model) {
 		for (const b of $$('[data-krok]')) stisk(b, Number(b.dataset.krok) === s.krok);
 		prekresli(s, -1);
 	}
-	let text = null, varianta = null;
+	let text = null, varianta = null, dotek = null; // dotek = prst leží na posuvníku a ještě není jasné, jestli neposouvá stránku
 	function prekresli(st, ted) {
 		if (!scena) return;
 		const t = chodText[st.bezi ? 1 : 0];
@@ -44,7 +44,7 @@ export function spust(koren, model) {
 			for (const b of $$('[data-varianta]')) stisk(b, b.dataset.varianta === varianta);
 			for (const x of model.dily) { const b = $(`[data-dil="${x.id}"]`); b.hidden = !scena.videt(x); b.lastChild.textContent = scena.dil(x).nazev; }
 		}
-		if (posuv) if (document.activeElement !== posuv || st.krok >= 0) posuv.value = Math.round(st.rozlozeniCil * 100);
+		if (posuv && !dotek) if (document.activeElement !== posuv || st.krok >= 0) posuv.value = Math.round(st.rozlozeniCil * 100);
 		for (const b of $$('[data-krok]')) b.classList.toggle('m3-ted', st.vykon > 0 && Number(b.dataset.krok) === ted);
 	}
 
@@ -68,6 +68,16 @@ export function spust(koren, model) {
 	});
 	posuv?.addEventListener('input', () => { scena.rozloz(posuv.value / 100); karta(); });
 
+	// Prst na kterémkoli posuvníku (i v panelu modelu): hodnota platí až při tahu do stran nebo po zvednutí prstu.
+	// Svislý tah patří stránce: prohlížeč pošle pointercancel a posuvník se vrátí, model o ničem neví.
+	const jePosuvnik = (e) => e.target.type === 'range';
+	koren.addEventListener('pointerdown', (e) => { if (jePosuvnik(e) && e.pointerType !== 'mouse') dotek = { el: e.target, x: e.clientX, y: e.clientY, puvodni: e.target.value, ceka: null }; }, true);
+	koren.addEventListener('input', (e) => { if (e.target === dotek?.el) { dotek.ceka = e.target.value; e.stopImmediatePropagation(); } }, true);
+	const pouzij = () => { const d = dotek; dotek = null; if (d?.ceka == null) return; d.el.value = d.ceka; d.el.dispatchEvent(new Event('input', { bubbles: true })); };
+	koren.addEventListener('pointermove', (e) => { if (e.target === dotek?.el && Math.abs(e.clientX - dotek.x) > Math.max(8, Math.abs(e.clientY - dotek.y))) pouzij(); }, true);
+	koren.addEventListener('pointerup', (e) => { if (jePosuvnik(e)) pouzij(); }, true);
+	koren.addEventListener('pointercancel', (e) => { if (e.target === dotek?.el) { dotek.el.value = dotek.puvodni; dotek = null; } }, true);
+
 	// klepnutí na díl = krátký dotek bez tažení a bez druhého prstu
 	let dole = null, prstu = 0;
 	platno.addEventListener('pointerdown', (e) => { prstu++; dole = prstu === 1 && e.button === 0 ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null; });
@@ -87,7 +97,9 @@ export function spust(koren, model) {
 	// kdo jen projíždí stránku kolečkem, tomu se model nezačne přibližovat
 	let posun = -1e9;
 	addEventListener('scroll', () => { posun = performance.now(); }, { passive: true });
-	platno.parentElement.addEventListener('wheel', (e) => { if (performance.now() - posun < 350) e.stopPropagation(); }, { capture: true, passive: true });
+	// a na mezi přiblížení nebo oddálení patří kolečko zase stránce (s Ctrl ne, to by zvětšilo celou stránku)
+	const naMezi = (e) => { const { ovl, kamera } = scena, d = kamera.position.distanceTo(ovl.target); return !e.ctrlKey && (e.deltaY > 0 ? d >= ovl.maxDistance * 0.999 : d <= ovl.minDistance * 1.001); };
+	platno.parentElement.addEventListener('wheel', (e) => { if (performance.now() - posun < 350 || naMezi(e)) e.stopPropagation(); }, { capture: true, passive: true });
 
 	koren.addEventListener('m3-zmena', karta);
 	model.pripoj?.({ koren, scena, karta }); // vlastní ovládání modelu (tažení dílu, volby)

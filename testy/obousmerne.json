@@ -584,8 +584,8 @@
 		},
 		"simulace/modely-3d.mjs": {
 			"test": "testy/simulace/modely-3d.mjs",
-			"podvrh": "Test si při každém běhu sám podvrhne 22 vad (neznámé podtéma, neznámé nastavení, neznámá nebo jediná varianta, krok bez seznamu dílů, model bez složky, dvakrát, prázdný seznam, jiné id, chybějící text, zdvojený díl, díl bez věty, krok na neznámý díl, chybějící náhradní obrázek, jádro bez zrus(), cizí server, cizí balíček, dva selektory mimo .m3, nepřesná verze three, chybějící licence, nezapojená stránka); neodhalený podvrh = pád.",
-			"zdravy": "Nad skutečnou mapou src/data/modely3d.ts, složkami stroje3d/modely a stránkou podtématu mlčí, kód 0.",
+			"podvrh": "Test si při každém běhu sám podvrhne 24 vad (pohyb @keyframes s cizím jménem, jádro bez úklidu modelu, neznámé podtéma, neznámé nastavení, neznámá nebo jediná varianta, krok bez seznamu dílů, model bez složky, dvakrát, prázdný seznam, jiné id, chybějící text, zdvojený díl, díl bez věty, krok na neznámý díl, chybějící náhradní obrázek, jádro bez zrus(), cizí server, cizí balíček, dva selektory mimo .m3, nepřesná verze three, chybějící licence, nezapojená stránka); neodhalený podvrh = pád.",
+			"zdravy": "Nad skutečnou mapou src/data/modely3d.ts, složkami stroje3d/modely a stránkou podtématu mlčí, kód 0; projde i styl s @keyframes m3-….",
 			"overeno": "2026-12-24"
 		},
 		"simulace/alternativni-motory.mjs": {
