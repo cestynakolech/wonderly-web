@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="596" viewBox="0 0 460 596" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Sklenice s vodou, na dně leží vejce. Ruka lžičkou přisype sůl a zamíchá. Hustota vody roste, značka vody na stupnici hustoty stoupá, a když přejde nad značku vejce, vejce se zvedne ode dna a vyplave k hladině. Sůl ve skutečnosti přidáváme postupně, s dohledem dospělého.">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="596" viewBox="0 0 460 596" font-family="'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Sklenice s vodou, na dně leží vejce. Ruka lžičkou přisype sůl a zamíchá. Hustota vody roste, značka vody na stupnici hustoty stoupá, a když přejde nad značku vejce, vejce se zvedne ode dna a vyplave k hladině. Sůl ve skutečnosti přidáváme postupně, pod dohledem dospělého.">
 <title>Pokusy v pohybu 1/2: Vejce ve slané vodě</title>
 <style>
 /* Vejce se zvedne až ve chvíli, kdy značka vody na stupnici hustoty mine značku vejce. Konec smyčky: nová sklenice. Bez animace: vejce plave. */
@@ -84,5 +84,5 @@
 <path d="M40,500H420" stroke="#ced4da" stroke-width="1.5"/><rect x="93" y="516" width="8" height="8" fill="#fff" stroke="#1864ab" stroke-width="1.6"/>
 <text x="110" y="525" font-size="15" fill="#212529" text-anchor="start">sůl rozpuštěná ve vodě (zvětšený model)</text>
 <text x="230" y="549" font-size="15" fill="#495057" text-anchor="middle">Zjednodušeno: sůl ve skutečnosti přidáváme postupně.</text>
-<text x="230" y="573" font-size="15" fill="#495057" text-anchor="middle">Pokus dělej s dohledem dospělého.</text>
+<text x="230" y="573" font-size="15" fill="#495057" text-anchor="middle">Pokus dělej pod dohledem dospělého.</text>
 </svg>
