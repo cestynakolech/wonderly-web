@@ -127,7 +127,7 @@ function postav(n, nastaveni) {
 	const kde = A ? [1.75, -0.95, 0] : [1.75, -3.05, 0];
 	n.popisek('tlak stoupá', kde, '#c2410c', () => hybe && smer > 0); n.popisek('tlak klesá', kde, '#1864ab', () => hybe && smer < 0);
 	const koren = n.platno.closest('[data-m3]'), posuv = koren.querySelector('[data-tl=tlak]'), udaj = koren.querySelector('[data-tl=udaj]');
-	let hybe = false, smer = 0, dozniva = 0, drzi = false, cykly = null, tlak = null, stav = null;
+	let hybe = false, smer = 0, dozniva = 0, drzi = false, jel = false, cykly = null, tlak = null, stav = null;
 	const naBary = (p) => { const c = Math.round(p), d = Math.floor(p); return Math.abs(p - c) < 0.01 ? ['0 barů', '1 bar', '2 bary', '3 bary'][c] : `mezi ${d} a ${d + 1} ${d ? 'bary' : 'barem'}`; }; // pro čtečku obrazovky, celá čísla
 	const naPosuv = () => { if (!stav) return; const p = Number(posuv.value); n.zrusKrok(); stav.bezi = false; stav.vykon = 0; stav.cykly = Math.floor(stav.cykly) + P.faze(p); dozniva = 0.5; n.zmena(); };
 	posuv.addEventListener('input', naPosuv);
@@ -135,6 +135,9 @@ function postav(n, nastaveni) {
 
 	const obnov = (s) => {
 		stav = s;
+		// Spustit z nulového přetlaku začne rovnou tam, kde tlak roste; jinak by se několik vteřin nic nehnulo
+		if (s.bezi && !jel && P.tlak(s.faze) === 0) cykly = s.cykly = Math.floor(s.cykly) + (s.faze > 0.5 ? 1 : 0) + P.faze(0);
+		jel = s.bezi;
 		// jádro v kroku nevybrané díly silně zešedí; tady stačí méně, ať je pořád čitelná ručička a stupnice
 		if (s.krok >= 0) for (const [id, m] of materialy) if (!s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, id === 'cifernik' || id === 'rucicka' ? 0 : 0.3);
 		// šipky a popisky jen když se tlak právě mění nebo o nich mluví krok; po Zastavit a po přepnutí zmizí
