@@ -40,6 +40,8 @@
 		Poloha Měsíce na dráze: <output id="mes-out"></output>
 		<input type="range" id="mes-slider" min="0" max="360" step="5" value="90" />
 	</label>
+	<!-- na mobilu je písmo v obrázku drobné, fáze se proto vypíše i sem -->
+	<p class="mes-faze-text" id="mes-faze-text"></p>
 	<p class="mes-stav" id="mes-stav"></p>
 </section>
 
@@ -50,6 +52,7 @@
 	const faze = document.getElementById('mes-faze');
 	const nazevEl = document.getElementById('mes-nazev');
 	const procentaEl = document.getElementById('mes-procenta');
+	const fazeTextEl = document.getElementById('mes-faze-text');
 	const stavEl = document.getElementById('mes-stav');
 
 	const EX = 185, EY = 170, ORBITA = 95; // Země a dráha (pohled shora)
@@ -92,13 +95,15 @@
 		}
 		faze.setAttribute('d', d);
 		faze.setAttribute('fill', zatmeniMesice ? '#8a2f2f' : '#f1f3f5');
+		mesic.querySelector('path').setAttribute('fill', zatmeniMesice ? '#8a2f2f' : '#f1f3f5');
 		nazevEl.textContent = zatmeniMesice ? '🌑 ZATMĚNÍ MĚSÍCE' : nazevFaze(f);
 		procentaEl.textContent = zatmeniMesice ? 'Ve stínu Země ztmavne a zčervená' : 'osvětleno ' + Math.round(k * 100) + ' % kotouče';
+		fazeTextEl.textContent = 'Fáze: ' + nazevFaze(f) + (zatmeniMesice ? ', zatmění Měsíce. ' : ', ') + procentaEl.textContent + (zatmeniMesice ? '.' : '');
 
 		let popis;
 		if (zatmeniMesice) popis = 'ZATMĚNÍ MĚSÍCE: Země je přesně mezi Sluncem a Měsícem a vrhá na něj stín (tmavý kužel za Zemí). Lze bezpečně pozorovat okem. Dráha Měsíce je ale mírně nakloněná, proto zatmění nenastává při každém úplňku.';
 		else if (f < 22.5 || f >= 337.5) popis = 'NOV: osvětlená polovina je odvrácená od Země — Měsíc nevidíme. Když Měsíc přesně zakryje Slunce, nastane ZATMĚNÍ SLUNCE (pozorovat jen se speciálními brýlemi!).';
-		else if (f < 180) popis = 'Měsíc DORŮSTÁ (svítí pravá strana, jako písmeno D) — osvětlené části přibývá.';
+		else if (f < 157.5) popis = 'Měsíc DORŮSTÁ (svítí pravá strana, jako písmeno D) — osvětlené části přibývá.';
 		else if (f < 202.5) popis = 'ÚPLNĚK: Země je mezi Sluncem a Měsícem, vidíme celou osvětlenou polovinu.';
 		else popis = 'Měsíc COUVÁ (svítí levá strana, jako písmeno C) — osvětlené části ubývá.';
 		stavEl.textContent = popis + (zatmeniMesice ? '' : ' Všimni si vlevo: osvětlená polovina Měsíce míří pořád ke Slunci.');
@@ -111,5 +116,7 @@
 	#mes-svg { width: 100%; max-width: 520px; border: 3px solid #2b2a26; border-radius: 12px; }
 	.sim-posuvnik { display: block; font-weight: 700; margin: 0.7rem 0; }
 	.sim-posuvnik input { width: 100%; max-width: 520px; display: block; margin-top: 0.3rem; }
+	.mes-faze-text { display: none; font-size: 1.05rem; font-weight: 700; }
+	@media (max-width: 640px) { .mes-faze-text { display: block; } }
 	.mes-stav { font-size: 1.05rem; font-weight: 700; min-height: 1.6rem; }
 </style>
