@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M112,0 L112,46" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M196,0 L196,46" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <rect x="-10" y="72" width="74" height="36" rx="8" fill="#ffd8a8" stroke="#2b2a26" stroke-width="3" />
+  <path d="M3,90 L15,90" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M24,90 L36,90" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M45,90 L57,90" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <rect x="84" y="46" width="140" height="88" rx="12" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <path d="M96,64 L112,64" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M96,90 L112,90" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M96,116 L112,116" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M196,64 L212,64" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M196,90 L212,90" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M196,116 L212,116" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+</svg>

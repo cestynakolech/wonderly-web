@@ -3177,6 +3177,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jaký vzorec platí pro hydrostatický tlak ph?', odpovedi: ['ph = h · ρ · g', 'ph = h + ρ + g', 'ph = h : (ρ · g)'], vysvetleni: 'Hydrostatický tlak závisí na výšce sloupce h, hustotě kapaliny ρ a gravitační konstantě g.' },
 		{ text: 'Rtuťový sloupec je vysoký 0,76 m, rtuť má hustotu 13 500 kg/m³, g = 10 N/kg. Jaký tlak vyjde?', odpovedi: ['102 600 Pa', '10 260 Pa', '1 026 000 Pa'], vysvetleni: 'Dosadíme zadané hodnoty: 0,76 · 13 500 · 10 = 102 600 Pa, skoro přesně normální atmosférický tlak.' },
 		{ text: 'Co všechno ovlivňuje velikost atmosférického tlaku?', odpovedi: ['teplota, vlhkost, výška a šířka', 'pouze nadmořská výška daného místa a nic víc', 'jen síla větru a množství sněhu v okolí'], vysvetleni: 'Výklad uvádí čtyři vlivy: teplotu vzduchu, vodní páru, nadmořskou výšku a zeměpisnou šířku.' },
+		{
+			text: 'Užší a širší trubice stojí v jedné misce se rtutí. Nahoře jsou zavřené a nad rtutí v nich není vzduch. Na kterém obrázku je výška rtuti v obou trubicích správně?',
+			odpovedi: ['V širší trubici je rtuť stejně vysoko.', 'V širší trubici je rtuť níž než v užší.', 'V širší trubici je rtuť výš než v užší.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/uzsi-a-sirsi-trubice-a.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/uzsi-a-sirsi-trubice-b.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/uzsi-a-sirsi-trubice-c.svg'],
+			vysvetleni: 'Na šířce trubice nezáleží. Stejný tlak vzduchu udrží v obou stejně vysoký sloupec.',
+		},
+		{
+			text: 'Oranžové čárky ukazují, jak vysoko byla rtuť v trubici ráno. Nad rtutí v trubici není vzduch. Odpoledne tlak vzduchu stoupl. Který obrázek ukazuje odpoledne?',
+			odpovedi: ['Rtuť sahá nad oranžové čárky.', 'Rtuť sahá přesně k oranžovým čárkám.', 'Rtuť je níž než oranžové čárky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/rtut-odpoledne-b.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/rtut-odpoledne-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/rtut-odpoledne-a.svg'],
+			vysvetleni: 'Vzduch teď tlačí na rtuť v misce víc než ráno. Posun rtuti je na obrázku zvětšený.',
+		},
+		{
+			text: 'Z uzavřené kovové krabičky s pružným víkem jsme vyčerpali vzduch. Na kterém obrázku je oranžové víko nakreslené správně?',
+			odpovedi: ['Víko je prohnuté dovnitř.', 'Víko je rovné jako předtím.', 'Víko je vyklenuté ven.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/pruzne-viko-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/pruzne-viko-a.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak/kviz/pruzne-viko-b.svg'],
+			vysvetleni: 'Uvnitř už není nic, co by víko tlačilo ven. Okolní vzduch na něj ale tlačí pořád.',
+		},
 	],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum': [
 		{ text: 'Kdy v nádobě vzniká přetlak?', odpovedi: ['když je uvnitř větší tlak než v okolí', 'když je uvnitř menší tlak', 'když je nádoba prázdná'], vysvetleni: 'Přetlak = uvnitř víc než venku (míč, pneumatika).' },
@@ -4807,6 +4825,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč blesk do letadla za letu udeří poměrně běžně, a přesto se posádce nic nestane?', odpovedi: ['kovový plášť letadla je Faradayova klec', 'letadlo letí příliš vysoko, kam blesky nedosáhnou', 'kovový trup letadlo naopak ještě přitahuje'], vysvetleni: 'Kovový plášť letadla funguje stejně jako obal auta — náboj odteče po povrchu.' },
 		{ text: 'Proč auto s otevřenou střechou (kabriolet) při bouřce Faradayovu klec nevytvoří?', odpovedi: ['kovový obal kolem posádky není uzavřený', 'kabriolety jsou vyrobené jen z plastu a skla', 'otevřená střecha blesky přitahuje víc než pevná'], vysvetleni: 'Klec funguje jen jako celý uzavřený kovový obal, otevřená střecha ho přeruší.' },
 		{ text: 'Co ještě musíme v autě při bouřce dodržet, aby nás klec chránila?', odpovedi: ['zavřít okna a nedotýkat se kovových částí', 'raději pootevřít okénko kvůli tlaku vzduchu', 'co nejrychleji vystoupit ven a počkat u auta'], vysvetleni: 'Dotyk kovu uvnitř klece by spojil tělo s nábojem venku, otevřené okno by tomu pomohlo.' },
+		{
+			text: 'Mezi dvě nabité desky dáme lehkou kuličku se záporným nábojem. Na kterém obrázku šipka správně ukazuje, kam ji desky potáhnou?',
+			odpovedi: ['Šipka míří ke kladné desce.', 'Šipka míří k záporné desce.', 'Šipka míří dolů, podél desek.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/kulicka-u-desek-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/kulicka-u-desek-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/kulicka-u-desek-c.svg'],
+			vysvetleni: 'Rozhoduje náboj kuličky. Záporná deska zápornou kuličku odpuzuje a kladná ji přitahuje.',
+		},
+		{
+			text: 'Ke kovovému válci bez náboje přiblížíme záporně nabitou tyč, ale nedotkneme se ho. Na kterém obrázku jsou značky náboje ve válci správně?',
+			odpovedi: ['Na konci blíž k tyči plus, na druhém minus.', 'Na konci blíž k tyči minus, na druhém plus.', 'Na obou koncích válce jsou značky minus.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/valec-u-tyce-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/valec-u-tyce-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-pole/kviz/valec-u-tyce-a.svg'],
+			vysvetleni: 'Opačné náboje se přitahují a stejné odpuzují. Kladných a záporných značek musí být ve válci pořád stejně.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu': [
 		{ text: 'Co je elektrický proud?', odpovedi: ['uspořádaný pohyb nabitých částic', 'neuspořádaný pohyb atomů v látce', 'teplo ve vodiči'], vysvetleni: 'Částice se pohybují jedním směrem.' },
@@ -4876,6 +4906,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Který z uvedených přístrojů je v obvodu spotřebičem?', odpovedi: ['elektrický zvonek', 'obyčejný spínač obvodu', 'tavná pojistka proti přetížení'], vysvetleni: 'Zvonek mění elektrickou energii ve zvuk, podobně jako žárovka ve světlo.' },
 		{ text: 'Proč doma po vypnutí jedné lampy svítí ostatní dál?', odpovedi: ['jsou zapojené paralelně', 'jsou zapojené sériově', 'mají každá svou pojistku'], vysvetleni: 'V paralelním (rozvětveném) obvodu se přeruší jen jedna větev, ostatními proud teče dál.' },
 		{ text: 'Co uděláme jako úplně poslední krok při sestavování obvodu?', odpovedi: ['sepneme spínač', 'zašroubujeme žárovku do objímky', 'zkontrolujeme izolaci vodičů'], vysvetleni: 'Teprve když je vše připojené a zkontrolované, obvod spustíme sepnutím spínače.' },
+		{
+			text: 'Na kterém obrázku je žárovka připojená k baterii tak, že se rozsvítí?',
+			odpovedi: ['Jeden drát vede od plus, druhý od minus.', 'Oba dráty vedou od svorky plus.', 'K žárovce vede jen jeden drát, od minus.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/zarovka-a-draty-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/zarovka-a-draty-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/zarovka-a-draty-b.svg'],
+			vysvetleni: 'Sleduj prstem cestu od jedné svorky baterie přes vlákno žárovky. Musíš dojít až ke druhé svorce.',
+		},
+		{
+			text: 'Na všech obrázcích teď svítí obě žárovky. Na kterém po otevření spínače zhasne jen žárovka 2?',
+			odpovedi: ['Spínač je vedle žárovky 2.', 'Spínač je vedle žárovky 1.', 'Spínač je dole vedle baterie.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/spinac-a-dve-zarovky-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/spinac-a-dve-zarovky-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/spinac-a-dve-zarovky-c.svg'],
+			vysvetleni: 'Najdi cestu, která vede od baterie jen přes žárovku 2. Spínač musí přerušit právě tuhle cestu.',
+		},
+		{
+			text: 'Do obvodu s baterií a motorkem přidáme oranžový drát. Na kterém obrázku pak bude obvodem procházet nebezpečně velký proud?',
+			odpovedi: ['Drát spojuje oba konce motorku.', 'Drát spojuje dvě místa na stejném vodiči.', 'Drát je připojený jen jedním koncem.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/pridany-drat-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/pridany-drat-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-obvody/kviz/pridany-drat-b.svg'],
+			vysvetleni: 'Proud dostal cestu, která motorek úplně obchází. Takové zapojení nikdy nezkoušej.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricky-proud-mereni': [
 		{ text: 'Co udává elektrický proud?', odpovedi: ['náboj, který projde za 1 s', 'hmotnost vodiče na jeden metr délky', 'teplotu vodiče při průchodu proudu'], vysvetleni: 'Proud = náboj děleno časem.' },
