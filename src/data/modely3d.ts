@@ -22,4 +22,5 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': ['hrnec'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/transformator': ['transformator'],
+	'fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie': ['rozvodna-sit'],
 };
