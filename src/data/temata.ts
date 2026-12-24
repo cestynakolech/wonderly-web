@@ -1850,6 +1850,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>stejné póly magnetů se odpuzují, opačné se přitahují</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Třičtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/6-rocnik/shrnuti/trictvrtletni-shrnuti/trictvrtletni-shrnuti-6-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'rocni-shrnuti',
