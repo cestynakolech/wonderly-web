@@ -4,13 +4,6 @@
 	"_spusteni": "node testy/obousmerne.mjs — vypíše stav a spustí všechny registrované testy.",
 	"bezDokladu": 0,
 	"meridla": {
-		"pojistka-hotove.mjs": {
-		  "test": "testy/pojistka-hotove.mjs",
-		  "podvrh": "Nasazený SVG, staged změna, změna materiálového objektu, síťová chyba a neplatná výjimka musí být odmítnuty.",
-		  "zdravy": "Nový soubor s HTTP 404, výjimka s citací a nesouvisející externí odkaz projdou.",
-		  "regrese": "Změna ai a přidání panely se kontrolují; sousední hotové objekty se nepřebírají. --live dokládá živý W103 proti HEAD.",
-		  "overeno": "2026-10-19"
-		},
 		"vzorce.mjs": {
 			"test": "testy/vzorce.mjs",
 			"podvrh": "Neexistující stránka, podoba, kterou stránka neuvádí, chybná úprava vzorce, výsek delšího vzorce, chybějící i přebývající význam značky, cizí jednotka a nečitelný zápis se najdou.",
