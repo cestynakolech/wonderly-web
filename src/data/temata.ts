@@ -1002,16 +1002,6 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/fyzikalni-veliciny/objem/polemika-objem.mp4',
 							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
 						},
-						// Tatáž polemika s POHYBLIVOU scénou měření: kámen na provázku se
-						// spouští do válce a hladina stoupá o skutečně vytlačenou vodu
-						// (objem kulové úseče). Proto je z animace vidět, PROČ musí být
-						// kámen celý pod hladinou — v polovině ponoru je odečet teprve 65 ml.
-						{
-							druh: 'video',
-							nazev: 'Polemika: Jak změřit objem kamene? 🎬 (s animací měření)',
-							cesta: '/media/fyzika/6-rocnik/fyzikalni-veliciny/objem/polemika-objem-animace.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
-						},
 						{
 							druh: 'video',
 							nazev: 'Podkast: Objem — dialog',
