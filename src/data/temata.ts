@@ -147,15 +147,6 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/uvod-do-fyziky/polemika-uvod-do-fyziky-omnivoice.mp4',
 							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
 						},
-						// Tatáž polemika, ale dvě scény jsou POHYBLIVÉ: pád kamene a papíru
-						// na Zemi a pokus s kladivem a perem na Měsíci. Polohy počítá vzorec
-						// pádu, takže časy dopadu na obrazovce odpovídají skutečnosti.
-						{
-							druh: 'video',
-							nazev: 'Polemika: Je fyzika jen sbírka vzorců? 🎬 (s animacemi pokusů)',
-							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/uvod-do-fyziky/polemika-uvod-do-fyziky-animace.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
-						},
 						{
 							druh: 'video',
 							nazev: 'Podkást POLEMIKA: Úvod do fyziky — 1. díl',
