@@ -372,6 +372,12 @@
 			"zdravy": "Nad hotovou komponentou prochází všech 200 kontrol, exit 0.",
 			"overeno": "2026-12-24"
 		},
+		"simulace/nalad-vlnu.mjs": {
+			"test": "testy/simulace/nalad-vlnu.mjs (spouští testy/vsechny-simulace.mjs)",
+			"podvrh": "Na kopii mimo repo třináct podvrhů, všechny odhaleny: modrá vlna běží rychleji než šedá, kratší vlna je pomalejší, nakreslená vlna neodpovídá kótě, vlna běží k vysílači, frekvence roste s délkou, počítadlo o jednu víc, tečka jede jinam, tažení posuvníku prozradí úkol, posun stránky přestaví délku, omezený pohyb se ignoruje, opačný závěr o frekvenci, chybný tvar „4 modrých vln“, chybný tvar „5 modré vlny“. Mutační test 20 z 20.",
+			"zdravy": "Nad hotovou komponentou prochází všech 254 kontrol, exit 0.",
+			"overeno": "2026-12-24"
+		},
 		"simulace/uvod-do-fyziky.mjs": {
 			"test": "testy/simulace/uvod-do-fyziky.mjs (spouští testy/vsechny-simulace.mjs)",
 			"podvrh": "Na kopii mimo repo osm podvrhů, všechny odhaleny: těžká kulička jede rychleji (spadlo 12 kontrol), klouzání místo valení (4), rovnoměrný pohyb místo zrychleného (4), prkno nakreslené v jiném sklonu (12), výsledek i bez tipu (1), závěr už po jednom měření (2), tip „těžká“ se potvrdí (1), omezený pohyb se ignoruje (1). Mutační test 25 z 25.",

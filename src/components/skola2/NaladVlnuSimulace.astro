@@ -1,0 +1,282 @@
+---
+// Elektromagnetické vlny (F9, elektromagneticke-vlny): „Nalaď vlnu“.
+//
+// Žák mění posuvníkem vlnovou délku a pustí ji k bráně vedle vlny pro srovnání (6 m).
+// Tečky na vrcholech jedou bok po boku (stejná rychlost), počítadla u brány se ale rozejdou:
+// kratší vlna má vyšší frekvenci. Vztah z výkladu: f = c : λ, c = 300 000 000 m/s.
+//
+// Délky vln odpovídají stupnici v metrech. Pohyb je zpomalený 50 000 000krát (6 m za sekundu),
+// proto na scéně NEJSOU sekundy: žák by z nich spočítal jinou frekvenci. Za jedno měření
+// projde bránou 60 m vlny. Šedesát je dělitelné všemi délkami, takže počet vln vyjde vždy
+// celý a obraz skončí přesně tam, kde začal.
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Nalaď vlnu 🕹️</span></h2>
+	<p>Posuvníkem změň délku modré vlny. Potom pusť obě vlny k&nbsp;bráně. Která letí rychleji? A&nbsp;kterých vln projde bránou víc?</p>
+	<svg id="nvl-svg" viewBox="0 0 400 366" role="img" aria-label="Dvě rádiové vlny běží od vysílačů k bráně. Horní šedá měří 6 metrů a slouží pro srovnání. Dolní modrá má délku nastavenou posuvníkem. Pod nimi je stupnice od 0 do 20 metrů.">
+		<defs>
+			<clipPath id="nvl-vyrez"><rect x="26" y="0" width="360" height="300" /></clipPath>
+		</defs>
+		<rect x="0" y="0" width="400" height="366" fill="#f8f9fa" />
+		<text x="6" y="19" font-size="17" font-weight="bold" fill="#212529">vysílače</text>
+		<text x="350" y="19" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">brána</text>
+		<rect x="3" y="28" width="394" height="128" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="2" />
+		<rect x="3" y="160" width="394" height="128" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="2" />
+
+		<!-- vysílače: vlna z nich vychází doprava -->
+		<path d="M5 134L13 86L21 134M8 118H18M10 104H16" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+		<path d="M5 266L13 218L21 266M8 250H18M10 236H16" fill="none" stroke="#343a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+		<circle cx="13" cy="84" r="5" fill="#e03131" stroke="#212529" stroke-width="2" />
+		<circle cx="13" cy="216" r="5" fill="#e03131" stroke="#212529" stroke-width="2" />
+
+		<!-- brána a vlny -->
+		<line x1="350" y1="25" x2="350" y2="298" stroke="#212529" stroke-width="5" />
+		<line id="nvl-spojnice" y1="84" y2="216" stroke="#868e96" stroke-width="2" stroke-dasharray="5 5" opacity="0" />
+		<g clip-path="url(#nvl-vyrez)">
+			<polyline id="nvl-vlna0" fill="none" stroke="#495057" stroke-width="4" stroke-linejoin="round" />
+			<polyline id="nvl-vlna1" fill="none" stroke="#1864ab" stroke-width="4" stroke-linejoin="round" />
+		</g>
+		<circle id="nvl-tecka0" cy="84" r="7" fill="#ffd43b" stroke="#212529" stroke-width="2.5" />
+		<circle id="nvl-tecka1" cy="216" r="7" fill="#ffd43b" stroke="#212529" stroke-width="2.5" />
+
+		<!-- kóty vlnové délky: od vrcholu k sousednímu vrcholu -->
+		<g id="nvl-kota0" stroke="#212529" fill="#212529">
+			<path id="nvl-sipka0" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+			<text id="nvl-delka0" font-size="17" font-weight="bold" stroke="none"></text>
+		</g>
+		<g id="nvl-kota1" stroke="#1864ab" fill="#1864ab">
+			<path id="nvl-sipka1" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+			<text id="nvl-delka1" font-size="17" font-weight="bold" stroke="none"></text>
+		</g>
+
+		<text id="nvl-popis0" x="10" y="47" font-size="17" font-weight="bold" fill="#495057"></text>
+		<text id="nvl-popis1" x="10" y="179" font-size="17" font-weight="bold" fill="#1864ab"></text>
+		<text id="nvl-pocet0" x="340" y="149" font-size="17" font-weight="bold" text-anchor="end" fill="#495057"></text>
+		<text id="nvl-pocet1" x="340" y="281" font-size="17" font-weight="bold" text-anchor="end" fill="#1864ab"></text>
+
+		<!-- stupnice v metrech -->
+		<path d="M26 304H386M26 298V310M116 298V310M206 298V310M296 298V310M386 298V310" fill="none" stroke="#212529" stroke-width="2.5" />
+		<text x="26" y="327" font-size="17" text-anchor="middle" fill="#212529">0</text>
+		<text x="116" y="327" font-size="17" text-anchor="middle" fill="#212529">5</text>
+		<text x="206" y="327" font-size="17" text-anchor="middle" fill="#212529">10</text>
+		<text x="296" y="327" font-size="17" text-anchor="middle" fill="#212529">15</text>
+		<text x="396" y="327" font-size="17" text-anchor="end" fill="#212529">20 m</text>
+
+		<!-- ukazatel, jaká část měření uběhla: pro obě vlny stejná doba -->
+		<text x="10" y="355" font-size="17" fill="#212529">doba měření</text>
+		<rect x="116" y="341" width="270" height="16" rx="4" fill="#ffffff" stroke="#212529" stroke-width="2" />
+		<rect id="nvl-doba" x="117" y="342" width="0" height="14" rx="3" fill="#e67700" />
+	</svg>
+
+	<label class="nvl-popisek" for="nvl-delka">Vlnová délka λ: <output id="nvl-delka-popis" for="nvl-delka">3 m</output></label>
+	<input type="range" id="nvl-delka" min="0" max="8" step="1" value="6" />
+	<p class="nvl-kraje" aria-hidden="true"><span>◀ delší vlna</span><span>kratší vlna ▶</span></p>
+	<p><button type="button" class="nvl-tl" id="nvl-start">▶ Pusť vlny</button></p>
+	<p id="nvl-stav" aria-live="polite"></p>
+
+	<table class="nvl-tabulka">
+		<thead><tr><td></td><th scope="col">vlna pro srovnání</th><th scope="col" class="nvl-tvoje">tvoje vlna</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">vlnová délka&nbsp;λ</th><td>6 m</td><td id="nvl-t-delka"></td></tr>
+			<tr><th scope="row">frekvence&nbsp;f</th><td>50 MHz</td><td id="nvl-t-frekvence"></td></tr>
+			<tr><th scope="row">rychlost&nbsp;c</th><td>300&nbsp;000 km/s</td><td>300&nbsp;000 km/s</td></tr>
+		</tbody>
+	</table>
+	<p><strong>Výpočet pro tvoji vlnu:</strong> f = c : λ = <span id="nvl-vypocet"></span></p>
+
+	<h3>Úkoly</h3>
+	<ol class="nvl-ukoly">
+		<li>Nastav vlnu 6&nbsp;m a potom ji zkrať na 3&nbsp;m. Co udělá frekvence? <strong id="nvl-u0"></strong></li>
+		<li>Nech 3&nbsp;m a pusť vlny. Změnila se i rychlost? <strong id="nvl-u1"></strong></li>
+		<li>Najdi vlnu s&nbsp;frekvencí 60&nbsp;MHz. <strong id="nvl-u2"></strong></li>
+	</ol>
+	<p class="nvl-pozn">Všechny vlny na posuvníku jsou rádiové, ze skupiny velmi krátkých. Rádiové vlny přenášejí hlavně rozhlas. Délky vln odpovídají stupnici v&nbsp;metrech. Výška vlny, vysílače a brána v&nbsp;měřítku nejsou. Pohyb je hodně zpomalený a skutečnou rádiovou vlnu očima nevidíme.</p>
+</section>
+
+<script>
+	const C = 300000000;                              // rychlost světla ve vakuu, m/s (výklad)
+	const DELKY = [15, 12, 10, 6, 5, 4, 3, 2, 1];     // m, jako ve spektru: od nejdelší po nejkratší
+	const SROVNANI = 6;                               // m, délka šedé vlny
+
+	// Zpomalený děj
+	const RYCHLOST = 6;                               // m za sekundu na obrazovce, pro obě vlny stejná
+	const DRAHA = 60;                                 // m vlny projde bránou za jedno měření
+	const DOBA = DRAHA / RYCHLOST;                    // s
+
+	// Kresba v jednotkách SVG
+	const X0 = 26, METR = 18;                         // začátek stupnice a délka jednoho metru
+	const VIDET = 20;                                 // m, délka stupnice
+	const BRANA = 18;                                 // m od vysílače
+	const STREDY = [104, 236];                        // osa šedé a modré vlny
+	const VYSKA = 20;                                 // od osy k vrcholu
+
+	const el = (id) => document.getElementById(id);
+	const posuvnik = el('nvl-delka');
+	const cislo = (x) => String(Math.round(x * 100) / 100);
+	// tři a tři číslice oddělené pevnou mezerou
+	const cele = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+	const megahertzy = (delka) => C / delka / 1000000;
+
+	// ČISTÁ FUNKCE: kolik vrcholů prošlo bránou, když vlna popoběhla o `draha` metrů.
+	// Na začátku stojí vrcholy v 0, λ, 2λ… metrech od vysílače.
+	const proslo = (delka, draha) => Math.ceil(BRANA / delka) - Math.ceil((BRANA - draha) / delka);
+	// Po kolika metrech vyjdou z obou vysílačů vrcholy zároveň; tečka mezitím dojede na konec.
+	function kolo(delka) {
+		let m = SROVNANI;
+		while (m % delka || m < VIDET) m += SROVNANI;
+		return m;
+	}
+
+	const delka = () => DELKY[+posuvnik.value];
+	let stav = 'start';                               // start | bezi | konec
+	let beh = {};                                     // značka běhu: starý snímek už nic nekreslí
+	let ukol = 0;                                     // kolik úkolů je splněno
+	let bylaSest = false;
+
+	// Vlna se vykreslí jednou, od vrcholu jednu délku před vysílačem; při běhu se jen posouvá.
+	function kresliVlnu(i, d) {
+		const body = [];
+		for (let k = 0; (k / 24 - 1) * d < VIDET + d / 24; k++) {
+			body.push(cislo(X0 + (k / 24 - 1) * d * METR) + ',' + cislo(STREDY[i] - VYSKA * Math.cos((k * Math.PI) / 12)));
+		}
+		el('nvl-vlna' + i).setAttribute('points', body.join(' '));
+		const y = STREDY[i] - 30;
+		const konec = X0 + d * METR;
+		el('nvl-sipka' + i).setAttribute('d', `M${X0} ${y - 5}V${y + 8}M${konec} ${y - 5}V${y + 8}M${X0} ${y}H${konec}M${X0 + 6} ${y - 4}L${X0} ${y}L${X0 + 6} ${y + 4}M${konec - 6} ${y - 4}L${konec} ${y}L${konec - 6} ${y + 4}`);
+		// krátká kóta nemá nad sebou místo pro nápis, ten proto stojí vedle ní
+		const vedle = d < 4;
+		const popis = el('nvl-delka' + i);
+		popis.setAttribute('x', cislo(vedle ? konec + 8 : (X0 + konec) / 2));
+		popis.setAttribute('y', String(vedle ? y + 3 : y - 6));
+		popis.setAttribute('text-anchor', vedle ? 'start' : 'middle');
+		popis.textContent = `λ = ${d} m`;
+		el('nvl-popis' + i).textContent = `${i ? 'tvoje vlna' : 'pro srovnání'}: ${d} m, ${megahertzy(d)} MHz`;
+	}
+
+	// draha = o kolik metrů vlny popoběhly; pro obě stejně, protože mají stejnou rychlost
+	function kresliPohyb(draha) {
+		const tecka = stav === 'bezi' ? draha % kolo(delka()) : 0;
+		const x = cislo(X0 + tecka * METR);
+		const videt = tecka <= VIDET ? '1' : '0';
+		[SROVNANI, delka()].forEach((d, i) => {
+			el('nvl-vlna' + i).setAttribute('transform', `translate(${cislo((draha % d) * METR)} 0)`);
+			el('nvl-tecka' + i).setAttribute('cx', x);
+			el('nvl-tecka' + i).setAttribute('opacity', videt);
+			el('nvl-kota' + i).setAttribute('opacity', stav === 'bezi' ? '0' : '1');
+			el('nvl-pocet' + i).textContent = 'prošlo vln: ' + proslo(d, draha);
+		});
+		el('nvl-spojnice').setAttribute('x1', x);
+		el('nvl-spojnice').setAttribute('x2', x);
+		el('nvl-spojnice').setAttribute('opacity', stav === 'bezi' ? videt : '0');
+		el('nvl-doba').setAttribute('width', cislo((268 * draha) / DRAHA));
+	}
+
+	function hlaska() {
+		const d = delka();
+		if (stav === 'start') return 'Pusť vlny a sleduj žluté tečky a počítadla u brány.';
+		if (stav === 'bezi') return 'Tečky jedou na vrcholech obou vln. Která bude u brány dřív?';
+		const uvod = `Tečky letěly bok po boku, rychlost je stejná. Za stejnou dobu prošlo ${proslo(SROVNANI, DRAHA)} šedých a ${proslo(d, DRAHA)} ${proslo(d, DRAHA) === 4 ? 'modré vlny' : 'modrých vln'}. `;
+		if (d === SROVNANI) return uvod + 'Obě vlny jsou stejně dlouhé, proto mají stejnou frekvenci. Zkus modrou zkrátit.';
+		const krat = { 1: 'Šestkrát', 2: 'Třikrát', 3: 'Dvakrát', 12: 'Dvakrát' }[d];
+		if (d < SROVNANI) return uvod + (krat ? `${krat} kratší vlna má ${krat.toLowerCase()} vyšší frekvenci.` : 'Kratší vlna má vyšší frekvenci.');
+		return uvod + (krat ? `${krat} delší vlna má ${krat.toLowerCase()} nižší frekvenci.` : 'Delší vlna má nižší frekvenci.');
+	}
+
+	function prekresli() {
+		el('nvl-start').textContent = { start: '▶ Pusť vlny', bezi: '⏹ Zastav', konec: '🔁 Pusť znovu' }[stav];
+		el('nvl-stav').textContent = hlaska();
+	}
+
+	// Úkoly se plní postupně, aby tažení posuvníku neprozradilo další odpověď.
+	function splneno(cisloUkolu, veta) {
+		if (ukol !== cisloUkolu) return;
+		el('nvl-u' + cisloUkolu).textContent = '✅ ' + veta;
+		ukol++;
+	}
+
+	function naStart() {
+		beh = {};
+		stav = 'start';
+		kresliPohyb(0);
+		prekresli();
+	}
+
+	function konec() {
+		stav = 'konec';
+		kresliPohyb(DRAHA);
+		prekresli();
+		if (delka() === 3) splneno(1, 'Ne. Tečky doletěly k bráně zároveň. Rychlost je stejná. Změnila se jen vlnová délka a frekvence.');
+	}
+
+	el('nvl-start').addEventListener('click', () => {
+		const bezelo = stav === 'bezi';
+		naStart();
+		if (bezelo) return;
+		// omezený pohyb: rovnou výsledek měření
+		if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { konec(); return; }
+		stav = 'bezi';
+		kresliPohyb(0);
+		prekresli();
+		const muj = beh;
+		const zacatek = performance.now();
+		const snimek = () => {
+			if (muj !== beh) return;
+			const t = (performance.now() - zacatek) / 1000;
+			if (t >= DOBA) { konec(); return; }
+			kresliPohyb(t * RYCHLOST);
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	});
+
+	function novaDelka() {
+		const d = delka();
+		const f = megahertzy(d);
+		el('nvl-delka-popis').textContent = d + ' m';
+		posuvnik.setAttribute('aria-valuetext', `${d} m, frekvence ${f} MHz`);
+		el('nvl-t-delka').textContent = d + ' m';
+		el('nvl-t-frekvence').textContent = f + ' MHz';
+		el('nvl-vypocet').textContent = `${cele(C)} : ${d} = ${cele(C / d)}\u00a0Hz = ${f}\u00a0MHz. Bránou by ve skutečnosti prošlo ${cele(C / d)} vln za 1 sekundu.`;
+		kresliVlnu(1, d);
+		naStart();
+	}
+	posuvnik.addEventListener('input', novaDelka);
+	// Svislý tah začatý na posuvníku posouvá stránku. Dotyk ale délku hned přestaví, proto se vrátí původní.
+	let predDotykem = posuvnik.value;
+	posuvnik.addEventListener('pointerdown', () => { predDotykem = posuvnik.value; });
+	posuvnik.addEventListener('pointercancel', () => { posuvnik.value = predDotykem; novaDelka(); });
+	// až po puštění posuvníku, délky po cestě se do úkolů nepočítají
+	posuvnik.addEventListener('change', () => {
+		const d = delka();
+		if (d === 3 && bylaSest) splneno(0, 'Stoupla z 50 na 100\u00a0MHz. Dvakrát kratší vlna má dvakrát vyšší frekvenci.');
+		if (d === 6) bylaSest = true;
+		if (d === 5) splneno(2, `Ano, měří 5\u00a0m: ${cele(C)} : 5 = ${cele(C / 5)}\u00a0Hz. To je 60\u00a0MHz.`);
+	});
+
+	kresliVlnu(0, SROVNANI);
+	novaDelka();
+</script>
+
+<style>
+	#nvl-svg { display: block; box-sizing: border-box; width: 100%; max-width: 640px; border: 3px solid #2b2a26; border-radius: 12px; background: #ffffff; }
+	.nvl-popisek { display: block; font-weight: 700; margin-top: 0.8rem; }
+	.nvl-popisek output { color: #1864ab; }
+	#nvl-delka { display: block; box-sizing: border-box; width: 100%; max-width: 640px; height: 48px; margin: 0; cursor: pointer; touch-action: pan-y; appearance: none; background: linear-gradient(#2b2a26, #2b2a26) center / 100% 6px no-repeat; }
+	#nvl-delka::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #1864ab; }
+	#nvl-delka::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #1864ab; }
+	.nvl-kraje { display: flex; justify-content: space-between; max-width: 640px; margin: 0 0 0.8rem; }
+	.nvl-tl { font: inherit; font-weight: 700; min-height: 48px; padding: 0.4rem 1.1rem; border: 3px solid #2b2a26; border-radius: 10px; background: #ffd43b; color: #2b2a26; cursor: pointer; touch-action: manipulation; }
+	.nvl-tl:focus-visible, #nvl-delka:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	#nvl-stav { font-weight: 700; }
+	.nvl-tabulka { border-collapse: collapse; margin: 0.8rem 0; color: #2b2a26; background: #ffffff; }
+	.nvl-tabulka th, .nvl-tabulka td { border: 2px solid #2b2a26; padding: 0.35rem 0.6rem; text-align: center; }
+	.nvl-tabulka tbody td { font-weight: 700; }
+	.nvl-tabulka .nvl-tvoje, .nvl-tabulka tbody td:last-child { color: #1864ab; }
+	.nvl-ukoly li { margin-bottom: 0.5rem; }
+	/* telefon: scéna přes celou šířku displeje, ať jsou nápisy čitelné */
+	@media (max-width: 640px) {
+		#nvl-svg { width: calc(100vw - 16px); max-width: none; margin-left: calc(50% - 50vw + 8px); }
+		.nvl-tabulka th, .nvl-tabulka td { padding: 0.3rem; }
+	}
+</style>
