@@ -598,12 +598,6 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{ druh: 'infografika', nazev: 'Vzájemné působení těles v pohybu', cesta: '/materialy/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/infografika-vzajemne-pusobeni-teles-sila-pohyb-panel-1.svg', panely: ['/materialy/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/infografika-vzajemne-pusobeni-teles-sila-pohyb-panel-1.svg', '/materialy/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/infografika-vzajemne-pusobeni-teles-sila-pohyb-panel-2.svg'] },
 						{ druh: 'youtube', nazev: 'Video: Síla', cesta: 'Y340hJrbpU8' },
-						{
-							druh: 'video',
-							nazev: 'Polemika: Působí míč na moji nohu? 🎬',
-							cesta: '/media/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/polemika-vzajemne-pusobeni.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
-						},
 						{ druh: 'video', nazev: 'Píseň: Síla má směr 🎵', cesta: '/materialy/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/pisen-sila-ma-smer.m4a' },
 						{
 							druh: 'video',
