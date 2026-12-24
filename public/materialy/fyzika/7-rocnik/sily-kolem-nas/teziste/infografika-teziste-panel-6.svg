@@ -1,5 +1,30 @@
 <svg viewBox="0 2458 460 356" width="460" height="356" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Těžiště 6/6, Rovnovážné polohy: stálá poloha: závěs nad T, vychýlená tyč se vrátí; volná: osa v T, pootočená tyč zůstane; vratká: podpěra pod T, vychýlená tyč se převrátí" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Těžiště 6/6: Rovnovážné polohy</title>
+	<style>
+		/* 1. stálá: vychýlená tyč se zhoupne a vrátí; 2. volná: pootočená tyč zůstane, kde je; 3. vratká: vychýlená tyč se převrátí na podlahu */
+		/* svislice, F g a T se posouvají s těžištěm, ale zůstávají svislé (opačné otočení -z) */
+		.st { animation: st 12s ease-in-out infinite; }
+		.st-z { animation: st-z 12s ease-in-out infinite; }
+		@keyframes st { 0% { transform: rotate(0.00deg); } 4% { transform: rotate(0.00deg); } 11% { transform: rotate(25.00deg); } 14% { transform: rotate(25.00deg); } 19% { transform: rotate(-15.00deg); } 24% { transform: rotate(9.00deg); } 29% { transform: rotate(-5.00deg); } 34% { transform: rotate(2.50deg); } 39% { transform: rotate(0.00deg); } 100% { transform: rotate(0.00deg); } }
+		@keyframes st-z { 0% { transform: rotate(0.00deg); } 4% { transform: rotate(0.00deg); } 11% { transform: rotate(-25.00deg); } 14% { transform: rotate(-25.00deg); } 19% { transform: rotate(15.00deg); } 24% { transform: rotate(-9.00deg); } 29% { transform: rotate(5.00deg); } 34% { transform: rotate(-2.50deg); } 39% { transform: rotate(0.00deg); } 100% { transform: rotate(0.00deg); } }
+		.vo { transform: rotate(30deg); animation: vo 12s ease-in-out infinite; }
+		@keyframes vo { 0%, 42% { transform: rotate(30deg); } 47%, 50% { transform: rotate(0deg); } 56%, 100% { transform: rotate(30deg); } }
+		.vr { animation: vr 12s linear infinite; }
+		.vr-p { animation: vr-p 12s linear infinite; }
+		.vr-z { animation: vr-z 12s linear infinite; }
+		.vr-t { animation: vr-t 12s linear infinite; }
+		.vr-m { animation: vr-m 12s linear infinite; }
+		@keyframes vr { 0% { transform: rotate(0.00deg); } 60% { transform: rotate(0.00deg); } 66% { transform: rotate(3.00deg); } 66.5% { transform: rotate(3.12deg); } 67% { transform: rotate(3.49deg); } 67.5008% { transform: rotate(4.14deg); } 68.0008% { transform: rotate(5.11deg); } 68.5008% { transform: rotate(6.49deg); } 69.0008% { transform: rotate(8.39deg); } 69.5008% { transform: rotate(10.96deg); } 70.0008% { transform: rotate(14.40deg); } 70.5008% { transform: rotate(18.97deg); } 71.0008% { transform: rotate(25.02deg); } 71.5008% { transform: rotate(33.00deg); } 72.0008% { transform: rotate(43.46deg); } 72.5008% { transform: rotate(57.04deg); } 73.0008% { transform: rotate(74.43deg); } 73.5008% { transform: rotate(96.15deg); } 73.7575% { transform: rotate(109.00deg); } 96% { transform: rotate(109.00deg); } 96.1% { transform: rotate(0.00deg); } 100% { transform: rotate(0.00deg); } }
+		@keyframes vr-p { 0% { transform: translate(0.00px, 0.00px); } 60% { transform: translate(0.00px, 0.00px); } 66% { transform: translate(-0.38px, 0.00px); } 66.5% { transform: translate(-0.39px, 0.00px); } 67% { transform: translate(-0.44px, 0.00px); } 67.5008% { transform: translate(-0.52px, 0.00px); } 68.0008% { transform: translate(-0.64px, 0.00px); } 68.5008% { transform: translate(-0.81px, 0.00px); } 69.0008% { transform: translate(-1.05px, 0.00px); } 69.5008% { transform: translate(-1.37px, 0.00px); } 70.0008% { transform: translate(-1.80px, 0.00px); } 70.5008% { transform: translate(-2.37px, 0.00px); } 71.0008% { transform: translate(-3.13px, 0.00px); } 71.5008% { transform: translate(-4.12px, 0.00px); } 72.0008% { transform: translate(-5.00px, 0.00px); } 72.5008% { transform: translate(-5.00px, 0.64px); } 73.0008% { transform: translate(-5.00px, 6.12px); } 73.5008% { transform: translate(-5.00px, 12.95px); } 73.7575% { transform: translate(-5.00px, 17.00px); } 96% { transform: translate(-5.00px, 17.00px); } 96.1% { transform: translate(0.00px, 0.00px); } 100% { transform: translate(0.00px, 0.00px); } }
+		@keyframes vr-z { 0% { transform: rotate(0.00deg); } 60% { transform: rotate(0.00deg); } 66% { transform: rotate(-3.00deg); } 66.5% { transform: rotate(-3.12deg); } 67% { transform: rotate(-3.49deg); } 67.5008% { transform: rotate(-4.14deg); } 68.0008% { transform: rotate(-5.11deg); } 68.5008% { transform: rotate(-6.49deg); } 69.0008% { transform: rotate(-8.39deg); } 69.5008% { transform: rotate(-10.96deg); } 70.0008% { transform: rotate(-14.40deg); } 70.5008% { transform: rotate(-18.97deg); } 71.0008% { transform: rotate(-25.02deg); } 71.5008% { transform: rotate(-33.00deg); } 72.0008% { transform: rotate(-43.46deg); } 72.5008% { transform: rotate(-57.04deg); } 73.0008% { transform: rotate(-74.43deg); } 73.5008% { transform: rotate(-96.15deg); } 73.7575% { transform: rotate(-109.00deg); } 96% { transform: rotate(-109.00deg); } 96.1% { transform: rotate(0.00deg); } 100% { transform: rotate(0.00deg); } }
+		@keyframes vr-t { 0%, 70.5% { opacity: 1; transform: none; } 71.5% { opacity: 0; transform: none; } 71.6%, 74% { opacity: 0; transform: translate(35px, -8px); } 76%, 96% { opacity: 1; transform: translate(35px, -8px); } 96.1%, 100% { opacity: 1; transform: none; } }
+		.st-t { animation: st-t 12s ease-in-out infinite; }
+		@keyframes st-t { 0% { transform: translateX(0px); } 4% { transform: translateX(0px); } 11% { transform: translateX(7px); } 14% { transform: translateX(7px); } 19% { transform: translateX(0px); } 24% { transform: translateX(2px); } 29% { transform: translateX(0px); } 34% { transform: translateX(0px); } 39% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+		@keyframes vr-m { 0%, 93% { opacity: 1; } 96%, 96.1% { opacity: 0; } 99%, 100% { opacity: 1; } }
+		@media (prefers-reduced-motion: reduce) {
+			.st, .st-z, .st-t, .vo, .vr, .vr-p, .vr-z, .vr-t, .vr-m { animation: none; }
+		}
+	</style>
 	<!-- Vyříznuto z infografika-teziste.svg (panel 6), souřadnice beze změny. -->
 	<defs>
 		<!-- pravítko: počátek = úchyt provázku uprostřed horní hrany -->
@@ -65,6 +90,8 @@
 			<line x1="0" y1="0" x2="0" y2="22" stroke="#c92a2a" stroke-width="5" />
 			<polygon points="0,36 -7,22 7,22" fill="#c92a2a" />
 		</g>
+		<!-- svislice vratké tyče končí na podlaze -->
+		<clipPath id="p6-podlaha" clipPathUnits="userSpaceOnUse"><rect x="320" y="2500" width="118" height="161" /></clipPath>
 	</defs>
 	<rect x="0" y="2458" width="460" height="356" fill="#f8f9fa" />
 	<!-- ===== Panel 6: Rovnovážné polohy ===== -->
@@ -82,23 +109,23 @@
 		<rect x="183" y="2596" width="7" height="66" fill="#868e96" stroke="#2b2a26" stroke-width="1.5" />
 		<rect x="183" y="2596" width="47" height="8" rx="3" fill="#868e96" stroke="#2b2a26" stroke-width="1.5" />
 
-		<!-- Statické ukázky: plná tyč = poloha v klidu, šedě čárkovaně = vychýlená poloha,
-		     šedá šipka = co tyč udělá; fialová čárkovaná = svislice z T. Nic se samo nehýbe. -->
+		<!-- Plná tyč = poloha v klidu, šedě čárkovaně = vychýlená poloha,
+		     šedá šipka = co tyč udělá; fialová čárkovaná = svislice z T. -->
 		<!-- stálá: závěs nad T; vychýlená o 25° se vrátí pod závěs -->
 		<rect x="-5" y="-6" width="10" height="84" rx="3" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6 4" transform="translate(95,2562) rotate(25)" />
-		<rect x="90" y="2556" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" />
-		<line x1="95" y1="2556" x2="95" y2="2660" stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="6 4" />
+		<g transform="translate(95,2562)"><g class="st"><rect x="-5" y="-6" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" /></g></g>
+		<g transform="translate(95,2562)"><g class="st"><g transform="translate(0,33)"><g class="st-z"><g transform="translate(-95,-2595)"><line x1="95" y1="2556" x2="95" y2="2660" stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="6 4" /></g></g></g></g></g>
 		<path d="M 50 2639.9 A 90 90 0 0 0 79.4 2650.6" fill="none" stroke="#495057" stroke-width="3" />
 		<polygon points="88.3,2652.2 78.5,2655.5 80.3,2645.7" fill="#495057" />
-		<use href="#d-fg6" xlink:href="#d-fg6" transform="translate(95,2595)" />
+		<g transform="translate(95,2562)"><g class="st"><g transform="translate(0,33)"><g class="st-z"><g transform="translate(-95,-2595)"><use href="#d-fg6" xlink:href="#d-fg6" transform="translate(95,2595)" />
 		<path d="M 89 2589 L 101 2601 M 101 2589 L 89 2601" stroke="#2b2a26" stroke-width="2.5" />
-		<text x="104" y="2603" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<g class="st-t"><text x="104" y="2603" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g></g></g></g></g></g>
 		<line x1="95" y1="2551" x2="95" y2="2562" stroke="#2b2a26" stroke-width="2" />
 		<circle cx="95" cy="2562" r="4" fill="#868e96" stroke="#2b2a26" stroke-width="1.5" />
 
 		<!-- volná: osa v T; z původní (čárkované) polohy pootočená o 30° zůstane, kde je -->
 		<rect x="225" y="2558" width="10" height="84" rx="3" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6 4" />
-		<rect x="-5" y="-42" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" transform="translate(230,2600) rotate(30)" />
+		<g transform="translate(230,2600)"><rect class="vo" x="-5" y="-42" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" /></g>
 		<line x1="230" y1="2550" x2="230" y2="2660" stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="6 4" />
 		<path d="M 230 2550 A 50 50 0 0 1 253.5 2555.9" fill="none" stroke="#495057" stroke-width="3" />
 		<polygon points="260.6,2559.7 255.8,2551.5 251.2,2560.3" fill="#495057" />
@@ -109,14 +136,14 @@
 		<!-- vratká: podpěra pod T na podlaze; vychýlená o 20° padá dál -->
 		<rect x="-5" y="-82" width="10" height="84" rx="3" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6 4" transform="translate(365,2640) rotate(20)" />
 		<polygon points="365,2640 352,2662 378,2662" fill="#868e96" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
-		<rect x="360" y="2558" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" />
-		<line x1="365" y1="2550" x2="365" y2="2640" stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="6 4" />
+		<g class="vr-m"><g transform="translate(365,2640)"><g class="vr"><g class="vr-p"><rect x="-5" y="-82" width="10" height="84" rx="3" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" /></g></g></g></g>
+		<g class="vr-m"><g clip-path="url(#p6-podlaha)"><g transform="translate(365,2640)"><g class="vr"><g class="vr-p"><g transform="translate(0,-40)"><g class="vr-z"><g transform="translate(-365,-2600)"><line x1="365" y1="2550" x2="365" y2="2640" stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="6 4" /></g></g></g></g></g></g></g></g>
 		<path d="M 394.4 2559.2 A 86 86 0 0 1 422.5 2576.1" fill="none" stroke="#495057" stroke-width="3" />
 		<polygon points="428.5,2581.5 425.8,2572.4 419.2,2579.8" fill="#495057" />
-		<line x1="365" y1="2600" x2="365" y2="2618" stroke="#c92a2a" stroke-width="5" />
+		<g class="vr-m"><g transform="translate(365,2640)"><g class="vr"><g class="vr-p"><g transform="translate(0,-40)"><g class="vr-z"><g transform="translate(-365,-2600)"><line x1="365" y1="2600" x2="365" y2="2618" stroke="#c92a2a" stroke-width="5" />
 		<polygon points="365,2632 358,2618 372,2618" fill="#c92a2a" />
 		<path d="M 359 2594 L 371 2606 M 371 2594 L 359 2606" stroke="#2b2a26" stroke-width="2.5" />
-		<text x="336" y="2600" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<g class="vr-t"><text x="336" y="2600" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g></g></g></g></g></g></g></g>
 
 		<text x="95" y="2700" text-anchor="middle" font-size="22" font-weight="bold" fill="#2b2a26">stálá</text>
 		<text x="230" y="2700" text-anchor="middle" font-size="22" font-weight="bold" fill="#2b2a26">volná</text>

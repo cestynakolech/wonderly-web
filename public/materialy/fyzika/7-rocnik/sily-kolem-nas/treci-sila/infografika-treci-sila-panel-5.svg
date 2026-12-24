@@ -1,6 +1,19 @@
 <svg viewBox="0 1904 460 472" width="460" height="472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pomáhá i škodí: tření pomáhá při chůzi, brzdění, psaní křídou a zapálení sirky; škodí opotřebením, zahříváním, skřípáním pantů a větší spotřebou. Zvětšíme ho zdrsněním, nesmeky a sněhovými řetězy, zmenšíme leštěním, mazáním a ložisky." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Třecí síla 5/5: Pomáhá i škodí</title>
-	<!-- Panel 5/5 výřezu z infografika-treci-sila.svg (souřadnice beze změny včetně obalu translate(0,54), jen viewBox). Blok nemá animaci. -->
+	<style>
+		/* vnitřní kroužek se otáčí, kuličky se mezi kroužky odvalují bez prokluzu, vnější kroužek stojí */
+		.l-vnitrni { animation: ltoc 4.000s linear infinite; }
+		.l-klec { animation: ltoc 11.692s linear infinite; }
+		.l-kulicka { animation: ltoc 2.806s linear infinite reverse; }
+		@keyframes ltoc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+		/* značky, na kterých je otáčení vidět; v klidovém stavu skryté */
+		.l-znacka { opacity: 0; animation: lznacka 1s linear infinite; }
+		@keyframes lznacka { 0%, 100% { opacity: 1; } }
+		@media (prefers-reduced-motion: reduce) {
+			.l-vnitrni, .l-klec, .l-kulicka, .l-znacka { animation: none; }
+		}
+	</style>
+	<!-- Panel 5/5 výřezu z infografika-treci-sila.svg (souřadnice beze změny včetně obalu translate(0,54), jen viewBox). Animace: ložisko. -->
 	<rect x="0" y="1904" width="460" height="472" fill="#f3f1ea" />
 
 	<g transform="translate(0,54)">
@@ -78,12 +91,19 @@
 	<g transform="translate(-36,2)">
 		<circle cx="336" cy="2264" r="32" fill="#ced4da" stroke="#2b2a26" stroke-width="2.5" />
 		<circle cx="336" cy="2264" r="25" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2" />
-		<g fill="#868e96" stroke="#2b2a26" stroke-width="1.5">
-			<circle cx="336" cy="2245" r="6" /><circle cx="355" cy="2264" r="6" /><circle cx="336" cy="2283" r="6" /><circle cx="317" cy="2264" r="6" />
-			<circle cx="349" cy="2251" r="6" /><circle cx="349" cy="2277" r="6" /><circle cx="323" cy="2277" r="6" /><circle cx="323" cy="2251" r="6" />
-		</g>
+		<g transform="translate(336,2264)"><g class="l-klec" fill="#868e96" stroke="#2b2a26" stroke-width="1.5">
+			<g transform="translate(0,-19)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(19,0)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(0,19)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(-19,0)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(13,-13)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(13,13)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(-13,13)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+			<g transform="translate(-13,-13)"><g class="l-kulicka"><circle cx="0" cy="0" r="6" /><line class="l-znacka" x1="0" y1="-4.5" x2="0" y2="4.5" /></g></g>
+		</g></g>
 		<circle cx="336" cy="2264" r="12" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
 		<circle cx="336" cy="2264" r="6" fill="#fbfaf6" stroke="#2b2a26" stroke-width="2" />
+		<g transform="translate(336,2264)"><g class="l-vnitrni"><line class="l-znacka" x1="0" y1="-11" x2="0" y2="-7" stroke="#2b2a26" stroke-width="2.5" /></g></g>
 	</g>
 	</g>
 </svg>

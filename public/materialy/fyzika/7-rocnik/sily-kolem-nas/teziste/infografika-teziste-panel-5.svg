@@ -1,5 +1,13 @@
 <svg viewBox="0 2012 460 446" width="460" height="446" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Těžiště 5/6, Jak zvýšit stabilitu: nižší těžiště (hrneček s těžkým dnem), větší plocha podstavy (lana stožáru kotvená daleko od něj), širší základna (komín dole široký, brankář se rozkročí)" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Těžiště 5/6: Jak zvýšit stabilitu</title>
+	<style>
+		/* nakloněný hrneček s nízkým těžištěm se vrátí na dno (svislice z T zůstává nad podstavou) */
+		.hrnek { animation: hrnek 6s ease-in-out infinite; }
+		@keyframes hrnek { 0%, 10% { transform: rotate(0deg); } 34%, 40% { transform: rotate(-20deg); animation-timing-function: ease-in; } 50%, 100% { transform: rotate(0deg); } }
+		@media (prefers-reduced-motion: reduce) {
+			.hrnek { animation: none; }
+		}
+	</style>
 	<!-- Vyříznuto z infografika-teziste.svg (panel 5), souřadnice beze změny. -->
 	<defs>
 		<!-- pravítko: počátek = úchyt provázku uprostřed horní hrany -->
@@ -76,17 +84,17 @@
 		<text x="80" y="2065" font-size="28" font-weight="bold" fill="#2b2a26">Jak zvýšit stabilitu</text>
 
 		<!-- hrneček s těžkým dnem na stole -->
-		<path d="M 120 2122 C 146 2122 146 2160 120 2160" fill="none" stroke="#2b2a26" stroke-width="7" />
+		<g transform="translate(66,2172)"><g class="hrnek"><g transform="translate(-66,-2172)"><path d="M 120 2122 C 146 2122 146 2160 120 2160" fill="none" stroke="#2b2a26" stroke-width="7" />
 		<path d="M 120 2122 C 146 2122 146 2160 120 2160" fill="none" stroke="#ffc9c9" stroke-width="3" />
 		<rect x="60" y="2108" width="62" height="70" rx="6" fill="#ffc9c9" stroke="#2b2a26" stroke-width="2.5" />
 		<rect x="62" y="2158" width="58" height="18" rx="4" fill="#868e96" />
 		<line x1="60" y1="2158" x2="122" y2="2158" stroke="#2b2a26" stroke-width="1.5" />
-		<path d="M 85 2151 L 97 2163 M 97 2151 L 85 2163" stroke="#2b2a26" stroke-width="2.5" />
+		<path d="M 85 2151 L 97 2163 M 97 2151 L 85 2163" stroke="#2b2a26" stroke-width="2.5" /></g></g></g>
 		<rect x="40" y="2178" width="110" height="9" fill="#c9a77c" stroke="#2b2a26" stroke-width="2" />
 		<rect x="48" y="2187" width="7" height="12" fill="#b07a4a" stroke="#2b2a26" stroke-width="1.5" />
 		<rect x="135" y="2187" width="7" height="12" fill="#b07a4a" stroke="#2b2a26" stroke-width="1.5" />
 		<line x1="40" y1="2199" x2="150" y2="2199" stroke="#2b2a26" stroke-width="3" />
-		<text x="68" y="2148" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<g transform="translate(66,2172)"><g class="hrnek"><g transform="translate(-66,-2172)"><text x="68" y="2148" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g></g></g>
 		<text x="162" y="2132" font-size="21" font-weight="bold" fill="#2b2a26">nižší těžiště</text>
 		<text x="162" y="2160" font-size="21" fill="#2b2a26">hrneček s těžkým dnem</text>
 

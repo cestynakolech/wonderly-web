@@ -1,5 +1,23 @@
 <svg viewBox="0 550 460 516" width="460" height="516" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Těžiště 2/6, Kde těžiště leží: stejnorodá pravidelná tělesa (koule, krychle) mají těžiště ve středu, trojúhelník v průsečíku těžnic, souměrná tělesa na ose souměrnosti (váza v dutině, podkova mimo kov)" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 	<title>Těžiště 2/6: Kde těžiště leží</title>
+	<style>
+		/* těžnice se kreslí z vrcholů do středů protějších stran, v průsečíku se objeví T; pak osy souměrnosti a T na nich */
+		.m1 { animation: m1 12s linear infinite; }
+		@keyframes m1 { 0%, 18% { opacity: 1; transform: none; } 21% { opacity: 0; transform: none; } 21.1%, 24.9% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; transform: scaleX(0); } 33%, 100% { opacity: 1; transform: none; } }
+		.m2 { animation: m2 12s linear infinite; }
+		@keyframes m2 { 0%, 18% { opacity: 1; transform: none; } 21% { opacity: 0; transform: none; } 21.1%, 34.9% { opacity: 0; transform: scaleX(0); } 35% { opacity: 1; transform: scaleX(0); } 43%, 100% { opacity: 1; transform: none; } }
+		.m3 { animation: m3 12s linear infinite; }
+		@keyframes m3 { 0%, 18% { opacity: 1; transform: none; } 21% { opacity: 0; transform: none; } 21.1%, 44.9% { opacity: 0; transform: scaleX(0); } 45% { opacity: 1; transform: scaleX(0); } 53%, 100% { opacity: 1; transform: none; } }
+		.mt { animation: mt 12s linear infinite; }
+		@keyframes mt { 0%, 18% { opacity: 1; } 21%, 54% { opacity: 0; } 57%, 100% { opacity: 1; } }
+		.osa { animation: osa 12s linear infinite; }
+		@keyframes osa { 0%, 18% { opacity: 1; transform: none; } 21% { opacity: 0; transform: none; } 21.1%, 62.9% { opacity: 0; transform: scaleY(0); } 63% { opacity: 1; transform: scaleY(0); } 73%, 100% { opacity: 1; transform: none; } }
+		.ot { animation: ot 12s linear infinite; }
+		@keyframes ot { 0%, 18% { opacity: 1; } 21%, 74% { opacity: 0; } 77%, 100% { opacity: 1; } }
+		@media (prefers-reduced-motion: reduce) {
+			.m1, .m2, .m3, .mt, .osa, .ot { animation: none; }
+		}
+	</style>
 	<!-- Vyříznuto z infografika-teziste.svg (panel 2), souřadnice beze změny. -->
 	<defs>
 		<!-- pravítko: počátek = úchyt provázku uprostřed horní hrany -->
@@ -90,13 +108,13 @@
 		<!-- trojúhelník s těžnicemi; popisek T vně s odkazovou čarou -->
 		<polygon points="300,780 414,780 338,676" fill="#b2f2bb" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" />
 		<g stroke="#5f3dc4" stroke-width="2.5" stroke-dasharray="7 4">
-			<line x1="300" y1="780" x2="376" y2="728" />
-			<line x1="414" y1="780" x2="319" y2="728" />
-			<line x1="338" y1="676" x2="357" y2="780" />
+			<g transform="translate(300,780) rotate(-34.3803)"><line class="m1" x1="0" y1="0" x2="92.087" y2="0" /></g>
+			<g transform="translate(414,780) rotate(-151.3051)"><line class="m2" x1="0" y1="0" x2="108.301" y2="0" /></g>
+			<g transform="translate(338,676) rotate(79.6467)"><line class="m3" x1="0" y1="0" x2="105.721" y2="0" /></g>
 		</g>
-		<path d="M 345 740 L 356 751 M 356 740 L 345 751" stroke="#2b2a26" stroke-width="2.5" />
+		<g class="mt"><path d="M 345 740 L 356 751 M 356 740 L 345 751" stroke="#2b2a26" stroke-width="2.5" />
 		<line x1="358" y1="745" x2="398" y2="745" stroke="#2b2a26" stroke-width="1.5" />
-		<text x="402" y="753" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<text x="402" y="753" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g>
 		<text x="90" y="812" text-anchor="middle" font-size="21" fill="#2b2a26">koule</text>
 		<text x="221" y="812" text-anchor="middle" font-size="21" fill="#2b2a26">krychle</text>
 		<text x="357" y="812" text-anchor="middle" font-size="21" fill="#2b2a26">trojúhelník</text>
@@ -107,18 +125,18 @@
 		<!-- váza v řezu: dutina uvnitř -->
 		<path d="M 100 1004 Q 92 994 96 982 C 68 954 76 919 108 909 L 106 900 L 144 900 L 142 909 C 174 919 182 954 154 982 Q 158 994 150 1004 Z" fill="#a5d8ff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" />
 		<path d="M 108 994 C 84 956 90 924 115 915 L 115 900 L 135 900 L 135 915 C 160 924 166 956 142 994 Z" fill="#f8f9fa" stroke="#2b2a26" stroke-width="1.5" />
-		<line x1="125" y1="894" x2="125" y2="1012" stroke="#495057" stroke-width="2" stroke-dasharray="10 4 2 4" />
-		<path d="M 119 959 L 131 971 M 131 959 L 119 971" stroke="#2b2a26" stroke-width="2.5" />
-		<text x="133" y="985" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<g transform="translate(125,894)"><line class="osa" x1="0" y1="0" x2="0" y2="118" stroke="#495057" stroke-width="2" stroke-dasharray="10 4 2 4" /></g>
+		<g class="ot"><path d="M 119 959 L 131 971 M 131 959 L 119 971" stroke="#2b2a26" stroke-width="2.5" />
+		<text x="133" y="985" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g>
 		<!-- podkova: těžiště v prázdném místě mezi rameny -->
-		<line x1="335" y1="886" x2="335" y2="1004" stroke="#495057" stroke-width="2" stroke-dasharray="10 4 2 4" />
+		<g transform="translate(335,886)"><line class="osa" x1="0" y1="0" x2="0" y2="118" stroke="#495057" stroke-width="2" stroke-dasharray="10 4 2 4" /></g>
 		<path d="M 285 950 A 50 50 0 0 1 385 950 L 385 986 L 365 986 L 365 950 A 30 30 0 0 0 305 950 L 305 986 L 285 986 Z" fill="#adb5bd" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" />
 		<g fill="#495057">
 			<circle cx="300" cy="930" r="3" /><circle cx="315" cy="915" r="3" /><circle cx="355" cy="915" r="3" /><circle cx="370" cy="930" r="3" />
 			<circle cx="295" cy="970" r="3" /><circle cx="375" cy="970" r="3" />
 		</g>
-		<path d="M 329 934 L 341 946 M 341 934 L 329 946" stroke="#2b2a26" stroke-width="2.5" />
-		<text x="341" y="970" font-size="22" font-weight="bold" fill="#2b2a26">T</text>
+		<g class="ot"><path d="M 329 934 L 341 946 M 341 934 L 329 946" stroke="#2b2a26" stroke-width="2.5" />
+		<text x="341" y="970" font-size="22" font-weight="bold" fill="#2b2a26">T</text></g>
 		<text x="125" y="1032" text-anchor="middle" font-size="21" fill="#2b2a26">váza: T v <tspan font-weight="bold">dutině</tspan></text>
 		<text x="335" y="1032" text-anchor="middle" font-size="21" fill="#2b2a26">podkova: T <tspan font-weight="bold">mimo</tspan> kov</text>
 	</g>
