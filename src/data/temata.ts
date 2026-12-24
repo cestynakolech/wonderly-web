@@ -4774,6 +4774,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>při úrazu proudem: nejdřív vypnout proud, volat 155</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Třičtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/shrnuti/trictvrtletni-shrnuti/trictvrtletni-shrnuti-9-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'rocni-shrnuti',
