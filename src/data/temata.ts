@@ -2889,6 +2889,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>rovnováha sil: výslednice je 0 N</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Čtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/7-rocnik/shrnuti/ctvrtletni-shrnuti/ctvrtletni-shrnuti-7-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'pololetni-shrnuti',
