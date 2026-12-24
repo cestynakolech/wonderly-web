@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="35" y="36" width="14" height="108" rx="7" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="42" cy="144" r="11" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <rect x="38.5" y="82" width="7" height="62" fill="#c92a2a" />
+  <path d="M21,148 q-9,-13 5,-20 q3,-13 16,-10 q13,-3 16,10 q14,7 5,20 q0,14 -14,13 q-7,8 -14,0 q-14,1 -14,-13 Z" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <text x="42" y="24" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">suchá</text>
+  <text x="56" y="89" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="start">22 °C</text>
+  <rect x="151" y="36" width="14" height="108" rx="7" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="158" cy="144" r="11" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <rect x="154.5" y="57" width="7" height="87" fill="#c92a2a" />
+  <path d="M137,148 q-9,-13 5,-20 q3,-13 16,-10 q13,-3 16,10 q14,7 5,20 q0,14 -14,13 q-7,8 -14,0 q-14,1 -14,-13 Z" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" />
+  <text x="158" y="24" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">mokrá</text>
+  <text x="172" y="64" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="start">27 °C</text>
+  <path d="M146,137.2 C148,140.8 150,142.8 150,144.8 A4,4 0 0 1 142,144.8 C142,142.8 144,140.8 146,137.2 Z" fill="#1971c2" />
+  <path d="M159,130.2 C161,133.8 163,135.8 163,137.8 A4,4 0 0 1 155,137.8 C155,135.8 157,133.8 159,130.2 Z" fill="#1971c2" />
+  <path d="M170,139.2 C172,142.8 174,144.8 174,146.8 A4,4 0 0 1 166,146.8 C166,144.8 168,142.8 170,139.2 Z" fill="#1971c2" />
+  <path d="M158,147.2 C160,150.8 162,152.8 162,154.8 A4,4 0 0 1 154,154.8 C154,152.8 156,150.8 158,147.2 Z" fill="#1971c2" />
+</svg>

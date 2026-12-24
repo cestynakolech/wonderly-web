@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="138" width="250" height="50" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <rect x="96" y="62" width="48" height="74" rx="0" fill="#e3b983" stroke="#2b2a26" stroke-width="3" />
+  <path d="M96,99 L144,99" stroke="#a8743a" stroke-width="2" />
+  <polygon points="94.0,93.0 60.0,93.0 60.0,86.0 43.0,99.0 60.0,112.0 60.0,105.0 94.0,105.0" fill="#e8590c" />
+  <path d="M77,93 L77,105" stroke="#ffffff" stroke-width="3" />
+  <path d="M60,93 L60,105" stroke="#ffffff" stroke-width="3" />
+  <polygon points="146.0,105.0 214.0,105.0 214.0,112.0 231.0,99.0 214.0,86.0 214.0,93.0 146.0,93.0" fill="#e8590c" />
+  <path d="M163,93 L163,105" stroke="#ffffff" stroke-width="3" />
+  <path d="M180,93 L180,105" stroke="#ffffff" stroke-width="3" />
+  <path d="M197,93 L197,105" stroke="#ffffff" stroke-width="3" />
+  <path d="M214,93 L214,105" stroke="#ffffff" stroke-width="3" />
+</svg>

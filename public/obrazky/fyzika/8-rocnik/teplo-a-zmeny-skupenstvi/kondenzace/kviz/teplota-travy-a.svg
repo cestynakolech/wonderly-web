@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="97" y="14" width="14" height="136" rx="7" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="104" cy="150" r="12" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <rect x="100.5" y="50" width="7" height="100" fill="#c92a2a" />
+  <path d="M114,140 L122,140" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,122 L122,122" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,104 L122,104" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,86 L122,86" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,68 L122,68" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,50 L122,50" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114,32 L122,32" stroke="#2b2a26" stroke-width="2" />
+  <path d="M76,104 L162,104" stroke="#2b2a26" stroke-width="3" stroke-dasharray="8 5" />
+  <text x="168" y="111" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="start">8 °C</text>
+  <path d="M0,180 V158 L4,146 L12,162 L16,138 L24,162 L28,146 L36,162 L40,138 L48,162 L52,146 L60,162 L64,138 L72,162 L76,146 L84,162 L96,162 L108,162 L120,162 L124,146 L132,162 L136,138 L144,162 L148,146 L156,162 L160,138 L168,162 L172,146 L180,162 L184,138 L192,162 L196,146 L204,162 L208,138 L216,162 L220,146 L228,162 L232,138 L240,162 V180 Z" fill="#51a351" stroke="#2f6f2f" stroke-width="2" stroke-linejoin="round" />
+</svg>

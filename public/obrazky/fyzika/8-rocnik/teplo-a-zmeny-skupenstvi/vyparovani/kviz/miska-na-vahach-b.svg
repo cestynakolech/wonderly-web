@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-5" y="158" width="250" height="30" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <rect x="115" y="44" width="10" height="112" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <rect x="86" y="148" width="68" height="10" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <path d="M56,70 L184,26" stroke="#2b2a26" stroke-width="7" />
+  <circle cx="120" cy="48" r="8" fill="#2b2a26" />
+  <path d="M22,122 L56,70 L90,122" fill="none" stroke="#2b2a26" stroke-width="2" />
+  <rect x="18" y="122" width="76" height="6" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <path d="M150,78 L184,26 L218,78" fill="none" stroke="#2b2a26" stroke-width="2" />
+  <rect x="146" y="78" width="76" height="6" rx="0" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <polygon points="33.0,108.0 79.0,108.0 72.0,121.0 40.0,121.0" fill="#74c0fc" stroke="#74c0fc" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="29,101 40,121 72,121 83,101" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="171" y="53" width="26" height="24" rx="3" fill="#e8b04a" stroke="#2b2a26" stroke-width="3" />
+  <rect x="179" y="45" width="10" height="8" rx="0" fill="#e8b04a" stroke="#2b2a26" stroke-width="3" />
+</svg>

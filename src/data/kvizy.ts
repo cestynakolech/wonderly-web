@@ -2844,6 +2844,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Vozík táhne dopředu síla 65 N a dozadu brzdí síla 25 N. Jaká je výslednice?', odpovedi: ['40 N dopředu', '90 N dopředu', '40 N dozadu'], vysvetleni: '65 − 25 = 40 N dopředu.' },
 		{ text: 'Co platí o směru výslednice dvou sil, které míří stejně?', odpovedi: ['míří stejným směrem jako obě síly', 'míří směrem opačným než obě síly', 'míří kolmo na obě síly'], vysvetleni: 'Výslednice stejnosměrných sil míří tam, kam každá z nich.' },
 		{ text: 'Jak se říká postupu, kterým hledáme výslednici?', odpovedi: ['skládání sil', 'rozkládání sil', 'násobení sil'], vysvetleni: 'Tímto postupem se dobereme k výslednici.' },
+		{
+			text: 'Na stojící krabici působí síly nakreslené šipkami. Jiné vodorovné síly na ni nepůsobí. Každý dílek šipky (i hrot) znamená 10 N. Na kterém obrázku zůstane krabice stát?',
+			odpovedi: ['Doleva dvě šipky po 2 dílcích, doprava jedna o 4 dílcích.', 'Doleva jedna šipka o 3 dílcích, doprava jedna o 5 dílcích.', 'Doleva dvě šipky po 3 dílcích, doprava jedna o 3 dílcích.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/ktera-krabice-stoji-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/ktera-krabice-stoji-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/ktera-krabice-stoji-b.svg'],
+			vysvetleni: 'Porovnej, kolik dílků míří doleva a kolik doprava. Počet šipek nerozhoduje.',
+		},
+		{
+			text: 'Dva psi táhnou stojící saně, každý jiným směrem. Oranžové šipky ukazují jejich síly. Na kterém obrázku modrá šipka správně ukazuje, kam se saně rozjedou?',
+			odpovedi: ['Modrá šipka míří mezi obě oranžové.', 'Modrá šipka míří stejně jako síla 40 N.', 'Modrá šipka míří stejně jako síla 30 N.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/kam-pojedou-sane-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/kam-pojedou-sane-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/kam-pojedou-sane-c.svg'],
+			vysvetleni: 'Na saně působí oba psi zároveň. Nepojedou proto jen za silnějším ani jen za slabším z nich.',
+		},
+		{
+			text: 'Dva lidé táhnou bednu provazy, pokaždé stejně velkými silami. Na kterém obrázku je výslednice těchto dvou sil největší?',
+			odpovedi: ['Mezi šipkami je malý úhel.', 'Mezi šipkami je pravý úhel.', 'Mezi šipkami je velký úhel.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/dva-provazy-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/dva-provazy-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/skladani-sil/kviz/dva-provazy-c.svg'],
+			vysvetleni: 'Na všech obrázcích jsou síly stejně velké, liší se jen úhel mezi nimi. Čím víc se provazy rozevřou, tím méně si síly pomáhají.',
+		},
 	],
 	'fyzika/7-rocnik/sily-kolem-nas/gravitacni-sila': [
 		{ text: 'Mezi kterými tělesy působí gravitační síla?', odpovedi: ['mezi všemi tělesy, která mají hmotnost', 'jen mezi tělesy, která se navzájem dotýkají', 'jen mezi tělesy, která mají stejnou hmotnost'], vysvetleni: 'Gravitačně se přitahují všechna tělesa s hmotností, i když se nedotýkají a mají různou hmotnost.' },
@@ -4225,6 +4243,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['Do vzduchu, kde zůstane jako plyn.', 'Změní se na led v povrchu chodníku.', 'Zasákne se hluboko do chodníku.'],
 			vysvetleni: 'Voda se z chodníku vypařila a rozptýlila se do vzduchu.',
 		},
+		{
+			text: 'Ve všech třech nádobách je stejné množství stejně teplé vody. Ze které se vypaří nejdřív?',
+			odpovedi: ['Nádoba, která se nahoru rozšiřuje.', 'Nádoba se širokým dnem, která se nahoru zužuje.', 'Úzká nádoba s rovnými stěnami.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/tri-nadoby-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/tri-nadoby-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/tri-nadoby-c.svg'],
+			vysvetleni: 'Porovnej, jak široká je v každé nádobě hladina. Baňka má široké dno, ale hladinu úzkou, a vysoký sloupec vody také nepomůže.',
+		},
+		{
+			text: 'Dva teploměry mají baňku obalenou vatou, jeden suchou a druhý mokrou. Voda na vatě měla na začátku stejnou teplotu jako vzduch v místnosti. Co teploměry ukazují za chvíli?',
+			odpovedi: ['Suchá vata 22 °C, mokrá vata 17 °C.', 'Suchá vata 22 °C, mokrá vata 22 °C.', 'Suchá vata 22 °C, mokrá vata 27 °C.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/mokra-vata-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/mokra-vata-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/mokra-vata-b.svg'],
+			vysvetleni: 'Suchá vata má stejnou teplotu jako vzduch. Porovnej s ní, co se děje s mokrou vatou.',
+		},
+		{
+			text: 'Miska s vodou a závaží byly na vahách v rovnováze. Váhy jsme nechali přes noc stát v pokoji. Jak vypadají ráno?',
+			odpovedi: ['Strana s miskou vody je nahoře.', 'Obě strany vah jsou stejně vysoko.', 'Strana s miskou vody je dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/miska-na-vahach-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/miska-na-vahach-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani/kviz/miska-na-vahach-b.svg'],
+			vysvetleni: 'Závaží váží pořád stejně, ale vody v misce přes noc ubylo. Strana s miskou je proto lehčí.',
+		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': [
 		{
@@ -4456,6 +4492,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Kdy se povrchy nejčastěji ochladí natolik, aby se objevila rosa?',
 			odpovedi: ['Večer a k ránu, když chladne.', 'Za poledne na slunci.', 'Při silném větru za dne venku.'],
 			vysvetleni: 'Přes den slunce povrchy ohřívá, večer a k ránu jim už teplo nedodává a ochlazují se.',
+		},
+		{
+			text: 'Venku mrzne, v pokoji je teplo a vlhko. Na kterém obrázku jsou kapky na okně nakreslené správně?',
+			odpovedi: ['Kapky jsou na skle ze strany pokoje.', 'Kapky jsou na skle z venkovní strany.', 'Kapky jsou na skle z obou stran.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/okno-v-zime-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/okno-v-zime-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/okno-v-zime-c.svg'],
+			vysvetleni: 'Sklo je sice studené celé, ale vlhko je jen v pokoji. Venkovní strana proto zůstane suchá.',
+		},
+		{
+			text: 'Teploměr měří teplotu trávy. Čárkovaná čára označuje teplotu, při které dnes začne vznikat rosa. Na kterém obrázku je tráva orosená?',
+			odpovedi: ['Sloupec končí pod čárkovanou čárou.', 'Sloupec končí kousek nad čárkovanou čárou.', 'Sloupec končí vysoko nad čárkovanou čárou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/teplota-travy-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/teplota-travy-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace/kviz/teplota-travy-a.svg'],
+			vysvetleni: 'Porovnej konec sloupce s čárkovanou čárou. Kousek nad čarou ještě nestačí.',
 		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode': [
