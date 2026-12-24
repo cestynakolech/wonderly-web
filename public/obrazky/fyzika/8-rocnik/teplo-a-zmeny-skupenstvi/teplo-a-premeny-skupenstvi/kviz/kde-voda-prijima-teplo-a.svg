@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="58" y="8" width="124" height="104" rx="10" fill="#dfe7ec" stroke="#868e96" stroke-width="7" />
+  <path d="M82,26.6 C85,32 88,35 88,38 A6,6 0 0 1 76,38 C76,35 79,32 82,26.6 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M106,48.7 C109.5,55 113,58.5 113,62 A7,7 0 0 1 99,62 C99,58.5 102.5,55 106,48.7 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M130,24.6 C133,30 136,33 136,36 A6,6 0 0 1 124,36 C124,33 127,30 130,24.6 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M156,42.7 C159.5,49 163,52.5 163,56 A7,7 0 0 1 149,56 C149,52.5 152.5,49 156,42.7 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M84,70.7 C87.5,77 91,80.5 91,84 A7,7 0 0 1 77,84 C77,80.5 80.5,77 84,70.7 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M128,76.7 C131.5,83 135,86.5 135,90 A7,7 0 0 1 121,90 C121,86.5 124.5,83 128,76.7 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M158,80.6 C161,86 164,89 164,92 A6,6 0 0 1 152,92 C152,89 155,86 158,80.6 Z" fill="#74c0fc" stroke="#1971c2" stroke-width="2" />
+  <path d="M46,124 H194 Q190,146 164,146 H76 Q50,146 46,124 Z" fill="#ffffff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="120" y="172" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">kapek přibývá</text>
+</svg>

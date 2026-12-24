@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M30.5,20.5 L49.5,31.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M40,15 L40,37" stroke="#4dabf7" stroke-width="3" />
+  <path d="M49.5,20.5 L30.5,31.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M88.2,43.5 L103.8,52.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M96,39 L96,57" stroke="#4dabf7" stroke-width="3" />
+  <path d="M103.8,43.5 L88.2,52.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M140.5,16.5 L159.5,27.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M150,11 L150,33" stroke="#4dabf7" stroke-width="3" />
+  <path d="M159.5,16.5 L140.5,27.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M198.2,41.5 L213.8,50.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M206,37 L206,55" stroke="#4dabf7" stroke-width="3" />
+  <path d="M213.8,41.5 L198.2,50.5" stroke="#4dabf7" stroke-width="3" />
+  <path d="M-5,76 H26 Q34,140 70,142 H170 Q206,140 214,76 H245 V185 H-5 Z" fill="#d3c4a8" stroke="#2b2a26" stroke-width="3" />
+  <path d="M28,84 Q38,140 70,141 H170 Q202,140 212,84 Z" fill="#74c0fc" />
+  <path d="M27,78 H213 Q211,92 207,104 H33 Q29,92 27,78 Z" fill="#ffffff" stroke="#1971c2" stroke-width="3" />
+  <text x="120" y="98" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle">led</text>
+  <text x="120" y="171" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">ledu přibývá</text>
+</svg>

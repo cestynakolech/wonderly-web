@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="0" y="145" width="240" height="35" fill="#ced4da" />
+  <path d="M0,145 L240,145" stroke="#2b2a26" stroke-width="3" />
+  <rect x="72" y="105.5" width="96" height="38" rx="0" fill="#d9764a" stroke="#2b2a26" stroke-width="3" />
+  <rect x="72" y="67.5" width="96" height="38" rx="0" fill="#d9764a" stroke="#2b2a26" stroke-width="3" />
+</svg>

@@ -2438,6 +2438,24 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['různé síly na stejné ploše', 'stejné síly na různých plochách', 'různé síly na různých plochách'],
 			vysvetleni: 'Měníme jednu veličinu a ostatní podmínky ponecháme stejné, abychom oddělili její účinek.',
 		},
+		{
+			text: 'Závaží postavíme na měkký písek a přidáme k němu lehkou desku. Na kterém obrázku se do písku zaboří nejméně?',
+			odpovedi: ['Široká deska leží mezi závažím a pískem.', 'Široká deska leží nahoře na závaží, závaží stojí na písku.', 'Úzká destička leží mezi závažím a pískem.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/deska-a-zavazi-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/deska-a-zavazi-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/deska-a-zavazi-b.svg'],
+			vysvetleni: 'Deska položená nahoře se písku vůbec nedotýká. Úzká destička se ho dotýká jen na stejně malém místě jako samo závaží.',
+		},
+		{
+			text: 'Všechny cihly jsou stejné. Na kterém obrázku působí na podlahu největším tlakem?',
+			odpovedi: ['Dvě cihly leží na sobě.', 'Dvě cihly leží těsně vedle sebe.', 'Na podlaze leží jen jedna cihla.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/cihly-na-podlaze-b.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/cihly-na-podlaze-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/cihly-na-podlaze-c.svg'],
+			vysvetleni: 'Obě cihly na sobě váží dvakrát víc než jedna, ale podlahy se dotýká jen ta spodní. Cihly vedle sebe se podlahy dotýkají obě.',
+		},
+		{
+			text: 'Záchranář se musí dostat přes tenký led. Na kterém obrázku je nejmenší nebezpečí, že se pod ním led prolomí?',
+			odpovedi: ['Záchranář se plazí vleže.', 'Záchranář stojí na celých chodidlech.', 'Záchranář jde opatrně po špičkách.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/zachranar-na-lede-a.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/zachranar-na-lede-c.svg', '/obrazky/fyzika/7-rocnik/tlak-v-kapalinach/tlak/kviz/zachranar-na-lede-b.svg'],
+			vysvetleni: 'Vleže se tíha záchranáře rozloží po celém těle. Vstoje ji nesou jen podrážky bot. Chůze po špičkách vypadá opatrně, ale je ještě horší.',
+		},
 	],
 	'fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon': [
 		{
@@ -3892,6 +3910,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['fialovou', 'zelenou', 'oranžovou'],
 			vysvetleni: 'Tato barva je typická pro páru jódu popsanou v učivu.',
 		},
+		{
+			text: 'Na každém obrázku voda právě mění skupenství. Kde při tom teplo přijímá?',
+			odpovedi: ['Louže na slunci se zmenšuje.', 'Na rybníku v mrazu přibývá ledu.', 'Na zrcadle v koupelně přibývá kapek.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/kde-voda-prijima-teplo-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/kde-voda-prijima-teplo-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/kde-voda-prijima-teplo-a.svg'],
+			vysvetleni: 'Louže mizí tím rychleji, čím víc ji Slunce hřeje. Led na rybníku i kapky na zrcadle vznikají ochlazením a voda při tom teplo odevzdává.',
+		},
+		{
+			text: 'Skleněná trubička leží na dvou podpěrách a uprostřed ji zahříváme silným plamenem. Co se s ní začne dít?',
+			odpovedi: ['Trubička se uprostřed prohne dolů.', 'Trubička zůstane rovná a odkapávají z ní kapky.', 'Trubička se uprostřed prohne nahoru.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/trubicka-nad-plamenem-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/trubicka-nad-plamenem-a.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi/kviz/trubicka-nad-plamenem-b.svg'],
+			vysvetleni: 'Sklo při zahřívání nejdřív měkne, kapat by začalo až mnohem později. Měkké místo neudrží váhu trubičky, a proto klesá.',
+		},
 	],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani': [
 		{
@@ -5228,6 +5258,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Ohřívač je připojený na napětí 30 V a teče jím proud 5 A. Jaký je jeho výkon?', odpovedi: ['150 W', '6 W', '35 W'], vysvetleni: 'P = U · I = 30 · 5 = 150 W.' },
 		{ text: 'Spotřebič s výkonem 600 W je připojený na napětí 120 V. Jaký proud jím teče?', odpovedi: ['5 A', '480 A', '50 A'], vysvetleni: 'I = P : U = 600 : 120 = 5 A.' },
 		{ text: 'Spotřebičem s výkonem 900 W teče proud 3 A. Jaké je na něm napětí?', odpovedi: ['300 V', '2 700 V', '30 V'], vysvetleni: 'U = P : I = 900 : 3 = 300 V.' },
+		{
+			text: 'Na kterém grafu je správně vyznačená perioda T?',
+			odpovedi: ['Úsečka T vede od vrcholu křivky k dalšímu vrcholu.', 'Úsečka T vede od průchodu osou k nejbližšímu dalšímu průchodu osou.', 'Úsečka T vede od začátku až na konec nakreslené křivky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/perioda-v-grafu-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/perioda-v-grafu-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/perioda-v-grafu-a.svg'],
+			vysvetleni: 'Od jednoho vrcholu k dalšímu proběhne právě jedna celá vlna. Mezi dvěma sousedními průchody osou je jí jen polovina a celá nakreslená křivka má vlny dvě.',
+		},
+		{
+			text: 'Na kterém grafu je správně vyznačená maximální hodnota proudu Iₘ?',
+			odpovedi: ['Šipka Iₘ vede od osy času až k vrcholu křivky.', 'Šipka Iₘ vede od nejnižšího bodu křivky až do výšky vrcholu.', 'Šipka Iₘ vede od osy času vzhůru, ale končí pod vrcholem křivky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/maximum-v-grafu-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/maximum-v-grafu-b.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/maximum-v-grafu-a.svg'],
+			vysvetleni: 'Velikost proudu čteme v grafu vždy od osy času. Vzdálenost od nejnižšího bodu k vrcholu je dvakrát větší než Iₘ.',
+		},
+		{
+			text: 'Grafy ukazují proud ze tří různých alternátorů za stejně dlouhý čas. Ve kterém z nich se cívka otáčela nejrychleji?',
+			odpovedi: ['Čtyři nízké vlny.', 'Dvě středně vysoké vlny.', 'Jedna vysoká vlna.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/nejrychlejsi-civka-a.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/nejrychlejsi-civka-c.svg', '/obrazky/fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu/kviz/nejrychlejsi-civka-b.svg'],
+			vysvetleni: 'Každá otočka cívky nakreslí v grafu jednu vlnu, proto je důležité, kolik vln se do stejného času vejde. Z výšky vln rychlost otáčení nepoznáme.',
+		},
 	],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach': [
 		{ text: 'Jak se chová destilovaná (čistá) voda v obvodu s žárovkou?', odpovedi: ['žárovka nesvítí, protože proud téměř nevede', 'žárovka svítí, protože ta voda proud vede', 'žárovka svítí jen po zahřátí té vody'], vysvetleni: 'Nepatrný proud sice teče, ale žárovku nerozsvítí.' },
