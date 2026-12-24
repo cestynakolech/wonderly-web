@@ -978,12 +978,6 @@ export const temata: Record<string, Tema[]> = {
 					materialy: [
 						{
 							druh: 'video',
-							nazev: 'Polemika: Jak změřit objem kamene? 🎬',
-							cesta: '/media/fyzika/6-rocnik/fyzikalni-veliciny/objem/polemika-objem.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
-						},
-						{
-							druh: 'video',
 							nazev: 'Podkast: Objem — dialog',
 							cesta: '/media/fyzika/6-rocnik/fyzikalni-veliciny/objem/objem-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
