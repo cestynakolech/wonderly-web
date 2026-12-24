@@ -1352,7 +1352,7 @@ export const laborky: Record<string, Laborka> = {
 		postup: [
 			'Zatemni místnost. Svítilnu polož 40 cm od zdi. Zeď je stínítko, nebo na ni přilep papír. Kelímek postav 10 cm od svítilny a změř výšku stínu na stínítku. Zapiš v celých cm.',
 			'Kelímek posuň na vzdálenost 20 cm od svítilny. Znovu změř výšku stínu v celých cm a zapiš.',
-			'Lampu postav na stůl a stůj v zatemněné místnosti několik metrů od ní. Míček drž natažený před sebou a mírně nad hlavou. Pomalu se otáčej a pozoruj osvětlenou část míčku ve čtyřech polohách: čelem k lampě, lampa nalevo od tebe, zády k lampě, lampa napravo od tebe.',
+			'Lampu postav na stůl a stůj v zatemněné místnosti několik metrů od ní. Míček drž natažený před sebou a mírně nad hlavou. Pomalu se otáčej a pozoruj osvětlenou část míčku ve čtyřech polohách: čelem k lampě, lampa napravo od tebe, zády k lampě, lampa nalevo od tebe.',
 			'Do tabulky zapiš pro každou polohu, jaký tvar má osvětlená část míčku z pohledu od tebe.',
 			'Vysvětlení: stín je prostor za překážkou, kam nesvítí žádné světlo. Fázi Měsíce určuje, jakou část Sluncem osvětlené polokoule Měsíce vidíme ze Země.',
 		],

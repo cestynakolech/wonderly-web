@@ -93,10 +93,10 @@
 		faze.setAttribute('d', d);
 		faze.setAttribute('fill', zatmeniMesice ? '#8a2f2f' : '#f1f3f5');
 		nazevEl.textContent = zatmeniMesice ? '🌑 ZATMĚNÍ MĚSÍCE' : nazevFaze(f);
-		procentaEl.textContent = zatmeniMesice ? 'Měsíc je ve stínu Země — ztmavne a zčervená' : 'osvětleno ' + Math.round(k * 100) + ' % kotouče';
+		procentaEl.textContent = zatmeniMesice ? 'Ve stínu Země ztmavne a zčervená' : 'osvětleno ' + Math.round(k * 100) + ' % kotouče';
 
 		let popis;
-		if (zatmeniMesice) popis = 'ZATMĚNÍ MĚSÍCE: Země je přesně mezi Sluncem a Měsícem a vrhá na něj stín (šedý kužel vlevo). Lze bezpečně pozorovat okem. Dráha Měsíce je ale mírně nakloněná, proto zatmění nenastává při každém úplňku.';
+		if (zatmeniMesice) popis = 'ZATMĚNÍ MĚSÍCE: Země je přesně mezi Sluncem a Měsícem a vrhá na něj stín (tmavý kužel za Zemí). Lze bezpečně pozorovat okem. Dráha Měsíce je ale mírně nakloněná, proto zatmění nenastává při každém úplňku.';
 		else if (f < 22.5 || f >= 337.5) popis = 'NOV: osvětlená polovina je odvrácená od Země — Měsíc nevidíme. Když Měsíc přesně zakryje Slunce, nastane ZATMĚNÍ SLUNCE (pozorovat jen se speciálními brýlemi!).';
 		else if (f < 180) popis = 'Měsíc DORŮSTÁ (svítí pravá strana, jako písmeno D) — osvětlené části přibývá.';
 		else if (f < 202.5) popis = 'ÚPLNĚK: Země je mezi Sluncem a Měsícem, vidíme celou osvětlenou polovinu.';
