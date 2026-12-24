@@ -9,6 +9,8 @@
  * úplnost hlídá testy/simulace/modely-3d.mjs.
  */
 export const modely3d: Record<string, string[]> = {
+	'fyzika/6-rocnik/fyzikalni-veliciny/objem': ['teleso-v-kapaline--objem'],
+	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon': ['teleso-v-kapaline', 'teleso-v-kapaline--plovani'],
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': ['svetlo-a-stin'],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': ['stavebnice-obvodu'],
