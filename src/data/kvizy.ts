@@ -3757,6 +3757,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Čím se parní turbína liší od Wattova parního stroje?', odpovedi: ['pára v ní roztáčí lopatky, nepohybuje pístem', 'pára v ní vzniká spalováním benzínu ve válci', 'k práci nepotřebuje páru, stačí elektrický proud'], vysvetleni: 'V parní turbíně pára roztáčí lopatky a energie páry se mění na pohyb otáčivý. Píst v ní není.' },
 		{ text: 'K čemu slouží parní turbína v tepelné elektrárně?', odpovedi: ['pohání generátory elektrického napětí', 'ohřívá vodu v kotli na teplotu varu', 'odvádí kouř z elektrárny do komína'], vysvetleni: 'Parní turbína v tepelných elektrárnách pohání generátory elektrického napětí.' },
 		{ text: 'Kolik wattů je 1 MW (megawatt)?', odpovedi: ['1 000 000 W', '1 000 W, tedy jeden kilowatt', '100 000 W, tedy sto kilowattů'], vysvetleni: 'Předpona mega znamená milion, takže 1 MW = 1 000 000 W.' },
+		{
+			text: 'Obrázky ukazují válec parního stroje s pístem. Šipky označují, kudy do něj vstupuje pára. Na kterém obrázku posune píst doleva?',
+			odpovedi: ['Pára vstupuje jen vpravo od pístu.', 'Pára vstupuje jen vlevo od pístu.', 'Pára vstupuje na obou stranách pístu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/para-ve-valci-b.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/para-ve-valci-a.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/para-ve-valci-c.svg'],
+			vysvetleni: 'Pára se rozpíná a tlačí píst před sebou. Když tlačí z obou stran, píst doleva nepojede.',
+		},
+		{
+			text: 'Parní stroj stojí. Pára začne tlačit píst doprava (červená šipka). Na kterém obrázku se kolo roztočí ve směru zelené šipky?',
+			odpovedi: ['Tyč je připojená nad středem kola.', 'Tyč je připojená pod středem kola.', 'Tyč je připojená vlevo od středu kola, ve stejné výšce.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/kolo-a-pist-a.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/kolo-a-pist-b.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj/kviz/kolo-a-pist-c.svg'],
+			vysvetleni: 'Představ si, že konec tyče na kole posuneš kousek doprava. Sleduj, na kterou stranu se kolo pootočí.',
+		},
 	],
 	'fyzika/8-rocnik/tepelne-motory/spalovaci-motory': [
 		{ text: 'Kde hoří palivo ve spalovacím motoru?', odpovedi: ['přímo uvnitř motoru, ve válci', 'v samostatném kotli vedle motoru', 'vůbec nehoří, jen se stlačuje'], vysvetleni: 'Ve spalovacím motoru palivo hoří přímo ve válci. Mimo motor, v kotli, hoří palivo u parního stroje.' },
@@ -3780,6 +3792,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč se spalovací motor musí chladit?', odpovedi: ['je tam velmi vysoká teplota, jinak by se roztavil', 'aby olej v motoru při zimě neztuhl a nezamrzl uvnitř', 'aby se motor nemusel mazat olejem z olejové vany'], vysvetleni: 'Teplota ve válci je velmi vysoká, proto se motor chladí vodou nebo vzduchem. Mazání olejem je oddělená potřeba, chlazení ho nenahradí.' },
 		{ text: 'Co dodává pístu pohybovou energii, aby se motor po startu nezastavil?', odpovedi: ['roztočený setrvačník', 'olejová vana motoru', 'sací ventil válce'], vysvetleni: 'Motor se nejdřív musí roztočit a setrvačník pak dodává pístu pohybovou energii, aby se nezastavil.' },
 		{ text: 'Zážehový motor přijme palivo s energií 4 000 J a má účinnost 25 %. Kolik energie promění na pohyb?', odpovedi: ['1 000 J', '3 000 J', '100 000 J'], vysvetleni: '25 % ze 4 000 J = 4 000 : 100 · 25 = 1 000 J. Zbylých 3 000 J odejde jako odpadní teplo.' },
+		{
+			text: 'Na obrázku jsou čtyři válce čtyřtaktního motoru auta. Šipky ukazují, kam se písty právě pohybují. Který obrázek je správně?',
+			odpovedi: ['Dva písty jedou dolů a dva nahoru.', 'Všechny čtyři písty jedou dolů.', 'Jeden píst jede dolů a tři nahoru.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/ctyri-pisty-c.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/ctyri-pisty-a.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/ctyri-pisty-b.svg'],
+			vysvetleni: 'Projdi si všechny čtyři doby motoru. Ve dvou z nich jede píst dolů a ve dvou nahoru.',
+		},
+		{
+			text: 'Ve válci benzínového motoru je směs benzínu se vzduchem a píst jede nahoru. Na kterém obrázku je správná chvíle směs zapálit?',
+			odpovedi: ['Píst je skoro nahoře.', 'Píst je uprostřed válce.', 'Píst je na začátku cesty, dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/chvile-zapaleni-a.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/chvile-zapaleni-c.svg', '/obrazky/fyzika/8-rocnik/tepelne-motory/spalovaci-motory/kviz/chvile-zapaleni-b.svg'],
+			vysvetleni: 'Kdyby směs hořela příliš brzy, horké plyny by tlačily proti pístu, který teprve jede nahoru.',
+		},
 	],
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': [
 		{ text: 'Jaký tvar má otáčivá součást Wankelova motoru, která nahrazuje píst?', odpovedi: ['trojúhelníkový', 'obdélníkový', 'čtvercový'], vysvetleni: 'Místo pístu se v komoře otáčí těleso s třemi vrcholy.' },
@@ -4677,6 +4701,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak se mění energie sněhu, když lavina sjíždí ze svahu?', odpovedi: ['polohová na pohybovou a část na vnitřní', 'pohybová na polohovou a část na vnitřní', 'vnitřní na polohovou a část na pohybovou'], vysvetleni: 'Výška sněhu klesá a jeho rychlost roste. Za vnitřní energii může tření.' },
 		{ text: 'Předpověď hlásí lavinové nebezpečí stupně 1. Co to znamená?', odpovedi: ['nebezpečí je nízké, lavina ale spadnout může', 'nebezpečí je velmi vysoké, vyšší už není', 'nebezpečí je značné, je uprostřed stupnice'], vysvetleni: 'Stupnice jde od 1 do 5 a nejhorší je 5. Ani stupeň 1 neznamená úplné bezpečí.' },
 		{ text: 'Vidíš, že lavina někoho strhla. Co uděláš jako první?', odpovedi: ['zůstanu v bezpečí a zavolám pomoc', 'vběhnu tam, kam lavina spadla', 'počkám, jestli se vrátí sám'], vysvetleni: 'Na místo, kam lavina spadla, nechoď. Hned volej Horskou službu 1210. Když se nedovoláš, volej 112 nebo záchranku 155.' },
+		{
+			text: 'Červená šipka ukazuje tah po svahu dolů, modrá největší sílu, která dokáže sníh udržet. Na kterém obrázku se sníh utrhne?',
+			odpovedi: ['Červená šipka má 3 dílky, modrá 2 dílky.', 'Červená šipka má 4 dílky, modrá 5 dílků.', 'Červená šipka má 2 dílky, modrá 4 dílky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-a-dve-sily-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-a-dve-sily-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-a-dve-sily-a.svg'],
+			vysvetleni: 'Nestačí najít nejdelší šipku. Na každém obrázku porovnej obě šipky mezi sebou.',
+		},
+		{
+			text: 'Tři stejně těžké kusy sněhu leží na různých svazích. Který z nich má největší polohovou energii?',
+			odpovedi: ['Středně strmý svah, sníh je u 4. čárky stupnice.', 'Velmi strmý svah, sníh je u 3. čárky stupnice.', 'Dlouhý mírný svah, sníh je u 2. čárky stupnice.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-nad-udolim-b.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-nad-udolim-c.svg', '/obrazky/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/kviz/snih-nad-udolim-a.svg'],
+			vysvetleni: 'Strmost ani délka svahu tu nerozhodují. Na stupnici vlevo porovnej, jak vysoko nad údolím sníh leží.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': [
 		{ text: 'Co je příčinou silového působení mezi zelektrovanými tělesy?', odpovedi: ['elektrický náboj', 'teplota', 'hmotnost'], vysvetleni: 'Elektrický náboj způsobuje elektrickou sílu.' },
