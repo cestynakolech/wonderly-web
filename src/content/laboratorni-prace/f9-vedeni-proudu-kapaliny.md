@@ -34,8 +34,8 @@ Zdroj (12 V), měděné elektródy, různé kapaliny (voda, slaná voda, ocet, m
 ## 5. Pokus 2: Elektrolýza slaných vod
 
 1. Slaná voda se proudem rozkládá
-2. Na katodě (-): voda se rozpouští → **H₂ plyn** (zápach jako hnis)
-3. Na anodě (+): **Cl₂ plyn** (ostrej zápach!) nebo O₂
+2. Na katodě (-): voda se rozkládá → **H₂ plyn** (bezbarvý, bez zápachu, hořlavý)
+3. Na anodě (+): **Cl₂ plyn** (ostrý zápach, jedovatý!) nebo O₂
 
 Chemie: 2NaCl + 2H₂O → Cl₂ + H₂ + 2NaOH
 

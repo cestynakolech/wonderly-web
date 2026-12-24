@@ -737,6 +737,25 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 </SkolaLayout>
 
 <script>
+	// Rozcestník „Na stránce:“: obrázky a videa nad cílem se dočítají až při posunu a stránku prodlouží,
+	// takže skok končil nad cílem. Dokud čtenář sám neposune a adresa na cíl ukazuje (nejdéle 8 s), cíl po každé změně výšky dorovnáme.
+	// Okamžitě, ne plynule: uprostřed plynulého posunu by tlačítko Zpět nevrátilo původní místo.
+	const dorovnej = (hash: string) => {
+		const cil = hash.length > 1 && document.getElementById(hash.slice(1));
+		if (!cil) return;
+		const hlidac = new ResizeObserver(() => (location.hash === hash ? cil.scrollIntoView({ behavior: 'instant' }) : dost()));
+		hlidac.observe(document.body);
+		const konec = new AbortController();
+		const dost = () => {
+			hlidac.disconnect();
+			konec.abort();
+		};
+		for (const co of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(co, dost, { passive: true, signal: konec.signal });
+		setTimeout(dost, 8000);
+	};
+	document.querySelectorAll<HTMLAnchorElement>('.na-strance a').forEach((a) => a.addEventListener('click', (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || dorovnej(a.hash)));
+	dorovnej(location.hash);
+
 	// Lupa panelových infografik: klik na panel / „Zvětšit" → <dialog> přes celou
 	// obrazovku (na tabuli se zkusí i režim celé obrazovky), šipky ←/→ listují, Esc
 	// zavře (nativně u <dialog>). Bez knihoven.

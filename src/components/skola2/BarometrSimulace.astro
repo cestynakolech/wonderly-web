@@ -10,9 +10,9 @@
 	<h2><span class="podtrh">Barometr v horách 🕹️</span></h2>
 	<p>Vyleť balónem do výšky a sleduj, jak <strong>atmosférický tlak klesá</strong>: horní vrstvy vzduchu tlačí na spodní, takže čím výš jsi, tím míň vzduchu nad tebou zbývá. Měříme <strong>Torricelliho barometrem</strong> — sloupec rtuti drží právě tlak atmosféry.</p>
 	<svg id="baro-svg" viewBox="0 0 660 360" role="img" aria-label="Balón ve výšce, rtuťový barometr a hodnota atmosférického tlaku">
-		<!-- hora na pozadí -->
-		<polygon points="120,330 250,70 380,330" fill="#e9ecef" stroke="#adb5bd" stroke-width="2" />
-		<polygon points="222,126 250,70 278,126 262,116 250,130 238,116" fill="#fff" stroke="#adb5bd" stroke-width="1.5" />
+		<!-- hora na pozadí: vrchol 8 849 m podle výškové osy → y = 330 − 8849/8000 · 290 = 9,2 -->
+		<polygon points="120,330 300,9.2 380,330" fill="#e9ecef" stroke="#adb5bd" stroke-width="2" />
+		<polygon points="268.6,65.2 300,9.2 314,65.2 304,55.2 291.3,69.2 281.6,55.2" fill="#fff" stroke="#adb5bd" stroke-width="1.5" />
 		<text x="250" y="345" text-anchor="middle" font-size="11" fill="#5f6870">Everest 8 849 m</text>
 		<!-- výšková osa se značkami po 2000 m -->
 		<line x1="55" y1="40" x2="55" y2="330" stroke="#2b2a26" stroke-width="3" />
@@ -74,8 +74,8 @@
 
 	const MISTA = [
 		'hladina moře', 'výška Ještědu (1 012 m)', 'výš než Sněžka (1 603 m)',
-		'skoro vrchol Zugspitze (2 962 m)', 'hřebeny Alp', 'základní tábor Everestu (5 364 m)',
-		'nad vrcholem Kilimandžára (5 895 m)', 'vrcholy And', 'těsně pod vrcholem Everestu (8 849 m)',
+		'těsně nad vrcholem Zugspitze (2 962 m)', 'hřebeny Alp', 'základní tábor Everestu (5 364 m)',
+		'nad vrcholem Kilimandžára (5 895 m)', 'vrcholy And', 'pod vrcholem Everestu (8 849 m)',
 	];
 	const slider = document.getElementById('baro-slider');
 	const svg = document.getElementById('baro-svg');

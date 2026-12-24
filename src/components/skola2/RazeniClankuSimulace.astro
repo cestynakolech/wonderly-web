@@ -239,7 +239,7 @@
 			`${s.pocet} × ${napetiText(s.typ.napeti)} = <strong>${napetiText(s.napeti)}</strong>. Napětí se řazením za sebou <strong>sčítá</strong>.`;
 
 		document.getElementById('rc-a-stav').textContent =
-			`🔋 ${clanku(s.pocet)} typu „${s.typ.nazev}“ dává dohromady ${napetiText(s.napeti)} — žárovka svítí ${jasPopis(jas)}.`;
+			`🔋 ${clanku(s.pocet)} typu „${s.typ.nazev}“ ${s.pocet >= 2 && s.pocet <= 4 ? 'dávají' : 'dává'} dohromady ${napetiText(s.napeti)} — žárovka svítí ${jasPopis(jas)}.`;
 	}
 
 	pocetSlider.addEventListener('input', prekresliA);
