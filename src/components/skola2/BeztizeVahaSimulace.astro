@@ -1,0 +1,342 @@
+---
+// Kosmonautika (F9, kosmonautika): váha v padající kabině.
+//
+// Výklad: „Podobně by to bylo v kabině, která volně padá. Podlaha by ti pod nohama padala
+// stejně rychle jako ty.“ Žák si tipne, co ukáže váha při volném pádu, pak zkouší různé
+// jízdy a nakonec dostane závěr, který kabinu spojí se stanicí ISS větou z výkladu.
+//
+// Pohyb i síly jsou spočítané: hmotnost 50 kg, g = 10 N/kg jako jinde na webu.
+//   gravitační síla = 500 N (nikdy se nemění)
+//   síla na váhu    = 50 · (10 − zrychlení kabiny) → 500, 500, 400, 300, 200, 100, 0 N
+//   dráha kabiny    = počáteční rychlost · t + ½ · zrychlení · t²
+// Zrychlení v číslech stránka žákovi neukazuje, polohy ovládání jsou popsané slovy.
+// Vlevo jede pohled s kabinou (šachta ubíhá nahoru), vpravo je celá věž ve svém měřítku.
+// Obraz se po 3 s zastaví, aby kabina nemusela brzdit; při brzdění by váha ukázala víc.
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Váha v padající kabině 🕹️</span></h2>
+	<p>Stojíš na váze v kabině na laně. Tvoje hmotnost je 50&nbsp;kg a Země tě přitahuje <strong>gravitační silou 500&nbsp;N</strong>. Když kabina stojí, tlačíš na váhu také silou 500&nbsp;N.</p>
+	<p id="btv-otazka"><strong>1. Tipni si.</strong> Kabina se utrhne z lana a volně padá. Co ukáže váha?</p>
+	<div class="btv-volby" role="group" aria-labelledby="btv-otazka">
+		<button type="button" class="btv-tl" id="btv-tip-porad" aria-pressed="false">Pořád 500 N</button>
+		<button type="button" class="btv-tl" id="btv-tip-mene" aria-pressed="false">Méně, ale ne nulu</button>
+		<button type="button" class="btv-tl" id="btv-tip-nula" aria-pressed="false">0 N</button>
+	</div>
+	<p><strong>2. Zkoušej.</strong> Vyber, jak se kabina pohybuje, a pusť ji. Vlevo jedeš s kabinou, vpravo vidíš celou věž. Čárky u věže ukazují, kde kabina byla po každé sekundě.</p>
+	<svg id="btv-svg" viewBox="0 0 480 508" role="img" aria-label="Vlevo kabina v šachtě, v ní člověk na váze. Červená šipka je gravitační síla, modrá šipka síla, kterou člověk tlačí na váhu. Vpravo celá věž s malou kabinou. Naměřené hodnoty jsou v textu a v tabulce pod obrázkem.">
+		<defs>
+			<linearGradient id="btv-kov" x1="0" y1="0" x2="1" y2="0">
+				<stop offset="0" stop-color="#868e96" /><stop offset="0.5" stop-color="#e9ecef" /><stop offset="1" stop-color="#868e96" />
+			</linearGradient>
+			<linearGradient id="btv-stena" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#fffbea" /><stop offset="1" stop-color="#f3e3b8" />
+			</linearGradient>
+			<linearGradient id="btv-triko" x1="0" y1="0" x2="1" y2="0">
+				<stop offset="0" stop-color="#2b8a3e" /><stop offset="0.45" stop-color="#51cf66" /><stop offset="1" stop-color="#2b8a3e" />
+			</linearGradient>
+			<clipPath id="btv-vyrez"><rect x="6" y="4" width="328" height="412" /></clipPath>
+		</defs>
+
+		<!-- pohled, který jede s kabinou -->
+		<g clip-path="url(#btv-vyrez)">
+			<rect x="6" y="4" width="328" height="412" fill="#ced4da" />
+			<!-- stěna šachty: modul 300 jednotek = 3 m, ubíhá nahoru -->
+			<g id="btv-sachta" transform="translate(0 0)">
+					<g id="btv-patro">
+						<rect x="6" y="150" width="328" height="22" fill="#adb5bd" />
+						<line x1="6" y1="172" x2="334" y2="172" stroke="#868e96" stroke-width="2" />
+						<rect x="14" y="230" width="14" height="60" rx="3" fill="#bcc3ca" stroke="#868e96" stroke-width="1.5" />
+						<rect x="312" y="230" width="14" height="60" rx="3" fill="#bcc3ca" stroke="#868e96" stroke-width="1.5" />
+					</g>
+					<use href="#btv-patro" y="300" /><use href="#btv-patro" y="600" />
+			</g>
+			<!-- vodicí kolejnice -->
+			<rect x="38" y="4" width="9" height="412" fill="url(#btv-kov)" />
+			<rect x="293" y="4" width="9" height="412" fill="url(#btv-kov)" />
+			<!-- lano -->
+			<line id="btv-lano" x1="170" y1="4" x2="170" y2="58" stroke="#343a40" stroke-width="6" />
+			<!-- kabina v řezu -->
+			<rect x="150" y="50" width="40" height="14" rx="3" fill="#495057" stroke="#2b2a26" stroke-width="2" />
+			<rect x="47" y="92" width="12" height="26" rx="3" fill="#495057" /><rect x="281" y="92" width="12" height="26" rx="3" fill="#495057" />
+			<rect x="47" y="296" width="12" height="26" rx="3" fill="#495057" /><rect x="281" y="296" width="12" height="26" rx="3" fill="#495057" />
+			<rect x="58" y="62" width="224" height="290" rx="6" fill="#e8a33d" stroke="#2b2a26" stroke-width="3" />
+			<rect x="68" y="72" width="204" height="268" fill="url(#btv-stena)" stroke="#2b2a26" stroke-width="2" />
+			<path d="M200 72H262L256 80H206Z" fill="#ffffff" stroke="#868e96" stroke-width="1.5" />
+			<line x1="68" y1="240" x2="272" y2="240" stroke="#a87b32" stroke-width="5" />
+			<!-- displej váhy na stěně -->
+			<path d="M80 134V332H128" fill="none" stroke="#495057" stroke-width="3" />
+			<rect x="73" y="78" width="80" height="56" rx="6" fill="#212529" stroke="#495057" stroke-width="3" />
+			<text x="113" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">váha</text>
+			<text id="btv-displej" x="113" y="125" text-anchor="middle" font-size="25" font-weight="bold" fill="#ffe066">500 N</text>
+			<!-- osobní váha -->
+			<rect x="124" y="326" width="92" height="14" rx="4" fill="url(#btv-kov)" stroke="#2b2a26" stroke-width="2" />
+
+			<!-- člověk 1,6 m; počátek je mezi chodidly -->
+			<g id="btv-clovek" transform="translate(170 326)">
+				<g id="btv-stoji" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+					<path d="M-31 -73C-34 -64 -31 -58 -27 -58C-22 -58 -21 -65 -23 -73ZM31 -73C34 -64 31 -58 27 -58C22 -58 21 -65 23 -73Z" fill="#f2c29b" />
+					<path d="M-21 -126C-32 -118 -33 -98 -31 -72L-23 -72C-22 -92 -20 -104 -15 -112Z" fill="#f2c29b" />
+					<path d="M21 -126C32 -118 33 -98 31 -72L23 -72C22 -92 20 -104 15 -112Z" fill="#f2c29b" />
+					<path d="M-18 -78L-20 -7H-5L0 -62L5 -7H20L18 -78Z" fill="#3b5b8c" />
+					<path d="M-20 -8H-4V0H-26C-27 -5 -24 -8 -20 -8ZM20 -8H4V0H26C27 -5 24 -8 20 -8Z" fill="#f1f3f5" />
+				</g>
+				<g id="btv-vznasi" display="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+					<path d="M-57 -146C-59 -154 -65 -159 -69 -155C-73 -151 -71 -144 -63 -140ZM57 -146C59 -154 65 -159 69 -155C73 -151 71 -144 63 -140Z" fill="#f2c29b" />
+					<path d="M-17 -127C-34 -128 -48 -136 -58 -147L-64 -141C-54 -126 -36 -114 -17 -111Z" fill="#f2c29b" />
+					<path d="M17 -127C34 -128 48 -136 58 -147L64 -141C54 -126 36 -114 17 -111Z" fill="#f2c29b" />
+					<path d="M-18 -78L-30 -42L-24 -8L-10 -11L-14 -41L0 -62L14 -41L10 -11L24 -8L30 -42L18 -78Z" fill="#3b5b8c" />
+					<path d="M-24 -9L-9 -12L-7 -3L-27 2C-30 -3 -28 -7 -24 -9ZM24 -9L9 -12L7 -3L27 2C30 -3 28 -7 24 -9Z" fill="#f1f3f5" />
+				</g>
+				<path d="M-13 -130H13C20 -129 24 -125 26 -118L18 -108V-74H-18V-108L-26 -118C-24 -125 -20 -129 -13 -130Z" fill="url(#btv-triko)" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+				<path d="M-5 -138V-129Q0 -124 5 -129V-138Z" fill="#e0a87e" stroke="#2b2a26" stroke-width="1.5" />
+				<ellipse cx="0" cy="-146" rx="12" ry="14" fill="#f2c29b" stroke="#2b2a26" stroke-width="2" />
+				<path d="M-13 -145C-15 -162 -6 -164 1 -163C11 -163 15 -156 13 -145C10 -150 8 -153 5 -154C-1 -151 -8 -152 -13 -145Z" fill="#6b3f1d" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" />
+				<circle cx="-4.5" cy="-145" r="1.6" fill="#2b2a26" /><circle cx="4.5" cy="-145" r="1.6" fill="#2b2a26" />
+				<path d="M-4 -138.5Q0 -135.5 4 -138.5" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linecap="round" />
+				<!-- gravitační síla působí v těžišti; délka je pořád stejná: 80 jednotek = 500 N -->
+				<path id="btv-sipka-g" d="M-4 -90H4V-24H12L0 -10L-12 -24H-4Z" fill="#c92a2a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+				<circle cx="0" cy="-90" r="6" fill="#c92a2a" stroke="#ffffff" stroke-width="2" />
+			</g>
+			<!-- síla na váhu, stejné měřítko jako gravitační síla -->
+			<path id="btv-sipka-v" fill="#1864ab" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+		</g>
+		<rect x="6" y="4" width="328" height="412" fill="none" stroke="#2b2a26" stroke-width="3" />
+
+		<!-- celá věž: 7 jednotek = 1 m -->
+		<rect x="340" y="4" width="136" height="412" fill="#dceefb" />
+		<rect x="340" y="396" width="136" height="20" fill="#74b816" />
+		<path d="M362 14L390 4L418 14Z" fill="#495057" />
+		<rect x="366" y="13" width="48" height="384" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+		<rect x="376" y="17" width="28" height="379" fill="#f8f9fa" stroke="#495057" stroke-width="1.5" />
+		<path d="M367 38H376M404 38H413M367 59H376M404 59H413M367 80H376M404 80H413M367 101H376M404 101H413M367 122H376M404 122H413M367 143H376M404 143H413M367 164H376M404 164H413M367 185H376M404 185H413M367 206H376M404 206H413M367 227H376M404 227H413M367 248H376M404 248H413M367 269H376M404 269H413M367 290H376M404 290H413M367 311H376M404 311H413M367 332H376M404 332H413M367 353H376M404 353H413M367 374H376M404 374H413" fill="none" stroke="#495057" stroke-width="1.5" />
+		<line id="btv-male-lano" x1="390" y1="17" x2="390" y2="22" stroke="#343a40" stroke-width="2" />
+		<rect id="btv-mala" x="381" y="22" width="18" height="18" rx="2" fill="#e8a33d" stroke="#2b2a26" stroke-width="2" />
+		<line x1="404" y1="40" x2="424" y2="40" stroke="#2b2a26" stroke-width="3" />
+		<g id="btv-znacka-1" display="none"><line x1="404" y1="0" x2="424" y2="0" stroke="#2b2a26" stroke-width="3" /><text x="429" y="6" font-size="19" font-weight="bold" fill="#2b2a26">1 s</text></g>
+		<g id="btv-znacka-2" display="none"><line x1="404" y1="0" x2="424" y2="0" stroke="#2b2a26" stroke-width="3" /><text x="429" y="6" font-size="19" font-weight="bold" fill="#2b2a26">2 s</text></g>
+		<g id="btv-znacka-3" display="none"><line x1="404" y1="0" x2="424" y2="0" stroke="#2b2a26" stroke-width="3" /><text x="429" y="6" font-size="19" font-weight="bold" fill="#2b2a26">3 s</text></g>
+
+		<!-- údaje -->
+		<text id="btv-napis" x="240" y="439" text-anchor="middle" font-size="21" font-weight="bold" fill="#2b2a26">kabina stojí</text>
+		<path d="M16 449H24V460H30L20 472L10 460H16Z" fill="#c92a2a" />
+		<text id="btv-udaj-g" x="40" y="467" font-size="20" font-weight="bold" fill="#c92a2a">Gravitační síla: 500 N</text>
+		<path d="M16 477H24V488H30L20 500L10 488H16Z" fill="#1864ab" />
+		<text id="btv-udaj-v" x="40" y="495" font-size="20" font-weight="bold" fill="#1864ab">Síla, kterou tlačíš na váhu: 500 N</text>
+	</svg>
+	<label class="btv-popisek" for="btv-jizda">Kabina: <output id="btv-jizda-popis" for="btv-jizda">stojí</output></label>
+	<input type="range" id="btv-jizda" min="0" max="6" step="1" value="0" />
+	<p><button type="button" class="btv-tl btv-hlavni" id="btv-start">▶ Změř sílu</button></p>
+	<div aria-live="polite">
+		<p id="btv-stav">Nejdřív si tipni, potom zkoušej.</p>
+		<p id="btv-zaver" hidden><strong>3. Závěr.</strong> Čím víc kabina dolů zrychluje, tím méně tlačíš na váhu. Gravitační síla se přitom nemění. Podobné je to na stanici ISS. Gravitace tam nechybí. Stanice, lidé i věci v ní padají kolem Země <strong>společně a stejně rychle</strong>. Kosmonaut proto netlačí na podlahu a váha pod ním by ukázala nulu. Tomu říkáme <strong>stav beztíže</strong>.</p>
+	</div>
+	<table class="btv-tabulka">
+		<caption>Naměřené síly</caption>
+		<thead><tr><th scope="col">kabina</th><th scope="col">gravitační síla</th><th scope="col">síla na váhu</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">stojí</th><td>500 N</td><td id="btv-m0">?</td></tr>
+			<tr><th scope="row">jede dolů stálou rychlostí</th><td>500 N</td><td id="btv-m1">?</td></tr>
+			<tr><th scope="row">padá čím dál rychleji, zrychluje málo</th><td>500 N</td><td id="btv-m2">?</td></tr>
+			<tr><th scope="row">zrychluje víc</th><td>500 N</td><td id="btv-m3">?</td></tr>
+			<tr><th scope="row">zrychluje hodně</th><td>500 N</td><td id="btv-m4">?</td></tr>
+			<tr><th scope="row">padá skoro volně</th><td>500 N</td><td id="btv-m5">?</td></tr>
+			<tr><th scope="row">padá volně</th><td>500 N</td><td id="btv-m6">?</td></tr>
+		</tbody>
+	</table>
+	<p class="btv-pozn">Zjednodušení: kabina je jen myšlená a odpor vzduchu nepočítáme. Obraz se po 3 sekundách zastaví, brzdění kabiny už neukazuje. Při volném pádu se tělo od váhy nepatrně odstrčí, proto se od ní pomalu vzdaluje.</p>
+</section>
+
+<script>
+	const HMOTNOST = 50;                             // kg
+	const G = 10;                                    // N/kg
+	const ZRYCHLENI = [0, 0, 2, 4, 6, 8, 10];        // m/s² dolů, ke každé poloze ovládání
+	const ROZJETA = [0, 5, 0, 0, 0, 0, 0];           // m/s, rychlost na začátku měření
+	const DOBA = 3;                                  // s, potom se obraz zastaví
+	const ODSTRK = 0.1;                              // m/s, jak rychle se člověk vzdaluje od váhy
+	const VOLNY_PAD = 6;
+	const JIZDY = [
+		'stojí',
+		'jede dolů stálou rychlostí',
+		'padá čím dál rychleji, zrychluje málo',
+		'padá čím dál rychleji, zrychluje víc',
+		'padá čím dál rychleji, zrychluje hodně',
+		'padá čím dál rychleji, skoro volně',
+		'padá volně',
+	];
+	const TIPY = { porad: 'pořád 500 N', mene: 'méně, ale ne nulu', nula: '0 N' };
+
+	// Kresba v jednotkách SVG
+	const BLIZKO = 100;                              // na metr v pohledu s kabinou
+	const DALEKO = 7;                                // na metr u celé věže
+	const PATRO = 300;                               // výška jednoho patra šachty zblízka
+	const VAHA_Y = 326;                              // horní plocha váhy
+	const MALA_Y = 22;                               // horní hrana malé kabiny na začátku
+	const NA_NEWTON = 0.16;                          // délka šipky: 500 N má 80 jednotek
+
+	const el = (id) => document.getElementById(id);
+	const svg = el('btv-svg');
+	const jizda = el('btv-jizda');
+
+	// ČISTÉ FUNKCE: dráha kabiny v metrech a síla na váhu v newtonech
+	const draha = (i, t) => ROZJETA[i] * t + (ZRYCHLENI[i] * t * t) / 2;
+	const silaNaVahu = (i) => HMOTNOST * (G - ZRYCHLENI[i]);
+	svg.__draha = draha;
+	svg.__sila = silaNaVahu;
+
+	const cislo = (x) => String(Math.round(x * 100) / 100);
+
+	let tip = null;
+	let stav = 'start';                              // start | jede | konec
+	let beh = {};                                    // značka běhu: starý snímek po návratu nic nekreslí
+	const zmereno = ZRYCHLENI.map(() => false);
+
+	function kresliPohyb(t) {
+		const i = +jizda.value;
+		const s = draha(i, t);
+		const vznasi = i === VOLNY_PAD && stav !== 'start';
+		el('btv-sachta').setAttribute('transform', `translate(0 ${cislo(-((s * BLIZKO) % PATRO))})`);
+		el('btv-clovek').setAttribute('transform', `translate(170 ${cislo(vznasi ? VAHA_Y - ODSTRK * t * BLIZKO : VAHA_Y)})`);
+		const y = MALA_Y + s * DALEKO;
+		el('btv-mala').setAttribute('y', cislo(y));
+		el('btv-male-lano').setAttribute('y2', cislo(y));
+		for (const k of [1, 2, 3]) {
+			const z = el('btv-znacka-' + k);
+			z.setAttribute('transform', `translate(0 ${cislo(40 + draha(i, k) * DALEKO)})`);
+			z.setAttribute('display', i > 0 && t >= k ? 'inline' : 'none');
+		}
+	}
+
+	function kresliSily() {
+		const i = +jizda.value;
+		const vznasi = i === VOLNY_PAD && stav !== 'start';
+		// před puštěním kabina visí nebo jede stále stejně rychle, proto 500 N
+		const sila = stav === 'start' ? HMOTNOST * G : silaNaVahu(i);
+		el('btv-displej').textContent = sila + ' N';
+		el('btv-udaj-v').textContent = `Síla, kterou tlačíš na váhu: ${sila} N`;
+		const konec = VAHA_Y + sila * NA_NEWTON;
+		const krk = konec - 14;
+		el('btv-sipka-v').setAttribute('d', `M166 ${VAHA_Y}H174V${cislo(krk)}H182L170 ${cislo(konec)}L158 ${cislo(krk)}H166Z`);
+		el('btv-sipka-v').setAttribute('display', sila > 0 ? 'inline' : 'none');
+		el('btv-stoji').setAttribute('display', vznasi ? 'none' : 'inline');
+		el('btv-vznasi').setAttribute('display', vznasi ? 'inline' : 'none');
+		for (const k of ['btv-lano', 'btv-male-lano']) el(k).setAttribute('display', vznasi ? 'none' : 'inline');
+	}
+
+	function napis() {
+		const i = +jizda.value;
+		if (i === 0) return 'kabina stojí';
+		if (stav === 'start') return i === 1 ? 'kabina už jede, začni měřit' : 'kabina čeká nahoře';
+		if (i === 1) return 'kabina jede dolů stálou rychlostí';
+		return i === VOLNY_PAD ? 'kabina padá volně, vznášíš se' : 'kabina padá čím dál rychleji';
+	}
+
+	function vysledek() {
+		const i = +jizda.value;
+		if (i === 0) return 'Kabina stojí. Na váhu tlačíš silou 500 N, stejně velkou, jako je gravitační síla.';
+		if (i === 1) return 'Kabina jede dolů, a přesto na váhu tlačíš pořád silou 500 N. Rychlá jízda sama nic nezmění. Záleží na tom, jestli kabina zrychluje.';
+		if (i < VOLNY_PAD) return `Na váhu tlačíš jen silou ${silaNaVahu(i)} N. Podlaha ti pod nohama ujíždí čím dál rychleji. Gravitační síla je pořád 500 N.`;
+		return 'Váha ukázala 0 N, ale gravitační síla je pořád 500 N. Padáš stejně rychle jako kabina. Proto na váhu netlačíš a vznášíš se. '
+			+ (tip === 'nula' ? 'Tvůj tip byl správný.' : `Tvůj tip byl „${TIPY[tip]}“. Pokus ukázal něco jiného.`);
+	}
+
+	function zbyva() {
+		const co = [];
+		if (!zmereno[1]) co.push('jízdu stálou rychlostí');
+		if (!zmereno.slice(2, VOLNY_PAD).includes(true)) co.push('kabinu, která padá čím dál rychleji');
+		if (!zmereno[VOLNY_PAD]) co.push('volný pád');
+		return co;
+	}
+
+	function hlaska() {
+		if (!tip) return 'Nejdřív si tipni, potom zkoušej.';
+		if (stav === 'jede') return 'Sleduj váhu, šipky a věž.';
+		const co = zbyva();
+		if (stav === 'konec') return vysledek() + (co.length ? ` Ještě vyzkoušej: ${co.join(', ')}.` : '');
+		return `Tvůj tip pro volný pád: ${TIPY[tip]}. ` + (co.length ? 'Vyber pohyb kabiny a změř sílu.' : 'Můžeš zkoušet dál.');
+	}
+
+	function prekresli() {
+		for (const k of Object.keys(TIPY)) el('btv-tip-' + k).setAttribute('aria-pressed', String(k === tip));
+		kresliSily();
+		el('btv-napis').textContent = napis();
+		el('btv-start').textContent = stav === 'jede' ? '⏹ Zpátky na začátek'
+			: stav === 'konec' ? '🔁 Změř znovu'
+			: +jizda.value > 1 ? '▶ Pusť kabinu' : '▶ Změř sílu';
+		zmereno.forEach((ano, i) => { el('btv-m' + i).textContent = ano ? silaNaVahu(i) + ' N' : '?'; });
+		el('btv-stav').textContent = hlaska().replace(/(\d) N/g, '$1\u00a0N');   // číslo a jednotka na jednom řádku
+		if (!zbyva().length) el('btv-zaver').hidden = false;
+	}
+
+	function naZacatek() {
+		beh = {};
+		stav = 'start';
+		kresliPohyb(0);
+		prekresli();
+	}
+
+	function konec() {
+		stav = 'konec';
+		zmereno[+jizda.value] = true;
+		kresliPohyb(DOBA);
+		prekresli();
+	}
+
+	el('btv-start').addEventListener('click', () => {
+		const jela = stav === 'jede';
+		naZacatek();
+		if (jela || !tip) return;
+		// stojící kabina nemá co přehrávat; při omezeném pohybu rovnou výsledek
+		const klid = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (klid || jizda.value === '0') { konec(); return; }
+		stav = 'jede';
+		kresliPohyb(0);
+		prekresli();
+		const muj = beh;
+		const zacatek = performance.now();
+		const snimek = () => {
+			if (muj !== beh) return;
+			const t = (performance.now() - zacatek) / 1000;
+			if (t >= DOBA) { konec(); return; }
+			kresliPohyb(t);
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	});
+
+	for (const k of Object.keys(TIPY)) {
+		el('btv-tip-' + k).addEventListener('click', () => { tip = k; naZacatek(); });
+	}
+
+	function novaJizda() {
+		const nazev = JIZDY[+jizda.value];
+		el('btv-jizda-popis').textContent = nazev;
+		jizda.setAttribute('aria-valuetext', nazev);
+		naZacatek();
+	}
+	jizda.addEventListener('input', novaJizda);
+	novaJizda();
+</script>
+
+<style>
+	#btv-svg { display: block; box-sizing: border-box; width: 100%; max-width: 580px; border: 3px solid #2b2a26; border-radius: 12px; background: #ffffff; }
+	.btv-volby { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+	.btv-tl { font: inherit; font-weight: 700; min-height: 48px; min-width: 48px; padding: 0.4rem 1.1rem; border: 3px solid #2b2a26; border-radius: 10px; background: #ffffff; color: #2b2a26; cursor: pointer; touch-action: manipulation; }
+	.btv-tl[aria-pressed='true'], .btv-hlavni { background: #ffd43b; }
+	.btv-tl:focus-visible, #btv-jizda:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	/* dva řádky pevně, ať tlačítko pod posuvníkem na telefonu neposkakuje */
+	.btv-popisek { display: block; font-weight: 700; margin-top: 0.8rem; min-height: 3.2em; }
+	#btv-jizda { display: block; width: 100%; max-width: 580px; height: 48px; margin: 0; cursor: pointer; touch-action: manipulation; appearance: none; background: linear-gradient(#2b2a26, #2b2a26) center / 100% 6px no-repeat; }
+	#btv-jizda::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #ffd43b; }
+	#btv-jizda::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #ffd43b; }
+	#btv-stav { font-weight: 700; }
+	.btv-tabulka { border-collapse: collapse; margin: 0.8rem 0; color: #2b2a26; background: #ffffff; }
+	.btv-tabulka caption { text-align: left; font-weight: 700; padding-bottom: 0.3rem; }
+	.btv-tabulka th, .btv-tabulka td { border: 2px solid #2b2a26; padding: 0.35rem 0.6rem; text-align: center; }
+	.btv-tabulka tbody th { text-align: left; font-weight: 400; }
+	.btv-tabulka td { font-weight: 700; white-space: nowrap; }
+	/* telefon: scéna přes celou šířku displeje, ať jsou nápisy čitelné */
+	@media (max-width: 640px) {
+		#btv-svg { width: calc(100vw - 16px); max-width: none; margin-left: calc(50% - 50vw + 8px); }
+	}
+</style>
