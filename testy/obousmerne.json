@@ -6,8 +6,8 @@
 	"meridla": {
 		"simulace/laviny.mjs": {
 			"test": "testy/simulace/laviny.mjs (spouští testy/vsechny-simulace.mjs)",
-			"podvrh": "Na kopii mimo repo dvanáct podvrhů, všechny odhaleny: utržení už při rovnosti, tření se sněhem neroste, tření na strmějším svahu roste, šipka držení míří dolů, nápis „Je tu bezpečno“, zelená tabulka, chybějící upozornění u mírného svahu, pruh jiné délky než číslo, rovnoměrný pohyb místo zrychleného, součet energií přibývá, omezený pohyb se ignoruje, stará animace běží dál po změně. Mutační test bez přeživších.",
-			"zdravy": "Nad hotovou komponentou prochází všech 637 kontrol, exit 0.",
+			"podvrh": "Na kopii mimo repo dvanáct podvrhů, všechny odhaleny: utržení už při rovnosti, tření se sněhem neroste, tření na strmějším svahu roste, šipka držení míří dolů, nápis „Je tu bezpečno“, zelená tabulka, chybějící upozornění u mírného svahu, pruh jiné délky než číslo, rovnoměrný pohyb místo zrychleného, součet energií přibývá, omezený pohyb se ignoruje, stará animace běží dál po změně. Mutační test bez přeživších. Dalších sedm: obrázek se po utržení neposune ke sloupcům energie, posouvá se vždy, jen při běžném pohybu, plynule i při omezeném pohybu, zarovná se nahoru, stránka odskočí už při načtení, u pevného spojení zůstane stará věta.",
+			"zdravy": "Nad hotovou komponentou prochází všech 646 kontrol, exit 0.",
 			"overeno": "2026-12-24"
 		},
 		"vzorce.mjs": {

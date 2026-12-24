@@ -915,6 +915,10 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 			font-weight: 600;
 			color: #3d3a33;
 		}
+		/* Laviny jsou nakreslené přímo na šířku telefonu (375): celé v displeji, bez posouvání. */
+		.vyklad figure:has(img[src*='/laviny/']) a { overflow: visible; }
+		.vyklad figure img[src*='/laviny/'][src$='.svg'] { width: calc(100vw - 16px); margin-left: calc(50% - 50vw + 8px); }
+		.vyklad figure:has(img[src*='/laviny/'])::before { display: none; }
 	}
 	/* Úvod „Jednoduše řečeno" — zvýrazněný box nad výkladem. */
 	.uvod-box {

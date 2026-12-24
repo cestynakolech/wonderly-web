@@ -158,7 +158,7 @@ for (let i = 0; i < 7; i++) {
 	ok(lanoSedi, `${j}: ${i === 6 ? 'lano je pryč' : 'lano drží kabinu'}`);
 	ok(znackySedi, `${j}: značky přibývají po sekundách`);
 	ok(s.mereni().every((m) => m === '?') && s.text('btv-stav').startsWith('Sleduj'), `${j}: před koncem ještě není nic zapsané`);
-	ok(s.text('btv-napis') === (i === 1 ? 'kabina jede dolů stálou rychlostí' : i === 6 ? 'kabina padá volně, vznášíš se' : 'kabina padá čím dál rychleji'), `${j}: nápis při pohybu odpovídá`);
+	ok(s.text('btv-napis') === (i === 1 ? 'kabina jede dolů stálou rychlostí' : i === 6 ? 'kabina padá volně, vznášíš se' : 'kabina jede dolů čím dál rychleji'), `${j}: nápis při pohybu odpovídá`);
 
 	s.posun(20);
 	ok(s.mereni().every((m, k) => m === (k === i ? SILY[i] + ' N' : '?')), `${j}: po 3 s se zapíše ${SILY[i]} N jen do svého řádku`);
@@ -188,7 +188,7 @@ for (const [k, spravne] of [['porad', false], ['mene', false], ['nula', true]]) 
 	s.klik('btv-tip-' + k);
 	pokus(6);
 	ok(s.text('btv-stav').includes('Tvůj tip byl správný') === spravne && s.text('btv-stav').includes('něco jiného') === !spravne, `tip „${k}“: vyhodnocení ${spravne ? 'správný' : 'jiný výsledek'}`);
-	ok(s.prvek('btv-zaver').hidden && s.text('btv-stav').endsWith('Ještě vyzkoušej: jízdu stálou rychlostí, kabinu, která padá čím dál rychleji.'), `tip „${k}“: po jednom měření závěr nepadne, stránka řekne, co zbývá`);
+	ok(s.prvek('btv-zaver').hidden && s.text('btv-stav').endsWith('Ještě vyzkoušej: jízdu stálou rychlostí, kabinu, která jede dolů čím dál rychleji.'), `tip „${k}“: po jednom měření závěr nepadne, stránka řekne, co zbývá`);
 }
 for (const stredni of [2, 3, 4, 5]) {
 	const s = spust();

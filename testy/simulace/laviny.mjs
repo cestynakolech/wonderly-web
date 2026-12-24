@@ -17,10 +17,11 @@ const ok = (podminka, popis) => {
 };
 const blizko = (a, b, o = 0.02) => Math.abs(a - b) <= o;
 
-function spust(omezitPohyb = false) {
+function spust(omezitPohyb = false, spodekEnergie = 100) {
 	const prvky = new Map();
 	let cas = 1000;
 	let fronta = [];
+	const posuny = [];
 	const prvek = (id) => {
 		if (!prvky.has(id)) {
 			if (!zdroj.includes(`id="${id}"`)) throw new Error(`Skript sahá na id, které v komponentě není: ${id}`);
@@ -28,12 +29,14 @@ function spust(omezitPohyb = false) {
 				id, atributy: {}, textContent: '', innerHTML: '', posluchaci: {},
 				setAttribute(k, v) { this.atributy[k] = String(v); },
 				addEventListener(e, f) { (this.posluchaci[e] ||= []).push(f); },
+				getBoundingClientRect: () => ({ bottom: id === 'lav-energie' ? spodekEnergie : 0 }),
+				scrollIntoView(o) { posuny.push({ id, ...o, faze: prvek('lav-stav').textContent.includes('Sleduj') ? 'praska' : 'dole' }); },
 			});
 		}
 		return prvky.get(id);
 	};
 	const sandbox = {
-		document: { getElementById: prvek }, console, Math,
+		document: { getElementById: prvek }, console, Math, innerHeight: 667,
 		performance: { now: () => cas },
 		requestAnimationFrame: (f) => { fronta.push(f); },
 		matchMedia: (dotaz) => ({ matches: omezitPohyb && dotaz.includes(': reduce') }),
@@ -42,7 +45,7 @@ function spust(omezitPohyb = false) {
 	vm.runInContext(skript, sandbox);
 	const klik = (id) => prvek(id).posluchaci.click.forEach((f) => f());
 	return {
-		prvek, klik,
+		prvek, klik, posuny,
 		text: (id) => prvek(id).textContent,
 		atr: (id, a) => prvek(id).atributy[a],
 		cislo: (id, a) => Number(prvek(id).atributy[a]),
@@ -229,6 +232,29 @@ console.log('\n— přerušení, návrat a omezený pohyb ——');
 	const r = spust(true);
 	r.nastav(2, 3, 0);
 	ok(r.ceka() === 0 && r.atr('lav-obrys', 'display') === 'inline' && r.cislo('lav-e-polohova', 'height') === 0 && r.text('lav-stav').includes('až na rovinu'), 'omezený pohyb: rovnou výsledek bez animace');
+	ok(r.text('lav-stav').includes('Nepomohlo ani to, že krystalky byly pevně přimrzlé.') && !r.text('lav-stav').includes('Krystalky jsou'), 'pevné spojení po utržení: stránka přizná, že ani to nepomohlo');
+}
+
+console.log('\n— sloupce energie v okně ——');
+for (const klid of [false, true]) {
+	const jm = klid ? 'omezený pohyb' : 'běžný pohyb';
+	const s = spust(klid, 668);
+	ok(s.posuny.length === 0, `${jm}: při načtení stránka neodskočí`);
+	let sedi = true;
+	for (let k = 0; k < 3; k++) for (let n = 1; n <= 4; n++) for (let v = 0; v < 3; v++) {
+		s.nastav(k, n, v);
+		s.posuny.length = 0;
+		s.klik('lav-spoj-' + v);
+		const p = s.posuny;
+		if ((k + 1) * n > DRZENI_NAVRH[v] ? !(p.length === 1 && p[0].id === 'lav-svg' && p[0].block === 'end' && p[0].behavior === (klid ? 'auto' : 'smooth') && p[0].faze === (klid ? 'dole' : 'praska')) : p.length) sedi = false;
+	}
+	ok(sedi, `${jm}: jen po utržení se obrázek posune spodkem do okna, hned na začátku`);
+	s.posuny.length = 0;
+	s.klik('lav-znovu');
+	ok(s.posuny.length === 0, `${jm}: „Začni znovu“ stránkou nehýbe`);
+	const v = spust(klid, 667);
+	v.nastav(2, 4, 2);
+	ok(v.posuny.length === 0, `${jm}: jsou-li sloupce vidět celé, stránka se neposouvá`);
 }
 
 console.log(chyb ? `\n❌ ${chyb} kontrol selhalo.` : '\n✅ Všechny kontroly prošly.');

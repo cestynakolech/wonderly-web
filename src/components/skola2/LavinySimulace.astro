@@ -104,7 +104,7 @@
 			<p><button type="button" class="lav-tl lav-znovu" id="lav-znovu">↺ Začni znovu</button></p>
 		</div>
 	</div>
-	<p class="lav-pozn"><strong>Zjednodušený model.</strong> Dílky v pruzích jsou jen na porovnání, nejsou to newtony. Skutečný svah takhle posoudit nejde, řiď se Horskou službou.</p>
+	<p class="lav-pozn"><strong>Zjednodušený model.</strong> Dílky v pruzích jsou jen na porovnání, nejsou to newtony. Tření tu se sklonem klesá víc než ve skutečnosti, aby to bylo vidět. Skutečný svah takhle posoudit nejde, řiď se Horskou službou.</p>
 </section>
 
 <script>
@@ -187,7 +187,7 @@
 		}
 		const zacatek = `Tah ${tah} je větší než největší držení ${drzi}, proto se sníh utrhl. `;
 		return faze === 'dole'
-			? zacatek + VETY[spoj] + ' Při sjezdu se polohová energie měnila na pohybovou a část třením na vnitřní. Lavina může dojet až na rovinu pod svahem.'
+			? zacatek + (spoj === 0 ? 'Nepomohlo ani to, že krystalky byly pevně přimrzlé.' : VETY[spoj]) + ' Při sjezdu se polohová energie měnila na pohybovou a část třením na vnitřní. Lavina může dojet až na rovinu pod svahem.'
 			: zacatek + 'Sleduj, jak se při sjezdu mění energie.';
 	}
 
@@ -268,8 +268,11 @@
 		beh = {};
 		if (!sily(sklon, snih, spoj).utrhne) { kresli('lezi'); return; }
 		// omezený pohyb: rovnou výsledek
-		if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { kresli('dole'); return; }
-		kresli('praska');
+		const klid = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+		kresli(klid ? 'dole' : 'praska');
+		// sloupce energie pod okrajem okna: posunout k nim, než prasklina skončí
+		if (el('lav-energie').getBoundingClientRect().bottom > innerHeight) el('lav-svg').scrollIntoView({ block: 'end', behavior: klid ? 'auto' : 'smooth' });
+		if (klid) return;
 		const muj = beh;
 		const zacatek = performance.now();
 		// Rovnoměrně zrychlený pohyb; zrychlení je úměrné rozdílu tahu a tření, na strmém svahu trvá 1 600 ms.

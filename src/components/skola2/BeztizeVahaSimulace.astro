@@ -137,7 +137,7 @@
 		<tbody>
 			<tr><th scope="row">stojí</th><td>500 N</td><td id="btv-m0">?</td></tr>
 			<tr><th scope="row">jede dolů stálou rychlostí</th><td>500 N</td><td id="btv-m1">?</td></tr>
-			<tr><th scope="row">padá čím dál rychleji, zrychluje málo</th><td>500 N</td><td id="btv-m2">?</td></tr>
+			<tr><th scope="row">jede dolů čím dál rychleji, zrychluje málo</th><td>500 N</td><td id="btv-m2">?</td></tr>
 			<tr><th scope="row">zrychluje víc</th><td>500 N</td><td id="btv-m3">?</td></tr>
 			<tr><th scope="row">zrychluje hodně</th><td>500 N</td><td id="btv-m4">?</td></tr>
 			<tr><th scope="row">padá skoro volně</th><td>500 N</td><td id="btv-m5">?</td></tr>
@@ -158,10 +158,10 @@
 	const JIZDY = [
 		'stojí',
 		'jede dolů stálou rychlostí',
-		'padá čím dál rychleji, zrychluje málo',
-		'padá čím dál rychleji, zrychluje víc',
-		'padá čím dál rychleji, zrychluje hodně',
-		'padá čím dál rychleji, skoro volně',
+		'jede dolů čím dál rychleji, zrychluje málo',
+		'jede dolů čím dál rychleji, zrychluje víc',
+		'jede dolů čím dál rychleji, zrychluje hodně',
+		'jede dolů čím dál rychleji, skoro volně',
 		'padá volně',
 	];
 	const TIPY = { porad: 'pořád 500 N', mene: 'méně, ale ne nulu', nula: '0 N' };
@@ -228,7 +228,7 @@
 		if (i === 0) return 'kabina stojí';
 		if (stav === 'start') return i === 1 ? 'kabina už jede, začni měřit' : 'kabina čeká nahoře';
 		if (i === 1) return 'kabina jede dolů stálou rychlostí';
-		return i === VOLNY_PAD ? 'kabina padá volně, vznášíš se' : 'kabina padá čím dál rychleji';
+		return i === VOLNY_PAD ? 'kabina padá volně, vznášíš se' : 'kabina jede dolů čím dál rychleji';
 	}
 
 	function vysledek() {
@@ -243,7 +243,7 @@
 	function zbyva() {
 		const co = [];
 		if (!zmereno[1]) co.push('jízdu stálou rychlostí');
-		if (!zmereno.slice(2, VOLNY_PAD).includes(true)) co.push('kabinu, která padá čím dál rychleji');
+		if (!zmereno.slice(2, VOLNY_PAD).includes(true)) co.push('kabinu, která jede dolů čím dál rychleji');
 		if (!zmereno[VOLNY_PAD]) co.push('volný pád');
 		return co;
 	}
