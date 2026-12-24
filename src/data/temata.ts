@@ -139,14 +139,6 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/uvod-do-fyziky/polemika-uvod-do-fyziky.mp4',
 							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
 						},
-						// Zkušební verze s hlasy z lokálního modelu OmniVoice (zdarma, běží
-						// na tomto počítači) — stejný scénář, jiné hlasy, k porovnání.
-						{
-							druh: 'video',
-							nazev: 'Polemika: Je fyzika jen sbírka vzorců? 🎬 (zkušební hlasy)',
-							cesta: '/media/fyzika/6-rocnik/latka-a-teleso/uvod-do-fyziky/polemika-uvod-do-fyziky-omnivoice.mp4',
-							ai: 'Hlasy Evy a Marka namluvila umělá inteligence a úvodní obrázek je také vygenerovaný. Schémata a animace kreslí program podle fyzikálních vzorců.',
-						},
 						{
 							druh: 'video',
 							nazev: 'Podkást POLEMIKA: Úvod do fyziky — 1. díl',
