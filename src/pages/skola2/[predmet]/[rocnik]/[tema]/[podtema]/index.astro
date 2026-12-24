@@ -293,6 +293,20 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 			</details>
 		)
 	}
+	{/* Výpočet psaný pevnými mezerami je jeden nedělitelný kus, širší než telefon. Jen na úzkém displeji
+	    proto před „=“ přidáme místo, kde se smí zalomit; na počítači a tabuli se stránka vůbec nemění. */}
+	<script is:inline>
+		// Kratší strana displeje pozná telefon i naležato (po otočení už nic nepočítáme).
+		if (matchMedia('(max-width: 600px)').matches || Math.min(screen.width, screen.height) <= 600) {
+			for (const blok of document.querySelectorAll('.vyklad, .zvidave-obsah')) {
+				const texty = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT);
+				while (texty.nextNode()) {
+					const misto = texty.currentNode.data.indexOf('\u00a0=');
+					if (misto >= 0) texty.currentNode.splitText(misto + 1).before(document.createElement('wbr'));
+				}
+			}
+		}
+	</script>
 	<Vzorecky klic={klicKvizu} />
 	{
 		podtema.zapis && (
