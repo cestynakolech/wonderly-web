@@ -4637,6 +4637,12 @@ export const temata: Record<string, Tema[]> = {
 					zapis: {"vzorec":"f = c : λ\nλ = c · T","jednotky":["f (Hz), c (m/s), λ (m), T (s)"],"vzorecSlovy":"frekvence = rychlost světla děleno vlnovou délkou","body":["elektromagnetická vlna je šířící se změna elektrického a magnetického pole","šíří se i vakuem, rychlostí 300 000 000 m/s","čím kratší vlnová délka, tím vyšší frekvence","perioda T je doba jedné vlny","spektrum od nejdelších vln: rádiové vlny, mikrovlny, infračervené záření, světlo, ultrafialové, rentgenové a gama záření","příklady: rádio, mikrovlnná trouba, dálkový ovladač, rentgen kostí","před UV zářením chrání ozon, stín, oblečení, brýle a krém","pozor: rentgen jen podle lékaře"]},
 					materialy: [
 						{ druh: 'infografika', nazev: 'Elektromagnetické vlny v pohybu', cesta: '/materialy/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/infografika-elektromagneticke-vlny-pohyb-panel-1.svg', panely: ['/materialy/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/infografika-elektromagneticke-vlny-pohyb-panel-1.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/infografika-elektromagneticke-vlny-pohyb-panel-2.svg', '/materialy/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/infografika-elektromagneticke-vlny-pohyb-panel-3.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Elektromagnetické vlny — 1. díl',
+							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/elektromagneticke-vlny-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
