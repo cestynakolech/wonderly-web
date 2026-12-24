@@ -1,6 +1,6 @@
 // Kontrola skutečně importovaných otázek; vlastní podvrhy dokazují obě strany brány.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFragment } from 'parse5';
@@ -65,7 +65,44 @@ export function zkontrolujObrazky(kvizy, temata, existuje = existsSync) {
 	return nalezy;
 }
 
+// Odpovědi jako obrázky: tři různé místní soubory a název, který neprozradí správnou odpověď.
+export function zkontrolujObrazkyOdpovedi(kvizy, existuje = existsSync) {
+	const nalezy = [];
+	for (const [klic, otazky] of Object.entries(kvizy)) {
+		for (const [i, { obrazkyOdpovedi: cesty, odpovedi, vysvetleni }] of otazky.entries()) {
+			if (cesty === undefined) continue;
+			const chyba = (text) => nalezy.push(`${klic}, otázka ${i + 1}: ${text}`);
+			if (!Array.isArray(cesty) || cesty.length !== odpovedi.length || new Set(cesty).size !== cesty.length) { chyba('obrázky odpovědí nejsou různé nebo jich není stejně jako odpovědí'); continue; }
+			if (new Set(odpovedi.map(normalizuj)).size !== odpovedi.length || odpovedi.some((o) => !normalizuj(o))) chyba('popisy obrázků nejsou různé a neprázdné');
+			if (!vysvetleni?.trim()) chyba('chybí vysvětlení');
+			for (const src of cesty) {
+				if (!/^\/obrazky\/[a-z0-9/-]+\.svg$/.test(src)) chyba('cesta není místní SVG v /obrazky/');
+				else if (!existuje(resolve(publicDir, '.' + src))) chyba('soubor v public neexistuje');
+				if (/spravn|spatn|chyb|dobre|ok\b/i.test(basename(src))) chyba('název souboru prozrazuje odpověď');
+			}
+		}
+	}
+	return nalezy;
+}
+
 const { kvizy, temata } = await nactiData();
+{
+	const zdrava = { odpovedi: ['x', 'y', 'z'], vysvetleni: 'v', obrazkyOdpovedi: ['/obrazky/t-b.svg', '/obrazky/t-a.svg', '/obrazky/t-c.svg'] };
+	const over = (zmena, ex = () => true) => zkontrolujObrazkyOdpovedi({ t: [{ ...zdrava, ...zmena }] }, ex).join('\n');
+	assert.equal(over({}), '', 'zdravé obrázkové odpovědi');
+	assert.equal(over({ obrazkyOdpovedi: undefined }), '', 'textové odpovědi');
+	assert.match(over({ obrazkyOdpovedi: ['/obrazky/a.svg', '/obrazky/a.svg', '/obrazky/c.svg'] }), /nejsou různé/);
+	assert.match(over({ obrazkyOdpovedi: ['/obrazky/a.svg', '/obrazky/c.svg'] }), /nejsou různé/);
+	assert.match(over({ obrazkyOdpovedi: ['https://example.cz/a.svg', '/obrazky/b.svg', '/obrazky/c.svg'] }), /místní SVG/);
+	assert.match(over({ obrazkyOdpovedi: ['/obrazky/spravne.svg', '/obrazky/b.svg', '/obrazky/c.svg'] }), /prozrazuje/);
+	assert.match(over({ odpovedi: ['x', 'x', 'z'] }), /popisy/);
+	assert.match(over({ vysvetleni: '' }), /vysvětlení/);
+	assert.match(over({}, () => false), /neexistuje/);
+	const tisk = readFileSync(new URL('../src/pages/skola2/[predmet]/[rocnik]/[tema]/[podtema]/test/index.astro', import.meta.url), 'utf8');
+	assert.match(tisk, /const otazky = jenTextove\(kvizy\[/, 'tisknutelný test losuje jen z textových otázek (4 testy na A4)');
+	const skutecne = zkontrolujObrazkyOdpovedi(kvizy);
+	assert.deepEqual(skutecne, [], skutecne.join('\n'));
+}
 const pod = vsechnaPodtemata(temata).find((p) => p.klic === 'fyzika/8-rocnik/elektrina/elektricke-obvody');
 assert.ok(pod, 'kalibrační stránka existuje');
 const src = [...vykreslovaneObrazky(pod.obsah)][0];

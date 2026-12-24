@@ -1,4 +1,4 @@
-import { kvizy, type Otazka } from './kvizy';
+import { jenTextove, kvizy, type Otazka } from './kvizy';
 import { temata } from './temata';
 
 /**
@@ -23,7 +23,7 @@ export function otazkyNapricRocniky(pocet: number, seed = 2026): Otazka[] {
 		if (!klic.startsWith('fyzika/')) continue;
 		if (klic.includes('/shrnuti/')) continue; // složeniny — vyhneme se duplicitám
 		const rocnik = klic.split('/')[1];
-		(poRocniku[rocnik] ??= []).push(...otazky);
+		(poRocniku[rocnik] ??= []).push(...jenTextove(otazky));
 	}
 	const rocniky = Object.keys(poRocniku).sort();
 	const vybrane: Otazka[] = [];
@@ -59,7 +59,7 @@ export function bankaProLigu(): CelekBanky[] {
 				if (celek.slug === 'shrnuti') continue; // složeniny — duplikáty podtémat
 				const otazky: Otazka[] = [];
 				for (const [klic, ot] of Object.entries(kvizy)) {
-					if (klic.startsWith(`${predmet}/${rocnik}-rocnik/${celek.slug}/`)) otazky.push(...ot);
+					if (klic.startsWith(`${predmet}/${rocnik}-rocnik/${celek.slug}/`)) otazky.push(...jenTextove(ot));
 				}
 				if (otazky.length) {
 					vysledek.push({ predmet, rocnik, celek: celek.slug, nazev: celek.nazev, otazky });
@@ -120,8 +120,8 @@ export function otazkyProLaborator(): Record<string, Record<string, Otazka[]>> {
 		for (const [klic, otazky] of Object.entries(kvizy)) {
 			const [predmet, r, tema] = klic.split('/');
 			if (predmet !== 'fyzika' || r !== `${rocnik}-rocnik` || tema === 'shrnuti') continue;
-			(poTematu[tema] ??= []).push(...otazky);
-			vseRocniku.push(...otazky);
+			(poTematu[tema] ??= []).push(...jenTextove(otazky));
+			vseRocniku.push(...jenTextove(otazky));
 		}
 		PREDMETY_LABORATORE.forEach((predmet, i) => {
 			const nahoda = rng(3000 + +rocnik * 100 + i);

@@ -4,9 +4,17 @@ export type Otazka = {
 	obrazek?: { src: string; alt: string };
 	/** Správná odpověď je VŽDY první — na stránce se pořadí zamíchá */
 	odpovedi: [string, string, string];
+	/**
+	 * Odpovědi nakreslené jako obrázky: místní cesty ve STEJNÉM pořadí jako `odpovedi` (správný první).
+	 * Texty v `odpovedi` pak slouží jako popis pro čtečku. Vysvětlení se ukáže po každé odpovědi.
+	 */
+	obrazkyOdpovedi?: [string, string, string];
 	/** Krátké vysvětlení správné odpovědi (ukáže se při špatné odpovědi) */
 	vysvetleni?: string;
 };
+
+/** Otázky pro místa, která umějí jen textové odpovědi (hry, propustka, tisk testu). */
+export const jenTextove = (otazky: Otazka[]) => otazky.filter((o) => !o.obrazkyOdpovedi);
 
 /**
  * Kvízy k podtématům. Klíč = predmet/rocnik/tema/podtema.
@@ -2851,6 +2859,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Těleso o hmotnosti 60 kg se pohybuje po suché oceli, součinitel tření je 0,10. Jaká je třecí síla?', odpovedi: ['60 N', '600 N', '6 N'], vysvetleni: 'Tlaková síla na vodorovné podložce je 60 · 10 = 600 N. Třecí síla je 600 · 0,10 = 60 N.' },
 		{ text: 'Skříň o hmotnosti 30 kg stojí na dřevěné podlaze. Součinitel tření dřeva na dřevě v klidu je 0,65. Jaká je největší klidová třecí síla?', odpovedi: ['195 N', '300 N', '30 N'], vysvetleni: 'Tlaková síla je 30 · 10 = 300 N. Největší klidová třecí síla je 300 · 0,65 = 195 N.' },
 		{ text: 'Kůže se táhne po kovu, součinitel tření při pohybu je 0,25. Tlaková síla je 80 N. Jaká je třecí síla?', odpovedi: ['20 N', '320 N', '80 N'], vysvetleni: 'Třecí síla je 80 · 0,25 = 20 N.' },
+		{
+			text: 'Auto se rozjíždí doprava a jeho hnací kolo neprokluzuje. Na kterém obrázku je správně nakreslené klidové tření Ft, kterým vozovka působí na hnací kolo?',
+			odpovedi: ['Hnací kolo na vozovce, šipka Ft míří doprava.', 'Hnací kolo na vozovce, šipka Ft míří doleva.', 'Hnací kolo na vozovce, šipka Ft míří svisle dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/hnaci-kolo-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/hnaci-kolo-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/hnaci-kolo-b.svg'],
+			vysvetleni: 'Hnací kolo se dole opírá do vozovky směrem dozadu. Tření mu brání podklouznout, a proto kolo tlačí dopředu. Šipka dozadu by rozjíždějící se auto brzdila. Šipka dolů ukazuje, jak kolo tlačí na vozovku, a to není tření.',
+		},
+		{
+			text: 'V simulaci „Utrhni bednu“ táhneš bednu doprava silou F, ale bedna pořád stojí. Delší šipka znamená větší sílu. Na kterém obrázku má klidová třecí síla Ft správnou délku?',
+			odpovedi: ['Bedna stojí, šipka Ft je stejně dlouhá jako F.', 'Bedna stojí, šipka Ft je o polovinu kratší než F.', 'Bedna stojí, šipka Ft je o polovinu delší než F.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/tah-za-bednu-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/tah-za-bednu-c.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/tah-za-bednu-b.svg'],
+			vysvetleni: 'U simulace čteme: „Dokud bedna stojí, klidové tření tvou sílu přesně dorovnává.“ Proto jsou obě šipky stejně dlouhé. Kdyby byla Ft kratší, bedna by se rozjela doprava. Kdyby byla Ft delší, rozjela by se sama doleva, a to se nestane.',
+		},
+		{
+			text: 'Bedna stojí na šikmé desce a neklouže. Na kterém obrázku je správně nakreslená normálová (tlaková) síla Fn ze vzorce Ft = Fn · f, kterou bedna tlačí na desku?',
+			odpovedi: ['Bedna na šikmé desce, šipka Fn míří kolmo do desky.', 'Bedna na šikmé desce, šipka Fn míří svisle dolů k zemi.', 'Bedna na šikmé desce, šipka Fn míří podél desky dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/sikma-deska-b.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/sikma-deska-a.svg', '/obrazky/fyzika/7-rocnik/sily-kolem-nas/treci-sila/kviz/sikma-deska-c.svg'],
+			vysvetleni: 'Normálová síla působí vždy kolmo na podložku, i když je podložka šikmá. Svisle dolů míří gravitační síla. Šipka podél desky ukazuje směr, kterým by bedna sklouzla, a ne tlak na desku.',
+		},
 	],
 	'fyzika/7-rocnik/jednoduche-stroje/kladka': [
 		{ text: 'Co je kladka?', odpovedi: ['kolo s drážkou pro lano, které se otáčí kolem osy', 'tyč, která se otáčí kolem pevného bodu, jako páka', 'šikmá plocha, po které se břemeno posouvá vzhůru'], vysvetleni: 'Kladka je kolo s drážkou pro lano, které se otáčí kolem osy, a patří mezi jednoduché stroje.' },

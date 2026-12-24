@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { temata } from '../../data/temata';
-import { kvizy } from '../../data/kvizy';
+import { jenTextove, kvizy } from '../../data/kvizy';
 
 export const prerender = true;
 
@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
 	for (const [klic, otazky] of Object.entries(kvizy)) {
 		out[klic] = {
 			nazev: nazvy[klic] ?? klic,
-			otazky: otazky.map((o) => ({ text: o.text, spravna: o.odpovedi[0], moznosti: o.odpovedi })),
+			otazky: jenTextove(otazky).map((o) => ({ text: o.text, spravna: o.odpovedi[0], moznosti: o.odpovedi })),
 		};
 	}
 	return new Response(JSON.stringify(out), {

@@ -124,22 +124,41 @@ const { otazky } = Astro.props;
 		const odpovedi = zamichej(otazka.odpovedi);
 		const kontejner = el('kviz-odpovedi');
 		kontejner.innerHTML = '';
-		odpovedi.forEach((odpoved) => {
+		const obrazky = otazka.obrazkyOdpovedi;
+		kontejner.classList.toggle('s-obrazky', Boolean(obrazky));
+		odpovedi.forEach((odpoved, poradiOdpovedi) => {
 			const tlacitko = document.createElement('button');
 			tlacitko.className = 'kviz-odpoved';
-			tlacitko.textContent = odpoved;
+			if (obrazky) {
+				const pismeno = document.createElement('span');
+				pismeno.className = 'kviz-pismeno';
+				pismeno.textContent = 'ABC'[poradiOdpovedi];
+				const img = document.createElement('img');
+				img.src = obrazky[otazka.odpovedi.indexOf(odpoved)];
+				img.alt = odpoved;
+				img.width = 240;
+				img.height = 180;
+				tlacitko.append(pismeno, img);
+			} else tlacitko.textContent = odpoved;
 			tlacitko.addEventListener('click', () => {
 				if (kontejner.dataset.zodpovezeno) return;
 				kontejner.dataset.zodpovezeno = '1';
 				const jeSpravne = odpoved === spravnaOdpoved;
 				if (jeSpravne) spravne++;
-				for (const t of kontejner.children) {
+				[...kontejner.children].forEach((t, i) => {
 					t.disabled = true;
-					if (t.textContent === spravnaOdpoved) t.classList.add('spravna');
+					const spravna = odpovedi[i] === spravnaOdpoved;
+					if (spravna) t.classList.add('spravna');
 					else if (t === tlacitko) t.classList.add('spatna');
-				}
-				tlacitko.insertAdjacentText('beforeend', jeSpravne ? '  ✔' : '  ✘');
-				if (!jeSpravne && otazka.vysvetleni) {
+					if (obrazky && (spravna || t === tlacitko)) {
+						const stitek = document.createElement('span');
+						stitek.className = 'kviz-stitek';
+						stitek.textContent = spravna ? '✔ Správně' : '✘ Špatně';
+						t.append(stitek);
+					}
+				});
+				if (!obrazky) tlacitko.insertAdjacentText('beforeend', jeSpravne ? '  ✔' : '  ✘');
+				if ((!jeSpravne || obrazky) && otazka.vysvetleni) {
 					el('kviz-vysvetleni').textContent = '💡 ' + otazka.vysvetleni;
 					el('kviz-vysvetleni').hidden = false;
 				}
@@ -266,6 +285,58 @@ const { otazky } = Astro.props;
 		border: 2px solid var(--inkoust);
 		border-radius: 18px 255px 18px 225px / 225px 18px 255px 18px;
 		cursor: pointer;
+	}
+	/* --- odpovědi jako obrázky (obrazkyOdpovedi): po dvou, na široké obrazovce po třech --- */
+	.kviz-odpovedi.s-obrazky {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.s-obrazky .kviz-odpoved {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.4rem;
+		border-radius: 14px;
+	}
+	.s-obrazky .kviz-odpoved:hover:not(:disabled) {
+		transform: none;
+	}
+	.s-obrazky .kviz-odpoved:focus-visible {
+		outline: 4px solid #1971c2;
+		outline-offset: 2px;
+	}
+	.s-obrazky .kviz-odpoved img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0;
+		border-radius: 8px;
+	}
+	.kviz-pismeno,
+	.kviz-stitek {
+		font-weight: 700;
+	}
+	.s-obrazky .kviz-odpoved.spravna {
+		border: 4px solid #2f9e44;
+	}
+	.s-obrazky .kviz-odpoved.spatna {
+		border: 4px dashed #d33;
+	}
+	@media (max-width: 600px) {
+		/* na telefonu využít i okraj rámečku, ať jsou šipky větší */
+		.kviz-odpovedi.s-obrazky {
+			gap: 0.5rem;
+			margin-inline: -1.2rem;
+		}
+		.s-obrazky .kviz-odpoved {
+			padding: 0.2rem;
+		}
+	}
+	@media (min-width: 900px) {
+		.kviz-odpovedi.s-obrazky {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 	.kviz-odpoved:hover:not(:disabled) {
 		border-color: var(--oranzova);

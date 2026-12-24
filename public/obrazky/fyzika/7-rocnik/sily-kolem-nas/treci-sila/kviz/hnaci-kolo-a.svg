@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="0" y="112" width="240" height="68" fill="#ced4da" />
+  <path d="M0,112 H240" stroke="#2b2a26" stroke-width="3" />
+  <text x="12" y="22" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="start">směr jízdy</text>
+  <polygon points="134.0,18.0 190.0,18.0 190.0,23.0 204.0,16.0 190.0,9.0 190.0,14.0 134.0,14.0" fill="#2b2a26" />
+  <circle cx="120" cy="72" r="38.5" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="120" cy="72" r="22" fill="#f1f3f5" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="120" cy="72" r="4" fill="#2b2a26" />
+  <path d="M107,72 A13,13 0 0 1 131,65" fill="none" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="135,74 125,67 136,61" fill="#2b2a26" />
+  <polygon points="120.0,108.5 79.0,108.5 79.0,101.0 60.0,112.0 79.0,123.0 79.0,115.5 120.0,115.5" fill="#e8590c" />
+  <text x="60" y="150" font-size="26" font-weight="bold" fill="#e8590c" text-anchor="middle">F<tspan dy="5" font-size="20">t</tspan></text>
+</svg>

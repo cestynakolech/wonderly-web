@@ -1,7 +1,7 @@
 ---
 import { predmety, rocniky } from '../../../../../../../data/predmety';
 import { temata } from '../../../../../../../data/temata';
-import { kvizy } from '../../../../../../../data/kvizy';
+import { jenTextove, kvizy } from '../../../../../../../data/kvizy';
 import OdemceniTelefonem from '../../../../../../../components/skola2/OdemceniTelefonem.astro';
 
 export function getStaticPaths() {
@@ -24,7 +24,8 @@ export function getStaticPaths() {
 }
 
 const { predmet, rocnik, tema, podtema } = Astro.props;
-const otazky = kvizy[`${predmet.slug}/${rocnik.slug}/${tema.slug}/${podtema.slug}`];
+// Otázky s obrázky v odpovědích se netisknou, aby se vešly 4 testy na A4.
+const otazky = jenTextove(kvizy[`${predmet.slug}/${rocnik.slug}/${tema.slug}/${podtema.slug}`]);
 const POCET_V_TESTU = 7;
 ---
 
