@@ -365,7 +365,7 @@ export function vytvorScenu(platno, model, { omezeny = false, naZmenu = () => {}
 
 	function varianta(id) {
 		if (id === s.varianta || !model.varianty?.some((v) => v.id === id)) return;
-		if ((krok(s.krok)?.varianta ?? id) !== id) { s.krok = -1; usek = null; } // krok patří jiné variantě
+		if ((krok(s.krok)?.varianta ?? id) !== id) { s.krok = -1; s.vybrane = []; usek = null; } // krok patří jiné variantě, jeho díly přestanou svítit
 		s.varianta = id;
 		if (s.krok >= 0) s.vybrane = [...krok(s.krok).dily]; // krok trvá dál: svítí díly, o kterých mluví v nové variantě
 		s.vybrane = s.vybrane.filter((x) => videt(dej(x)));
