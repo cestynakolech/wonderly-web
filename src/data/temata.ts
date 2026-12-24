@@ -4768,6 +4768,12 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kosmonautika-dialog.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{
+							druh: 'video',
+							nazev: 'Kosmonautika — 2. díl',
+							cesta: '/media/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kosmonautika-dialog2.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
