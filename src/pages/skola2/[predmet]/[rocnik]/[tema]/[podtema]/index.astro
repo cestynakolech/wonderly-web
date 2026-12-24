@@ -302,7 +302,8 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 		)
 	}
 	{/* Výpočet psaný pevnými mezerami je jeden nedělitelný kus, širší než telefon. Jen na úzkém displeji
-	    proto před „=“ přidáme místo, kde se smí zalomit; na počítači a tabuli se stránka vůbec nemění. */}
+	    proto před „=“ přidáme místo, kde se smí zalomit; na počítači a tabuli se nic nemění. Na tabletu
+	    dostane dlouhý výpočet vlastní obal: zalomí se, jen když se celý nevejde do sloupce. */}
 	<script is:inline>
 		// Kratší strana displeje pozná telefon i naležato (po otočení už nic nepočítáme).
 		if (matchMedia('(max-width: 600px)').matches || Math.min(screen.width, screen.height) <= 600) {
@@ -311,6 +312,50 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 				while (texty.nextNode()) {
 					const misto = texty.currentNode.data.indexOf('\u00a0=');
 					if (misto >= 0) texty.currentNode.splitText(misto + 1).before(document.createElement('wbr'));
+				}
+			}
+		} else {
+			const odstavce = 'p, li, td, th, h2, h3, h4, figcaption, summary, div, article';
+			const obal = (od, po) => {
+				const kus = document.createRange();
+				kus.setStart(...od);
+				kus.setEnd(...po);
+				const text = kus.toString();
+				if (text.length <= 30 || text.split('\u00a0=').length < 3) return;
+				const span = document.createElement('span');
+				span.className = 'dlouhy-vypocet';
+				kus.surroundContents(span);
+				// Před prvním „=“ se neláme, aby počítaná veličina nezůstala sama na konci řádku.
+				let prvni = true;
+				const texty = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
+				while (texty.nextNode()) {
+					const misto = texty.currentNode.data.indexOf('\u00a0=');
+					if (misto < 0) continue;
+					const zbytek = texty.currentNode.splitText(misto + 1);
+					if (!prvni) zbytek.before(document.createElement('wbr'));
+					prvni = false;
+				}
+			};
+			for (const blok of document.querySelectorAll('.vyklad, .zvidave-obsah')) {
+				for (const odstavec of [blok, ...blok.querySelectorAll(odstavce)]) {
+					// Kus výpočtu = od mezery (nebo kraje odstavce, <br>) k další; hranice sbíráme předem, balíme odzadu.
+					const kusy = [];
+					let od = [odstavec, 0];
+					[...odstavec.childNodes].forEach((uzel, i) => {
+						if (uzel.nodeType === Node.TEXT_NODE) {
+							for (const m of uzel.data.matchAll(/[ \n\t]+/g)) {
+								if (od) kusy.push([od, [uzel, m.index]]);
+								od = [uzel, m.index + m[0].length];
+							}
+						} else if (uzel.nodeName === 'BR') {
+							if (od) kusy.push([od, [odstavec, i]]);
+							od = [odstavec, i + 1];
+						} else if (uzel.nodeType === Node.ELEMENT_NODE && (/[ \n\t]/.test(uzel.textContent) || uzel.matches(odstavce) || uzel.querySelector(`${odstavce}, br`))) {
+							od = null; // kus zasahuje do vnořeného prvku s mezerou, ten nebalíme
+						}
+					});
+					if (od) kusy.push([od, [odstavec, odstavec.childNodes.length]]);
+					for (const [zacatek, konec] of kusy.reverse()) obal(zacatek, konec);
 				}
 			}
 		}
@@ -816,6 +861,18 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 	}
 	.vyklad h2 {
 		margin-top: 0;
+	}
+	/* Dlouhý výpočet na tabletu (obal vkládá skript pod výkladem): zalomí se, jen když je širší než sloupec. */
+	.dlouhy-vypocet wbr {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.dlouhy-vypocet {
+			display: inline-block;
+		}
+		.dlouhy-vypocet wbr {
+			display: inline;
+		}
 	}
 	/* Obrázky výkladu (překreslené protějšky z PDF) — figure s popiskem. */
 	.vyklad figure {
