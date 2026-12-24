@@ -1,15 +1,19 @@
 // Stavebnice obvodu: texty a kroky. Bez three.js.
 // Texty vycházejí jen z výkladu stránek Elektrické obvody, Zapojení za sebou a vedle sebe, Měření proudu a napětí (8. r.) a Jednoduché elektrické obvody (6. r.).
 import { nahrada } from './nahrada.js';
+import { KONEC } from './rozlozeni.js';
 
-const dil = (id, nazev, pohyb, barva, veta, varianty) => ({ id, nazev, pohyb, barva, veta, ...(varianty && { varianty }), rozlozeni: [0, 0, 0], stitek: 'nahore' });
+const POSUN = { vodice: [-1, -0.75, 2.2], pojistka: [-0.6, 0, 0], zarovka2: [-1.35, 0, 0], zkrat: [0, 0.15, 0], voltmetr: [0.3, 0, 0] }; // jmenovky v rozloženém pohledu
+const dil = (id, nazev, pohyb, barva, veta, varianty) => ({ id, nazev, pohyb, barva, veta, ...(varianty && { varianty }), rozlozeni: KONEC[id], stitek: id === 'zarovka' ? 'dole' : 'nahore', ...(POSUN[id] && { stitekPosun: POSUN[id] }) });
 const krok = (varianta, nazev, dily, nastav, veta, rez = false) => ({ varianta, nazev, dily, nastav, veta, rez });
 const DVE = ['zasebou', 'vedle'], leva = (veta) => ({ zarovka: { nazev: 'Levá žárovka', veta } });
 
 const STYL = `.m3 .so-panel{display:grid;gap:.4rem}.m3 .so-radek{display:flex;flex-wrap:wrap;gap:.4rem}
 .m3 .so-pozor{margin:0;border:3px solid #c92a2a;border-radius:10px;background:#fff5f5;padding:.35rem .7rem;line-height:1.25}
 @media(min-width:1000px){.m3 .so-panel{grid-column:1/3}}
-@media(max-width:640px){.m3 .so-panel{order:3}}`;
+/* posuvník rozložení hned pod kartou, aby byl při tažení vidět obraz */
+@media(max-width:999px){.m3 .so-panel,[data-m3=stavebnice-obvodu] .m3-dily,[data-m3=stavebnice-obvodu] .m3-postup{order:1}}
+@media(max-width:640px){[data-m3=stavebnice-obvodu] .m3-ovladani{order:2}.m3 .so-panel,[data-m3=stavebnice-obvodu] .m3-postup{order:3}[data-m3=stavebnice-obvodu] .m3-dily{order:4}}`;
 
 export const popis = {
 	id: 'stavebnice-obvodu',
@@ -26,7 +30,6 @@ export const popis = {
 		{ id: 'meridla', nazev: 'Měřidla' },
 	],
 	vychoziVarianta: 'jedna',
-	bez: ['rozlozeni'],
 	lupaDole: true,
 	textChodu: ['▶ Zavřít spínač', '■ Otevřít spínač'],
 	panel: `<div class="so-panel"><style>${STYL}</style><p class="so-pozor" hidden><strong>Pozor, nebezpečný stav!</strong> Při zkratu se vodiče zahřívají a hrozí požár. Zkrat nikdy nezkoušej.</p><div class="so-radek"><button type="button" data-so="0">Vyšroubovat žárovku</button><button type="button" data-so="1" hidden>Vyšroubovat pravou</button><button type="button" data-so="pojistka" hidden>Vyměnit pojistku</button></div></div>`,
@@ -52,6 +55,6 @@ export const popis = {
 		krok('zkrat', 'Zkrat a pojistka', ['pojistka', 'zkrat'], { zapnuto: true }, 'Nebezpečný stav! Drát přemostil žárovku a proud je velmi velký. Tenký drátek v pojistce se roztaví a přeruší obvod.'),
 		krok('meridla', 'Měřidla', ['ampermetr', 'voltmetr'], { zapnuto: true }, 'Ampérmetr je v cestě proudu a ukazuje 200 mA. Voltmetr je připojený vedle žárovky a ukazuje 6 V.'),
 	],
-	pohled: { slozeny: [-7, 40], rozlozeny: [-7, 40] },
+	pohled: { slozeny: [-7, 40], rozlozeny: [0, 16] },
 	nahrada,
 };
