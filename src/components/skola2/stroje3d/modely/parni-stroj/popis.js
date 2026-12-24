@@ -2,7 +2,12 @@
 import { nahrada } from './nahrada.js';
 
 const S = ['stroj'], T = ['turbina'];
-const dil = (id, nazev, pohyb, barva, varianty, veta, odkryj) => ({ id, nazev, pohyb, barva, varianty, veta, rozlozeni: [0, 0, 0], stitek: 'nahore', odkryj });
+// kam díl odjede při rozložení: na ose zůstane to, co na ní pracuje, ostatní se zvedne nad své místo
+const POSUN = {
+	valec: [0, 0, 0], privod: [0, 2.5, 0], soupatko: [3.1, 2, 0], pist: [3.6, 0, 0], klika: [6.4, 0, 0], setrvacnik: [6.2, 3.7, 0],
+	lopatky: [-4.3, 0, 0], hridel: [0.6, 0, 0], generator: [1.5, 0, 0], trysky: [-3.9, 3.9, 0], plast: [0.5, 4.1, 0],
+}, DOLE = ['valec', 'pist', 'klika', 'lopatky', 'hridel', 'generator'];
+const dil = (id, nazev, pohyb, barva, varianty, veta, odkryj) => ({ id, nazev, pohyb, barva, varianty, veta, rozlozeni: POSUN[id], stitek: DOLE.includes(id) ? 'dole' : 'nahore', ...(id === 'setrvacnik' && { stitekPosun: [-2.4, -0.75, 0] }), odkryj }); // nad kolem jsou tlačítka lupy
 
 export const popis = {
 	id: 'parni-stroj',
@@ -10,10 +15,12 @@ export const popis = {
 	uvod: 'Sleduj, kudy jde pára a co roztáčí. Nejdřív v parním stroji s pístem, potom v parní turbíně.',
 	zjednoduseni: 'Oranžové kuličky jsou horká pára, šedomodré použitá pára. Velká oranžová šipka ukazuje, kam pára tlačí píst. Model je zjednodušený: kotel v něm chybí a stroj s turbínou nejsou ve stejném měřítku. Trysky tu tvoří řady lopatek, které stojí. Skutečná turbína má mnohem víc lopatek a točí se mnohem rychleji.',
 	popisObrazu: 'Trojrozměrný model parního stroje v řezu: válec s pístem, nad ním šoupátko, vpravo klika a setrvačník. Dá se přepnout na parní turbínu s generátorem.',
-	proud: 'Pára',
+	proud: 'Pára', proudJde: (s) => s.rozlozeni < 0.02, // v rozloženém stroji pára neproudí
 	rezNaZacatku: true,
 	chodRusiKrok: true,
-	bez: ['rozlozeni'],
+	// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; Spustit, Řez, Pára a rychlost zůstanou za ním
+	panel: `<style>@media(max-width:999px){[data-m3=parni-stroj] .m3-hlavni{grid-template-columns:auto auto auto minmax(0,1fr)}[data-m3=parni-stroj] .m3-hlavni>*{grid-column:1/-1}[data-m3=parni-stroj] .m3-varianta{order:-3}[data-m3=parni-stroj] .m3-scena{order:-2}[data-m3=parni-stroj] .m3-ovladani{display:contents}[data-m3=parni-stroj] .m3-posuv{grid-column:1/-1;order:-1}[data-m3=parni-stroj] .m3-rychlost{grid-column:1/-1}[data-m3=parni-stroj] .m3-ovladani>button{justify-self:start}}
+@media(max-width:640px){[data-m3=parni-stroj] .m3-ovladani>button,[data-m3=parni-stroj] .m3-rychlost{order:3}}</style>`,
 	nazevVariant: 'Co chceš vidět',
 	varianty: [{ id: 'stroj', nazev: 'Parní stroj' }, { id: 'turbina', nazev: 'Parní turbína' }],
 	vychoziVarianta: 'stroj',
@@ -46,6 +53,6 @@ export const popis = {
 		{ varianta: 'turbina', nazev: 'Pohon generátoru', dily: ['hridel', 'generator'],
 			veta: 'Hřídel s lopatkami pohání generátor. Na pohyb se změní jen část energie páry, zbytek odejde jako teplo.' },
 	],
-	pohled: { slozeny: [-20, 14], rez: [-10, 9], rozlozeny: [-10, 9] },
+	pohled: { slozeny: [-20, 14], rez: [-10, 9], rozlozeny: [-12, 9] },
 	nahrada,
 };

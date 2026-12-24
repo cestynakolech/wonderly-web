@@ -87,7 +87,8 @@ function postav(n) {
 	n.rotacni('privod', [[1.25, 0.07], [1.25, 0.17], [1.42, 0.17], [1.42, 0.07]], mp, { v: ucpavka, rez: true, dilku: 32 });
 
 	// neviditelný bod: záběr nechá místo pro popisky nad trubkami a pro šipku u setrvačníku
-	n.pridej('privod', kvadr(CX - 1.5, KX + 2.1, 4.45, 4.5, -0.1, 0), mp).visible = false;
+	// (dva rohy; při rozložení se schovají dovnitř přívodu, aby neposouvaly záběr ani jmenovku)
+	for (const [x, posun] of [[CX - 1.5, 1.2], [KX + 2.09, CX - KX - 2.1]]) n.pridej('privod', kvadr(x, x + 0.01, 4.45, 4.5, -0.1, 0), mp, { v: n.skupina('privod', { rozlozeni: [posun, -1.5, 0] }) }).visible = false;
 
 	// ── píst s tyčí a křížovou hlavou: počátek = střed pístu ──
 	const pistG = n.skupina('pist'), mpi = n.material('pist', '#e3bb63', { kov: 0.5, drsnost: 0.4 }), rpi = n.material('pist', '#f0d28d', rezVzhled), tma = n.material('pist', '#4a4438', { kov: 0.4, drsnost: 0.5 }), tyc = n.material('pist', '#e9edf0', { kov: 0.75, drsnost: 0.25 });
@@ -226,16 +227,36 @@ function postav(n) {
 	const toceniS = obloukSipka(Array.from({ length: 9 }, (_, i) => { const u = 1.25 - i * 0.1; return [KX + 2.24 * Math.cos(u), 2.24 * Math.sin(u), -1.7]; }), 0.05, efS);
 	const toceniT = obloukSipka(Array.from({ length: 9 }, (_, i) => { const u = -0.35 + i * 0.2; return [1.6, 0.62 * Math.cos(u), 0.62 * Math.sin(u)]; }), 0.045, efT);
 
+	// ── rozložení: rovnoměrný posun vede jádro, tady je jen oprava dráhy (na obou koncích nulová), aby díly neprojely skrz sebe ──
+	const slozeno = (s) => s.rozlozeni < 0.02, kde = Object.fromEntries(popis.dily.map((d) => [d.id, { g: n.skupina(d.id).parent, cil: d.rozlozeni }]));
+	/** Plášť a trysky se nejdřív rozevřou na přední a zadní půlku a na svém místě se zase zavřou. */
+	const pulkyDilu = (id) => { const v = []; kde[id].g.traverse((o) => { if (!o.isMesh) return; o.geometry.computeBoundingBox(); const { min, max } = o.geometry.boundingBox; v.push([o, max.z > 0.02 && min.z > -0.02 ? 1 : -1]); }); return v; };
+	const rozevri = { plast: pulkyDilu('plast'), trysky: pulkyDilu('trysky') };
+	let minuleT = 0;
+	function rozloz(t) {
+		const u = (a, b) => hladce((t - a) / (b - a)), draha = (id, x, y = x, z = 0) => { const { g, cil } = kde[id]; g.position.set(cil[0] * x, cil[1] * y, z); };
+		draha('privod', 0, u(0, 1)); // nejdřív se zvedne komora, teprve pak z ní vyjede šoupátko
+		draha('soupatko', u(0.45, 1));
+		draha('klika', u(0.25, 1), 0, 1.9 * u(0, 0.25) * (1 - u(0.66, 0.95))); // hřídel se vysune dopředu ze setrvačníku
+		draha('setrvacnik', u(0.25, 1));
+		draha('plast', u(0.1, 0.9)); draha('trysky', u(0.5, 0.95)); draha('lopatky', u(0.5, 1)); draha('hridel', u(0.4, 1));
+		if (t === minuleT) return;
+		minuleT = t;
+		for (const [id, z] of [['plast', 2.1 * u(0, 0.18) * (1 - u(0.8, 1))], ['trysky', 1.8 * u(0.25, 0.45) * (1 - u(0.9, 1))]]) for (const [o, strana] of rozevri[id]) o.position.z = strana * z;
+	}
+	/** Podstavec není díl: při rozkládání zmizí. */
+	const podstavec = (t) => { for (const m of [kamen, zelezo]) { m.transparent = t > 0; m.opacity = Math.max(0, 1 - t * 6); } return t * 6 < 1; };
+
 	// ── popisky v obraze ──
-	const stroj = (s) => s.varianta === 'stroj', turb = (s) => !stroj(s), klidne = (s) => s.rychlost < 2 || s.vykon === 0;
-	n.popisek('pára z kotle', [CX - 1.15, 4.2, 0], '#b03a06', (s) => stroj(s) && s.proud && zepredu());
-	n.popisek('použitá pára', [CX + 2.0, 4.2, 0], '#44586a', (s) => stroj(s) && s.proud && zepredu());
+	const stroj = (s) => s.varianta === 'stroj', turb = (s) => !stroj(s), jdePara = (s) => s.proud && slozeno(s), klidne = (s) => s.rychlost < 2 || s.vykon === 0;
+	n.popisek('pára z kotle', [CX - 1.15, 4.2, 0], '#b03a06', (s) => stroj(s) && jdePara(s) && zepredu());
+	n.popisek('použitá pára', [CX + 2.0, 4.2, 0], '#44586a', (s) => stroj(s) && jdePara(s) && zepredu());
 	const jede = (s) => s.vykon > 0 || (s.krok >= 0 && (s.omezeny || !!popis.kroky[s.krok].faze)), // po Zastavit šipky zmizí, ve stojícím kroku ukazují směr
-		 tlaci = (s, k) => { const a = s.faze * 360; return stroj(s) && s.proud && klidne(s) && jede(s) && (k < 0 ? a > 14 && a < 166 : a > 194 && a < 346); };
+		 tlaci = (s, k) => { const a = s.faze * 360; return stroj(s) && jdePara(s) && klidne(s) && jede(s) && (k < 0 ? a > 14 && a < 166 : a > 194 && a < 346); };
 	n.popisek('pára tlačí doprava', [CX, -1.6, 0.8], '#b03a06', (s) => tlaci(s, -1));
 	n.popisek('pára tlačí doleva', [CX, -1.6, 0.8], '#b03a06', (s) => tlaci(s, 1));
-	n.popisek('horká pára', [VX + 1.25, 2.55, 0], '#b03a06', (s) => turb(s) && s.proud && zepredu());
-	n.popisek('použitá pára', [OX, -2.95, 0.5], '#44586a', (s) => turb(s) && s.proud && zepredu());
+	n.popisek('horká pára', [VX + 1.25, 2.55, 0], '#b03a06', (s) => turb(s) && jdePara(s) && zepredu());
+	n.popisek('použitá pára', [OX, -2.95, 0.5], '#44586a', (s) => turb(s) && jdePara(s) && zepredu());
 
 	// ── dráha páry turbínou ──
 	const D1 = 1.5, D2 = 2.9, D3 = D2 + 2.95, D4 = D3 + 1.9, DELKA = D4 + 1.1; // trubka, rozvod kolem osy, mezi lopatkami, sběr dolů, výstup
@@ -262,7 +283,9 @@ function postav(n) {
 
 	return function obnov(s) {
 		const a = s.faze * 360, jeStroj = stroj(s);
-		zakladS.visible = jeStroj; zakladT.visible = !jeStroj;
+		rozloz(s.rozlozeni);
+		const stoji = podstavec(s.rozlozeni), para = jdePara(s);
+		zakladS.visible = jeStroj && stoji; zakladT.visible = !jeStroj && stoji;
 		efS.visible = jeStroj; efT.visible = !jeStroj;
 		// mechanika stroje
 		const [kx, ky] = cepKliky(a), ox = cepOjnice(a), px = pist(a), v = soupatko(a), [ex, ey] = stredVystredniku(a);
@@ -278,10 +301,10 @@ function postav(n) {
 			for (const [i, strana] of [-1, 1].entries()) {
 				const c = strana < 0 ? a : (a + 180) % 360, [x0, x1] = strana < 0 ? [CX - PUL, px - PIST] : [px + PIST, CX + PUL];
 				const horka = c < 180 ? hladce(c / 14) : 1 - hladce((c - 180) / 14);
-				podklad[i].forEach((o, j) => { o.visible = s.proud && !!j !== s.rez; o.position.x = (x0 + x1) / 2; o.scale.x = Math.max(0.01, x1 - x0); o.material.color.set('#c3d0db').lerp(b.set('#ffb27a'), horka); });
+				podklad[i].forEach((o, j) => { o.visible = para && !!j !== s.rez; o.position.x = (x0 + x1) / 2; o.scale.x = Math.max(0.01, x1 - x0); o.material.color.set('#c3d0db').lerp(b.set('#ffb27a'), horka); });
 			}
-			parnikS.visible = s.proud;
-			if (s.proud) {
+			parnikS.visible = para;
+			if (para) {
 				castice.forEach((q, i) => {
 					const c = strana0(q, a), d = ((((c - q.zac + PRED) % 360) + 360) % 360) - PRED, si = q.strana < 0 ? 0 : 1;
 					let vel = 1, ven = 0;
@@ -305,16 +328,16 @@ function postav(n) {
 			}
 			// velká šipka: kam pára právě tlačí píst; hrot se opírá o píst
 			const doprava = a < 180, c = doprava ? a : a - 180, volno = 2 * PUL - 2 * PIST - Math.abs((doprava ? CX + PUL - PIST : CX - PUL + PIST) - px) - 0.12, delka = Math.min(1.15, volno);
-			tlak.visible = s.proud && jede(s) && klidne(s) && c > 14 && c < 166 && delka > 0.2;
+			tlak.visible = para && jede(s) && klidne(s) && c > 14 && c < 166 && delka > 0.2;
 			if (tlak.visible) { const k = Math.min(1, delka / 0.75); tlak.position.set(px + (doprava ? -1 : 1) * (PIST + 0.03), -0.45, 0.05); tlak.rotation.y = doprava ? 0 : PI; hrot.scale.setScalar(k); drik.scale.set(Math.max(0.02, delka - 0.36 * k), k, k); drik.position.x = -0.36 * k; }
 		} else {
-			parnikT.visible = s.proud;
-			if (s.proud) {
+			parnikT.visible = para;
+			if (para) {
 				parT.forEach((q, i) => { const { k, vel } = vTurbine(q, ot * OSOVA, p); parnikT.setMatrixAt(i, m4.makeScale(vel, vel, vel).setPosition(p)); parnikT.setColorAt(i, b.copy(HORKA).lerp(POUZITA, k)); });
 				parnikT.instanceMatrix.needsUpdate = true; parnikT.instanceColor.needsUpdate = true;
 			}
 		}
-		toceniS.visible = toceniT.visible = jede(s) && klidne(s);
+		toceniS.visible = toceniT.visible = slozeno(s) && jede(s) && klidne(s);
 	};
 }
 const strana0 = (q, a) => (q.strana < 0 ? a : (a + 180) % 360);
