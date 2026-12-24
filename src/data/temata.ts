@@ -3972,6 +3972,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>1 kJ = 1 000 J, 1 kW = 1 000 W</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Čtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/shrnuti/ctvrtletni-shrnuti/ctvrtletni-shrnuti-8-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'pololetni-shrnuti',
