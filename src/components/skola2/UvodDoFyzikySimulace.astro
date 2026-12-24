@@ -1,0 +1,258 @@
+---
+// Úvod do fyziky (F6, uvod-do-fyziky): Galileův pokus s kuličkami na nakloněné rovině.
+//
+// Žák projde cestu z výkladu: pozorování → domněnka → pokus a měření → závěr.
+// Nejdřív si tipne, která kulička bude dole první, pak je pustí a porovná tip s měřením.
+// Bez tipu se pokus nespustí. Celý závěr se ukáže až po změření všech tří sklonů.
+//
+// Pohyb je spočítaný, ne odhadnutý: plná koule, která se valí a neklouže, má zrychlení
+// a = 5/7 · g · sin(sklon), takže na hmotnosti ani na velikosti nezáleží. Prkno má dráhu
+// 4 m a sklony jsou zvolené tak, aby časy vyšly 4, 3 a 2 s. Sklon je nakreslený
+// skutečný a děj běží ve skutečném čase. Vzorec ani délku stránka žákovi neukazuje.
+---
+
+<section class="ramecek simulace">
+	<h2><span class="podtrh">Galileův pokus: která kulička bude dole první? 🕹️</span></h2>
+	<p><strong>1. Pozorování.</strong> Kámen dopadne dřív než list papíru. Skoro dva tisíce let se proto učilo, že těžší tělesa padají rychleji.</p>
+	<p id="udf-otazka"><strong>2. Domněnka (hypotéza).</strong> Po nakloněném prkně pustíme dvě stejně velké kuličky, těžkou kovovou a&nbsp;lehkou dřevěnou. Která bude dole první? Tipni si:</p>
+	<div class="udf-volby" role="group" aria-labelledby="udf-otazka">
+		<button type="button" class="udf-tl" id="udf-tip-tezka" aria-pressed="false">Těžká</button>
+		<button type="button" class="udf-tl" id="udf-tip-lehka" aria-pressed="false">Lehká</button>
+		<button type="button" class="udf-tl" id="udf-tip-zaroven" aria-pressed="false">Obě zároveň</button>
+	</div>
+	<p><strong>3. Pokus a měření.</strong> Nastav sklon prkna, pusť kuličky a sleduj stopky.</p>
+	<svg id="udf-svg" viewBox="0 0 520 300" role="img" aria-label="Nakloněné prkno se dvěma drahami. Na horní dráze je těžká kovová kulička, na dolní lehká dřevěná. Vpravo nahoře jsou stopky.">
+		<defs>
+			<radialGradient id="udf-kov" cx="0.35" cy="0.3" r="0.8">
+				<stop offset="0" stop-color="#f1f3f5" /><stop offset="0.45" stop-color="#868e96" /><stop offset="1" stop-color="#343a40" />
+			</radialGradient>
+			<radialGradient id="udf-drevo" cx="0.35" cy="0.3" r="0.8">
+				<stop offset="0" stop-color="#fff3d6" /><stop offset="0.5" stop-color="#f0b429" /><stop offset="1" stop-color="#b8690f" />
+			</radialGradient>
+		</defs>
+		<rect x="0" y="0" width="520" height="180" fill="#eef6fc" />
+		<rect x="0" y="180" width="520" height="120" fill="#e9ecef" />
+		<line x1="0" y1="180" x2="520" y2="180" stroke="#868e96" stroke-width="2" />
+
+		<!-- stojan pod horním koncem prkna -->
+		<path id="udf-stojan" fill="none" stroke="#6b4423" stroke-width="9" stroke-linecap="round" />
+		<!-- prkno: horní plocha, přední hrana, pravé čelo -->
+		<polygon id="udf-plocha" fill="#e8bd86" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+		<polygon id="udf-hrana" fill="#b07a42" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+		<polygon id="udf-celo" fill="#8a5a2b" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+		<line id="udf-delici" stroke="#8a5a2b" stroke-width="2" />
+		<text id="udf-napis-tezka" text-anchor="middle" font-size="20" font-weight="bold" fill="#2b2a26">těžká</text>
+		<text id="udf-napis-lehka" text-anchor="middle" font-size="20" font-weight="bold" fill="#2b2a26">lehká</text>
+		<!-- zarážka dole -->
+		<polygon id="udf-zarazka" fill="#6b4423" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+
+		<!-- kuličky; proužek ukazuje, že se valí -->
+		<g id="udf-tezka">
+			<circle r="16" fill="url(#udf-kov)" stroke="#2b2a26" stroke-width="2" />
+			<path d="M-15 0 Q0 7 15 0" fill="none" stroke="#212529" stroke-width="3" />
+		</g>
+		<g id="udf-lehka">
+			<circle r="16" fill="url(#udf-drevo)" stroke="#2b2a26" stroke-width="2" />
+			<path d="M-15 0 Q0 7 15 0" fill="none" stroke="#7a3e00" stroke-width="3" />
+		</g>
+		<!-- pravítko drží obě kuličky na startu -->
+		<polygon id="udf-pravitko" fill="#ffd43b" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+
+		<!-- stopky -->
+		<rect x="446" y="6" width="18" height="14" rx="3" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+		<circle cx="455" cy="62" r="42" fill="#ffffff" stroke="#495057" stroke-width="7" />
+		<text id="udf-stopky" x="455" y="73" text-anchor="middle" font-size="32" font-weight="bold" fill="#2b2a26">0 s</text>
+		<text id="udf-napis" x="270" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#2b2a26">na startu</text>
+	</svg>
+	<label class="udf-sklon" for="udf-sklon">Sklon prkna: <output id="udf-sklon-popis" for="udf-sklon">střední</output></label>
+	<input type="range" id="udf-sklon" min="0" max="2" step="1" value="1" />
+	<p><button type="button" class="udf-tl udf-hlavni" id="udf-start">▶ Pusť kuličky</button></p>
+	<table class="udf-tabulka">
+		<caption>Naměřený čas</caption>
+		<thead><tr><th scope="col">sklon prkna</th><th scope="col">těžká</th><th scope="col">lehká</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">mírný</th><td id="udf-t0">?</td><td id="udf-l0">?</td></tr>
+			<tr><th scope="row">střední</th><td id="udf-t1">?</td><td id="udf-l1">?</td></tr>
+			<tr><th scope="row">strmý</th><td id="udf-t2">?</td><td id="udf-l2">?</td></tr>
+		</tbody>
+	</table>
+	<p><strong>4. Závěr.</strong> <span id="udf-stav" aria-live="polite">Nejdřív si tipni, potom pusť kuličky.</span></p>
+	<p class="udf-pozn">Zjednodušení: odpor vzduchu tu nepočítáme a kuličky se jen valí, nekloužou. Nakreslené jsou větší, než by u takového prkna byly.</p>
+</section>
+
+<script>
+	const G = 9.81;                // tíhové zrychlení, m/s²
+	const DRAHA = 4;               // m, od startu k zarážce
+	const CASY = [4, 3, 2];        // s, ke každému sklonu
+	const SKLONY = ['mírný', 'střední', 'strmý'];
+	const TIPY = { tezka: 'první bude těžká', lehka: 'první bude lehká', zaroven: 'obě budou dole zároveň' };
+
+	// Kresba v jednotkách SVG
+	const MERITKO = 95;            // na jeden metr
+	const R = 16;                  // poloměr kuličky
+	const PRED_STARTEM = 20;       // od horního konce prkna k místu, kde kulička stojí
+	const PRKNO = 424;             // délka prkna i se zarážkou
+	const DOLE = [440, 262];       // přední dolní roh prkna
+	const DO_HLOUBKY = [50, -80];  // šířka prkna při pohledu šikmo
+	const DRAHY = { tezka: 0.77, lehka: 0.27 };
+
+	const el = (id) => document.getElementById(id);
+	const svg = el('udf-svg');
+	const sklon = el('udf-sklon');
+
+	// Sinus sklonu, při kterém plná koule ujede DRAHA přesně za CASY[i].
+	const sinSklonu = (i) => (7 * 2 * DRAHA) / (5 * G * CASY[i] ** 2);
+	// ČISTÁ FUNKCE: ujetá dráha v metrech v čase t. Hmotnost v ní není, a proto je pro obě stejná.
+	function ujeto(i, t) {
+		const zrychleni = (5 / 7) * G * sinSklonu(i);
+		return Math.min(DRAHA, (zrychleni * t * t) / 2);
+	}
+	svg.__ujeto = ujeto;
+
+	const cislo = (x) => String(Math.round(x * 100) / 100);
+	const body = (...b) => b.map(([x, y]) => `${cislo(x)},${cislo(y)}`).join(' ');
+
+	// Bod prkna: podél = od horního konce dolů, hloubka 0 (vpředu) až 1 (vzadu), výš = kolmo nad plochou
+	function bod(i, podel, hloubka, vys) {
+		const s = sinSklonu(i), c = Math.sqrt(1 - s * s);
+		const zbyva = PRKNO - podel;
+		return [
+			DOLE[0] - zbyva * c + hloubka * DO_HLOUBKY[0] + vys * s,
+			DOLE[1] - zbyva * s + hloubka * DO_HLOUBKY[1] - vys * c,
+		];
+	}
+
+	let tip = null;
+	let stav = 'start';            // start | jede | dole
+	let beh = {};                  // značka běhu: starý snímek po návratu na start nic nekreslí
+	const zmereno = [false, false, false];
+
+	function kresliPrkno() {
+		const i = +sklon.value;
+		const b = (podel, hloubka, vys) => bod(i, podel, hloubka, vys);
+		const niz = ([x, y]) => [x, y + 10];
+		const konec = PRED_STARTEM + DRAHA * MERITKO + R;   // tady se kulička dotkne zarážky
+		el('udf-plocha').setAttribute('points', body(b(0, 0, 0), b(PRKNO, 0, 0), b(PRKNO, 1, 0), b(0, 1, 0)));
+		el('udf-hrana').setAttribute('points', body(b(0, 0, 0), b(PRKNO, 0, 0), niz(b(PRKNO, 0, 0)), niz(b(0, 0, 0))));
+		el('udf-celo').setAttribute('points', body(b(PRKNO, 0, 0), b(PRKNO, 1, 0), niz(b(PRKNO, 1, 0)), niz(b(PRKNO, 0, 0))));
+		el('udf-zarazka').setAttribute('points', body(b(konec, 0, 0), b(PRKNO, 0, 0), b(PRKNO, 1, 0), b(PRKNO, 1, 14), b(konec, 1, 14), b(konec, 0, 14)));
+		el('udf-pravitko').setAttribute('points', body(b(PRED_STARTEM + R, 0, 0), b(PRED_STARTEM + R, 1, 0), b(PRED_STARTEM + R, 1, 20), b(PRED_STARTEM + R, 0, 20)));
+		const [dx1, dy1] = b(0, 0.52, 0), [dx2, dy2] = b(konec, 0.52, 0);
+		for (const [k, v] of [['x1', dx1], ['y1', dy1], ['x2', dx2], ['y2', dy2]]) el('udf-delici').setAttribute(k, cislo(v));
+		// nohy stojanu končí na podlaze: přední vpředu, zadní vzadu
+		const [px, py] = b(14, 0, -14), [zx, zy] = b(14, 1, -14);
+		const podlaha = DOLE[1] + 10;
+		el('udf-stojan').setAttribute('d', `M${cislo(zx)} ${cislo(zy)}V${podlaha + DO_HLOUBKY[1]}M${cislo(px)} ${cislo(py)}V${podlaha}`);
+		const uhel = cislo((Math.asin(sinSklonu(i)) * 180) / Math.PI);
+		for (const k of ['tezka', 'lehka']) {
+			const [x, y] = b(230, DRAHY[k], -6);
+			el('udf-napis-' + k).setAttribute('transform', `translate(${cislo(x)} ${cislo(y)}) rotate(${uhel})`);
+		}
+	}
+
+	function kresliKulicky(t) {
+		const i = +sklon.value;
+		const draha = ujeto(i, t) * MERITKO;
+		const otoceni = cislo((draha / R) * (180 / Math.PI));
+		for (const k of ['tezka', 'lehka']) {
+			const [x, y] = bod(i, PRED_STARTEM + draha, DRAHY[k], R);
+			el('udf-' + k).setAttribute('transform', `translate(${cislo(x)} ${cislo(y)}) rotate(${otoceni})`);
+		}
+		el('udf-stopky').textContent = Math.floor(Math.min(t, CASY[i])) + ' s';
+	}
+
+	function hlaska() {
+		const i = +sklon.value;
+		const zbyva = zmereno.includes(false);
+		if (!tip) return 'Nejdřív si tipni, potom pusť kuličky.';
+		if (stav === 'jede') return 'Kuličky jedou. Která bude dole první?';
+		if (stav === 'start') return `Tvoje domněnka: ${TIPY[tip]}. Ověř ji pokusem.`;
+		const vysledek = `Obě kuličky jely ${CASY[i]} s, dole byly zároveň. `
+			+ (tip === 'zaroven'
+				? 'Pokus tvou domněnku potvrdil. '
+				: 'Pokus tvou domněnku vyvrátil. To se fyzikům stává. Když měření nesouhlasí s domněnkou, mění se domněnka. ');
+		return vysledek + (zbyva
+			? 'Vyjde to stejně i při jiném sklonu? Vyzkoušej všechny tři.'
+			: 'Při každém sklonu dojela těžká i lehká zároveň. Galileo díky měření zjistil, že když tělesům nepřekáží vzduch, padají všechna stejně rychle. Rozhoduje pokus, ne to, co si kdo myslí.');
+	}
+
+	function prekresli() {
+		for (const k of Object.keys(TIPY)) el('udf-tip-' + k).setAttribute('aria-pressed', String(k === tip));
+		el('udf-pravitko').setAttribute('display', stav === 'start' ? 'inline' : 'none');
+		el('udf-napis').textContent = { start: 'na startu', jede: 'kuličky jedou', dole: 'dole zároveň' }[stav];
+		el('udf-start').textContent = { start: '▶ Pusť kuličky', jede: '⏹ Vrať je na start', dole: '🔁 Vrať je a pusť znovu' }[stav];
+		zmereno.forEach((ano, i) => {
+			for (const k of ['t', 'l']) el(`udf-${k}${i}`).textContent = ano ? CASY[i] + ' s' : '?';
+		});
+		el('udf-stav').textContent = hlaska();
+	}
+
+	function naStart() {
+		beh = {};
+		stav = 'start';
+		kresliKulicky(0);
+		prekresli();
+	}
+
+	function dojely() {
+		stav = 'dole';
+		zmereno[+sklon.value] = true;
+		kresliKulicky(CASY[+sklon.value]);
+		prekresli();
+	}
+
+	el('udf-start').addEventListener('click', () => {
+		const jely = stav === 'jede';
+		naStart();
+		if (jely || !tip) return;
+		// omezený pohyb: rovnou výsledek pokusu
+		if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { dojely(); return; }
+		stav = 'jede';
+		prekresli();
+		const muj = beh;
+		const zacatek = performance.now();
+		const snimek = () => {
+			if (muj !== beh) return;
+			const t = (performance.now() - zacatek) / 1000;
+			if (t >= CASY[+sklon.value]) { dojely(); return; }
+			kresliKulicky(t);
+			requestAnimationFrame(snimek);
+		};
+		requestAnimationFrame(snimek);
+	});
+
+	for (const k of Object.keys(TIPY)) {
+		el('udf-tip-' + k).addEventListener('click', () => { tip = k; naStart(); });
+	}
+
+	function novySklon() {
+		const nazev = SKLONY[+sklon.value];
+		el('udf-sklon-popis').textContent = nazev;
+		sklon.setAttribute('aria-valuetext', nazev);
+		kresliPrkno();
+		naStart();
+	}
+	sklon.addEventListener('input', novySklon);
+	novySklon();
+</script>
+
+<style>
+	#udf-svg { display: block; box-sizing: border-box; width: 100%; max-width: 760px; border: 3px solid #2b2a26; border-radius: 12px; background: #ffffff; }
+	.udf-volby { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+	.udf-tl { font: inherit; font-weight: 700; min-height: 48px; min-width: 48px; padding: 0.4rem 1.1rem; border: 3px solid #2b2a26; border-radius: 10px; background: #ffffff; color: #2b2a26; cursor: pointer; touch-action: manipulation; }
+	.udf-tl[aria-pressed='true'], .udf-hlavni { background: #ffd43b; }
+	.udf-tl:focus-visible, #udf-sklon:focus-visible { outline: 3px solid #1864ab; outline-offset: 3px; }
+	.udf-sklon { display: block; font-weight: 700; margin-top: 0.8rem; }
+	#udf-sklon { display: block; width: 100%; max-width: 420px; height: 48px; margin: 0; cursor: pointer; touch-action: manipulation; appearance: none; background: linear-gradient(#2b2a26, #2b2a26) center / 100% 6px no-repeat; }
+	#udf-sklon::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #ffd43b; }
+	#udf-sklon::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 3px solid #2b2a26; border-radius: 50%; background: #ffd43b; }
+	.udf-tabulka { border-collapse: collapse; margin: 0.8rem 0; color: #2b2a26; background: #ffffff; }
+	.udf-tabulka caption { text-align: left; font-weight: 700; padding-bottom: 0.3rem; }
+	.udf-tabulka th, .udf-tabulka td { border: 2px solid #2b2a26; padding: 0.35rem 0.8rem; text-align: center; }
+	.udf-tabulka td { font-weight: 700; }
+	#udf-stav { font-weight: 700; }
+	/* telefon: scéna přes celou šířku displeje, ať jsou nápisy čitelné */
+	@media (max-width: 640px) {
+		#udf-svg { width: calc(100vw - 16px); max-width: none; margin-left: calc(50% - 50vw + 8px); }
+	}
+</style>
