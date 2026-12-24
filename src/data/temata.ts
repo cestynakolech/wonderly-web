@@ -4093,6 +4093,14 @@ export const temata: Record<string, Tema[]> = {
 						<li>1 A = 1 000 mA, 1 kV = 1 000 V</li>
 						</ul>
 					`,
+					materialy: [
+						{
+							druh: 'video',
+							nazev: 'Třičtvrtletní shrnutí — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/shrnuti/trictvrtletni-shrnuti/trictvrtletni-shrnuti-8-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+					],
 				},
 				{
 					slug: 'rocni-shrnuti',
