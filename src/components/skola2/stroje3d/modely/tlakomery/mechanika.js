@@ -43,11 +43,19 @@ const klikaM = (p) => { let u = KLIKA_M0; for (let i = 1; i <= 20; i++) { const 
 const STRED_M = klikaM(2);
 function manometr(p) { const o = oblouk(p), u = klikaM(p); return { p, oblouk: o, tyc: [bodTrubicky(o, o.uhel), naKlice(KLIKA_M, u)], klika: u, rucicka: u - STRED_M }; }
 
-const tlakA = prubeh([[0, 1013], [0.16, 1013], [0.36, 1040], [0.42, 1040], [0.6, 1013], [0.66, 1013], [0.86, 970], [0.9, 970], [1, 1013]]);
-const tlakM = prubeh([[0, 0], [0.1, 0], [0.24, 1], [0.28, 1], [0.46, 3], [0.62, 3], [0.86, 0], [1, 0]]);
+/** Odkud se rozjet, aby byl pohyb vidět hned: z prodlevy (a z posledního kousku před ní) rovnou za začátek další změny tlaku. Jinde beze změny. Výsledek nad 1 = další opakování děje. */
+const rozjezd = (body) => (f) => {
+	const delka = (j) => body[j][0] - body[j - 1][0], stoji = (j) => body[j][1] === body[j - 1][1];
+	let kolo = 0, i = body.findIndex(([b], j) => j && f < b); const dal = () => { if (++i === body.length) { i = 1; kolo++; } };
+	if (!stoji(i) && body[i][0] - f < 0.15 * delka(i)) dal();
+	while (stoji(i)) dal();
+	return Math.max(f, kolo + body[i - 1][0] + Math.min(0.02, 0.12 * delka(i)));
+};
+const BODY_A = [[0, 1013], [0.16, 1013], [0.36, 1040], [0.42, 1040], [0.6, 1013], [0.66, 1013], [0.86, 970], [0.9, 970], [1, 1013]], tlakA = prubeh(BODY_A);
+const BODY_M = [[0, 0], [0.1, 0], [0.24, 1], [0.28, 1], [0.46, 3], [0.62, 3], [0.86, 0], [1, 0]], tlakM = prubeh(BODY_M);
 const A1 = obracene(tlakA, 0.16, 0.36), A2 = obracene(tlakA, 0.66, 0.86), M1 = obracene(tlakM, 0.1, 0.24), M2 = obracene(tlakM, 0.28, 0.46);
 export const PRISTROJE = {
-	aneroid: { hloubka: 1.25, tlak: tlakA, faze: (p) => (p >= 1013 ? A1(p) : A2(p)), stav: aneroid, od: 970, do: 1040, stupnice: { od: 960, do: 1050, dilek: 5, cisla: 20, jednotka: 'hPa', znacka: 1013 } },
-	manometr: { hloubka: 0.6, tlak: tlakM, faze: (p) => (p <= 1 ? M1(p) : M2(p)), stav: manometr, od: 0, do: 3, stupnice: { od: 0, do: 4, dilek: 0.5, cisla: 1, jednotka: 'bar' } },
+	aneroid: { hloubka: 1.25, tlak: tlakA, rozjezd: rozjezd(BODY_A), faze: (p) => (p >= 1013 ? A1(p) : A2(p)), stav: aneroid, od: 970, do: 1040, stupnice: { od: 960, do: 1050, dilek: 5, cisla: 20, jednotka: 'hPa', znacka: 1013 } },
+	manometr: { hloubka: 0.6, tlak: tlakM, rozjezd: rozjezd(BODY_M), faze: (p) => (p <= 1 ? M1(p) : M2(p)), stav: manometr, od: 0, do: 3, stupnice: { od: 0, do: 4, dilek: 0.5, cisla: 1, jednotka: 'bar' } },
 };
 export const cislo = (p) => String(Math.round(p)).replace(/^(\d)(\d{3})$/, '$1\u00a0$2');

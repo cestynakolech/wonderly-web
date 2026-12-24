@@ -4,7 +4,13 @@ import { nahrada } from './nahrada.js';
 import { PRISTROJE } from './mechanika.js';
 
 const UVNITR = ['krabicka', 'viko', 'paka', 'tahlo', 'trubicka', 'kapalina']; // v zavřeném přístroji je odkryje průhledné pouzdro
-const dil = (id, nazev, pohyb, barva, veta) => ({ id, nazev, pohyb, barva, veta, rozlozeni: [0, 0, 0], stitek: 'nahore', ...(UVNITR.includes(id) && { odkryj: ['pouzdro', 'cifernik'], odkryjVRezu: [] }) });
+const dil = (id, nazev, pohyb, barva, veta) => ({ id, nazev, pohyb, barva, veta, ...(UVNITR.includes(id) && { odkryj: ['pouzdro', 'cifernik'], odkryjVRezu: [] }) });
+// Kam se díl posune při rozložení: vlevo pouzdro, uprostřed nad sebou díly, které si předávají pohyb, vpravo stupnice a pod ní ručička.
+const ROZLOZENI = {
+	aneroid: { pouzdro: [-5.2, 0, 0], krabicka: [0, -1.5, 0], viko: [0, -0.7, 0], paka: [0, 1.2, 0], tahlo: [0, 2.85, 0], cifernik: [3.9, -0.6, 0], rucicka: [3.9, -2.7, 0] },
+	manometr: { pouzdro: [-5.9, 1.1, 0], nadoba: [0, -1.2, 0], trubicka: [0, 0, 0], kapalina: [0, 0, 0], tahlo: [0, 3.6, 0], cifernik: [4.7, -0.5, 0], rucicka: [4.7, -2.6, 0] }, // kapalina zůstává v trubičce
+};
+const DOLE = ['krabicka', 'rucicka', 'nadoba', 'kapalina'], STITEK = { krabicka: [0, -0.4, 0], kapalina: [-0.7, 0, 0] }; // jmenovka pod dílem; o kolik je posunutá, aby nic nezakryla
 const krok = (nazev, dily, faze, stoj, trvani, sipky, veta) => ({ nazev, dily, faze, stoj, trvani, sipky, veta });
 const STYL = `.m3 .tl-panel{border:2px solid #2b2a26;border-radius:10px;background:#fff;padding:.2rem .7rem}
 .m3 .tl-panel label{display:flex;align-items:center;gap:.6rem;font-weight:700;min-width:0;white-space:nowrap}
@@ -12,6 +18,8 @@ const STYL = `.m3 .tl-panel{border:2px solid #2b2a26;border-radius:10px;backgrou
 .m3 .tl-panel output{min-width:5.2rem;text-align:right}
 @media(min-width:1000px){.m3 .tl-panel{grid-column:1/3}}
 @media(min-width:641px) and (max-width:999px){.m3[data-m3^=tlakomery] .m3-karta{order:1}.m3[data-m3^=tlakomery] .m3-postup{order:2}.m3[data-m3^=tlakomery] .m3-ovladani{order:3}.m3[data-m3^=tlakomery] .m3-dily{order:4}}
+/* posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; Spustit a Řez zůstanou pod kroky */
+@media(max-width:999px){.m3[data-m3^=tlakomery] .m3-hlavni{grid-template-columns:auto minmax(0,1fr)}.m3[data-m3^=tlakomery] .m3-hlavni>*{grid-column:1/-1}.m3[data-m3^=tlakomery] .m3-ovladani{display:contents}.m3[data-m3^=tlakomery] .m3-posuv{grid-column:1/-1;order:0}.m3[data-m3^=tlakomery] [data-akce=chod],.m3[data-m3^=tlakomery] [data-akce=rez]{order:3;justify-self:start}}
 @media(max-width:640px){.m3 .tl-panel{order:0;padding:0 .5rem}.m3 .tl-panel label{gap:.35rem}.m3 .tl-panel output{min-width:4rem}}`;
 const panel = (nazev, p, krokPosuvu, udaj) => `<div class="tl-panel"><style>${STYL}</style><label>${nazev}<input type="range" min="${p.od}" max="${p.do}" step="${krokPosuvu}" value="${p.tlak(0)}" data-tl="tlak" />${udaj ? '<output data-tl="udaj"></output>' : ''}</label></div>`;
 
@@ -69,6 +77,6 @@ export const NASTAVENI = {
 };
 
 export function popisPro(nastaveni = 'aneroid') {
-	return { id: nastaveni === 'aneroid' ? 'tlakomery' : 'tlakomery--' + nastaveni, ...NASTAVENI[nastaveni], bez: ['rozlozeni'], rezNaZacatku: true, chodRusiKrok: true, lupaDole: true, nahrada: () => nahrada(nastaveni) };
+	return { id: nastaveni === 'aneroid' ? 'tlakomery' : 'tlakomery--' + nastaveni, ...NASTAVENI[nastaveni], dily: NASTAVENI[nastaveni].dily.map((d) => ({ ...d, rozlozeni: ROZLOZENI[nastaveni][d.id], stitek: DOLE.includes(d.id) ? 'dole' : 'nahore', ...(STITEK[d.id] && { stitekPosun: STITEK[d.id] }) })), rezNaZacatku: true, chodRusiKrok: true, lupaDole: true, nahrada: () => nahrada(nastaveni) };
 }
 export const popis = popisPro('aneroid');

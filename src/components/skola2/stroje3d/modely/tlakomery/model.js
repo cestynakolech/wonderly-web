@@ -46,7 +46,7 @@ function postav(n, nastaveni) {
 	const bila = n.material('cifernik', '#ffffff', { kov: 0, drsnost: 0.9, oboustranny: true }), cela = n.material('cifernik', '#fdfcf7', { kov: 0, drsnost: 0.9, oboustranny: true });
 	bila.map = new CanvasTexture(obraz); bila.map.colorSpace = SRGBColorSpace; bila.map.anisotropy = 8;
 	pojmenuj('stupnice', n.pridej('cifernik', new RingGeometry(...STUPNICE, 96, 1, Math.PI / 2 - OBLOUK, 2 * OBLOUK).translate(0, 0, H), bila));
-	n.pridej('cifernik', new CircleGeometry(R, 96).translate(0, 0, H - 0.03), cela, { predni: true });
+	const deska = n.pridej('cifernik', new CircleGeometry(R, 96).translate(0, 0, H - 0.03), cela, { predni: true });
 
 	// ── ručička s hřídelí a krátkým ramenem, na které je připojené táhlo ──
 	const otocna = pojmenuj('rucicka', n.skupina('rucicka')), tmava = kov('rucicka'), Z = H + 0.07, zr = A ? 0.2 : 0.3;
@@ -66,6 +66,7 @@ function postav(n, nastaveni) {
 	/** Šipka s hrotem v bodě a směrem dolů; otoc = natočení v obraze. */
 	const sipka = (otoc = 0) => { const g = new Group(), d = new Mesh(new CylinderGeometry(0.035, 0.035, 1, 12).translate(0, 0.5, 0), mSipek), h = new Mesh(new ConeGeometry(0.1, 0.2, 18).rotateX(Math.PI).translate(0, 0.1, 0), mSipek); g.add(d, h); g.rotation.z = otoc; sipky.add(g); return { g, delka(l) { g.visible = l > 0.05; const v = Math.min(1, l / 0.25); h.scale.setScalar(v); d.position.y = 0.15 * v; d.scale.set(v, Math.max(0.001, l - 0.15 * v), v); } }; };
 
+	const slozeny = (s) => s.rozlozeni < 0.02, jenSlozene = [deska]; // co je v rozloženém přístroji schované i bez řezu: deska pod stupnicí a přední půlka trubičky, aby byla vidět kapalina
 	const mech = A ? stavAneroid() : stavManometr();
 
 	function stavAneroid() {
@@ -87,7 +88,7 @@ function postav(n, nastaveni) {
 		n.pridej('paka', new BoxGeometry(T.PAKA.delka, 0.13, 0.12).translate(T.PAKA.delka / 2, 0.05, 0), zelena, { v: paka }); n.pridej('paka', new CylinderGeometry(0.13, 0.13, 0.14, 24).rotateX(Math.PI / 2), zelena, { v: paka });
 		n.pridej('paka', new CylinderGeometry(0.05, 0.05, 0.16, 18).rotateX(Math.PI / 2).translate(T.PAKA.delka, 0, 0.08), zelena, { v: paka });
 		const tlaci = [-0.88, -0.48, 0.48, 0.88].map((x) => ({ x, s: sipka() }));
-		n.popisek('uvnitř není vzduch', [K.x, K.dno + 0.42, 0], '#1864ab', (s) => s.rez && s.krok === 1);
+		n.popisek('uvnitř není vzduch', [K.x, K.dno + 0.42, 0], '#1864ab', (s) => slozeny(s) && s.rez && s.krok === 1);
 		return (m) => {
 			for (const [f, casti] of plochy) casti.forEach((zmen) => zmen(f(m.p))); prepis(rezVika.geometry, hrana(m.p));
 			sloupek.position.set(K.x, m.vrch, 0); paka.rotation.z = m.naklon;
@@ -103,7 +104,7 @@ function postav(n, nastaveni) {
 		// trubka: cesta(t) → bod osy a směr ven; mez = poloměr
 		const pul = (cesta, r, u0) => (i, j) => { const [x, y, nx, ny] = cesta(i), u = u0 + Math.PI * j; return [x + nx * r * Math.cos(u), y + ny * r * Math.cos(u), r * Math.sin(u)]; };
 		const okraj = (cesta, s) => (i, j) => { const [x, y, nx, ny] = cesta(i), r = s * (Q.dovnitr + (Q.ven - Q.dovnitr) * j); return [x + nx * r, y + ny * r, 0]; };
-		const trubka = (id, m, cesta, mv, mi, mr) => { const casti = [[pul, Q.ven, Math.PI, mv], [pul, Q.dovnitr, Math.PI, mi], [pul, Q.ven, 0, mv, true], [okraj, 1, 0, mr], [okraj, -1, 0, mr]].map(([f, r, u0, mat, predni]) => { const g = sit(m, f === pul ? 14 : 1, f(cesta, r, u0)); n.pridej(id, g, mat, { predni }); return [g, f, r, u0]; }); return (c2) => casti.forEach(([g, f, r, u0]) => prepis(g, f(c2, r, u0))); };
+		const trubka = (id, m, cesta, mv, mi, mr) => { const casti = [[pul, Q.ven, Math.PI, mv], [pul, Q.dovnitr, Math.PI, mi], [pul, Q.ven, 0, mv, true], [okraj, 1, 0, mr], [okraj, -1, 0, mr]].map(([f, r, u0, mat, predni]) => { const g = sit(m, f === pul ? 14 : 1, f(cesta, r, u0)); const cast = n.pridej(id, g, mat, { predni }); if (predni && id === 'trubicka') jenSlozene.push(cast); return [g, f, r, u0]; }); return (c2) => casti.forEach(([g, f, r, u0]) => prepis(g, f(c2, r, u0))); };
 		const O = T.OHYB, x0 = T.ZACATEK[0] - O, y1 = T.ZACATEK[1] - O, y0 = N.y + N.r - w - 0.02;
 		trubka('nadoba', 1, (i) => [x0, y0 + (y1 - y0) * i, -1, 0], ocelN, uvnitrN, rezN); trubka('nadoba', 16, (i) => { const u = (i * Math.PI) / 2; return [x0 + O - O * Math.cos(u), y1 + O * Math.sin(u), -Math.cos(u), Math.sin(u)]; }, ocelN, uvnitrN, rezN);
 		n.pridej('nadoba', new BoxGeometry(2 * Q.dovnitr, w + 0.05, 0.004).translate(x0, N.y + N.r - w / 2, 0.004), uvnitrN); // otvor ve stěně nádoby
@@ -125,7 +126,7 @@ function postav(n, nastaveni) {
 
 	// ── popisky a posuvník ──
 	const kde = A ? [1.75, -0.95, 0] : [1.75, -3.05, 0];
-	n.popisek('tlak stoupá', kde, '#c2410c', () => hybe && smer > 0); n.popisek('tlak klesá', kde, '#1864ab', () => hybe && smer < 0);
+	n.popisek('tlak stoupá', kde, '#c2410c', (s) => slozeny(s) && hybe && smer > 0); n.popisek('tlak klesá', kde, '#1864ab', (s) => slozeny(s) && hybe && smer < 0);
 	const koren = n.platno.closest('[data-m3]'), posuv = koren.querySelector('[data-tl=tlak]'), udaj = koren.querySelector('[data-tl=udaj]');
 	let hybe = false, smer = 0, dozniva = 0, drzi = false, jel = false, cykly = null, tlak = null, stav = null;
 	const naBary = (p) => { const c = Math.round(p), d = Math.floor(p); return Math.abs(p - c) < 0.01 ? ['0 barů', '1 bar', '2 bary', '3 bary'][c] : `mezi ${d} a ${d + 1} ${d ? 'bary' : 'barem'}`; }; // pro čtečku obrazovky, celá čísla
@@ -135,8 +136,8 @@ function postav(n, nastaveni) {
 
 	const obnov = (s) => {
 		stav = s;
-		// Spustit z nulového přetlaku začne rovnou tam, kde tlak roste; jinak by se několik vteřin nic nehnulo
-		if (s.bezi && !jel && P.tlak(s.faze) === 0) cykly = s.cykly = Math.floor(s.cykly) + (s.faze > 0.5 ? 1 : 0) + P.faze(0);
+		// Spustit z prodlevy začne rovnou tam, kde se tlak mění; jinak by se několik vteřin nic nehnulo
+		if (s.bezi && !jel) cykly = s.cykly = Math.floor(s.cykly) + P.rozjezd(s.faze);
 		jel = s.bezi;
 		// jádro v kroku nevybrané díly silně zešedí; tady stačí méně, ať je pořád čitelná ručička a stupnice
 		if (s.krok >= 0) for (const [id, m] of materialy) if (!s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, id === 'cifernik' || id === 'rucicka' ? 0 : 0.3);
@@ -146,7 +147,8 @@ function postav(n, nastaveni) {
 		hybe = (skok > 0 && skok < 3 * Math.max(s.dt, 0.016) / CYKLUS) || dozniva > 0; // rychlý přejezd na začátek kroku se nepopisuje
 		if (tlak !== null && (skok > 0)) smer = Math.abs(p - tlak) < 1e-7 ? 0 : Math.sign(p - tlak);
 		cykly = s.cykly;
-		sipky.visible = s.rez && (hybe || !!popisPro(nastaveni).kroky[s.krok]?.sipky);
+		for (const m of jenSlozene) m.visible = !s.rez && slozeny(s);
+		sipky.visible = slozeny(s) && s.rez && (hybe || !!popisPro(nastaveni).kroky[s.krok]?.sipky);
 		if (p !== tlak) {
 			tlak = p; const m = P.stav(p); mech(m);
 			otocna.rotation.z = m.rucicka; rameno.rotation.z = m.klika;
@@ -160,7 +162,9 @@ function postav(n, nastaveni) {
 }
 
 export function modelPro(nastaveni = 'aneroid') {
-	const H = T.PRISTROJE[nastaveni].hloubka;
-	return { ...popisPro(nastaveni), postav: (n) => postav(n, nastaveni), rychlost: NASOBEK / CYKLUS, otacekNaCyklus: NASOBEK, zaber: () => [[-2.9, nastaveni === 'aneroid' ? -2.9 : -4.38, -H], [2.9, 2.9, H]] };
+	const H = T.PRISTROJE[nastaveni].hloubka, A = nastaveni === 'aneroid';
+	const slozeny = [[-2.9, A ? -2.9 : -4.38, -H], [2.9, 2.9, H]], rozlozeny = A ? [[-8.15, -3.7, -H], [6.65, 3.25, H]] : [[-8.85, -5.6, -H], [7.45, 4.05, H]];
+	let t = 0; // jak moc je přístroj rozložený: záběr se rozšiřuje s díly
+	return { ...popisPro(nastaveni), postav: (n) => { const obnov = postav(n, nastaveni); return (s) => { t = s.rozlozeni; return obnov(s); }; }, rychlost: NASOBEK / CYKLUS, otacekNaCyklus: NASOBEK, zaber: () => slozeny.map((b, i) => b.map((x, k) => x + (rozlozeny[i][k] - x) * t)) };
 }
 export const model = modelPro('aneroid');
