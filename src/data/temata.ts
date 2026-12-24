@@ -3581,6 +3581,12 @@ export const temata: Record<string, Tema[]> = {
 					odkazy: [],
 					materialy: [
 						{ druh: 'infografika', nazev: 'Infografika: Laviny v pohybu', cesta: '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-1.svg', panely: ['/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-1.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-2.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-3.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-4.svg', '/materialy/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/infografika-laviny-panel-5.svg'] },
+						{
+							druh: 'video',
+							nazev: 'Laviny — 1. díl',
+							cesta: '/media/fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny/laviny-dialog.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 			],
