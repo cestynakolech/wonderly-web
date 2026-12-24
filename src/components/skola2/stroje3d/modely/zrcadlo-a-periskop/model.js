@@ -140,11 +140,11 @@ function postav(n) {
 		n.popisek('pravá ruka', [-p, 2.45, 0.6], ORANZ, (s) => tady(s) && krok(s, 'ruce')); n.popisek('vypadá jako levá', [p + 0.2, 2.45, 0.6], ORANZ, (s) => tady(s) && krok(s, 'ruce'));
 		n.popisek('stínítko je prázdné', [p + 0.2, 2.65, 0], INK, (s) => tady(s) && krok(s, 'stinitko'));
 	}
-	n.popisek('hladina', [2.45, H + 0.18, 0], MODRA, v('periskop'));
+	n.popisek('hladina', [2.45, H + 0.18, 0], MODRA, (s) => v('periskop')(s) && s.rozlozeni < 0.02);
 	for (let a = F.SKLON.od; a <= F.SKLON.do; a += F.SKLON.krok) { const tady = (s) => v('periskop')(s) && C.sklon === a && deje.svetlo === 1 && s.rez; n.popisek(`úhel dopadu ${F.uhel(a)}°`, [-2.1, 1.6, 0], '#b93c08', tady); n.popisek(`úhel odrazu ${F.uhel(a)}°`, [-2.1, 1.04, 0], MODRA, tady); }
 
 	// ── posuvníky ──
-	const posuv = Object.fromEntries(['d', 'oko', 'sklon'].map((k) => [k, koren.querySelector(`[data-zp=${k}]`)])), hlaska = koren.querySelector('.zp-stav'), udaj = koren.querySelector('[data-zp=udaj]'), tlRez = koren.querySelector('[data-akce=rez]'), radky = [...koren.querySelectorAll('[data-zp-varianta]')];
+	const posuv = Object.fromEntries(['d', 'oko', 'sklon'].map((k) => [k, koren.querySelector(`[data-zp=${k}]`)])), hlaska = koren.querySelector('.zp-stav'), udaj = koren.querySelector('[data-zp=udaj]'), tlRez = koren.querySelector('[data-akce=rez]'), rozklad = koren.querySelector('.m3-posuv'), radky = [...koren.querySelectorAll('[data-zp-varianta]')];
 	for (const [k, e] of Object.entries(posuv)) {
 		e.value = C[k];
 		e.addEventListener('input', () => { n.zrusKrok(); C[k] = Number(e.value); if (k !== 'd') n.rozjed(); n.zmena(); }); // místo oka a sklon mají smysl jen se světlem
@@ -154,16 +154,17 @@ function postav(n) {
 	// ── děj ──
 	let krokMinule = -1, varianta = null, tau = 0.16, mavani = 0;
 	return function obnov(s) {
-		stav = s; const T0 = deje.ted, k = popis.kroky[s.krok], dt = s.dt || 0;
-		if (s.varianta !== varianta) { varianta = s.varianta; deje.svetlo = 0; const per = varianta === 'periskop'; for (const r of radky) r.hidden = r.dataset.zpVarianta !== varianta; tlRez.hidden = !per; efZ.visible = !per; efP.visible = per; }
+		stav = s; const T0 = deje.ted, k = popis.kroky[s.krok], slozeny = s.rozlozeni < 0.02, dt = k && !slozeny ? 0 : s.dt || 0; // krok začne, až když je periskop složený
+		if (s.varianta !== varianta) { varianta = s.varianta; deje.svetlo = 0; const per = varianta === 'periskop'; for (const r of radky) r.hidden = r.dataset.zpVarianta !== varianta; tlRez.hidden = rozklad.hidden = !per; efZ.visible = !per; efP.visible = per; }
 		if (s.krok !== krokMinule) { // krok nastaví, odkud a kam se věci pohnou
 			krokMinule = s.krok; tau = k?.tau ?? 0.16; if (k) { Object.assign(T0, k.od); Object.assign(C, k.kam); if (k.od && k.zapnuto) deje.svetlo = 1; }
 		}
 		if (k) s.bezi = !!k.zapnuto; // o světle rozhoduje krok
+		if (s.rozlozeniCil > 0) s.bezi = false; // rozebraným periskopem světlo neprojde
 		if (!s.bezi) s.vykon = 0;
 		let hybe = false;
 		for (const q of ['d', 'oko', 'sklon']) { const r = C[q] - T0[q]; if (s.omezeny || Math.abs(r) < (q === 'sklon' ? 0.1 : 0.01)) T0[q] = C[q]; else { T0[q] += r * (1 - Math.exp(-dt / tau)); hybe = true; } if (document.activeElement !== posuv[q] || k) { if (Number(posuv[q].value) !== C[q]) posuv[q].value = C[q]; } }
-		deje.sviti = s.bezi; deje.svetlo = !s.bezi ? 0 : s.omezeny ? 1 : Math.min(1, deje.svetlo + dt / DOBA_SVETLA); if (s.bezi && deje.svetlo < 1) hybe = true;
+		deje.sviti = s.bezi; deje.svetlo = !s.bezi || !slozeny ? 0 : s.omezeny ? 1 : Math.min(1, deje.svetlo + dt / DOBA_SVETLA); if (s.bezi && deje.svetlo < 1) hybe = true;
 		const cas = s.omezeny ? 0.3 : s.cas;
 		// jádro nevybrané díly silně zešedí; tady stačí méně, ať zůstanou poznat
 		if (s.vybrane.length) for (const [id, m] of materialy) if (!s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, 0.3);
@@ -200,12 +201,13 @@ function pripoj({ koren, scena }) {
 	const s = scena.stav;
 	koren.addEventListener('click', (e) => {
 		const b = e.target.closest('button'); if (!b) return;
-		if (b.dataset.varianta && b.dataset.varianta !== s.varianta) { scena.vyber(null); scena.chod(false); s.vykon = 0; scena.rez(b.dataset.varianta === 'periskop'); scena.vychozi(); }
+		if (b.dataset.akce === 'chod' && s.rozlozeniCil > 0) scena.rozloz(0); // světlo se pustí do složeného periskopu
+		if (b.dataset.varianta && b.dataset.varianta !== s.varianta) { scena.rozloz(0); scena.vyber(null); scena.chod(false); s.vykon = 0; scena.rez(b.dataset.varianta === 'periskop'); scena.vychozi(); }
 		if (b.dataset.akce === 'chod' && s.krok >= 0) scena.vyber(null);
 	}, true);
 }
 
 export const model = {
 	...popis, postav, pripoj, deje, rychlost: 0.2,
-	zaber: () => ((stav?.varianta ?? popis.vychoziVarianta) === 'zrcadlo' ? [[-3.65, -0.1, -1.3], [3.65, 2.75, 1.5]] : [[-4.95, -3.1, -0.6], [3.05, 3.0, 0.6]]),
+	zaber: () => ((stav?.varianta ?? popis.vychoziVarianta) === 'zrcadlo' ? [[-3.65, -0.1, -1.3], [3.65, 2.75, 1.5]] : [[-4.95, -3.1, -0.6], [3.05 + 5.15 * (stav?.rozlozeni ?? 0), 3.0, 0.6]]), // s rozložením se záběr rozšíří doprava
 };
