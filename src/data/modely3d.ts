@@ -16,6 +16,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak': ['tlakomery'],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum': ['tlakomery--manometr'],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda': ['ponorka'],
+	'fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla': ['zrcadlo-a-periskop'],
 	'fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti': ['suchy-clanek'],
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
 	'fyzika/8-rocnik/elektrina/elektricke-pole': ['elektricke-pole'],
