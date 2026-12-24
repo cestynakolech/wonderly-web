@@ -14,6 +14,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
 	'fyzika/8-rocnik/tepelne-motory/spalovaci-motory': ['spalovaci-motor'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode': ['kolobeh-vody'],
+	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': ['hrnec'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/transformator': ['transformator'],
 };
