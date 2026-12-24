@@ -10,6 +10,7 @@
  */
 export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
+	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': ['svetlo-a-stin'],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': ['stavebnice-obvodu'],
 	'fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak': ['plavebni-komora'],
 	'fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon': ['hydraulicky-zvedak'],
