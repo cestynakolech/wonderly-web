@@ -23,9 +23,10 @@ const { otazky } = Astro.props;
 		<div class="kviz-vedec" id="kviz-vedec" hidden>
 			<video class="kviz-video" id="kviz-video-tanci" src="/video/profesor/tanci.mp4" muted loop playsinline preload="auto" data-video-type="success" aria-label="Profesor tančí — správná odpověď" hidden></video>
 			<video class="kviz-video" id="kviz-video-lomi" src="/video/profesor/lomi-rukama.mp4" muted loop playsinline preload="auto" data-video-type="error" aria-label="Profesor si lomí rukama — špatná odpověď" hidden></video>
+			<p class="kviz-verdikt" id="kviz-verdikt"></p>
+			<p class="kviz-vysvetleni" id="kviz-vysvetleni" hidden></p>
+			<button class="kviz-tlacitko" id="kviz-dalsi" hidden>Další otázka →</button>
 		</div>
-		<p class="kviz-vysvetleni" id="kviz-vysvetleni" hidden></p>
-		<button class="kviz-tlacitko" id="kviz-dalsi" hidden>Další otázka →</button>
 		<p class="kviz-ukoncit-radek">
 			<button type="button" class="kviz-ukoncit" id="kviz-ukoncit">✕ Ukončit kvíz</button>
 		</p>
@@ -84,11 +85,25 @@ const { otazky } = Astro.props;
 		const skryj = jeSpravne ? vidLomi : vidTanci;
 		skryj.hidden = true;
 		skryj.pause();
+		el('kviz-verdikt').textContent = jeSpravne ? '✔ Správně!' : '✘ Špatně';
 		vedec.hidden = false;
 		ukaz.hidden = false;
 		try { ukaz.currentTime = 0; } catch (e) {}
 		const p = ukaz.play();
 		if (p && p.catch) p.catch(() => {});
+	}
+
+	const OKRAJ = 10;
+	function posunStranku(top) {
+		window.scrollBy({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+	}
+
+	// Posune stránku, jen když video není celé vidět; pak ukáže celý panel s výsledkem.
+	function ukazVOkne() {
+		const video = [el('kviz-video-tanci'), el('kviz-video-lomi')].find((v) => !v.hidden).getBoundingClientRect();
+		if (video.top >= 0 && video.bottom <= window.innerHeight) return;
+		const panel = el('kviz-vedec').getBoundingClientRect();
+		posunStranku(Math.min(panel.bottom + OKRAJ - window.innerHeight, panel.top - OKRAJ));
 	}
 
 	function ukazOtazku() {
@@ -131,6 +146,7 @@ const { otazky } = Astro.props;
 				ukazVedce(jeSpravne);
 				el('kviz-dalsi').hidden = false;
 				el('kviz-dalsi').textContent = aktualni + 1 < poradi.length ? 'Další otázka →' : 'Vyhodnotit 🏁';
+				ukazVOkne();
 			});
 			kontejner.appendChild(tlacitko);
 		});
@@ -192,8 +208,11 @@ const { otazky } = Astro.props;
 	el('kviz-ukoncit').addEventListener('click', ukonci);
 	el('kviz-dalsi').addEventListener('click', () => {
 		aktualni++;
-		if (aktualni < poradi.length) ukazOtazku();
-		else vyhodnot();
+		if (aktualni < poradi.length) {
+			ukazOtazku();
+			const zadani = el('kviz-cislo').getBoundingClientRect();
+			if (zadani.top < 0) posunStranku(zadani.top - OKRAJ);
+		} else vyhodnot();
 	});
 </script>
 
@@ -262,18 +281,53 @@ const { otazky } = Astro.props;
 	}
 	/* --- profesor: video (tančí při správné, lomí rukama při špatné) --- */
 	.kviz-vedec {
-		width: 280px;
-		max-width: 100%;
-		margin: 0.6rem auto;
+		display: grid;
+		grid-template: 'video verdikt dalsi' auto 'video vysvetleni vysvetleni' 1fr / 280px auto 1fr;
+		gap: 0.5rem 1rem;
+		align-items: center;
+		margin: 0.6rem 0;
 	}
 	.kviz-video {
+		grid-area: video;
+		align-self: start;
 		width: 100%;
 		height: auto;
+		aspect-ratio: 16 / 9;
 		display: block;
 		border: 3px solid var(--inkoust);
 		border-radius: 14px;
 		box-shadow: 2px 3px 0 rgba(43, 42, 38, 0.18);
 		background: #000;
+	}
+	.kviz-vedec[hidden],
+	.kviz-video[hidden] { display: none; }
+	.kviz-verdikt {
+		grid-area: verdikt;
+		margin: 0;
+		font-size: 1.35rem;
+		font-weight: 700;
+	}
+	.kviz-vedec .kviz-tlacitko {
+		grid-area: dalsi;
+		justify-self: start;
+	}
+	.kviz-vedec .kviz-vysvetleni {
+		grid-area: vysvetleni;
+		align-self: start;
+		margin: 0;
+	}
+	@media (max-width: 600px) {
+		/* telefon: malé video, vedle něj výsledek a tlačítko, vysvětlení pod nimi */
+		.kviz-vedec {
+			grid-template: 'video verdikt' auto 'video dalsi' auto 'vysvetleni vysvetleni' auto / 140px 1fr;
+			gap: 0.3rem 0.6rem;
+			margin-inline: -1.2rem;
+		}
+		.kviz-vedec .kviz-tlacitko {
+			min-height: 44px;
+			padding: 0.3rem 0.6rem;
+			font-size: 1rem;
+		}
 	}
 	.kviz-vysvetleni {
 		background: #fff7e6;

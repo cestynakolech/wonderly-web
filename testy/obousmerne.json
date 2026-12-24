@@ -756,6 +756,12 @@
 			"zdravy": "Skutečně importované otázky webu; otázka bez obrázku i existující obr-* a panel stejné skutečné stránky projdou.",
 			"overeno": "2026-10-21"
 		},
+		"kviz-video.mjs": {
+			"test": "testy/kviz-video.mjs",
+			"podvrh": "Deset podvrhů Kviz.astro musí selhat: styl bez pravidla pro skryté video (původní chyba, vidět byla obě videa), prohozená videa, přehrání skrytého videa, neskryté druhé video, prohozený výsledek, žádný posun k videu mimo okno, posun i při viditelném videu, plynulý posun při omezeném pohybu, žádný návrat k zadání další otázky a obsah vložený mezi odpovědi a panel.",
+			"zdravy": "Skutečný skript a styl Kviz.astro v Node VM: před odpovědí není vidět ani nehraje nic, po správné odpovědi jen tančící profesor, po špatné jen profesor lomící rukama; čtyři otázky za sebou. Pět poloh panelu vůči oknu: posun jen tehdy, když video není celé vidět, a pak přesně k celému panelu.",
+			"overeno": "2026-12-24"
+		},
 		"kviz-vymena.mjs": {
 			"test": "testy/kviz-vymena.mjs",
 			"podvrh": "Mutace vynechávající výměnu B, míchající nezměněné otázky A a neodebírající náhradu z poolu musejí selhat. Mutace přiřazení klíče z = na ||= zamrazí první vykreslení a je odmítnuta porovnáním skutečného HTML klíče s aktuálními otázkami A/B po výměně. Šest CSS mutací: skryté obrázky (!important), skrytý obrazovkový arch, pevná čtvrtina s ořezem, chybějící nová stránka kopie, mobilní nulová výška a neviditelný předek jsou odmítnuty vyhodnocením kaskády.",
