@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M71,148 L71,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,135 L224,135" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M88,148 L88,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,122 L224,122" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M105,148 L105,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,109 L224,109" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M122,148 L122,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,96 L224,96" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M139,148 L139,18" stroke="#495057" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,83 L224,83" stroke="#495057" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M156,148 L156,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,70 L224,70" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M173,148 L173,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,57 L224,57" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M190,148 L190,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,44 L224,44" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M207,148 L207,18" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,31 L224,31" stroke="#adb5bd" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M224,148 L224,18" stroke="#495057" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,18 L224,18" stroke="#495057" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M54,148 L224,148" stroke="#2b2a26" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M54,148 L54,18" stroke="#2b2a26" stroke-width="3.5" stroke-linecap="round" />
+  <text x="139" y="172" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">5 V</text>
+  <text x="214" y="172" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">10 V</text>
+  <text x="30" y="90" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">5 A</text>
+  <text x="25" y="28" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">10 A</text>
+  <circle cx="224" cy="122" r="8" fill="#e8590c" stroke="#2b2a26" stroke-width="2.5" />
+</svg>

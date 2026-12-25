@@ -3253,6 +3253,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Rychlý pokles tlaku o víc než 10 hPa za pár hodin znamená…', odpovedi: ['riziko bouřek a vichřic', 'zaručeně jasnou oblohu', 'nefunkční barometr'], vysvetleni: 'Blíží se hluboká níže se silným větrem a vydatnými srážkami.' },
 		{ text: 'Proč se tlak v předpovědích přepočítává na hladinu moře?', odpovedi: ['aby šla porovnat různá místa', 'protože v horách je jiná teplota', 'kvůli lodím a přístavům'], vysvetleni: 'Tlak klesá o 1 hPa na každých 8 metrů výšky — horská stanice by jinak hlásila níži pořád.' },
 		{ text: 'Meteorologické pozorování na stanici se provádí…', odpovedi: ['ve stálých termínech 7, 14 a 21 h', 'když se počasí výrazně změní', 'jednou za týden vždy v neděli'], vysvetleni: 'Stálé termíny jsou proto, aby šly hodnoty z různých míst a dnů porovnávat.' },
+		{
+			text: 'Oranžové čárky ukazují, jak vysoká byla ráno pružná krabička v barometru. Do odpoledne tlak vzduchu klesl. Který obrázek ukazuje odpoledne?',
+			odpovedi: ['Krabička sahá nad oranžové čárky.', 'Krabička sahá přesně k čárkám.', 'Krabička je nižší než oranžové čárky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/krabicka-odpoledne-a.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/krabicka-odpoledne-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/krabicka-odpoledne-b.svg'],
+			vysvetleni: 'Vzduch teď krabičku zvenku mačká méně než ráno, a proto se roztáhla. Změna je na obrázku zvětšená.',
+		},
+		{
+			text: 'Slunce ohřálo zem uprostřed víc než okolí. Na kterém obrázku modré šipky správně ukazují pohyb vzduchu?',
+			odpovedi: ['Uprostřed nahoru, u země ke středu.', 'Uprostřed dolů, u země od středu.', 'Uprostřed nahoru, u země od středu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/tepla-zem-b.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/tepla-zem-a.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/tepla-zem-c.svg'],
+			vysvetleni: 'Teplý vzduch stoupá a na jeho místo se u země nasouvá vzduch z okolí.',
+		},
+		{
+			text: 'Skleněná koule soustředí sluneční paprsky na proužek papíru a propaluje do něj stopu. Jeden dílek je 1 hodina. Který proužek je ze dne, kdy slunce svítilo nejdéle?',
+			odpovedi: ['Stopa má dva kusy, 3 a 5 dílků.', 'Stopa má jeden kus, 6 dílků.', 'Stopa má čtyři kusy, 1, 2, 1 a 1 dílek.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/propalena-stopa-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/propalena-stopa-b.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku/kviz/propalena-stopa-a.svg'],
+			vysvetleni: 'Sečti propálené dílky: 3 + 5 = 8 hodin. V mezeře slunce nesvítilo, třeba ho zakryl mrak.',
+		},
 	],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': [
 		{ text: 'Co je zdroj světla?', odpovedi: ['těleso, které světlo vyrábí', 'každé lesklé těleso v pokoji', 'jen Slunce a hvězdy'], vysvetleni: 'Zdroj mění jinou energii na světelnou — třeba Slunce nebo žárovka.' },
@@ -3276,6 +3294,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč vidíme neprůhledné předměty, které nejsou zdroji světla?', odpovedi: ['odrážejí světlo do očí', 'samy vyzařují vlastní teplo', 'vysílá k nim paprsky naše oko'], vysvetleni: 'Vidění = světlo od zdroje → odraz od předmětu → oko.' },
 		{ text: 'Jakou barvou začne svítit těleso zahřáté nad 525 °C?', odpovedi: ['červenou', 'modrobílou', 'zelenou'], vysvetleni: 'Nad 525 °C nejdřív červeně; teprve při dalším zahřívání přes oranžovou a žlutou k bílé.' },
 		{ text: 'Jaké prostředí označíme jako homogenní?', odpovedi: ['má všude stejné vlastnosti', 'mění svou hustotu podle výšky', 'nepropouští světlo'], vysvetleni: 'Homogenní je třeba čirá voda nebo sklo; atmosféra homogenní není.' },
+		{
+			text: 'Ve třech deskách je po jednom otvoru, vpravo stojí bílé stínítko. Na kterém obrázku projde světlo svíčky všemi otvory až na stínítko?',
+			odpovedi: ['Otvory jsou od plamene stále o kus výš.', 'První otvor je výš, druhý níž, třetí nejvýš.', 'Otvory jsou stejně vysoko, výš než plamen.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/svicka-a-tri-desky-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/svicka-a-tri-desky-a.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/svicka-a-tri-desky-b.svg'],
+			vysvetleni: 'Hledej prstem cestu světla od plamene. Stačí jedna špatně posunutá deska a na stínítko nic nedopadne.',
+		},
+		{
+			text: 'Lampa svítí přes plot. Šedé je místo, kam její světlo nedopadne. Na kterém obrázku je nakreslené správně?',
+			odpovedi: ['Šedé místo končí kus za plotem.', 'Šedé místo končí blízko u plotu.', 'Šedé místo sahá až k pravému okraji.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/lampa-a-plot-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/lampa-a-plot-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje/kviz/lampa-a-plot-a.svg'],
+			vysvetleni: 'Veď prstem od lampy těsně přes vršek plotu až na zem. Tam šedé místo končí.',
+		},
 	],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla': [
 		{ text: 'Co se může stát s paprskem na rozhraní dvou prostředí?', odpovedi: ['odraz, lom nebo pohlcení', 'nic, jen projde beze změny', 'jen odraz, nic jiného'], vysvetleni: 'Světlo se odrazí, zlomí do druhého prostředí, nebo je pohlceno.' },
@@ -5135,6 +5165,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Na vodiči je napětí 6 V a protéká jím proud 3 A. Jaký je jeho odpor?', odpovedi: ['2 Ω', '18 Ω', '3 Ω'], vysvetleni: 'Odpor je R = U / I = 6 / 3 = 2 Ω, ne součin ani jen jedno z čísel.' },
 		{ text: 'Jaký proud teče, když U = 10 V a R = 50 Ω?', odpovedi: ['0,2 A', '2 A', '500 A'], vysvetleni: 'I = U/R = 10/50 = 0,2 A.' },
 		{ text: 'Jaký odpor má vodič, když U = 10 V a I = 0,2 A?', odpovedi: ['50 Ω', '2 Ω', '500 Ω'], vysvetleni: 'R = U/I = 10/0,2 = 50 Ω.' },
+		{
+			text: 'Oranžový bod ukazuje napětí a proud naměřené na vodiči. Na kterém obrázku má vodič odpor 5 Ω?',
+			odpovedi: ['Bod leží u 10 V a 2 A.', 'Bod leží u 5 V a 5 A.', 'Bod leží u 2 V a 10 A.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/bod-v-grafu-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/bod-v-grafu-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/bod-v-grafu-a.svg'],
+			vysvetleni: 'Přečti u bodu napětí i proud. Při 10 V a 2 A vychází odpor 5 Ω, u ostatních bodů jiný.',
+		},
+		{
+			text: 'U žárovky postupně zvyšujeme napětí U a měříme proud I. Vlákno se přitom víc a víc rozžhavuje. Který graf může žárovce patřit?',
+			odpovedi: ['Čára stoupá nejdřív strmě, pak mírněji.', 'Čára stoupá pořád stejně strmě.', 'Čára stoupá nejdřív mírně, pak strměji.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/zarovka-v-grafu-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/zarovka-v-grafu-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/ohmuv-zakon/kviz/zarovka-v-grafu-b.svg'],
+			vysvetleni: 'Každý další volt přidá žhavému vláknu méně proudu než ten předchozí. Čára se proto ohýbá.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou': [
 		{ text: 'Jak jsou spotřebiče zapojené sériově?', odpovedi: ['jeden za druhým', 'vedle sebe', 'do kruhu'], vysvetleni: 'Sériově = za sebou.' },
@@ -5685,6 +5727,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kolik přechodů PN má tranzistor?', odpovedi: ['dva', 'jeden', 'čtyři'], vysvetleni: 'Jeden přechod má dioda, tranzistor jich má dva.' },
 		{ text: 'K čemu může sloužit tranzistor?', odpovedi: ['jako rychlý spínač nebo zesilovač', 'jako zdroj světla a tepla', 'jako zdroj stejnosměrného napětí'], vysvetleni: 'Jako spínač zpracovává nuly a jedničky: nula znamená, že proud neprochází, jednička že prochází.' },
 		{ text: 'Co je čip?', odpovedi: ['malý obvod z mnoha součástek na křemíku', 'druh baterie určené pro mobilní telefony', 'kovová trubice, která obklopuje vodič'], vysvetleni: 'Na jednom čipu jsou miliony tranzistorů, řídí telefony, počítače i auta.' },
+		{
+			text: 'V obvodu je baterie, žárovka a dioda nakreslená značkou. Na kterém obrázku se žárovka rozsvítí?',
+			odpovedi: ['Plus baterie je vpravo, trojúhelník míří doleva.', 'Plus baterie je vlevo, trojúhelník míří doleva.', 'Plus baterie je vpravo, trojúhelník míří doprava.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/dioda-a-zarovka-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/dioda-a-zarovka-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/dioda-a-zarovka-b.svg'],
+			vysvetleni: 'Veď prstem po drátu od plus k minus. Jen tady projdeš diodou tak, jak to dovoluje její značka.',
+		},
+		{
+			text: 'Tenká čára ukazuje střídavý proud v obvodu bez diody. Potom do obvodu zapojíme jednu diodu. Na kterém obrázku tlustá oranžová čára správně ukazuje proud s diodou?',
+			odpovedi: ['Oranžová kopíruje horní oblouky, místo dolních je na nule.', 'Oranžová kopíruje horní i dolní oblouky.', 'Oranžová má místo dolních oblouků další horní.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/proud-s-diodou-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/proud-s-diodou-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda/kviz/proud-s-diodou-b.svg'],
+			vysvetleni: 'Půlku doby dioda proud pustí, druhou půlku ne. Dolní oblouky neumí otočit nahoru.',
+		},
 	],
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny': [
 		{

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M36,150 L218,150" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <polygon points="232,150 214,138 214,162" fill="#2b2a26" />
+  <path d="M36,150 L36,22" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <polygon points="36,8 24,26 48,26" fill="#2b2a26" />
+  <text x="16" y="28" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">I</text>
+  <text x="202" y="177" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">U</text>
+  <path d="M36,150 L40,149 L44,148 L48,146.9 L52,145.8 L56,144.7 L60,143.5 L64,142.3 L68,141 L72,139.7 L76,138.3 L80,136.9 L84,135.4 L88,133.9 L92,132.3 L96,130.6 L100,128.8 L104,127 L108,125.1 L112,123.1 L116,121.1 L120,118.9 L124,116.6 L128,114.2 L132,111.6 L136,109 L140,106.1 L144,103.2 L148,100 L152,96.66 L156,93.1 L160,89.32 L164,85.29 L168,80.99 L172,76.38 L176,71.43 L180,66.1 L184,60.35 L188,54.13 L192,47.37 L196,40" fill="none" stroke="#e8590c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

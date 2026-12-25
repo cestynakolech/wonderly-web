@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M76,58 L64,67.2 L76,76.4 L64,85.6 L76,94.8 L64,104 L76,113.2 L64,122.4 L76,131.6 L64,140.8 L76,150 L164,150 L176,140.8 L164,131.6 L176,122.4 L164,113.2 L176,104 L164,94.8 L176,85.6 L164,76.4 L176,67.2 L164,58 Z" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <rect x="62" y="50" width="116" height="9" rx="0" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <rect x="50" y="150" width="140" height="12" rx="0" fill="#495057" stroke="#2b2a26" stroke-width="2" />
+  <path d="M14,84 L48,84" stroke="#e8590c" stroke-width="7" stroke-linecap="round" />
+  <path d="M192,84 L226,84" stroke="#e8590c" stroke-width="7" stroke-linecap="round" />
+</svg>

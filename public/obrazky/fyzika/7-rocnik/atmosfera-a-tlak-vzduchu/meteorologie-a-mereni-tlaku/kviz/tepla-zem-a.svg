@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-6" y="138" width="252" height="48" rx="0" fill="#c3d9b0" stroke="#2b2a26" stroke-width="3" />
+  <rect x="76" y="138" width="88" height="48" rx="0" fill="#ff8f5a" stroke="#2b2a26" stroke-width="3" />
+  <text x="120" y="166" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">teplá</text>
+  <path d="M120,22 L120,90" stroke="#1971c2" stroke-width="9" stroke-linecap="round" />
+  <polygon points="120,104 132,86 108,86" fill="#1971c2" />
+  <path d="M82,116 L24,116" stroke="#1971c2" stroke-width="9" stroke-linecap="round" />
+  <polygon points="10,116 28,128 28,104" fill="#1971c2" />
+  <path d="M158,116 L216,116" stroke="#1971c2" stroke-width="9" stroke-linecap="round" />
+  <polygon points="230,116 212,104 212,128" fill="#1971c2" />
+</svg>

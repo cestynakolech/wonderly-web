@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="108,92 142,154 108,154" fill="#868e96" />
+  <path d="M30,154 L30,40" stroke="#2b2a26" stroke-width="5" stroke-linecap="round" />
+  <circle cx="30" cy="30" r="12" fill="#ffd43b" stroke="#2b2a26" stroke-width="2.5" />
+  <rect x="96" y="92" width="12" height="62" rx="0" fill="#a0642a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M6,156 L234,156" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <path d="M110,156 L142,156" stroke="#343a40" stroke-width="8" stroke-linecap="round" />
+</svg>
