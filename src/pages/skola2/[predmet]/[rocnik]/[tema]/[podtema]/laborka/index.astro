@@ -198,6 +198,14 @@ const zamknuto = predmet.slug !== 'fyzika';
 		color: var(--ztlumena);
 	}
 	@media print {
+		/* písmo webu je velké kvůli tabuli (1,5rem na html i body se násobí = 27 bodů); na papír patří 12 */
+		html,
+		body {
+			font-size: 12pt;
+		}
+		main {
+			padding: 0;
+		}
 		.tisk-tlacitko {
 			display: none !important;
 		}
@@ -213,13 +221,14 @@ const zamknuto = predmet.slug !== 'fyzika';
 		/* linky jako skutečné čáry: pozadí se bez volby „Grafika na pozadí“ netiskne */
 		.odpovedni-radky {
 			background: none;
+			height: auto;
 		}
 		.odpovedni-radky::before,
 		.odpovedni-radky::after {
 			content: '';
 			display: block;
 			box-sizing: border-box;
-			height: calc(1.55rem + 1px);
+			height: 8mm; /* rozteč linek jako v sešitu */
 			border-bottom: 1px solid var(--ztlumena);
 		}
 		/* široká tabulka se musí vejít na papír, jinak se uřízne vpravo */
@@ -227,7 +236,12 @@ const zamknuto = predmet.slug !== 'fyzika';
 		.laborka .laborka-tabulka td {
 			padding-left: 0.2rem;
 			padding-right: 0.2rem;
-			font-size: 0.8em;
+			font-size: 11pt;
+		}
+		/* krátký nadpis nesmí zúžit sloupec, do kterého se píše slovo */
+		.laborka .laborka-tabulka th {
+			min-width: 20mm;
+			box-sizing: border-box;
 		}
 	}
 </style>
