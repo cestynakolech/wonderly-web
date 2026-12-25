@@ -57,6 +57,10 @@ const RUCH = [[3.2, 9], [11.7, 13.5], [22.2, 25]];
 /** Kam v ději přeskočit, když se v nádržích nic neděje; start = právě se spustilo, změna má být vidět hned. Jinak totéž t. */
 export const dalsiRuch = (t, start) => { for (const [od, doKdy] of RUCH) { if (t < od) return od; if (t < (start ? doKdy - 0.5 : doKdy + 1)) return t; } return DOBA + RUCH[0][0]; };
 
+/** Kdy složená ponorka stojí a voda v nádržích neteče, a kdy začne zase téct (sekundy). Spustit z klidu začne tam, aby byl přítok vidět hned; poloha se liší nejvýš o 0,02. */
+const KLIDNE = [[0, 3.2], [16, 22.2], [36, DOBA + 3.2]];
+export const hnedRuch = (t) => KLIDNE.find(([od, doKdy]) => t >= od && t < doKdy)?.[1] ?? t;
+
 /** Vše o ponorce ve fázi 0 až 1. Závisí jen na fázi, proto platí i při přeskakování kroků. */
 export function ponorka(faze) {
 	const t = faze * DOBA, f = Math.min(1, Math.max(0, naplneni(t))), y = lin(DRAHA, DT, 0, t) - ZBYTEK * plynule(DOBA - 1, DOBA, t);

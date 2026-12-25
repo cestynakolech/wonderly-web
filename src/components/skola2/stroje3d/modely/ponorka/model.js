@@ -125,7 +125,7 @@ function postav(n) {
 	const dno = [pisek, pisekRez]; let minule = null, hladinaTed = null, stala = true;
 	return function obnov(s) {
 		const roz = s.rozlozeni, slozeno = roz < 0.02, rozlozeno = roz > 0.98, okoli = Math.max(0, 1 - roz * 5); // voda kolem a dno při rozkládání zmizí
-		if (rozlozeno && s.vykon > 0) { const t = s.faze * F.DOBA, t2 = F.dalsiRuch(t, stala); if (t2 !== t) { s.cykly += (t2 - t) / F.DOBA; s.faze = s.cykly % 1; } }
+		if (s.vykon > 0 && (rozlozeno || (slozeno && stala))) { const t = s.faze * F.DOBA, t2 = rozlozeno ? F.dalsiRuch(t, stala) : F.hnedRuch(t); if (t2 !== t) { s.cykly += (t2 - t) / F.DOBA; s.faze = s.cykly % 1; } }
 		stala = !(s.vykon > 0);
 		const p = F.ponorka(s.faze), hybe = s.vykon > 0 || (minule !== null && s.cykly !== minule); minule = s.cykly;
 		const k = model.kroky[s.krok], vKroku = !!k && s.faze >= k.faze[0] - 1e-6 && s.faze <= k.stoj + 1e-6;
