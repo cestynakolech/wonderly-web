@@ -918,6 +918,10 @@ const maPanely = mat.some((m) => m.druh === 'infografika' && (m.panely?.length ?
 	}
 	/* Úzký displej: jen obrázek se posouvá vodorovně (text SVG zůstane čitelný), popisek se zalamuje. */
 	@media (max-width: 600px) {
+		/* Tabulka veličin se s plným písmem nevejde do rámečku. */
+		.vyklad table {
+			font-size: 0.85em;
+		}
 		.vyklad figure a {
 			overflow-x: auto;
 		}

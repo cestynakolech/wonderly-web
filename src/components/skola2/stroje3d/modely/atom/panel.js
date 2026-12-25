@@ -9,7 +9,7 @@ const STYL = `[data-m3=atom] .m3-scena::after{content:'není v měřítku';posit
 .atom-znaky .p{background:#c92a2a}.atom-znaky .e{background:#1864ab}.atom-znaky .n{background:#adb5bd}.atom-znaky .navic{outline:3px solid #ff922b;outline-offset:1px}
 .atom-celkem{font-weight:700;border-top:2px solid #2b2a26;padding-top:.3rem;min-height:2.5em}.atom-celkem b{font-size:1.15em}.atom-pozn{font-size:.85em}
 @media(min-width:1000px){.atom-panel{grid-column:1/3;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;padding:.6rem .9rem}.atom-pocty{grid-column:1;grid-row:1/4}.atom-tl{grid-column:2}.atom-tl button{flex:0 1 11rem}.atom-celkem{grid-column:2;border-top:0;padding-top:0;min-height:2.5em}.atom-pozn{grid-column:2}}
-@media(max-width:640px){.atom-panel{order:3;padding:.4rem .5rem;font-size:1rem}.atom-radek{grid-template-columns:4.8rem auto 2.2rem;gap:.2rem;justify-content:space-between}.atom-znaky{width:157px}.atom-znaky i{width:17px;height:17px;font-size:13px}}`;
+@media(max-width:640px){.atom-panel{order:3;padding:.4rem .5rem;font-size:1rem}.atom-radek{grid-template-columns:4.6rem auto 2rem;gap:.15rem;justify-content:space-between}.atom-znaky{width:126px;gap:2px}.atom-znaky i{width:14px;height:14px;font-size:11px}}`;
 const znaky = (druh, pocet, navicOd = 99) => Array.from({ length: pocet }, (_, i) => `<i class="${druh}${i >= navicOd ? ' navic' : ''}">${{ p: '+', e: '−', n: '' }[druh]}</i>`).join('');
 /** Náboj v násobcích e: 1 → „+1 e“, 0 → „0“. */
 export const zapis = (n) => (n ? `${n > 0 ? '+' : '−'}${Math.abs(n)} e` : '0');

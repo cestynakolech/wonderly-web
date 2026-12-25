@@ -136,8 +136,8 @@
 	#barvy-svg { width: 100%; max-width: 660px; border: 3px solid #2b2a26; border-radius: 12px; background: #f8f9fa; }
 	.sim-posuvnik { display: block; font-weight: 700; margin: 0.7rem 0; }
 	.sim-posuvnik input { width: 100%; max-width: 660px; display: block; margin-top: 0.3rem; }
-	.barvy-tl { font: inherit; font-weight: 700; padding: 0.3rem 0.8rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.4rem 0.4rem 0; }
-	.barvy-tl.barvy-aktivni { background: #ffe8cc; }
-	.barvy-tl:active { transform: translateY(1px); }
+	:global(.barvy-tl) { min-height: 44px; font: inherit; font-weight: 700; padding: 0.3rem 0.8rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.4rem 0.4rem 0; }
+	:global(.barvy-tl.barvy-aktivni) { background: #ffe8cc; }
+	:global(.barvy-tl:active) { transform: translateY(1px); }
 	.barvy-stav { font-size: 1.05rem; font-weight: 700; min-height: 1.6rem; }
 </style>

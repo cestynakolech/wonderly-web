@@ -108,9 +108,9 @@
 
 <style>
 	#sva-svg { width: 100%; max-width: 660px; border: 3px solid #2b2a26; border-radius: 12px; background: #f8f9fa; }
-	.sva-tl { font: inherit; font-weight: 700; padding: 0.3rem 0.7rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.35rem 0.35rem 0; font-size: 0.9rem; }
-	.sva-tl.sva-aktivni { background: #ffe8cc; }
-	.sva-tl:active { transform: translateY(1px); }
+	:global(.sva-tl) { min-height: 44px; font: inherit; font-weight: 700; padding: 0.3rem 0.7rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.35rem 0.35rem 0; font-size: 0.9rem; }
+	:global(.sva-tl.sva-aktivni) { background: #ffe8cc; }
+	:global(.sva-tl:active) { transform: translateY(1px); }
 	.sva-vzorec { font-size: 0.95rem; background: #f1f3f5; border-radius: 8px; padding: 0.5rem 0.7rem; }
 	.sva-stav { font-size: 1.05rem; font-weight: 700; min-height: 1.6rem; }
 </style>

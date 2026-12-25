@@ -202,10 +202,10 @@
 	.stup-zadani { font-size: 1.05rem; margin-top: 0.8rem; }
 	.stup-krok { margin: 0.6rem 0; }
 	.stup-otazka { margin-bottom: 0.3rem; }
-	.stup-tl { font: inherit; font-weight: 700; padding: 0.35rem 0.9rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.4rem 0.4rem 0; }
-	.stup-tl:active { transform: translateY(1px); }
-	.stup-tl.stup-dobre { background: #b2f2bb; }
-	.stup-tl.stup-spatne { background: #ffc9c9; }
+	:global(.stup-tl) { min-height: 44px; font: inherit; font-weight: 700; padding: 0.35rem 0.9rem; border: 3px solid #2b2a26; border-radius: 10px; background: #fff; cursor: pointer; margin: 0 0.4rem 0.4rem 0; }
+	:global(.stup-tl:active) { transform: translateY(1px); }
+	:global(.stup-tl.stup-dobre) { background: #b2f2bb; }
+	:global(.stup-tl.stup-spatne) { background: #ffc9c9; }
 	.stup-dalsi { background: #ffe8cc; }
 	.stup-hlaska { font-size: 1.05rem; font-weight: 700; min-height: 2.4rem; }
 </style>

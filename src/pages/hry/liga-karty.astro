@@ -291,7 +291,7 @@ const banka = bankaProLigu();
 	.volby select { font-size: 1.1rem; padding: 0.3rem; }
 	.pozn { color: #666; }
 	#jmena-tymu { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
-	.jmeno-tymu { font-size: 1.05rem; padding: 0.4rem; border: 2px solid #333; border-radius: 8px; width: 9rem; }
+	#jmena-tymu :global(.jmeno-tymu) { min-height: 44px; font-size: 1.05rem; padding: 0.4rem; border: 2px solid #333; border-radius: 8px; width: 9rem; }
 	.velke-tlacitko { font-size: 1.4rem; padding: 0.7rem 2rem; border-radius: 12px; border: 3px solid #333;
 		background: #ffe066; cursor: pointer; font-weight: 800; }
 	.velke-tlacitko:hover { transform: scale(1.04); }
@@ -302,21 +302,21 @@ const banka = bankaProLigu();
 	#odpocet-vypln { height: 100%; width: 100%; background: linear-gradient(90deg, #40c057, #ffd43b, #fa5252); }
 	#text-otazky { font-size: 2rem; min-height: 5rem; }
 	.odpovedi { list-style: none; padding: 0; display: grid; gap: 0.8rem; }
-	.odpoved { font-size: 1.5rem; padding: 0.8rem 1rem; border-radius: 12px; border: 3px solid #333; }
-	.odpoved b { display: inline-block; width: 2.2rem; height: 2.2rem; text-align: center; border-radius: 50%;
+	.odpovedi :global(.odpoved) { font-size: 1.5rem; padding: 0.8rem 1rem; border-radius: 12px; border: 3px solid #333; }
+	.odpovedi :global(.odpoved b) { display: inline-block; width: 2.2rem; height: 2.2rem; text-align: center; border-radius: 50%;
 		color: #fff; margin-right: 0.7rem; }
-	.odpoved-0 b { background: #e03131; }
-	.odpoved-1 b { background: #1971c2; }
-	.odpoved-2 b { background: #2f9e44; }
-	.odpoved.spravna { background: #d3f9d8; border-color: #2f9e44; }
-	.odpoved.spatna { opacity: 0.45; }
+	.odpovedi :global(.odpoved-0 b) { background: #e03131; }
+	.odpovedi :global(.odpoved-1 b) { background: #1971c2; }
+	.odpovedi :global(.odpoved-2 b) { background: #2f9e44; }
+	.odpovedi :global(.odpoved.spravna) { background: #d3f9d8; border-color: #2f9e44; }
+	.odpovedi :global(.odpoved.spatna) { opacity: 0.45; }
 	.pokyn { font-weight: 700; }
-	.tym-tlacitko { font-size: 1.2rem; margin: 0.3rem; padding: 0.5rem 1.1rem; border-radius: 10px;
+	#tymy-tlacitka :global(.tym-tlacitko) { min-height: 44px; font-size: 1.2rem; margin: 0.3rem; padding: 0.5rem 1.1rem; border-radius: 10px;
 		border: 3px solid #333; background: #fff; cursor: pointer; }
-	.tym-tlacitko.oznaceny { background: #d3f9d8; border-color: #2f9e44; }
+	#tymy-tlacitka :global(.tym-tlacitko.oznaceny) { background: #d3f9d8; border-color: #2f9e44; }
 	#tabulka { margin-top: 1.5rem; padding: 0.8rem 1rem; border: 3px dashed #999; border-radius: 12px; }
-	.radek-tabulky { display: flex; justify-content: space-between; font-size: 1.15rem; padding: 0.15rem 0; }
-	.podium-radek { font-size: 1.7rem; margin: 0.5rem 0; }
+	#tabulka :global(.radek-tabulky) { display: flex; justify-content: space-between; font-size: 1.15rem; padding: 0.15rem 0; }
+	#podium :global(.podium-radek) { font-size: 1.7rem; margin: 0.5rem 0; }
 	:global(.konfeta) { position: fixed; top: -3rem; font-size: 1.8rem; animation: pad 3.2s linear infinite; z-index: 99; }
 	@keyframes pad { to { transform: translateY(110vh) rotate(360deg); } }
 </style>

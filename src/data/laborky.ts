@@ -147,7 +147,7 @@ export const laborky: Record<string, Laborka> = {
 			'Lze o tělese říct jen „je v klidu“, aniž uvedeme, vzhledem k čemu? Vysvětli.',
 		],
 		pozor: 'Karton posouvej pomalu po volné lavici, aby autíčko nespadlo na zem.',
-		tip: 'Klid a pohyb jsou relativní: vždy musíme uvést těleso, vzhledem ke kterému polohu sledujeme.',
+		tip: 'Čára, kterou těleso při pohybu opíše, se jmenuje trajektorie. Někdy je vidět, třeba jako stopa lyžaře ve sněhu.',
 	},
 	'fyzika/6-rocnik/cas/cas-a-jeho-mereni': {
 		nazev: 'Kyvadlo — měříme čas stopkami',
@@ -352,7 +352,7 @@ export const laborky: Record<string, Laborka> = {
 			'Jaká chyba při měření vzniká, když se závaží houpe a siloměrem se kýve?',
 		],
 		pozor: 'Drž siloměr i závaží klidně a nechej ho přestat kmitat; přetížení přístroje zvyšuje nepřesnost.',
-		tip: 'Pro 300 g vyjde školní síla F = 3 N; když je postup konzistentní, měla by být síla téměř trojnásobná proti 100 g.',
+		tip: 'Síla může působit i bez dotyku. Magnet přitahuje hřebík už na dálku.',
 	},
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla': {
 		nazev: 'Odraz světla — změříme úhel dopadu a odrazu',
@@ -377,7 +377,7 @@ export const laborky: Record<string, Laborka> = {
 			'Jak se změní směr odraženého paprsku vzhledem k normále, když zvětšíš úhel dopadu?',
 		],
 		pozor: 'Nikdy nesviť spolužákům ani sobě do očí. Použij běžnou svítilnu nebo školní paprskový zdroj, ne laserové ukazovátko.',
-		tip: 'Při úhlu dopadu 40° má podle zákona odrazu vyjít také úhel odrazu 40°. Malý rozdíl způsobí šířka paprsku, posunutí zrcátka nebo nepřesné odečtení úhloměru.',
+		tip: 'Odrazka na kole je složená z drobných koutů. Světlo se z nich vrací tam, odkud přišlo, a proto odrazka svítí právě řidiči.',
 	},
 	'fyzika/8-rocnik/energie/tepelna-vymena-a-teplo': {
 		nazev: 'Míchání teplé a studené vody',
@@ -445,7 +445,7 @@ export const laborky: Record<string, Laborka> = {
 			'Většina modelu je prázdná. Co to říká o cestování mezi planetami?',
 			'Nejbližší hvězda (Proxima Centauri) je asi 270 000 au daleko. Kolik kilometrů by to bylo v našem modelu?',
 		],
-		tip: 'V měřítku 1 au = 10 m by Proxima Centauri byla 2 700 km od hřiště — asi jako ze školy do Španělska.',
+		tip: 'Nejvyšší sopka celé sluneční soustavy je na Marsu. Jmenuje se Olympus Mons a vyčnívá 24 km nad okolí.',
 	},
 	'fyzika/8-rocnik/mechanicka-prace-a-vykon/vykon': {
 		nazev: 'Můj výkon na schodech',
@@ -1041,7 +1041,7 @@ export const laborky: Record<string, Laborka> = {
 			'K čemu se termistor používá?',
 		],
 		pozor: 'Používej jen teplou vodu z kohoutku, nikdy horkou z konvice. Termistor nepřipojuj k baterii ani k zásuvce. Rozlitou vodu hned utři. Termistor ani vodiče nedávej do úst.',
-		tip: 'Termistor se používá v digitálních teploměrech a v teplotních čidlech.',
+		tip: 'Nejpoužívanější polovodič je křemík. Vazby mezi jeho atomy jsou velmi pevné, podobně jako v diamantu.',
 	},
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda': {
 		nazev: 'Svítivá dioda: svítí v obou směrech?',
@@ -1088,7 +1088,7 @@ export const laborky: Record<string, Laborka> = {
 			'Jak se jmenuje jev, při kterém se pohybem magnetu v blízkosti cívky vytvoří elektrické napětí?',
 		],
 		pozor: 'Používej jen plochou baterii 4,5 V, nikdy síťovou zásuvku. Žárovky se dotýkej jen krátce hřbetem prstu. Vodiče nezkratuj. Při zahřívání nebo zápachu obvod hned odpoj a zavolej učitele.',
-		tip: 'Motorek umí pracovat i jako generátor, takzvané dynamo: pohybovou energii mění na elektrickou.',
+		tip: 'Magnetické síly dokážou zvednout i celý vlak. Vznáší se pak nad magnety a říká se tomu magnetická levitace.',
 	},
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost': {
 		nazev: 'Odpor lidské kůže: suchá a vlhká',
