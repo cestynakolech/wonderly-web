@@ -43,6 +43,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/tepelne-motory/spalovaci-motory': ['spalovaci-motor'],
 	'fyzika/8-rocnik/tepelne-motory/tepelny-motor-parni-stroj': ['parni-stroj'],
 	'fyzika/8-rocnik/elektrina/elektricke-obvody': ['stavebnice-obvodu'],
+	'fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem': ['potenciometr'],
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': ['atom'],
 	'fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu': ['mrizka-kovu'],
 	'fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor': ['mrizka-kovu--odpor'],
