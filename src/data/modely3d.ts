@@ -11,6 +11,7 @@
 export const modely3d: Record<string, string[]> = {
 	'fyzika/6-rocnik/fyzikalni-veliciny/objem': ['teleso-v-kapaline--objem'],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon': ['teleso-v-kapaline', 'teleso-v-kapaline--plovani'],
+	'fyzika/7-rocnik/jednoduche-stroje/kladka': ['kladkostroj'],
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': ['svetlo-a-stin'],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': ['stavebnice-obvodu'],
@@ -24,6 +25,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka': ['opticka-lavice--cocka'],
 	'fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla': ['zrcadlo-a-periskop'],
 	'fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti': ['suchy-clanek'],
+	'fyzika/8-rocnik/mechanicka-prace-a-vykon/ucinnost': ['kladkostroj--ucinnost'],
 	'fyzika/8-rocnik/tepelne-motory/alternativni-motory': ['proudovy-motor'],
 	'fyzika/8-rocnik/elektrina/elektricke-pole': ['elektricke-pole'],
 	'fyzika/8-rocnik/tepelne-motory/spalovaci-motory': ['spalovaci-motor'],
