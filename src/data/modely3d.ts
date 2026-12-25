@@ -54,6 +54,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': ['hrnec'],
 	'fyzika/8-rocnik/zvuk/kmitani-a-vlneni': ['zvukova-vlna--kmitani'],
 	'fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni': ['zvukova-vlna'],
+	'fyzika/8-rocnik/zvuk/vnimani-zvuku-a-hlasitost': ['ucho'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach': ['elektrolyza'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce': ['civka-a-magnet'],
 	'fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani': ['civka-a-magnet--magnet'],
