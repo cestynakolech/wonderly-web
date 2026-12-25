@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="110" y="150" width="20" height="27" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="120" cy="82" r="77" fill="#ffffff" stroke="#2b2a26" stroke-width="5" />
+  <path d="M70.5025,131.497 L75.4523,126.548" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <text x="87.4731" y="122.527" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">0</text>
+  <path d="M51.345,95.6563 L56.249,94.6809" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M55.3284,55.2122 L61.7956,57.8909" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <text x="77.5015" y="72.3966" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">1</text>
+  <path d="M81.1101,23.7971 L83.8879,27.9545" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M120,12 L120,19" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <text x="120" y="44" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">2</text>
+  <path d="M158.89,23.7971 L156.112,27.9545" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M184.672,55.2122 L178.204,57.8909" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <text x="162.498" y="72.3966" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">3</text>
+  <path d="M188.655,95.6563 L183.751,94.6809" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M169.497,131.497 L164.548,126.548" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <text x="152.527" y="122.527" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">4</text>
+  <text x="120" y="143" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">bar</text>
+  <path d="M120,82 L91.3597,70.1368" stroke="#e8590c" stroke-width="8" stroke-linecap="round" />
+  <circle cx="120" cy="82" r="8" fill="#2b2a26" stroke="#2b2a26" stroke-width="3" />
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M-4,90 L172,90" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M104,90 L104,34 L172,34" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M104,90 L104,146 L172,146" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="104" cy="90" r="5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <rect x="172" y="66" width="46" height="48" rx="4" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="195" cy="94" r="14" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M178,74 L190,74" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <polygon points="184,10 206,10 218,34 172,34" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M195,35 L195,52" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <path d="M182,53 L208,53" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <rect x="172" y="126" width="50" height="40" rx="3" fill="#343a40" stroke="#2b2a26" stroke-width="3" />
+  <rect x="178" y="132" width="38" height="28" rx="0" fill="#e7f5ff" stroke="#2b2a26" stroke-width="1" />
+  <path d="M186,172 L208,172" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <rect x="114" y="71" width="48" height="38" rx="4" fill="#69db7c" stroke="#2b2a26" stroke-width="3" />
+  <rect x="121" y="79" width="34" height="14" rx="0" fill="#ffffff" stroke="#2b2a26" stroke-width="2" />
+  <path d="M128,83 L128,89" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M138,83 L138,89" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M148,83 L148,89" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M128,101 L148,101" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+</svg>

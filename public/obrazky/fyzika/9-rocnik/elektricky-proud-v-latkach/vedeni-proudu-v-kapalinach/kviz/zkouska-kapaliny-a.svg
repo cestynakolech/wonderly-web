@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M46,122 H194 V166 Q194,174 186,174 H54 Q46,174 46,166 Z" fill="#a5d8ff" />
+  <path d="M90,80 L118,158" stroke="#2b2a26" stroke-width="13" stroke-linecap="round" />
+  <path d="M90,80 L118,158" stroke="#868e96" stroke-width="8" stroke-linecap="round" />
+  <path d="M150,80 L122,158" stroke="#2b2a26" stroke-width="13" stroke-linecap="round" />
+  <path d="M150,80 L122,158" stroke="#868e96" stroke-width="8" stroke-linecap="round" />
+  <path d="M46,98 V166 Q46,174 54,174 H186 Q194,174 194,166 V98" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <path d="M18,54 L12,54 L12,80 L90,80" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M130,54 L170,54" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M206,54 L228,54 L228,80 L150,80" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="18" y="45" width="12" height="18" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="118" y="45" width="12" height="18" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="28" y="38" width="46" height="32" rx="0" fill="#a14a12" stroke="#2b2a26" stroke-width="2" />
+  <rect x="74" y="38" width="46" height="32" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+  <path d="M43,54 L59,54" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M51,46 L51,62" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M89,54 L105,54" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <circle cx="188" cy="25" r="20" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" />
+  <path d="M182,42 L179,24 L185,18 L188,25 L191,18 L197,24 L194,42" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+  <rect x="180" y="43" width="16" height="8" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="168" y="49" width="40" height="12" rx="3" fill="#e9ecef" stroke="#2b2a26" stroke-width="2" />
+</svg>

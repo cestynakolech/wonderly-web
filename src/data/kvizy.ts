@@ -3218,6 +3218,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co udělá tlak v nádobě s podtlakem, když ji otevřeme?', odpovedi: ['vyrovná se s okolím — vzduch vnikne dovnitř', 'ještě víc uvnitř klesne pod nulu', 'vůbec nic, tlak zůstane stejný'], vysvetleni: 'Tlaky se vždy chtějí vyrovnat — slyšíš lupnutí u vakuovaného víčka.' },
 		{ text: 'Jak spočítáme celkový tlak v nádobě z přetlaku na manometru?', odpovedi: ['sečteme atmosférický tlak a přetlak', 'odečteme atmosférický tlak od přetlaku', 'vynásobíme přetlak dvěma'], vysvetleni: 'p(celkový) = p(atmosférický) + p(přetlak) — manometr totiž ukazuje jen rozdíl vůči okolí.' },
 		{ text: 'Manometr ukáže přetlak 1 bar. Jaký je celkový tlak v nádobě?', odpovedi: ['asi 2 atmosféry (200 000 Pa)', 'pořád jen 1 atmosféra jako venku', 'tlak je nulový'], vysvetleni: '1 atm + 1 bar ≈ 2 atmosféry (asi 200 000 Pa).' },
+		{
+			text: 'Ve třech ucpaných stříkačkách je stejné množství stejně teplého vzduchu. Ve které z nich je tlak vzduchu nejmenší?',
+			odpovedi: ['Píst je vytažený nejdál.', 'Píst je asi uprostřed.', 'Píst je zatlačený nejhlouběji.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/tlak-ve-strikacce-b.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/tlak-ve-strikacce-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/tlak-ve-strikacce-a.svg'],
+			vysvetleni: 'Tečky jsou částice vzduchu. V největším prostoru narážejí na stěny nejméně často.',
+		},
+		{
+			text: 'Tento manometr není připojený k žádné nádobě. Jeho přípojka je otevřená a je v ní obyčejný okolní vzduch. Na kterém obrázku ukazuje ručička správně?',
+			odpovedi: ['Ručička ukazuje na 0.', 'Ručička ukazuje na 1.', 'Ručička ukazuje na 2.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/manometr-bez-nadoby-c.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/manometr-bez-nadoby-a.svg', '/obrazky/fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum/kviz/manometr-bez-nadoby-b.svg'],
+			vysvetleni: 'Manometr ukazuje jen to, o kolik se tlak uvnitř liší od okolí. Tady se neliší vůbec.',
+		},
 	],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku': [
 		{ text: 'S jakou hodnotou porovnáváme naměřený tlak vzduchu?', odpovedi: ['s normálem 1 013 hPa', 's nulovým tlakem ve vakuu', 's tlakem na vrcholu Sněžky'], vysvetleni: 'Normálem je tlak asi 1 013 hPa u hladiny moře; nula je až ve vakuu.' },
@@ -4860,6 +4872,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kterým směrem se v obvodu pohybují záporně nabité elektrony?', odpovedi: ['ke kladné svorce zdroje', 'k záporné svorce zdroje', 'zůstávají stát na místě'], vysvetleni: 'Elektrony jsou přitahovány ke kladnému pólu zdroje.' },
 		{ text: 'Co se děje s částí elektronů v kovu, aby mohly nést elektrický proud?', odpovedi: ['uvolní se z atomů a stanou se volnými', 'naopak se pevně přimknou k jádru svého atomu', 'natrvalo se promění v neutrální částice bez náboje'], vysvetleni: 'Právě tyto uvolněné elektrony se pak mohou uspořádaně pohybovat vodičem.' },
 		{ text: 'Kam v obvodu míří kladné ionty?', odpovedi: ['k záporné svorce zdroje', 'ke kladné svorce zdroje', 'nikam, ionty se nepohybují'], vysvetleni: 'Kladné ionty táhne k sobě záporná svorka zdroje.' },
+		{
+			text: 'Žárovka svítí. Na kterém obrázku ukazují oranžové šipky dohodnutý směr proudu?',
+			odpovedi: ['Šipky vedou od plus přes žárovku k minus.', 'Šipky vedou od minus přes žárovku k plus.', 'Šipky vedou od plus i od minus k žárovce.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/smer-proudu-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/smer-proudu-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/smer-proudu-b.svg'],
+			vysvetleni: 'Začni u svorky plus a jdi prstem po drátu přes žárovku až ke svorce minus.',
+		},
+		{
+			text: 'Modré kuličky jsou částice, které se mohou v kovovém drátu volně pohybovat. Drát není k ničemu připojený. Na kterém obrázku je jejich pohyb nakreslený správně?',
+			odpovedi: ['Každá šipka míří jinam.', 'Všechny šipky míří stejným směrem.', 'U kuliček nejsou žádné šipky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/castice-v-dratu-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/castice-v-dratu-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu/kviz/castice-v-dratu-c.svg'],
+			vysvetleni: 'Částice se pohybují i bez baterie. Nic jim ale nedává společný směr.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti': [
 		{ text: 'Jak galvanický článek vyrábí napětí?', odpovedi: ['chemickou reakcí', 'třením o suchý hadřík', 'zahříváním nad plamenem'], vysvetleni: 'Reakce elektrolytu s elektrodami vytvoří napětí.' },
@@ -5443,6 +5467,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Který z příkladů je pokovování předmětů elektrolýzou?', odpovedi: ['pozlacení šperků nebo pozinkování plechů', 'rozpuštění soli ve velmi teplé vodě', 'zahřátí železného plechu nad plamenem'], vysvetleni: 'Při pokovování se předmět pokryje tenkou vrstvou jiného kovu.' },
 		{ text: 'Proč se železné předměty pokovují?', odpovedi: ['chrání před korozí a zlepšuje vzhled', 'zvětší se jejich hmotnost a vodivost proudu', 'kov uvnitř se tím promění na jiný'], vysvetleni: 'Vrstva kovu zabraňuje rezivění a předmět lépe vypadá.' },
 		{ text: 'Které zdroje napětí patří mezi galvanické články?', odpovedi: ['monočlánky a akumulátory', 'dynama a solární panely', 'rezistory a spínače proudu'], vysvetleni: 'Napětí v nich vzniká díky pohybu iontů v kapalině.' },
+		{
+			text: 'Podle žárovky chceme poznat, jestli kapalina v nádobě vede proud. Na kterém obrázku je pokus sestavený správně?',
+			odpovedi: ['Obě tyčinky jsou v kapalině, od sebe.', 'Tyčinky se v kapalině navzájem dotýkají.', 'Jedna tyčinka nedosáhne do kapaliny.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/zkouska-kapaliny-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/zkouska-kapaliny-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/zkouska-kapaliny-b.svg'],
+			vysvetleni: 'Proud musí projít kapalinou. Když se tyčinky dotýkají, žárovka se rozsvítí v každé kapalině.',
+		},
+		{
+			text: 'Dvě šedé tyčinky v roztoku jsou připojené k baterii. Kuličky jsou nabité částice v roztoku. Na kterém obrázku šipky správně ukazují, kam se částice pohybují?',
+			odpovedi: ['Částice plus míří vlevo, částice minus vpravo.', 'Všechny částice míří vpravo.', 'Každá částice míří jiným směrem, bez pravidla.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/castice-v-roztoku-b.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/castice-v-roztoku-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-kapalinach/kviz/castice-v-roztoku-a.svg'],
+			vysvetleni: 'Tyčinky mají opačný náboj. Částice se stejným znaménkem proto míří všechny k téže tyčince.',
+		},
 	],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti': [
 		{ text: 'Z čeho se skládá chemický zdroj elektrického napětí?', odpovedi: ['z elektrolytu a dvou elektrod z různých látek', 'z jedné kovové elektrody a dvou různých roztoků', 'ze dvou stejných elektrod a suchého vzduchu mezi nimi'], vysvetleni: 'Potřebuješ vodivý roztok a v něm dvě elektrody, které nejsou z téže látky.' },
@@ -5856,6 +5892,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co dělá nulovací vodič v zásuvce?', odpovedi: ['vrací proud zpět k transformátoru místní sítě', 'přivádí do spotřebiče proud z transformátoru', 'odvádí proud ze spotřebiče přímo do země pod domem'], vysvetleni: 'Nulovací vodič vrací proud zpět k transformátoru místní sítě. Do spotřebiče proud přivádí fázový vodič.' },
 		{ text: 'K čemu slouží ochranný kolík (vodič PE) v zásuvce?', odpovedi: ['uzemňuje konstrukci spotřebiče pro případ poškození', 'zvětšuje proud pro výkonnější spotřebiče v domě', 'brání zasunutí vidlice do zásuvky obráceně'], vysvetleni: 'Ochranný vodič PE uzemňuje konstrukci spotřebiče pro případ poškození.' },
 		{ text: 'Co měří elektroměr v domě?', odpovedi: ['spotřebu elektrické energie', 'teplotu vodičů v rozvaděči', 'délku vedení k domu'], vysvetleni: 'Elektroměr měří spotřebu energie v domě.' },
+		{
+			text: 'Sloupce porovnávají napětí v elektrárně, na dálkovém vedení, v místní síti a v domě. Nejsou v měřítku. Na kterém obrázku je pořadí správně?',
+			odpovedi: ['Druhý sloupec je nejvyšší, další klesají.', 'Sloupce od prvního k poslednímu klesají.', 'Sloupce od prvního k poslednímu rostou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/napeti-na-ceste-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/napeti-na-ceste-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/napeti-na-ceste-b.svg'],
+			vysvetleni: 'Hned u elektrárny se napětí zvýší, aby se na dálku ztratilo méně energie. Pak se postupně snižuje.',
+		},
+		{
+			text: 'Šedý stožár vede proud, bílý díl ne. Oranžové kolečko je holý drát v řezu. Na kterém obrázku je drát pod vysokým napětím zavěšený správně?',
+			odpovedi: ['Drát visí pod bílým dílem na konci ramene.', 'Drát visí pod bílým dílem a dotýká se sloupu.', 'Drát visí přímo na rameni, bílý díl je až pod ním.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/drat-na-stozaru-b.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/drat-na-stozaru-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/drat-na-stozaru-c.svg'],
+			vysvetleni: 'Proud nesmí mít cestu z drátu do stožáru. Drát se proto smí dotýkat jen bílého dílu.',
+		},
+		{
+			text: 'Zelená krabička je elektroměr. Čáry ukazují, kudy jde elektřina do domu k lampě, pračce a televizi. Na kterém obrázku je elektroměr na správném místě?',
+			odpovedi: ['Elektroměr je před rozdělením čáry.', 'Elektroměr je jen na cestě k lampě.', 'Elektroměr je jen na cestě k pračce.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/misto-elektromeru-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/misto-elektromeru-b.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie/kviz/misto-elektromeru-a.svg'],
+			vysvetleni: 'Elektroměrem musí projít elektřina pro celý dům, ne jen pro jeden přístroj.',
+		},
 	],
 	'fyzika/9-rocnik/jaderna-fyzika/jadro-atomu': [
 		{ text: 'Jak je atom malý?', odpovedi: ['do 1 mm se jich vejde asi 10 milionů za sebou', 'do 1 mm se jich vejde asi 10 tisíc za sebou', 'do 1 mm se jich vejde asi 100 miliard za sebou'], vysvetleni: 'Atom je neuvěřitelně malý — do jednoho milimetru by se jich za sebou vešlo asi 10 milionů.' },

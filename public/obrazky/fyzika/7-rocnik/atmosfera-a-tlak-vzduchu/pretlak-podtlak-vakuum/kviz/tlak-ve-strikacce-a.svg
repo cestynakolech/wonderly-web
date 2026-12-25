@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="16" y="74" width="14" height="32" rx="3" fill="#e8590c" stroke="#2b2a26" stroke-width="3" />
+  <rect x="28" y="82" width="14" height="16" rx="0" fill="#e7f5ff" stroke="#2b2a26" stroke-width="3" />
+  <rect x="40" y="26" width="112" height="128" rx="0" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <rect x="40" y="26" width="34" height="128" rx="0" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" />
+  <rect x="74" y="29" width="12" height="122" rx="0" fill="#495057" stroke="#2b2a26" stroke-width="2" />
+  <rect x="86" y="83" width="76" height="14" rx="0" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <rect x="160" y="56" width="10" height="68" rx="3" fill="#495057" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="45.5067" cy="40.8" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="57" cy="45.6" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="68.4933" cy="42.4" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="45.5867" cy="78.2" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="57.08" cy="75" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="68.1733" cy="71.8" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="45.6667" cy="107.6" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="57.16" cy="104.4" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="68.2533" cy="109.2" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="45.7467" cy="137" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="56.84" cy="133.8" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="68.3333" cy="138.6" r="4.8" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+</svg>

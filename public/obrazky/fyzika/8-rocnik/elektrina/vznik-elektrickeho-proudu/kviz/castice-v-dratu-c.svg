@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="-10" y="26" width="260" height="128" rx="0" fill="#ffd8a8" stroke="#2b2a26" stroke-width="4" />
+  <circle cx="38" cy="62" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="92" cy="58" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="148" cy="64" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="202" cy="58" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="38" cy="122" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="92" cy="118" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="148" cy="124" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="202" cy="118" r="11" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+</svg>
