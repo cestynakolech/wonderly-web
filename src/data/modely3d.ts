@@ -13,6 +13,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon': ['teleso-v-kapaline', 'teleso-v-kapaline--plovani'],
 	'fyzika/7-rocnik/jednoduche-stroje/kladka': ['kladkostroj'],
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
+	'fyzika/7-rocnik/sily-kolem-nas/teziste': ['teziste'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': ['svetlo-a-stin'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice': ['slunce-zeme-mesic'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla': ['koutova-odrazka'],
