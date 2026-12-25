@@ -66,6 +66,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/9-rocnik/magneticke-pole/elektromagnet': ['civka-a-magnet--elektromagnet'],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek': ['civka-a-magnet--magnet-6'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti': ['suchy-clanek'],
+	'fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava': ['slunecni-soustava'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost': ['krystal-kremiku'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda': ['krystal-kremiku--dioda'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
