@@ -13,8 +13,95 @@ export type Otazka = {
 	vysvetleni?: string;
 };
 
-/** Otázky pro místa, která umějí jen textové odpovědi (hry, propustka, tisk testu). */
+/** Otázky pro místa, která umějí jen textové odpovědi (hry, propustka). */
 export const jenTextove = (otazky: Otazka[]) => otazky.filter((o) => !o.obrazkyOdpovedi);
+
+/** Obrázkové otázky, které se na černobílém papíře nedají rozlišit podle barvy: netisknou se. */
+const JEN_BAREVNE = ['kam-pojedou-sane', 'elektroskop-po-dotyku'];
+
+/**
+ * Znění obrázkových otázek pro černobílý tisk: na webu jmenují barvu, která na papíře není vidět.
+ * Klíč = název obrázků bez písmene. `klic` je popis správného obrázku do klíče, když i ten jmenuje barvu.
+ */
+const BEZ_BAREV: Record<string, { text: string; klic?: string }> = {
+	'rtut-odpoledne': {
+		text: 'Čárky po stranách trubice ukazují, jak vysoko byla rtuť ráno. Nad rtutí v trubici není vzduch. Odpoledne tlak vzduchu stoupl. Který obrázek ukazuje odpoledne?',
+		klic: 'Rtuť sahá nad čárky.',
+	},
+	'pruzne-viko': {
+		text: 'Z uzavřené kovové krabičky s pružným víkem jsme vyčerpali vzduch. Na kterém obrázku je víko nakreslené správně?',
+	},
+	'krabicka-odpoledne': {
+		text: 'Čárky po stranách ukazují, jak vysoká byla ráno pružná krabička v barometru. Do odpoledne tlak vzduchu klesl. Který obrázek ukazuje odpoledne?',
+		klic: 'Krabička sahá nad čárky.',
+	},
+	'tepla-zem': {
+		text: 'Slunce ohřálo zem uprostřed víc než okolí. Na kterém obrázku šipky správně ukazují pohyb vzduchu?',
+	},
+	'kolo-a-pist': {
+		text: 'Parní stroj stojí. Pára začne tlačit píst doprava (rovná šipka). Na kterém obrázku se kolo roztočí ve směru zahnuté šipky?',
+	},
+	'snih-a-dve-sily': {
+		text: 'Šipka mířící po svahu dolů ukazuje tah, šipka mířící po svahu nahoru největší sílu, která dokáže sníh udržet. Na kterém obrázku se sníh utrhne?',
+		klic: 'Šipka dolů má 3 dílky, šipka nahoru 2 dílky.',
+	},
+	'smer-proudu': {
+		text: 'Žárovka svítí. Na kterém obrázku ukazují šipky dohodnutý směr proudu?',
+	},
+	'castice-v-dratu': {
+		text: 'Kuličky jsou částice, které se mohou v kovovém drátu volně pohybovat. Drát není k ničemu připojený. Na kterém obrázku je jejich pohyb nakreslený správně?',
+	},
+	'tri-clanky': {
+		text: 'Všechny články jsou stejné a nové. Přístroj s otazníkem je voltmetr. Na kterém obrázku ukáže největší napětí?',
+	},
+	'nabijeni-telefonu': {
+		text: 'Telefon se nabíjí. Šipky ukazují, kudy se v drátech pohybují elektrony. Na kterém obrázku jsou nakreslené správně?',
+	},
+	'pridany-drat': {
+		text: 'Do obvodu s baterií a motorkem přidáme další drát, nakreslený světlejší čarou. Na kterém obrázku pak bude obvodem procházet nebezpečně velký proud?',
+	},
+	'amper-a-dve-zarovky': {
+		text: 'Přístroj s ručičkou je ampérmetr. Na kterém obrázku měří proud, který prochází jen žárovkou 2?',
+	},
+	'pred-a-za-zarovkou': {
+		text: 'Přístroje s ručičkou jsou dva stejné ampérmetry, nulu mají vlevo. Na kterém obrázku ukazují správně?',
+	},
+	'spinac-a-rucicka': {
+		text: 'Přístroj s ručičkou je ampérmetr, nulu má vlevo. Na kterém obrázku ukazuje správně?',
+	},
+	'volt-a-dve-zarovky': {
+		text: 'Přístroj s ručičkou je voltmetr. Na kterém obrázku měří napětí jen na žárovce 2?',
+		klic: 'Dráty od voltmetru vedou k oběma koncům žárovky 2.',
+	},
+	'volt-a-clanky': {
+		text: 'Přístroj s otazníkem je voltmetr. Na kterém obrázku měří napětí právě dvou článků?',
+		klic: 'Mezi dráty od voltmetru jsou dva články.',
+	},
+	'bod-v-grafu': {
+		text: 'Bod ukazuje napětí a proud naměřené na vodiči. Na kterém obrázku má vodič odpor 5 Ω?',
+	},
+	'proud-s-diodou': {
+		text: 'Tenká čára ukazuje střídavý proud v obvodu bez diody. Potom do obvodu zapojíme jednu diodu. Na kterém obrázku tlustá čára správně ukazuje proud s diodou?',
+		klic: 'Tlustá čára kopíruje horní oblouky, místo dolních je na nule.',
+	},
+	'drat-na-stozaru': {
+		text: 'Šedý stožár vede proud, bílý díl ne. Kolečko je holý drát v řezu. Na kterém obrázku je drát pod vysokým napětím zavěšený správně?',
+	},
+	'misto-elektromeru': {
+		text: 'Krabička s počítadlem je elektroměr. Čáry ukazují, kudy jde elektřina do domu k lampě, pračce a televizi. Na kterém obrázku je elektroměr na správném místě?',
+	},
+};
+
+const nazevObrazku = (o: Otazka) => o.obrazkyOdpovedi?.[0].match(/([^/]+)-[abc]\.svg$/)?.[1] ?? '';
+
+/** Otázky pro tisknutelný test: bez těch závislých na barvě, ostatní obrázkové ve znění bez barev. */
+export const proTisk = (otazky: Otazka[]): Otazka[] =>
+	otazky
+		.filter((o) => !JEN_BAREVNE.includes(nazevObrazku(o)))
+		.map((o) => {
+			const tisk = BEZ_BAREV[nazevObrazku(o)];
+			return tisk ? { ...o, text: tisk.text, odpovedi: [tisk.klic ?? o.odpovedi[0], o.odpovedi[1], o.odpovedi[2]] } : o;
+		});
 
 /**
  * Kvízy k podtématům. Klíč = predmet/rocnik/tema/podtema.

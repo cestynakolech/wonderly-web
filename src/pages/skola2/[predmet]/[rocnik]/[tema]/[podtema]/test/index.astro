@@ -1,7 +1,7 @@
 ---
 import { predmety, rocniky } from '../../../../../../../data/predmety';
 import { temata } from '../../../../../../../data/temata';
-import { jenTextove, kvizy } from '../../../../../../../data/kvizy';
+import { kvizy, proTisk } from '../../../../../../../data/kvizy';
 import OdemceniTelefonem from '../../../../../../../components/skola2/OdemceniTelefonem.astro';
 
 export function getStaticPaths() {
@@ -24,8 +24,7 @@ export function getStaticPaths() {
 }
 
 const { predmet, rocnik, tema, podtema } = Astro.props;
-// Otázky s obrázky v odpovědích se netisknou, aby se vešly 4 testy na A4.
-const otazky = jenTextove(kvizy[`${predmet.slug}/${rocnik.slug}/${tema.slug}/${podtema.slug}`]);
+const otazky = proTisk(kvizy[`${predmet.slug}/${rocnik.slug}/${tema.slug}/${podtema.slug}`]);
 const POCET_V_TESTU = 7;
 ---
 
@@ -170,17 +169,39 @@ const POCET_V_TESTU = 7;
 			let verzeB = [];
 			let zbytekPoolu = [];
 
-			const otazkaHtml = (otazka, i) =>
-				`<div class="otazka"><p class="zneni">${i + 1}) ${escapuj(otazka.text)} <button type="button" class="no-print vymena-otazky" data-vymenit="${otazka.id}" aria-label="Vyměnit otázku ${i + 1}">↻</button></p>${otazka.obrazek ? `<img class="test-obrazek" src="${escapuj(otazka.obrazek.src)}" alt="${escapuj(otazka.obrazek.alt)}" />` : ''}<p class="moznosti">${otazka.odpovedi
-					.map((o, j) => `<span>${pismena[j]}) ${escapuj(o)}</span>`)
-					.join(' ')}</p></div>`;
+			const obrazkyHtml = (cesty) =>
+				`<p class="moznosti moznosti-obrazky">${cesty.map((src, j) => `<span>${pismena[j]})<img src="${escapuj(src)}" alt="Obrázek ${pismena[j]}" /></span>`).join('')}</p>`;
 
-			const pripravOtazku = (id) => {
+			const otazkaHtml = (otazka, i) =>
+				`<div class="otazka"><p class="zneni">${i + 1}) ${escapuj(otazka.text)} <button type="button" class="no-print vymena-otazky" data-vymenit="${otazka.id}" aria-label="Vyměnit otázku ${i + 1}">↻</button></p>${otazka.obrazek ? `<img class="test-obrazek" src="${escapuj(otazka.obrazek.src)}" alt="${escapuj(otazka.obrazek.alt)}" />` : ''}${otazka.obrazkyOdpovedi ? obrazkyHtml(otazka.obrazkyOdpovedi) : `<p class="moznosti">${otazka.odpovedi
+					.map((o, j) => `<span>${pismena[j]}) ${escapuj(o)}</span>`)
+					.join(' ')}</p>`}</div>`;
+
+			// Otázka s nakreslenými odpověďmi. Do testu patří jedna, zpravidla na zadní stranu: dvě by čtvrtina A4 neunesla.
+			const jeObrazkova = (id) => Boolean(otazky[id].obrazkyOdpovedi);
+			const POCET_OBRAZKOVYCH = 1;
+
+			// `skupinaA` se předává jen pro skupinu B: správný obrázek v ní má jiné písmeno než v A.
+			const pripravOtazku = (id, skupinaA = []) => {
 				const otazka = otazky[id];
-				const odpovedi = zamichej(otazka.odpovedi);
-				return { ...otazka, id, odpovedi, spravne: pismena[odpovedi.indexOf(otazka.odpovedi[0])] };
+				const vzor = jeObrazkova(id) && skupinaA.find((o) => o.id === id);
+				let odpovedi, spravne;
+				do {
+					odpovedi = zamichej(otazka.odpovedi);
+					spravne = pismena[odpovedi.indexOf(otazka.odpovedi[0])];
+				} while (vzor && spravne === vzor.spravne);
+				const obrazkyOdpovedi = otazka.obrazkyOdpovedi && odpovedi.map((o) => otazka.obrazkyOdpovedi[otazka.odpovedi.indexOf(o)]);
+				return { ...otazka, id, odpovedi, obrazkyOdpovedi, spravne };
 			};
-			const pripravVerzi = (vybrane) => zamichej(vybrane).map(pripravOtazku);
+			const pripravVerzi = (vybrane, skupinaA) => {
+				let poradi = zamichej(vybrane);
+				const obrazkove = poradi.filter(jeObrazkova);
+				if (obrazkove.length) {
+					const textove = poradi.filter((id) => !jeObrazkova(id));
+					poradi = [...textove.slice(0, 4), ...zamichej([...textove.slice(4), ...obrazkove])];
+				}
+				return poradi.map((id) => pripravOtazku(id, skupinaA));
+			};
 
 			const listekPredni = (testove, skupina, vzhled) =>
 				`<div class="listek${vzhled}"><div class="hlavicka">
@@ -240,27 +261,33 @@ const POCET_V_TESTU = 7;
 			}
 
 			function vygeneruj() {
-				const pool = seradPool(otazky.map((_, id) => id));
-				vybrane = pool.slice(0, POCET_V_TESTU);
-				zbytekPoolu = pool.slice(POCET_V_TESTU);
+				const ids = otazky.map((_, id) => id);
+				const pool = seradPool(ids.filter((id) => !jeObrazkova(id)));
+				const obrazkove = zamichej(ids.filter(jeObrazkova));
+				const vybraneObrazkove = obrazkove.splice(0, POCET_OBRAZKOVYCH);
+				vybrane = [...vybraneObrazkove, ...pool.splice(0, POCET_V_TESTU - vybraneObrazkove.length)];
+				zbytekPoolu = [...pool, ...obrazkove];
 				verzeA = pripravVerzi(vybrane);
-				verzeB = pripravVerzi(vybrane);
+				do verzeB = pripravVerzi(vybrane, verzeA);
+				while (vybraneObrazkove.length && verzeB.every((o, i) => o.id === verzeA[i].id));
 				document.getElementById('vymena-stav').textContent = '';
 				vykresli();
 			}
 
 			function vymenOtazku(id) {
 				if (!vybrane.includes(id)) return;
-				if (!zbytekPoolu.length) {
-					document.getElementById('vymena-stav').textContent = 'Žádná další otázka k výměně';
+				// Obrázkovou otázku nahrazuje zase obrázková, textovou textová.
+				const stejne = seradPool(zbytekPoolu.filter((z) => jeObrazkova(z) === jeObrazkova(id)));
+				if (!stejne.length) {
+					document.getElementById('vymena-stav').textContent = `Žádná další ${jeObrazkova(id) ? 'obrázková ' : ''}otázka k výměně`;
 					return;
 				}
-				zbytekPoolu = seradPool(zbytekPoolu);
-				const novyId = zbytekPoolu.shift();
+				const novyId = stejne.shift();
+				zbytekPoolu = [...stejne, ...zbytekPoolu.filter((z) => jeObrazkova(z) !== jeObrazkova(id))];
 				// Vyřazenou otázku nevracíme: v tomto losování už byla použita.
 				vybrane = vybrane.map((staryId) => staryId === id ? novyId : staryId);
 				verzeA = verzeA.map((o) => o.id === id ? pripravOtazku(novyId) : o);
-				verzeB = verzeB.map((o) => o.id === id ? pripravOtazku(novyId) : o);
+				verzeB = verzeB.map((o) => o.id === id ? pripravOtazku(novyId, verzeA) : o);
 				document.getElementById('vymena-stav').textContent = 'Otázka vyměněna v obou verzích.';
 				vykresli();
 			}
@@ -294,12 +321,14 @@ const POCET_V_TESTU = 7;
 				document.getElementById('arch-predni').innerHTML = a.predni + a.predni + b.predni + b.predni;
 				document.getElementById('arch-zadni').innerHTML = a.zadni + a.zadni + b.zadni + b.zadni;
 
+				// U nakreslených odpovědí klíč i popíše správný obrázek.
+				const polozkaKlice = (otazka) => `<li><strong>${otazka.spravne})</strong> — ${escapuj(otazka.text)}${otazka.obrazkyOdpovedi ? ` <em>(${escapuj(otazky[otazka.id].odpovedi[0])})</em>` : ''}</li>`;
 				document.getElementById('arch-klic').innerHTML = `<div class="klic">
 					<h2>Klíč správných odpovědí — ${nazevTestu}</h2>
 					<h3>Skupina A</h3>
-					<ol>${verzeA.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${escapuj(otazka.text)}</li>`).join('')}</ol>
+					<ol>${verzeA.map(polozkaKlice).join('')}</ol>
 					<h3>Skupina B</h3>
-					<ol>${verzeB.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${escapuj(otazka.text)}</li>`).join('')}</ol>
+					<ol>${verzeB.map(polozkaKlice).join('')}</ol>
 					<p>Vygenerováno na wonderly.cz · Tento list dětem nedávat 🙂</p>
 				</div>`;
 			}
@@ -548,6 +577,24 @@ const POCET_V_TESTU = 7;
 				flex-direction: column;
 				gap: 0.6mm;
 			}
+			/* tři nakreslené odpovědi vedle sebe; přesah do okraje lístku je zvětší o desetinu */
+			.moznosti-obrazky {
+				flex-direction: row;
+				gap: 1mm;
+				margin: 0 -4mm;
+				line-height: 1.1;
+			}
+			/* s obrázky je zadní strana plnější, proto menší mezery */
+			.listek:has(.moznosti-obrazky) .otazka { margin-bottom: 2mm; }
+			.listek:has(.moznosti-obrazky) .pocet-bodu { margin: 3mm 0 0; }
+			.moznosti-obrazky span { flex: 1; min-width: 0; }
+			.moznosti-obrazky img {
+				display: block;
+				box-sizing: border-box;
+				width: 100%;
+				aspect-ratio: 4 / 3;
+				border: 0.2mm solid #999;
+			}
 			.pocet-bodu {
 				margin-top: 6mm;
 				font-weight: 600;
@@ -560,6 +607,7 @@ const POCET_V_TESTU = 7;
 			.tesny .zneni { margin-bottom: 0.5mm; }
 			.tesny .moznosti { gap: 0.3mm; }
 			.tesny .pocet-bodu { margin: 3mm 0 0; }
+			.tesny .moznosti-obrazky { margin: 0 -2mm; }
 			.pismo-9 { font-size: 9pt; }
 			.pismo-85 { font-size: 8.5pt; }
 			.pismo-8 { font-size: 8pt; }

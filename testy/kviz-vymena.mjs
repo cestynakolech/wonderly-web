@@ -7,7 +7,8 @@ import { nactiData } from './data.mjs';
 const zdroj = readFileSync(new URL('../src/pages/skola2/[predmet]/[rocnik]/[tema]/[podtema]/test/index.astro', import.meta.url), 'utf8');
 const skript = zdroj.match(/<script is:inline define:vars=\{\{ otazky, POCET_V_TESTU, nazevTestu: podtema.nazev \}\}>([\s\S]*?)<\/script>/)[1];
 const { kvizy } = await nactiData();
-const original = kvizy['fyzika/8-rocnik/elektrina/elektricke-obvody'];
+// Textové otázky; obrázkové hlídá testy/test-obrazky.mjs.
+const original = kvizy['fyzika/8-rocnik/elektrina/elektricke-obvody'].filter((o) => !o.obrazkyOdpovedi);
 function spust(kod = skript, otazky = original) {
 	const prvky = new Map();
 	const tridy = new Map();
@@ -89,9 +90,9 @@ function dokaz(kod = skript) {
 }
 dokaz();
 for (const [z, na] of [
-	['verzeB = verzeB.map((o) => o.id === id ? pripravOtazku(novyId) : o);', ''],
+	['verzeB = verzeB.map((o) => o.id === id ? pripravOtazku(novyId, verzeA) : o);', ''],
 	['verzeA = verzeA.map((o) => o.id === id ? pripravOtazku(novyId) : o);', 'verzeA = pripravVerzi(vybrane);'],
-	['const novyId = zbytekPoolu.shift();', 'const novyId = zbytekPoolu[0];'],
+	['const novyId = stejne.shift();', 'const novyId = stejne[0];'],
 	["document.getElementById('arch-klic').innerHTML =", "document.getElementById('arch-klic').innerHTML ||="],
 ]) {
 	assert.ok(skript.includes(z), 'mutace musí zasáhnout skutečný zdroj');

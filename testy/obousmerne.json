@@ -786,6 +786,12 @@
 			"zdravy": "Skutečný inline skript v Node VM nad importovaným blokem F8: výměna pouze jedné identity A/B, zachování ostatních otázek a odpovědí, přepočet skutečně vykresleného HTML klíče pro A/B při každé výměně i po resetu (správné písmeno odvozeno z původních importovaných odpovědí), preference poolu, vyčerpání, reset, obě ovládání a obrazové HTML. Obrázkový tisk: 4 úplné kopie se všemi 7 obrázky, samostatné stránky, přirozená paginace bez pevné výšky, obrázky do 70 mm; textové archy zachovány. PostCSS vyhodnocuje kaskádu a viditelnost všech předků pro screen 375/1280 a print, ovládání ↻ je prověřeno i v novém obrázkovém archu. Bez prohlížeče; neměří pixelové zalomení.",
 			"overeno": "2026-10-21"
 		},
+		"test-obrazky.mjs": {
+			"test": "testy/test-obrazky.mjs",
+			"podvrh": "Deset mutací skutečného skriptu musí selhat: posunutý klíč, klíč bez převodu znaků, obrázky v jiném pořadí než klíč, popis nebo atribut obrázku prozrazující odpověď, žádná nebo dvě obrázkové otázky, stejné písmeno v A i B, nezamíchané obrázky, výměna obrázkové otázky za textovou. Pět mutací src/data/kvizy.ts: návrat obou otázek závislých na barvě, barva v zadání pro tisk, chybějící znění pro tisk, barva v klíči.",
+			"zdravy": "Skutečný inline skript v Node VM nad všemi podtématy (20 losování, u obrázkových i výměny): 7 otázek, právě 1 obrázková tam, kde jsou, jiné pořadí v A a B, klíč porovnaný s vykreslenými obrázky, obrázek nese jen písmeno; žádná obrázková otázka v nabídce pro tisk ani její klíč nejmenuje barvu. Bez prohlížeče; neměří zalomení.",
+			"overeno": "2026-12-25"
+		},
 		"bezpecnost-laborek.mjs": {
 			"test": "testy/bezpecnost-laborek-obousmerne.mjs",
 			"podvrh": "Tři podvrhy bezpečnosti obvodů v laborkách (B1/B2/B3) se najdou.",

@@ -99,7 +99,7 @@ const { kvizy, temata } = await nactiData();
 	assert.match(over({ vysvetleni: '' }), /vysvětlení/);
 	assert.match(over({}, () => false), /neexistuje/);
 	const tisk = readFileSync(new URL('../src/pages/skola2/[predmet]/[rocnik]/[tema]/[podtema]/test/index.astro', import.meta.url), 'utf8');
-	assert.match(tisk, /const otazky = jenTextove\(kvizy\[/, 'tisknutelný test losuje jen z textových otázek (4 testy na A4)');
+	assert.match(tisk, /const otazky = proTisk\(kvizy\[/, 'tisknutelný test vynechává otázky závislé na barvě');
 	const skutecne = zkontrolujObrazkyOdpovedi(kvizy);
 	assert.deepEqual(skutecne, [], skutecne.join('\n'));
 }

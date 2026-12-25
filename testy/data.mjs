@@ -45,6 +45,7 @@ export async function nactiData() {
 		]);
 		return {
 			kvizy: k.kvizy ?? k.default ?? {},
+			proTisk: k.proTisk,
 			temata: t.temata ?? t.default ?? {},
 			predmety: p.predmety ?? p.default ?? null,
 		};
