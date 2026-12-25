@@ -11,7 +11,9 @@
 //
 // Zdroj 12 V, odporový drát 40 Ω, žárovka 10 Ω, krok jezdce 25 %:
 // reostat  → R = 10/20/30/40/50 Ω, I = 1200/600/400/300/240 mA (vše celé)
-// potenciometr → U = 12/9/6/3/0 V (vše celé)
+// potenciometr → U = 0/3/6/9/12 V (vše celé)
+// Voltmetr je mezi jezdcem a LEVÝM koncem drátu, stejně jako žárovka ve výkladu:
+// posun jezdce doprava výstupní napětí zvětšuje.
 ---
 
 <section class="ramecek simulace">
@@ -19,7 +21,7 @@
 	<p>Posouvej <strong>jezdcem</strong> po odporovém drátu a přepínej zapojení. Všimni si, že <strong>zapojení mění to, co jezdec ovládá</strong> — jednou proud, podruhé napětí.</p>
 	<svg id="reo-svg" viewBox="0 0 520 300" role="img" aria-label="Odporový drát s posuvným jezdcem, zdroj a spotřebič; přepínání mezi zapojením reostatu a potenciometru">
 		<!-- spodní kolejnice (záporný pól) -->
-		<path d="M60 250 L460 250" fill="none" stroke="#2b2a26" stroke-width="4" />
+		<path id="reo-kolej" d="M60 250 L460 250" fill="none" stroke="#2b2a26" stroke-width="4" />
 		<!-- zdroj vlevo: dlouhá tenká deska = +, krátká tlustá = − -->
 		<path d="M60 250 L60 168" fill="none" stroke="#2b2a26" stroke-width="4" />
 		<line x1="48" y1="168" x2="72" y2="168" stroke="#2b2a26" stroke-width="6" />
@@ -47,7 +49,9 @@
 		</g>
 		<!-- vodič od jezdce ke spotřebiči a od spotřebiče zpět na kolejnici (uzavřený obvod!) -->
 		<path id="reo-vodic" d="M260 48 L460 48 L460 154" fill="none" stroke="#2b2a26" stroke-width="4" />
-		<path d="M460 206 L460 250" fill="none" stroke="#2b2a26" stroke-width="4" />
+		<path id="reo-navrat" d="M460 206 L460 250" fill="none" stroke="#2b2a26" stroke-width="4" />
+		<!-- uzel u levého konce drátu, kam se vrací vodič od voltmetru — JEN u potenciometru -->
+		<circle id="reo-uzel" cx="60" cy="96" r="6" fill="#2b2a26" opacity="0" />
 
 		<!-- spotřebič vpravo: žárovka (reostat) NEBO voltmetr (potenciometr) -->
 		<g id="reo-zarovka-g">
@@ -89,6 +93,9 @@
 	const popisL = document.getElementById('reo-popis-l');
 	const popisP = document.getElementById('reo-popis-p');
 	const pravy = document.getElementById('reo-pravy');
+	const kolej = document.getElementById('reo-kolej');
+	const navrat = document.getElementById('reo-navrat');
+	const uzel = document.getElementById('reo-uzel');
 	const zarovkaG = document.getElementById('reo-zarovka-g');
 	const voltmetrG = document.getElementById('reo-voltmetr-g');
 	const zarovka = document.getElementById('reo-zarovka');
@@ -112,9 +119,9 @@
 		return { Rzapojeno, R, I, jas: (I * I) / ((U / R_ZAROVKA) ** 2) };
 	}
 	function potenciometr(f) {
-		// drát je připojen oběma konci; výstup se bere mezi jezdcem a pravým koncem.
+		// drát je připojen oběma konci; výstup se bere mezi jezdcem a LEVÝM koncem (část R1).
 		// Na výstupu je VOLTMETR, který odebírá zanedbatelný proud → dělič naprázdno.
-		return { R1: R_DRAT * f, R2: R_DRAT * (1 - f), Uvystup: U * (1 - f) };
+		return { R1: R_DRAT * f, R2: R_DRAT * (1 - f), Uvystup: U * f };
 	}
 
 	function prekresli() {
@@ -135,6 +142,9 @@
 			popisP.setAttribute('x', (jx + (1 - f) * SIRKA / 2).toFixed(1));
 			popisP.textContent = f < 1 ? 'nezapojeno' : '';
 			pravy.setAttribute('opacity', '0');
+			kolej.setAttribute('d', 'M60 250 L460 250');
+			navrat.setAttribute('d', 'M460 206 L460 250');
+			uzel.setAttribute('opacity', '0');
 			zarovkaG.setAttribute('opacity', '1');
 			voltmetrG.setAttribute('opacity', '0');
 			udaj1.textContent = `R celkem = ${cz(v.R, 0)} Ω`;
@@ -154,13 +164,17 @@
 			popisP.setAttribute('x', (jx + (1 - f) * SIRKA / 2).toFixed(1));
 			popisP.textContent = f < 1 ? `R₂ = ${cz(v.R2, 0)} Ω` : '';
 			pravy.setAttribute('opacity', '1');
+			// vodič od voltmetru jde vnějškem k LEVÉMU konci drátu a nic nekříží
+			kolej.setAttribute('d', 'M60 250 L412 250');
+			navrat.setAttribute('d', 'M460 206 L460 280 L12 280 L12 96 L60 96');
+			uzel.setAttribute('opacity', '1');
 			zarovkaG.setAttribute('opacity', '0');
 			voltmetrG.setAttribute('opacity', '1');
 			udaj1.textContent = 'napětí na výstupu';
 			udaj2.textContent = `U = ${cz(v.Uvystup, 0)} V z 12 V`;
-			stavEl.textContent = f === 1
-				? 'Jezdec úplně vpravo: na výstupu zbylo 0 V. Potenciometr umí stáhnout napětí až na nulu — proto se jím dá ztlumit hlasitost do úplného ticha.'
-				: `Jezdec rozdělil drát na dvě části (R₁ = ${cz(v.R1, 0)} Ω a R₂ = ${cz(v.R2, 0)} Ω) a napětí zdroje se mezi ně rozdělilo: na výstup připadá ${cz(v.Uvystup, 0)} V z 12 V. Potenciometr reguluje NAPĚTÍ — takhle funguje ovládání hlasitosti, jasu nebo snímač polohy.`;
+			stavEl.textContent = f === 0
+				? 'Jezdec úplně vlevo: na výstupu je 0 V. Potenciometr umí stáhnout napětí až na nulu — proto se jím dá ztlumit hlasitost do úplného ticha.'
+				: `Jezdec rozdělil drát na dvě části (R₁ = ${cz(v.R1, 0)} Ω a R₂ = ${cz(v.R2, 0)} Ω) a napětí zdroje se mezi ně rozdělilo: na výstup (levá část R₁) připadá ${cz(v.Uvystup, 0)} V z 12 V. Potenciometr reguluje NAPĚTÍ — takhle funguje ovládání hlasitosti, jasu nebo snímač polohy.`;
 		}
 	}
 

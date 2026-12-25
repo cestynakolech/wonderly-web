@@ -19,8 +19,9 @@ console.log('— potenciometr: dělič NAPRÁZDNO (na výstupu je voltmetr, ne �
 let necele = 0;
 for (let k = 0; k <= 4; k++) { const U = svg.__potenciometr(k / 4).Uvystup; if (Math.abs(U - Math.round(U)) > 1e-9) necele++; }
 ok(necele === 0, `všechny 4 kroky jezdce dají celé volty (necelých: ${necele})`);
-ok(svg.__potenciometr(0).Uvystup === 12, 'jezdec vlevo → plných 12 V');
-ok(svg.__potenciometr(1).Uvystup === 0, 'jezdec vpravo → 0 V');
+// výklad: výstup se bere mezi jezdcem a LEVÝM koncem, posun k pravému konci napětí zvětšuje
+ok(svg.__potenciometr(0).Uvystup === 0, 'jezdec vlevo → 0 V');
+ok(svg.__potenciometr(1).Uvystup === 12, 'jezdec vpravo → plných 12 V');
 ok(svg.__potenciometr(0.5).Uvystup === 6, 'uprostřed → přesně polovina, 6 V');
 // NÁLEZ KONTROLORA: obě části drátu musí být zapojené a jejich součet je celý drát
 const p5 = svg.__potenciometr(0.5);
@@ -42,7 +43,7 @@ ok(r1.I > 0, 'reostatem proud teče i v krajní poloze — nedokáže ho vypnout
 ok(Math.abs(r1.jas - 0.04) < 0.001, `v krajní poloze zbyde jen ${(r1.jas * 100).toFixed(0)} % jasu (výkon, ne proud)`);
 
 console.log('\n— rozdíl obou zapojení (to je pointa) —');
-ok(svg.__potenciometr(1).Uvystup === 0 && svg.__reostat(1).I > 0,
+ok(svg.__potenciometr(0).Uvystup === 0 && svg.__reostat(1).I > 0,
   'potenciometr umí stáhnout na nulu, reostat ne — simulace ten rozdíl ukáže');
 
 console.log('\n— texty —');
@@ -77,6 +78,15 @@ klik('reostat');
 console.log('\n— schéma musí být UZAVŘENÝ obvod —');
 const svgText = zdroj.match(/<svg[\s\S]*?<\/svg>/)[0];
 ok(/M460 206 L460 250/.test(svgText), 'od spotřebiče vede vodič zpět na spodní kolejnici');
+klik('potenciometr');
+const d = (id) => prvky.get(id).atributy;
+ok(/L60 96$/.test(d('reo-navrat').d) && !/250/.test(d('reo-navrat').d) && d('reo-uzel').opacity === '1',
+  'potenciometr: voltmetr je připojený k LEVÉMU konci drátu, ne ke kolejnici');
+ok(d('reo-kolej').d === 'M60 250 L412 250' && d('reo-pravy').opacity === '1', 'potenciometr: kolejnice vede od zdroje jen k pravému konci drátu');
+nastavJezdec(0);
+ok(/^Jezdec úplně vlevo: na výstupu je 0 V/.test(stav.textContent), 'text o 0 V patří k levému kraji');
+klik('reostat');
+ok(d('reo-navrat').d === 'M460 206 L460 250' && d('reo-kolej').d === 'M60 250 L460 250' && d('reo-uzel').opacity === '0', 'po návratu k reostatu je žárovka zpět na kolejnici');
 
 console.log(chyby === 0 ? '\n✅ VŠE V POŘÁDKU' : `\n❌ CHYB: ${chyby}`);
 process.exit(chyby === 0 ? 0 : 1);

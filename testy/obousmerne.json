@@ -525,9 +525,9 @@
 		},
 		"simulace/reostat.mjs": {
 			"test": "testy/simulace/reostat.mjs (spouští testy/vsechny-simulace.mjs)",
-			"podvrh": "Ruční podvrh na KOPII mimo repo (otisk originálu e9e164dc… před i po shodný): ve funkci `potenciometr` se `Uvystup: U * (1 - f)` přepsalo na `Uvystup: U * f` — dělič napětí by fungoval obráceně (jezdec vlevo by dával 0 V místo 12 V). Test spadl na 3 kontrolách: „jezdec vlevo → plných 12 V“, „jezdec vpravo → 0 V“ a „potenciometr umí stáhnout na nulu, reostat ne“.",
+			"podvrh": "Dva ruční podvrhy na KOPII mimo repo (otisk originálu f551741c… před i po shodný): (1) ve funkci `potenciometr` se `Uvystup: U * f` přepsalo na `Uvystup: U * (1 - f)` — dělič by fungoval opačně než ve výkladu (jezdec vlevo by dával 12 V místo 0 V). Test spadl na 3 kontrolách: „jezdec vlevo → 0 V“, „jezdec vpravo → plných 12 V“ a „potenciometr umí stáhnout na nulu, reostat ne“. (2) Vodič od voltmetru se vrátil na spodní kolejnici místo k levému konci drátu — test spadl na kontrole „voltmetr je připojený k LEVÉMU konci drátu“.",
 			"zdravy": "Nad hotovou komponentou test hlásí „✅ VŠE V POŘÁDKU“ (exit 0).",
-			"overeno": "2026-08-22"
+			"overeno": "2026-12-25"
 		},
 		"simulace/souradnice.mjs": {
 			"test": "testy/simulace/souradnice.mjs (spouští testy/vsechny-simulace.mjs)",
