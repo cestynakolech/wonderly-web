@@ -11,9 +11,10 @@ const DVE = ['zasebou', 'vedle'], leva = (veta) => ({ zarovka: { nazev: 'Levá �
 const STYL = `.m3 .so-panel{display:grid;gap:.4rem}.m3 .so-radek{display:flex;flex-wrap:wrap;gap:.4rem}
 .m3 .so-pozor{margin:0;border:3px solid #c92a2a;border-radius:10px;background:#fff5f5;padding:.35rem .7rem;line-height:1.25}
 @media(min-width:1000px){.m3 .so-panel{grid-column:1/3}}
-/* posuvník rozložení hned pod kartou, aby byl při tažení vidět obraz */
-@media(max-width:999px){.m3 .so-panel,[data-m3=stavebnice-obvodu] .m3-dily,[data-m3=stavebnice-obvodu] .m3-postup{order:1}}
-@media(max-width:640px){[data-m3=stavebnice-obvodu] .m3-ovladani{order:2}.m3 .so-panel,[data-m3=stavebnice-obvodu] .m3-postup{order:3}[data-m3=stavebnice-obvodu] .m3-dily{order:4}}`;
+/* pod obrazem je hned posuvník rozložení (u zkratu nejdřív varování), aby byl při tažení vidět obraz; karta je až pod ovládáním */
+@media(max-width:999px){.m3 .so-panel{display:contents}[data-m3=stavebnice-obvodu] .m3-ovladani{order:0}[data-m3=stavebnice-obvodu] .m3-posuv{order:-1}[data-m3=stavebnice-obvodu] .m3-karta,.m3 .so-radek,[data-m3=stavebnice-obvodu] .m3-dily,[data-m3=stavebnice-obvodu] .m3-postup{order:1}}
+@media(max-width:999px) and (max-height:500px){.m3 .so-pozor{font-size:.8rem;padding:.15rem .5rem}} /* telefon na šířku: varování i posuvník se vejdou pod obraz */
+@media(max-width:640px){.m3 .so-radek,[data-m3=stavebnice-obvodu] .m3-postup{order:3}[data-m3=stavebnice-obvodu] .m3-dily{order:4}}`;
 
 export const popis = {
 	id: 'stavebnice-obvodu',

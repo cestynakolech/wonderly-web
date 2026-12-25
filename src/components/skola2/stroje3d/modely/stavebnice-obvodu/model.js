@@ -8,7 +8,7 @@ import { popis } from './popis.js';
 
 const SEDA = new Color('#ccd2d8'), ZAR = new Color('#ff8a1f'), ROZTEC = 0.85, RYCHLOST = 0.85; // šipky: rozestup, posun za sekundu při 200 mA
 const DOBA = { paka: 0.35, zavit: 1.2, taveni: 2.2 }, ZDVIH = 0.85;
-let ted = null, platno = null, deje = { I: 0, I1: 0, I2: 0, U1: 0, U2: 0, zkrat: false }, ovladace = null;
+let ted = null, platno = null, deje = { I: 0, I1: 0, I2: 0, U1: 0, U2: 0, zkrat: false }, ovladace = null, pamet = null, probuzeni = null; // pamet = žárovky a pojistka uspaného modelu, ostatní vrací karta
 
 const DVE = (v) => v === 'zasebou' || v === 'vedle', JDE_VYSROUBOVAT = (v) => v === 'jedna' || DVE(v), slozeno = (s) => s.rozlozeni < R.SLOZENO;
 
@@ -146,7 +146,7 @@ function postav(n) {
 		sroubuj(k) { zarovky[k].cil = zarovky[k].cil ? 0 : 1; stav.plan = null; if (ted.krok >= 0) n.zrusKrok(); n.zmena(); },
 		/** Pojistka se mění jen v odpojeném obvodu, proto se spínač otevře. */
 		novaPojistka() { stav.pojistka = true; stav.teplo = 0; stav.paka = 0; ted.bezi = stav.zapnuto = false; if (ted.krok >= 0) n.zrusKrok(); n.zmena(); },
-		stav: () => ({ varianta: ted.varianta, venku: zarovky.map((z) => z.cil), pojistka: stav.pojistka }),
+		stav: () => ({ varianta: ted.varianta, venku: zarovky.map((z) => z.cil), pojistka: stav.pojistka, teplo: stav.teplo }),
 	};
 	const kresliSipky = (s) => {
 		let i = 0; const nula = m4.clone().makeScale(0, 0, 0);
@@ -167,9 +167,12 @@ function postav(n) {
 		ted = s; const dt = s.omezeny ? 1e3 : s.dt; let hybe = false;
 		const novyKrok = s.krok >= 0 && s.vybrane !== volba; volba = s.vybrane;
 		if (s.varianta !== varianta) { // jiné zapojení se sestavuje s otevřeným spínačem a novou pojistkou
-			if (varianta !== null && s.krok < 0) { s.bezi = false; n.zrusKrok(); n.zmena(); } // jádro nechává vybrané díly přerušeného kroku, tady nesmí svítit
 			varianta = s.varianta; uZacatku(); stav.paka = 0; jen(sady, varianta); for (const p of Object.values(cesty).flat()) p.posun = 0;
 			zarovky.forEach((z, i) => { z.misto = Z.ZAROVKY[varianta][i] ?? [0, 0]; z.jas = 0; }); model.dily.find((d) => d.id === 'zarovka').stitekPosun = R.jmenovkaZarovky(varianta); amper.ukazuje = volt.ukazuje = 0;
+		}
+		if (probuzeni) { // první snímek po návratu na stránku: obvod je takový, jaký ho žák nechal
+			if (probuzeni.varianta === varianta) { stav.pojistka = probuzeni.pojistka; stav.teplo = probuzeni.teplo; stav.paka = s.bezi ? 1 : 0; zarovky.forEach((z, i) => { z.venku = z.cil = probuzeni.venku[i]; }); }
+			probuzeni = null;
 		}
 		if (novyKrok) { const q = popis.kroky[s.krok].nastav; stav.pojistka = true; stav.teplo = 0; for (const z of zarovky) z.cil = 0; s.bezi = q.zapnuto; stav.cas = 0; stav.plan = q.potom ?? null; }
 		else if (s.krok >= 0 && s.bezi !== stav.zapnuto) { n.zrusKrok(); n.zmena(); } // žák v kroku přepnul spínač: věta kroku už neplatí
@@ -206,16 +209,18 @@ function postav(n) {
 		if (s.krok >= 0) for (const [id, m] of materialy) if (!s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, 0.22); // v krocích jen mírně zešednou
 		kresliSipky(s);
 		model.ted = { ...deje, ...stav, venku: zarovky.map((z) => z.venku), jas: zarovky.map((z) => z.jas), ukazuje: [amper.ukazuje, volt.ukazuje] }; // pro zkoušky
-		const p = JSON.stringify(ovladace.stav()); if (p !== podpis) { podpis = p; ovladace.panel?.(); }
+		const p = JSON.stringify({ ...ovladace.stav(), teplo: 0 }); if (p !== podpis) { podpis = p; ovladace.panel?.(); }
 		return hybe;
 	};
 }
 
 /** Tlačítka pod modelem: vyšroubovat žárovku, vyměnit přepálenou pojistku. */
 function pripoj({ koren, scena, karta }) {
+	probuzeni = pamet; pamet = null;
 	const s = scena.stav, sloz = () => { if (s.rozlozeniCil > 0) scena.rozloz(0); }, zrus = () => { if (s.krok >= 0) scena.vyber(null); };
 	koren.addEventListener('click', (e) => { // rozložený obvod se před zavřením spínače a šroubováním žárovky složí
 		const b = e.target.closest('button'); if (!b) return;
+		if (b.dataset.varianta && b.dataset.varianta !== s.varianta) { scena.vyber(null); scena.chod(false); } // jiné zapojení začíná s otevřeným spínačem
 		if (['sloz', 'rozloz'].includes(b.dataset.akce)) zrus();
 		if ((b.dataset.akce === 'chod' && !s.bezi) || ['0', '1'].includes(b.dataset.so)) sloz();
 	}, true);
@@ -223,7 +228,7 @@ function pripoj({ koren, scena, karta }) {
 	const tl = (x) => koren.querySelector(`[data-so="${x}"]`), pozor = koren.querySelector('.so-pozor');
 	ovladace.panel = () => {
 		const { varianta, venku, pojistka } = ovladace.stav(), dve = DVE(varianta);
-		koren.querySelector('.so-panel').hidden = varianta === 'meridla'; pozor.hidden = varianta !== 'zkrat'; tl('pojistka').hidden = pojistka;
+		koren.querySelector('.so-panel').hidden = varianta === 'meridla'; pozor.hidden = varianta !== 'zkrat'; koren.querySelector('.m3-hlavni').classList.toggle('so-zkrat', varianta === 'zkrat'); tl('pojistka').hidden = pojistka;
 		[0, 1].forEach((i) => { const b = tl(i); b.hidden = !JDE_VYSROUBOVAT(varianta) || (i === 1 && !dve); b.textContent = (venku[i] ? 'Zašroubovat ' : 'Vyšroubovat ') + (dve ? ['levou', 'pravou'][i] : 'žárovku'); });
 	};
 	koren.addEventListener('click', (e) => { const co = e.target.closest('[data-so]')?.dataset.so; if (co === undefined) return; if (co === 'pojistka') ovladace.novaPojistka(); else ovladace.sroubuj(Number(co)); karta(); });
@@ -233,6 +238,7 @@ function pripoj({ koren, scena, karta }) {
 const CELE = [[-5, 0, -3.3], [5, 2.75, 3.1]];
 export const model = {
 	...popis, rychlost: 1, otacekNaCyklus: 1, postav, pripoj,
+	uklid() { pamet = probuzeni ?? ovladace.stav(); }, // probuzeni: usnul dřív, než se stihl překreslit
 	zaber() { const k = ted?.krok; return k === 2 ? [[-0.1, -0.1, -2.2], [2.1, 2.75, -1]] : R.zaber(ted?.varianta ?? popis.vychoziVarianta, ted?.rozlozeni ?? 0, CELE, platno?.clientWidth < 500); },
 	get pohled() { const p = ted?.krok === 2 ? [8, 14] : popis.pohled.slozeny; return { slozeny: p, rozlozeny: popis.pohled.rozlozeny }; },
 };
