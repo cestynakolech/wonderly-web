@@ -774,6 +774,12 @@
 			"zdravy": "Skutečný skript a styl Kviz.astro v Node VM: před odpovědí není vidět ani nehraje nic, po správné odpovědi jen tančící profesor, po špatné jen profesor lomící rukama; čtyři otázky za sebou. Pět poloh panelu vůči oknu: posun jen tehdy, když video není celé vidět, a pak přesně k celému panelu.",
 			"overeno": "2026-12-24"
 		},
+		"test-rozvrzeni.mjs": {
+			"test": "testy/test-rozvrzeni.mjs",
+			"podvrh": "Šest mutací musí selhat: rozvržení bez měření, neměřená zadní strana, klíč v původním pořadí, číslování zadní strany vždy od pěti, klíč bez převodu znaků, posunutý střih.",
+			"zdravy": "Skutečný inline skript v Node VM nad všemi podtématy (20 losování a výměny): žádný lístek nepřeteče čtvrtinu A4, písmo nejméně 8 pt, otázky 1 až 7 po sobě, klíč má celá zadání v tištěném pořadí. Výšku textu odhaduje model; skutečné zalomení měří prohlížeč.",
+			"overeno": "2026-12-25"
+		},
 		"kviz-vymena.mjs": {
 			"test": "testy/kviz-vymena.mjs",
 			"podvrh": "Mutace vynechávající výměnu B, míchající nezměněné otázky A a neodebírající náhradu z poolu musejí selhat. Mutace přiřazení klíče z = na ||= zamrazí první vykreslení a je odmítnuta porovnáním skutečného HTML klíče s aktuálními otázkami A/B po výměně. Šest CSS mutací: skryté obrázky (!important), skrytý obrazovkový arch, pevná čtvrtina s ořezem, chybějící nová stránka kopie, mobilní nulová výška a neviditelný předek jsou odmítnuty vyhodnocením kaskády.",

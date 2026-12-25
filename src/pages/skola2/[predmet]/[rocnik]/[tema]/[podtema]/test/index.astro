@@ -83,7 +83,8 @@ const POCET_V_TESTU = 7;
 				Z {otazky.length} procvičovacích otázek je náhodně vybráno {POCET_V_TESTU}. Na jednu A4 se
 				vejdou <strong>4 testy</strong> — <strong>horní dva jsou skupina A, dolní dva skupina B</strong>
 				(stejné otázky, ale navzájem zamíchané, aby sousedé neopisovali). Po vytištění list rozstříhej
-				na čtvrtiny. Přední strana má hlavičku a otázky 1–4, zadní strana otázky 5–7.
+				na čtvrtiny. Přední strana má hlavičku a obvykle otázky 1–4, zadní strana
+				zbytek. Dlouhé otázky se samy rozdělí tak, aby se vešly.
 			</p>
 			<p id="obrazkovy-tisk-info" hidden>Vybraný test obsahuje obrázky. Při tisku dostane každá ze čtyř kopií vlastní stránky s většími obrázky; testy se nestříhají na čtvrtiny. Dlouhý test může pokračovat na další stránce. Pro tento tisk zvol jednostranný tisk, měřítko 100 % a okraje „žádné“.</p>
 			<p id="ctvrtinovy-tisk-nastaveni">
@@ -149,6 +150,7 @@ const POCET_V_TESTU = 7;
 		<div id="arch-obrazky"></div>
 		<p class="oznaceni-archu" id="oznaceni-klice">3. stránka (klíč pro učitele)</p>
 		<div class="arch arch-klic" id="arch-klic"></div>
+		<div id="mira" aria-hidden="true"></div>
 
 		<script is:inline define:vars={{ otazky, POCET_V_TESTU, nazevTestu: podtema.nazev }}>
 			const zamichej = (pole) => {
@@ -180,17 +182,46 @@ const POCET_V_TESTU = 7;
 			};
 			const pripravVerzi = (vybrane) => zamichej(vybrane).map(pripravOtazku);
 
-			const listekPredni = (testove, skupina) =>
-				`<div class="listek"><div class="hlavicka">
+			const listekPredni = (testove, skupina, vzhled) =>
+				`<div class="listek${vzhled}"><div class="hlavicka">
 					<strong>Test: ${nazevTestu} — skupina ${skupina}</strong>
 					<span class="pole">Příjmení: ______________________</span>
 					<span class="pole">Datum: ____________</span>
-				</div>${testove.slice(0, 4).map(otazkaHtml).join('')}</div>`;
+				</div>${testove.map(otazkaHtml).join('')}</div>`;
 
-			const listekZadni = (testove, skupina) =>
-				`<div class="listek"><div class="hlavicka zadni-hlavicka"><strong>${nazevTestu} — skupina ${skupina} (pokračování)</strong></div>
-					${testove.slice(4).map((otazka, i) => otazkaHtml(otazka, i + 4)).join('')}
+			const listekZadni = (testove, skupina, vzhled, prvni) =>
+				`<div class="listek${vzhled}"><div class="hlavicka zadni-hlavicka"><strong>${nazevTestu} — skupina ${skupina} (pokračování)</strong></div>
+					${testove.map((otazka, i) => otazkaHtml(otazka, i + prvni)).join('')}
 					<p class="pocet-bodu">Počet bodů: ______ / ${vybrane.length}</p></div>`;
+
+			// #mira je čtvrtina A4 ve skutečné velikosti, měří tedy správně i na zamčené stránce a v úzkém okně.
+			const vejdeSe = (html) => {
+				const mira = document.getElementById('mira');
+				mira.innerHTML = html;
+				const vejde = !(mira.firstElementChild?.offsetHeight > mira.offsetHeight);
+				mira.innerHTML = '';
+				return vejde;
+			};
+
+			// Lístek se stříhá, takže nesmí přetéct: nejdřív se otázky jinak rozdělí nebo přehází, pak se
+			// zmenší mezery a teprve nakonec písmo (nejméně 8 pt).
+			const VZHLEDY = ['', ' tesny', ' tesny pismo-9', ' tesny pismo-85', ' tesny pismo-8'];
+			function rozvrhni(verze, skupina) {
+				let rozvrzeni;
+				for (const vzhled of VZHLEDY) {
+					let poradi = verze;
+					for (let pokus = 0; pokus < 20; pokus++) {
+						for (const naPredni of [4, 3, 5]) {
+							const predni = listekPredni(poradi.slice(0, naPredni), skupina, vzhled);
+							const zadni = listekZadni(poradi.slice(naPredni), skupina, vzhled, naPredni);
+							rozvrzeni = { poradi, predni, zadni };
+							if (vejdeSe(predni) && vejdeSe(zadni)) return rozvrzeni;
+						}
+						poradi = zamichej(verze);
+					}
+				}
+				return rozvrzeni;
+			}
 
 			// Otázka, jejíž SPRÁVNÁ odpověď je nejdelší, jde uhodnout bez znalosti látky.
 			// Na webu je takových 67 % (nález nezávislého auditu 31. 7. 2026), takže
@@ -241,6 +272,11 @@ const POCET_V_TESTU = 7;
 				</div>${testove.map(otazkaHtml).join('')}<p class="pocet-bodu">Počet bodů: ______ / ${testove.length}</p></section>`;
 
 			function vykresli() {
+				const a = rozvrhni(verzeA, 'A');
+				const b = rozvrhni(verzeB, 'B');
+				// Klíč i výměna otázek se řídí pořadím, které se opravdu vytiskne.
+				verzeA = a.poradi;
+				verzeB = b.poradi;
 				const maObrazky = vybrane.some((id) => Boolean(otazky[id].obrazek));
 				document.body.classList.toggle('test-s-obrazky', maObrazky);
 				document.getElementById('obrazkovy-tisk-info').hidden = !maObrazky;
@@ -255,17 +291,15 @@ const POCET_V_TESTU = 7;
 					? listekObrazkovy(verzeA, 'A') + listekObrazkovy(verzeA, 'A') + listekObrazkovy(verzeB, 'B') + listekObrazkovy(verzeB, 'B')
 					: '';
 				// horní řada lístků = skupina A, dolní řada = skupina B (na líci i rubu)
-				document.getElementById('arch-predni').innerHTML =
-					listekPredni(verzeA, 'A') + listekPredni(verzeA, 'A') + listekPredni(verzeB, 'B') + listekPredni(verzeB, 'B');
-				document.getElementById('arch-zadni').innerHTML =
-					listekZadni(verzeA, 'A') + listekZadni(verzeA, 'A') + listekZadni(verzeB, 'B') + listekZadni(verzeB, 'B');
+				document.getElementById('arch-predni').innerHTML = a.predni + a.predni + b.predni + b.predni;
+				document.getElementById('arch-zadni').innerHTML = a.zadni + a.zadni + b.zadni + b.zadni;
 
 				document.getElementById('arch-klic').innerHTML = `<div class="klic">
 					<h2>Klíč správných odpovědí — ${nazevTestu}</h2>
 					<h3>Skupina A</h3>
-					<ol>${verzeA.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${otazka.text}</li>`).join('')}</ol>
+					<ol>${verzeA.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${escapuj(otazka.text)}</li>`).join('')}</ol>
 					<h3>Skupina B</h3>
-					<ol>${verzeB.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${otazka.text}</li>`).join('')}</ol>
+					<ol>${verzeB.map((otazka) => `<li><strong>${otazka.spravne})</strong> — ${escapuj(otazka.text)}</li>`).join('')}</ol>
 					<p>Vygenerováno na wonderly.cz · Tento list dětem nedávat 🙂</p>
 				</div>`;
 			}
@@ -518,6 +552,28 @@ const POCET_V_TESTU = 7;
 				margin-top: 6mm;
 				font-weight: 600;
 			}
+			/* úspornější lístek pro dlouhé otázky; velikost čtvrtiny A4 se nemění */
+			.listek.tesny { padding: 6mm 7mm; line-height: 1.25; }
+			.tesny .hlavicka { flex-flow: row wrap; gap: 1.6mm 4mm; padding-bottom: 1.5mm; margin-bottom: 2mm; }
+			.tesny .hlavicka strong { flex-basis: 100%; }
+			.tesny .otazka { margin-bottom: 2mm; }
+			.tesny .zneni { margin-bottom: 0.5mm; }
+			.tesny .moznosti { gap: 0.3mm; }
+			.tesny .pocet-bodu { margin: 3mm 0 0; }
+			.pismo-9 { font-size: 9pt; }
+			.pismo-85 { font-size: 8.5pt; }
+			.pismo-8 { font-size: 8pt; }
+			#mira {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 105mm;
+				height: 148.5mm;
+				visibility: hidden;
+				pointer-events: none;
+			}
+			#mira .vymena-otazky { display: none; }
+			#mira .listek > :last-child { margin-bottom: 0; }
 			.arch-klic {
 				display: block;
 			}
@@ -607,7 +663,7 @@ const POCET_V_TESTU = 7;
 					transform: none;
 					margin-bottom: 1.5rem;
 				}
-				.listek { padding: 1rem; font-size: 1rem; }
+				.arch .listek { padding: 1rem; font-size: 1rem; }
 				.test-obrazek { max-height: 24rem; }
 				.klic { padding: 1rem; }
 				.obrazkovy-test { padding: 1rem; font-size: 1rem; }
