@@ -76,6 +76,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost': ['krystal-kremiku'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda': ['krystal-kremiku--dioda'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
+	'fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu': ['alternator--graf'],
 	'fyzika/9-rocnik/jaderna-fyzika/radioaktivita': ['radioaktivni-zareni'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor': ['elektromotor'],
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny': ['elektromotor', 'alternator'],

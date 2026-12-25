@@ -3,7 +3,8 @@ import { InstancedMesh, ConeGeometry, CylinderGeometry, BoxGeometry, ExtrudeGeom
 import { geometrie } from '../../jadro/scena.js';
 import { TAU, CIVKY, POMALU, RYCHLE, DILKU, pole, napeti, posunNaboje } from './fyzika.js';
 import { vytvorGraf } from './graf.js';
-import { popis } from './popis.js';
+import { popis, popisPro } from './popis.js';
+import { nastavGraf } from './perioda.js';
 
 const PI = Math.PI, L = 1.1; // L = půl délky statoru i rotoru
 const JADRO = 0.38, R_VNITRNI = 1.12, R_PRSTENEC = 2.2, R_VNEJSI = 2.62;
@@ -34,8 +35,9 @@ function zavit(a, b, r, tl) {
 	return { pos, nor, idx };
 }
 
-function postav(n) {
-	const zelezo = { kov: 0.7, drsnost: 0.45 }, m = new Matrix4(), m2 = new Matrix4();
+/** Díly, šipky a popisky; civek = 3, nebo 1 (nastavení graf). Vrací rotor, kliku a kreslení šipek. */
+function stavba(n, civek = 3) {
+	const mista = CIVKY.slice(0, civek), zelezo = { kov: 0.7, drsnost: 0.45 }, m = new Matrix4(), m2 = new Matrix4();
 	const krivka = (body, napnuti) => new CatmullRomCurve3(body.map((q) => new Vector3(...q)), false, 'catmullrom', napnuti);
 
 	// ── 1 stator: prstenec, podstavec a ložisko hřídele ──
@@ -52,8 +54,8 @@ function postav(n) {
 		for (const q of [bod(1.2, kraj), [JADRO, 1.33], [JADRO, 2.16], [0, R_PRSTENEC - 0.005], [-JADRO, 2.16], [-JADRO, 1.33], bod(1.2, -kraj)]) s.lineTo(...q);
 		return new ExtrudeGeometry(s, { depth: 2 * L, bevelEnabled: false }).translate(0, 0, -L);
 	};
-	const barvy = ['#f08c4a', '#b197fc', '#69b87a'], soustavy = CIVKY.map(soustava);
-	CIVKY.forEach((_, i) => {
+	const barvy = ['#f08c4a', '#b197fc', '#69b87a'], soustavy = mista.map(soustava);
+	mista.forEach((_, i) => {
 		const id = ID[i], S = soustavy[i], drat = n.material(id, barvy[i], { kov: 0.35, drsnost: 0.4 }), svorka = n.material(id, '#d8b24a', { kov: 0.9, drsnost: 0.3 });
 		n.pridej(id, tvarJadra().applyMatrix4(S), n.material(id, '#8d979f', zelezo));
 		for (const v of [0.06, 0.16]) { // dvě vrstvy po osmi závitech
@@ -97,7 +99,7 @@ function postav(n) {
 		const a = okruh[i], b = okruh[(i + 1) % okruh.length], d = delky[i + 1] - delky[i], k = (s - delky[i]) / d;
 		return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, (b[0] - a[0]) / d, (b[1] - a[1]) / d];
 	};
-	const sipky = CIVKY.map((_, i) => {
+	const sipky = mista.map((_, i) => {
 		const g = n.efekt(new Group()), telo = new Mesh(new CylinderGeometry(0.075, 0.075, 1, 12), poleM), hrot = new Mesh(new ConeGeometry(0.2, 0.36, 18), poleM);
 		g.add(telo, hrot);
 		g.applyMatrix4(soustavy[i].clone().multiply(new Matrix4().makeTranslation(0, 1.72, L + 0.55)));
@@ -106,12 +108,40 @@ function postav(n) {
 		return { g, telo, hrot, proud };
 	});
 	const slozeno = (s) => s.rozlozeni < 0.02;
-	CIVKY.forEach((u, i) => n.popisek(`cívka ${i + 1}`, [-L - 0.05, 2.45 * Math.cos(u - 0.52), 2.45 * Math.sin(u - 0.52)], ['#b93c08', '#5f3dc4', '#237032'][i], slozeno));
+	mista.forEach((u, i) => n.popisek(civek > 1 ? `cívka ${i + 1}` : 'cívka', [-L - 0.05, 2.45 * Math.cos(u - 0.52), 2.45 * Math.sin(u - 0.52)], ['#b93c08', '#5f3dc4', '#237032'][i], slozeno));
+
+	const smer = new Vector3(), bok = new Vector3(), ven = new Vector3(0, 1, 0), nahoru = new Vector3();
+	/** otacky = ot/s, sila 0 až 1 (rozběh), nejvic = otáčky, při kterých jsou šipky proudu největší */
+	const ukazSipky = (s, otacky, sila, nejvic = RYCHLE) => {
+		const ukaz = slozeno(s) && s.proud;
+		sipky.forEach(({ g, telo, hrot, proud }, i) => {
+			// délka šipky = jak silné pole cívkou prochází
+			const f = pole(s.uhel, i), d = 1.05 * Math.abs(f), z = Math.sign(f) || 1, h = Math.min(1, Math.abs(f) * 2);
+			g.visible = ukaz && Math.abs(f) > 0.03;
+			telo.scale.y = Math.max(0.001, d - 0.3 * h); telo.position.y = -z * 0.15 * h;
+			hrot.scale.setScalar(Math.max(0.001, h)); hrot.position.y = z * (d / 2 - 0.18 * h); hrot.rotation.z = z > 0 ? 0 : PI;
+			// šipky proudu: velikost podle napětí, posun podle prošlého náboje
+			const u = (napeti(s.uhel, otacky, i) / (DILKU * nejvic)) * sila, v = Math.sign(u) || 1, k = Math.min(1.25, 1.5 * Math.sqrt(Math.abs(u)));
+			proud.visible = ukaz && Math.abs(u) > 0.015;
+			if (!proud.visible) return;
+			for (let j = 0; j < KUZELU * RADY.length; j++) {
+				const [a, b, da, db] = naOkruhu(((j % KUZELU) / KUZELU) * obvod + 0.35 * posunNaboje(s.uhel, i));
+				smer.set(da * v, 0, db * v); bok.crossVectors(smer, ven);
+				m2.makeBasis(bok.multiplyScalar(k), smer.multiplyScalar(k), nahoru.copy(ven).multiplyScalar(k)).setPosition(a, RADY[Math.floor(j / KUZELU)], b);
+				proud.setMatrixAt(j, m.copy(soustavy[i]).multiply(m2));
+			}
+			proud.instanceMatrix.needsUpdate = true;
+		});
+	};
+	return { rotor, klika, ukazSipky };
+}
+
+function postav(n) {
+	const { rotor, klika, ukazSipky } = stavba(n);
 
 	// ── voltmetr a graf ──
 	let ukazka = false, krokMinule = -1, cyklyMinule = 0, minule = null, prvni = true;
 	const graf = vytvorGraf((rychle) => { model.rychlost = rychle ? RYCHLE : POMALU; if (minule) graf.ukaz({ ...minule, otacky: model.rychlost }); });
-	const smer = new Vector3(), bok = new Vector3(), ven = new Vector3(0, 1, 0), nahoru = new Vector3();
 
 	return function obnov(s) {
 		if (prvni) { // bez pohybu skočí krok rovnou na konec svého úseku, tam platí jeho věta
@@ -131,26 +161,11 @@ function postav(n) {
 		minule = { uhel: s.uhel, cykly: s.cykly, vykon: s.vykon, otacky: model.rychlost, rezim, civka: s.vybrane.length === 1 ? Math.max(0, ID.indexOf(s.vybrane[0])) : 0, vsechny: s.krok === 5 };
 		graf.ukaz(minule);
 
-		const ukaz = slozeno(s) && s.proud, sila = rezim === 'stoji' ? 0 : rezim === 'rozbeh' ? s.vykon : 1;
-		sipky.forEach(({ g, telo, hrot, proud }, i) => {
-			// délka šipky = jak silné pole cívkou prochází
-			const f = pole(s.uhel, i), d = 1.05 * Math.abs(f), z = Math.sign(f) || 1, h = Math.min(1, Math.abs(f) * 2);
-			g.visible = ukaz && Math.abs(f) > 0.03;
-			telo.scale.y = Math.max(0.001, d - 0.3 * h); telo.position.y = -z * 0.15 * h;
-			hrot.scale.setScalar(Math.max(0.001, h)); hrot.position.y = z * (d / 2 - 0.18 * h); hrot.rotation.z = z > 0 ? 0 : PI;
-			// šipky proudu: velikost podle napětí, posun podle prošlého náboje
-			const u = (napeti(s.uhel, model.rychlost, i) / (DILKU * RYCHLE)) * sila, v = Math.sign(u) || 1, k = Math.min(1.25, 1.5 * Math.sqrt(Math.abs(u)));
-			proud.visible = ukaz && Math.abs(u) > 0.015;
-			if (!proud.visible) return;
-			for (let j = 0; j < KUZELU * RADY.length; j++) {
-				const [a, b, da, db] = naOkruhu(((j % KUZELU) / KUZELU) * obvod + 0.35 * posunNaboje(s.uhel, i));
-				smer.set(da * v, 0, db * v); bok.crossVectors(smer, ven);
-				m2.makeBasis(bok.multiplyScalar(k), smer.multiplyScalar(k), nahoru.copy(ven).multiplyScalar(k)).setPosition(a, RADY[Math.floor(j / KUZELU)], b);
-				proud.setMatrixAt(j, m.copy(soustavy[i]).multiply(m2));
-			}
-			proud.instanceMatrix.needsUpdate = true;
-		});
+		ukazSipky(s, model.rychlost, rezim === 'stoji' ? 0 : rezim === 'rozbeh' ? s.vykon : 1);
 	};
 }
 
 export const model = { ...popis, rychlost: POMALU, otacekNaCyklus: 1, postav };
+
+/** Nastavení „graf“: jedna cívka a bod, který kreslí sinusoidu podle polohy rotoru. */
+export const modelPro = (nastaveni) => (nastaveni === 'graf' ? nastavGraf(popisPro(nastaveni), stavba) : model);

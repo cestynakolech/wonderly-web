@@ -1,5 +1,6 @@
 // Alternátor: všechny texty, rozložení dílů a kroky. Bez three.js, aby šly použít i při sestavení stránky.
 import { nahrada } from './nahrada.js';
+import { popisGraf } from './popis-graf.js';
 
 const CIVKY = ['civka1', 'civka2', 'civka3'];
 export const popis = {
@@ -43,3 +44,6 @@ export const popis = {
 	pohled: { slozeny: [-61, 12], rez: [-38, 14], rozlozeny: [-14, 8] }, // [natočení, výška] ve stupních
 	nahrada,
 };
+
+/** Nastavení „graf“ patří podtématu Vlastnosti střídavého proudu. */
+export const popisPro = (nastaveni) => (nastaveni === 'graf' ? popisGraf : popis);
