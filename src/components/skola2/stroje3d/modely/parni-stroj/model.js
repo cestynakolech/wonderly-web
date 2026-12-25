@@ -23,6 +23,7 @@ const ctverec = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
 // názvy trubek jsou vidět jen při pohledu zepředu: z boku a zezadu by se kryly mezi sebou i s tlačítky
 let ovl = null;
+let ceka = null; // co se zastavilo vypnutím páry a po zapnutí se má zase rozjet: 'chod' nebo 'krok' (platí i po uspání modelu)
 const zepredu = () => { const az = ovl?.getAzimuthalAngle() ?? 0; return az > -0.6 && az < 0.42; };
 
 function postav(n) {
@@ -251,7 +252,7 @@ function postav(n) {
 	const stroj = (s) => s.varianta === 'stroj', turb = (s) => !stroj(s), jdePara = (s) => s.proud && slozeno(s), klidne = (s) => s.rychlost < 2 || s.vykon === 0;
 	n.popisek('pára z kotle', [CX - 1.15, 4.2, 0], '#b03a06', (s) => stroj(s) && jdePara(s) && zepredu());
 	n.popisek('použitá pára', [CX + 2.0, 4.2, 0], '#44586a', (s) => stroj(s) && jdePara(s) && zepredu());
-	const jede = (s) => s.vykon > 0 || (s.krok >= 0 && (s.omezeny || !!popis.kroky[s.krok].faze)), // po Zastavit šipky zmizí, ve stojícím kroku ukazují směr
+	const jede = (s) => s.vykon > 0 || (s.krok >= 0 && s.proud && (s.omezeny || !!popis.kroky[s.krok].faze)), // po Zastavit šipky zmizí, ve stojícím kroku ukazují směr
 		 tlaci = (s, k) => { const a = s.faze * 360; return stroj(s) && jdePara(s) && klidne(s) && jede(s) && (k < 0 ? a > 14 && a < 166 : a > 194 && a < 346); };
 	n.popisek('pára tlačí doprava', [CX, -1.6, 0.8], '#b03a06', (s) => tlaci(s, -1));
 	n.popisek('pára tlačí doleva', [CX, -1.6, 0.8], '#b03a06', (s) => tlaci(s, 1));
@@ -344,5 +345,24 @@ const strana0 = (q, a) => (q.strana < 0 ? a : (a + 180) % 360);
 
 export const model = {
 	...popis, rychlost: 0.4, otacekNaCyklus: 1, postav,
-	pripoj({ scena }) { ovl = scena.ovl; },
+	pripoj({ scena }) {
+		ovl = scena.ovl;
+		// bez páry se nic netočí: vypnutá pára nechá stroj i turbínu doběhnout, Spustit a kroky ji samy zapnou
+		const s = scena.stav, { chod, proud, krok } = scena, sParou = () => { ceka = null; if (!s.proud) proud(true); };
+		scena.chod = (b) => { if (b) sParou(); chod(b); };
+		scena.krok = (i) => { sParou(); krok(i); };
+		scena.proud = (b) => {
+			const k = scena.krokTed(s.krok), co = ceka;
+			proud(b);
+			if (b) {
+				ceka = null;
+				if (co === 'chod') chod(true); else if (co === 'krok' && k?.faze) krok(s.krok);
+			} else if (s.bezi) { ceka = 'chod'; chod(false); }
+			else if (!s.vykon) {
+				const jel = k?.faze && !s.omezeny && Math.abs(s.faze - k.stoj) > 0.001; // krok ještě nedojel na své místo
+				chod(false);
+				if (jel) { ceka = 'krok'; s.vykon = Math.min(1, (k.stoj - k.faze[0]) / k.trvani / (model.rychlost * s.rychlost)); } // doběh z rychlosti kroku
+			}
+		};
+	},
 };
