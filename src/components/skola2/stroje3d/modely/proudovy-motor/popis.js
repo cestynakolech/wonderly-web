@@ -10,6 +10,8 @@ export const popis = {
 	proud: 'Proud vzduchu',
 	proudJde: (s) => s.rozlozeni < 0.02 && (s.vykon > 0.02 || s.krok >= 0), // kdy je v modelu proud vidět
 	// rozlozeni = posun [x, y, z] při úplném rozložení; odkryj = které díly zprůhlednit, aby byl vybraný díl vidět
+	// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; pod ním karta a teprve potom ostatní tlačítka
+	panel: '<style>@media(max-width:999px){[data-m3=proudovy-motor] .m3-hlavni{display:flex;flex-wrap:wrap;column-gap:.5rem}[data-m3=proudovy-motor] .m3-hlavni>*{flex:0 0 100%;min-width:0;box-sizing:border-box}[data-m3=proudovy-motor] .m3-varianta{order:-3}[data-m3=proudovy-motor] .m3-scena{order:-2;flex-basis:calc(100% - 6px);box-sizing:content-box}[data-m3=proudovy-motor] .m3-ovladani{display:contents}[data-m3=proudovy-motor] .m3-posuv{flex:0 0 100%;order:-1}}@media(max-width:640px){[data-m3=proudovy-motor] .m3-scena{flex-basis:calc(100vw - 16px);box-sizing:border-box}[data-m3=proudovy-motor] .m3-ovladani>*{order:3}[data-m3=proudovy-motor] .m3-posuv{order:-1}}@media(max-width:340px){[data-m3=proudovy-motor] .m3-posuv{gap:.3rem}[data-m3=proudovy-motor] .m3-posuv button{padding:.3rem .2rem}[data-m3=proudovy-motor] .m3-dily{grid-template-columns:1fr}}</style>',
 	dily: [
 		{ id: 'plast', nazev: 'Plášť', pohyb: 'stojí', barva: '#dfe5ea', rozlozeni: [-10.0, 0, 0], stitek: 'nahore',
 			veta: 'Vnější obal vede vzduch do motoru a chrání díly uvnitř.' },

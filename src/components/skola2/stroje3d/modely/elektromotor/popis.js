@@ -11,6 +11,8 @@ export const popis = {
 	zjednoduseni: 'Model je zjednodušený: chybí skříň a ložiska, která drží hřídel. Skutečný motor má často víc cívek a točí se mnohem rychleji.',
 	popisObrazu: 'Trojrozměrný model stejnosměrného elektromotoru. Cívka na hřídeli se otáčí mezi pólem N vlevo a pólem S vpravo. Vpředu je komutátor s kartáčky a zdroj.',
 	proud: 'Šipky',
+	// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; pod ním karta a teprve potom ostatní tlačítka
+	panel: '<style>@media(max-width:999px){[data-m3=elektromotor] .m3-hlavni{display:flex;flex-wrap:wrap;column-gap:.5rem}[data-m3=elektromotor] .m3-hlavni>*{flex:0 0 100%;min-width:0;box-sizing:border-box}[data-m3=elektromotor] .m3-varianta{order:-3}[data-m3=elektromotor] .m3-scena{order:-2;flex-basis:calc(100% - 6px);box-sizing:content-box}[data-m3=elektromotor] .m3-ovladani{display:contents}[data-m3=elektromotor] .m3-posuv{flex:0 0 100%;order:-1}}@media(max-width:640px){[data-m3=elektromotor] .m3-hlavni{column-gap:.3rem}[data-m3=elektromotor] .m3-scena{flex-basis:calc(100vw - 16px);box-sizing:border-box}[data-m3=elektromotor] .m3-ovladani>*{order:3}[data-m3=elektromotor] .m3-posuv{order:-1}}@media(max-width:340px){[data-m3=elektromotor] .m3-posuv{gap:.3rem}[data-m3=elektromotor] .m3-posuv button{padding:.3rem .2rem}[data-m3=elektromotor] .m3-dily{grid-template-columns:1fr}}</style>',
 	dily: [
 		{ id: 'stator', nazev: 'Stator', pohyb: 'stojí', barva: '#e8a0a0', rozlozeni: [0, 0, -7.4], stitek: 'nahore',
 			veta: 'Pevná část motoru s magnetem. Indukční čáry míří od severního pólu N k jižnímu pólu S.' },

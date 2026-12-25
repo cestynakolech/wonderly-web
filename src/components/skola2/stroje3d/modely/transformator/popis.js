@@ -11,7 +11,9 @@ export const popis = {
 	proud: 'Pole a proud',
 	textChodu: ['▶ Zapnout', '■ Vypnout'],
 	// telefon: sedm kroků i „Další“ v jednom řádku, aby posuvník zůstal u modelu
-	panel: '<style>@media (max-width:640px){[data-m3=transformator] .m3-postup{flex-wrap:nowrap}[data-m3=transformator] .m3-postup ol{flex-basis:0}[data-m3=transformator] .m3-postup>button{padding:.3rem .35rem;white-space:nowrap}}</style>',
+	panel: '<style>@media (max-width:640px){[data-m3=transformator] .m3-postup{flex-wrap:nowrap}[data-m3=transformator] .m3-postup ol{flex-basis:0}[data-m3=transformator] .m3-postup>button{padding:.3rem .35rem;white-space:nowrap}}'
+		// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; pod ním karta a teprve potom ostatní tlačítka
+		+ '@media(max-width:999px){[data-m3=transformator] .m3-hlavni{display:flex;flex-wrap:wrap;column-gap:.5rem}[data-m3=transformator] .m3-hlavni>*{flex:0 0 100%;min-width:0;box-sizing:border-box}[data-m3=transformator] .m3-varianta{order:-3}[data-m3=transformator] .m3-scena{order:-2;flex-basis:calc(100% - 6px);box-sizing:content-box}[data-m3=transformator] .m3-ovladani{display:contents}[data-m3=transformator] .m3-posuv{flex:0 0 100%;order:-1}}@media(max-width:640px){[data-m3=transformator] .m3-scena{flex-basis:calc(100vw - 16px);box-sizing:border-box}[data-m3=transformator] .m3-ovladani>*{order:3}[data-m3=transformator] .m3-posuv{order:-1}}@media(max-width:340px){[data-m3=transformator] .m3-posuv{gap:.3rem}[data-m3=transformator] .m3-posuv button{padding:.3rem .2rem}[data-m3=transformator] .m3-dily{grid-template-columns:1fr}}</style>',
 	chodRusiKrok: true,
 	proudJde: (s) => s.rozlozeni < 0.02 && (s.vykon > 0 || s.bezi || s.krok >= 0),
 	nazevVariant: 'Co připojíme',

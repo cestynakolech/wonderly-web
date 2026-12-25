@@ -30,6 +30,8 @@ export const popis = {
 		},
 	],
 	rychlosti: [{ nazev: 'Pomalu', nasobek: 0.4 }, { nazev: 'Středně', nasobek: 1, vychozi: true }, { nazev: 'Rychle', nasobek: 2.5 }],
+	// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; pod ním karta a teprve potom ostatní tlačítka
+	panel: '<style>@media(max-width:999px){[data-m3=spalovaci-motor] .m3-hlavni{display:flex;flex-wrap:wrap;column-gap:.5rem}[data-m3=spalovaci-motor] .m3-hlavni>*{flex:0 0 100%;min-width:0;box-sizing:border-box}[data-m3=spalovaci-motor] .m3-varianta{order:-3}[data-m3=spalovaci-motor] .m3-scena{order:-2;flex-basis:calc(100% - 6px);box-sizing:content-box}[data-m3=spalovaci-motor] .m3-ovladani{display:contents}[data-m3=spalovaci-motor] .m3-posuv{flex:0 0 100%;order:-1}}@media(max-width:640px){[data-m3=spalovaci-motor] .m3-scena{flex-basis:calc(100vw - 16px);box-sizing:border-box}[data-m3=spalovaci-motor] .m3-ovladani>*{order:3}[data-m3=spalovaci-motor] .m3-posuv{order:-1}}@media(max-width:340px){[data-m3=spalovaci-motor] .m3-posuv{gap:.3rem}[data-m3=spalovaci-motor] .m3-posuv button{padding:.3rem .2rem}[data-m3=spalovaci-motor] .m3-dily{grid-template-columns:1fr}}</style>',
 	dily: [
 		{ id: 'valec', nazev: 'Pracovní válec', pohyb: 'stojí', barva: '#c3ccd3', rozlozeni: [0, 0, 0], stitek: 'nahore', stitekPosun: [5.3, 0, 0],
 			veta: 'Prostor, kde se palivo spaluje. Nahoře má sací a výfukový otvor.' },

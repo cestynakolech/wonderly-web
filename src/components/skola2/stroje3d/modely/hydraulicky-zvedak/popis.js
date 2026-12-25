@@ -15,6 +15,8 @@ export const popis = {
 	],
 	vychoziVarianta: 'ctyri',
 	rezNaZacatku: true,
+	// do 999 px: posuvník rozložení hned pod obrazem, aby byl při tažení vidět model; pod ním karta a teprve potom ostatní tlačítka
+	panel: '<style>@media(max-width:999px){[data-m3=hydraulicky-zvedak] .m3-hlavni{display:flex;flex-wrap:wrap;column-gap:.5rem}[data-m3=hydraulicky-zvedak] .m3-hlavni>*{flex:0 0 100%;min-width:0;box-sizing:border-box}[data-m3=hydraulicky-zvedak] .m3-varianta{order:-3}[data-m3=hydraulicky-zvedak] .m3-scena{order:-2;flex-basis:calc(100% - 6px);box-sizing:content-box}[data-m3=hydraulicky-zvedak] .m3-ovladani{display:contents}[data-m3=hydraulicky-zvedak] .m3-posuv{flex:0 0 100%;order:-1}}@media(max-width:640px){[data-m3=hydraulicky-zvedak] .m3-scena{flex-basis:calc(100vw - 16px);box-sizing:border-box}[data-m3=hydraulicky-zvedak] .m3-ovladani>*{order:3}[data-m3=hydraulicky-zvedak] .m3-posuv{order:-1}}@media(max-width:340px){[data-m3=hydraulicky-zvedak] .m3-posuv{gap:.3rem}[data-m3=hydraulicky-zvedak] .m3-posuv button{padding:.3rem .2rem}[data-m3=hydraulicky-zvedak] .m3-dily{grid-template-columns:1fr}}</style>',
 	dily: [
 		{ id: 'maly', nazev: 'Malý píst', pohyb: 'jede dolů', barva: '#51b36b', rozlozeni: [0, 0.95, 0], stitek: 'nahore', odkryj: ['nadoby'],
 			veta: 'Tlačíme na něj malou silou F₁. V kapalině pod ním tím vzniká tlak.' },
