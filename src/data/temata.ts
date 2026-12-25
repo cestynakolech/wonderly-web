@@ -5064,6 +5064,12 @@ export const temata: Record<string, Tema[]> = {
 						},
 						{
 							druh: 'video',
+							nazev: 'Roční shrnutí — 2. díl',
+							cesta: '/media/fyzika/9-rocnik/shrnuti/rocni-shrnuti/rocni-shrnuti-9-dialog2.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
+						{
+							druh: 'video',
 							nazev: 'Roční shrnutí — 3. díl',
 							cesta: '/media/fyzika/9-rocnik/shrnuti/rocni-shrnuti/rocni-shrnuti-9-dialog3.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
