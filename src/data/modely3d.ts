@@ -27,6 +27,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon': ['hydraulicky-zvedak'],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/atmosfericky-tlak': ['tlakomery'],
 	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/pretlak-podtlak-vakuum': ['tlakomery--manometr'],
+	'fyzika/7-rocnik/atmosfera-a-tlak-vzduchu/meteorologie-a-mereni-tlaku': ['meteostanice'],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda': ['ponorka'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla': ['opticke-vlakno'],
 	'fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo': ['opticka-lavice'],
