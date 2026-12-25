@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M26,138 Q33,134 41,122 Q48.55,101 70,101 Q91.45,101 99,122 Q107,134 114,138 Q107,142 99,154 Q91.45,175 70,175 Q48.55,175 41,154 Q33,142 26,138 Z" fill="#fcc419" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round" />
+  <ellipse cx="70" cy="138" rx="26" ry="29" fill="#fff3bf" stroke="#ffffff" stroke-width="2" />
+  <path d="M126,138 Q133,134 141,122 Q148.55,101 170,101 Q191.45,101 199,122 Q207,134 214,138 Q207,142 199,154 Q191.45,175 170,175 Q148.55,175 141,154 Q133,142 126,138 Z" fill="#fcc419" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round" />
+  <ellipse cx="170" cy="138" rx="26" ry="29" fill="#fff3bf" stroke="#ffffff" stroke-width="2" />
+  <rect x="62" y="64" width="16" height="70" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2.5" />
+  <rect x="162" y="64" width="16" height="70" rx="0" fill="#e8893c" stroke="#2b2a26" stroke-width="2.5" />
+  <path d="M88,24 L70,24 L70,64" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M152,24 L170,24 L170,64" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="88" y="6" width="64" height="36" rx="7" fill="#4dabf7" stroke="#2b2a26" stroke-width="3" />
+  <rect x="96" y="12" width="48" height="24" rx="3" fill="#e6fcf5" stroke="#2b2a26" stroke-width="1.5" />
+  <text x="120" y="32" font-size="23" font-weight="bold" fill="#2b2a26" text-anchor="middle">?</text>
+  <text x="31" y="84" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">zinek</text>
+  <text x="208" y="84" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">měď</text>
+</svg>

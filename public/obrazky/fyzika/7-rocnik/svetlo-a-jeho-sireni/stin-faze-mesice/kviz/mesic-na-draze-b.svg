@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M22,128.1 L27,136.8" stroke="#f08c00" stroke-width="4" stroke-linecap="round" />
+  <path d="M38.1,112 L46.8,117" stroke="#f08c00" stroke-width="4" stroke-linecap="round" />
+  <path d="M44,90 L54,90" stroke="#f08c00" stroke-width="4" stroke-linecap="round" />
+  <path d="M38.1,68 L46.8,63" stroke="#f08c00" stroke-width="4" stroke-linecap="round" />
+  <path d="M22,51.9 L27,43.2" stroke="#f08c00" stroke-width="4" stroke-linecap="round" />
+  <circle cx="0" cy="90" r="36" fill="#ffd43b" stroke="#f08c00" stroke-width="3" />
+  <text x="37" y="172" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle" stroke="#f8f9fa" stroke-width="5" paint-order="stroke">Slunce</text>
+  <circle cx="146" cy="90" r="60" fill="none" stroke="#868e96" stroke-width="2.5" stroke-dasharray="7 6" />
+  <circle cx="146" cy="90" r="18" fill="#74c0fc" stroke="#1971c2" stroke-width="3" />
+  <text x="146" y="128" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle" stroke="#f8f9fa" stroke-width="5" paint-order="stroke">Země</text>
+  <circle cx="86" cy="90" r="12" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <text x="94" y="68" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="middle" stroke="#f8f9fa" stroke-width="5" paint-order="stroke">Měsíc</text>
+</svg>

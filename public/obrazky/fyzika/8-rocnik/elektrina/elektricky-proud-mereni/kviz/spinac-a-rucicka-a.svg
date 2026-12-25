@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M28,146 L12,146 L12,56 L32,56" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M96,56 L146,56" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M186,56 L228,56 L228,146 L200,146" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M140,146 L160,146" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="166" cy="27" r="20" fill="#dee2e6" stroke="#2b2a26" stroke-width="2.5" />
+  <rect x="158" y="45" width="16" height="8" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="146" y="51" width="40" height="12" rx="3" fill="#e9ecef" stroke="#2b2a26" stroke-width="2" />
+  <rect x="28" y="137" width="12" height="18" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="128" y="137" width="12" height="18" rx="0" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <rect x="38" y="130" width="46" height="32" rx="0" fill="#a14a12" stroke="#2b2a26" stroke-width="2" />
+  <rect x="84" y="130" width="46" height="32" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+  <path d="M53,146 L69,146" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M61,138 L61,154" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M99,146 L115,146" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <rect x="152" y="154" width="56" height="7" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="1" />
+  <rect x="155" y="139" width="10" height="17" rx="0" fill="#d29b52" stroke="#2b2a26" stroke-width="1.5" />
+  <rect x="195" y="139" width="10" height="17" rx="0" fill="#d29b52" stroke="#2b2a26" stroke-width="1.5" />
+  <g transform="rotate(-42 160 142)">
+  <rect x="157" y="138" width="48" height="7" rx="2" fill="#e0b46e" stroke="#2b2a26" stroke-width="1.5" />
+  <rect x="204" y="135" width="14" height="13" rx="5" fill="#495057" stroke="#2b2a26" stroke-width="1.5" />
+  </g>
+  <rect x="32" y="32" width="64" height="48" rx="7" fill="#4dabf7" stroke="#2b2a26" stroke-width="3" />
+  <rect x="37" y="37" width="54" height="38" rx="4" fill="#ffffff" stroke="#2b2a26" stroke-width="1" />
+  <path d="M42.3494,58.5 L38.0192,56" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M51.5,49.3494 L49,45.0192" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M64,46 L64,41" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M76.5,49.3494 L79,45.0192" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M85.6506,58.5 L89.9808,56" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M64,71 L41.48,58.00" stroke="#c92a2a" stroke-width="4.5" stroke-linecap="round" data-f="0" />
+  <circle cx="64" cy="71" r="3.5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+</svg>

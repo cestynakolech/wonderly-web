@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M22,60 L12,60 L12,146 L88,146" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M74,60 L94,60" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M146,60 L166,60" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M218,60 L228,60 L228,146 L152,146" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="22" y="45" width="26" height="30" rx="0" fill="#a14a12" stroke="#2b2a26" stroke-width="2" />
+  <rect x="48" y="45" width="26" height="30" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+  <path d="M28,60 L42,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M35,53 L35,67" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M54,60 L68,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <rect x="94" y="45" width="26" height="30" rx="0" fill="#a14a12" stroke="#2b2a26" stroke-width="2" />
+  <rect x="120" y="45" width="26" height="30" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+  <path d="M100,60 L114,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M107,53 L107,67" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M126,60 L140,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <rect x="166" y="45" width="26" height="30" rx="0" fill="#a14a12" stroke="#2b2a26" stroke-width="2" />
+  <rect x="192" y="45" width="26" height="30" rx="0" fill="#343a40" stroke="#2b2a26" stroke-width="2" />
+  <path d="M172,60 L186,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M179,53 L179,67" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <path d="M198,60 L212,60" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  <rect x="88" y="128" width="64" height="36" rx="7" fill="#4dabf7" stroke="#2b2a26" stroke-width="3" />
+  <rect x="96" y="134" width="48" height="24" rx="3" fill="#e6fcf5" stroke="#2b2a26" stroke-width="1.5" />
+  <text x="120" y="154" font-size="23" font-weight="bold" fill="#2b2a26" text-anchor="middle">?</text>
+</svg>

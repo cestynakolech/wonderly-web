@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M119.1,161.1 L129.9,160.4" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M124.6,151.6 L135.4,150.9" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M130.1,142.1 L140.9,141.4" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M135.6,132.6 L146.4,131.9" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M141.1,123 L151.9,122.3" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M146.6,113.5 L157.4,112.8" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M152.1,104 L162.9,103.3" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M157.6,94.4 L168.4,93.8" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M163.1,84.9 L173.9,84.2" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M168.6,75.4 L179.4,74.7" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M174.1,65.9 L184.9,65.2" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  <path d="M115.7,165 L175.7,61" stroke="#1971c2" stroke-width="5" stroke-linecap="round" />
+  <path d="M144,112 L33.1,48.0" stroke="#2b2a26" stroke-width="2.5" stroke-dasharray="7 6" />
+  <path d="M10,112 L144,112" stroke="#e8590c" stroke-width="5" stroke-linecap="round" />
+  <polygon points="94.0,112.0 76.0,121.0 76.0,103.0" fill="#e8590c" />
+  <path d="M144,112 L95,27.1" stroke="#e8590c" stroke-width="5" stroke-linecap="round" />
+  <polygon points="112.1,56.7 128.9,67.8 113.3,76.7" fill="#e8590c" />
+</svg>

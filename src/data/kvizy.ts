@@ -3299,6 +3299,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co udělá okenní tabule se světlem, které na ni dopadne?', odpovedi: ['část odrazí, část pustí', 'sklo světlo odrazí, dál nic nepustí', 'sklo světlo pohltí, dál nic nepustí'], vysvetleni: 'Proto se večer, když je venku tma, uvidíš v okenní tabuli sám sebe.' },
 		{ text: 'Z čeho je poskládaná odrazka na kole?', odpovedi: ['z koutů se 3 ploškami', 'z jedné ploché desky', 'z drobných žárovek'], vysvetleni: 'Paprsek se v koutu odrazí třikrát a vrátí se přesně tam, odkud přišel.' },
 		{ text: 'Jak se v nákresu značí zrcadlo?', odpovedi: ['čára se šrafováním', 'plná tučná tečka', 'kroužek s křížkem'], vysvetleni: 'Čára podle tvaru odrazné plochy; strana, kam světlo neprojde, se zašrafuje.' },
+		{
+			text: 'Paprsek dopadá na šikmé zrcadlo. Čárkovaná čára je k zrcadlu kolmá. Na kterém obrázku se paprsek odrazil správně?',
+			odpovedi: ['Odražený paprsek míří vlevo nahoru.', 'Odražený paprsek jde po čárkované čáře.', 'Odražený paprsek míří svisle nahoru.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/sikme-zrcadlo-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/sikme-zrcadlo-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/sikme-zrcadlo-a.svg'],
+			vysvetleni: 'Přelož si obrázek v duchu podle čárkované čáry. Oba paprsky se musí překrýt.',
+		},
+		{
+			text: 'V zrcátku na stole chceme vidět lampičku. Na kterém obrázku leží zrcátko na správném místě?',
+			odpovedi: ['Zrcátko leží blíž k oku.', 'Zrcátko leží přesně uprostřed.', 'Zrcátko leží blíž k lampičce.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/zrcatko-na-stole-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/zrcatko-na-stole-a.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla/kviz/zrcatko-na-stole-c.svg'],
+			vysvetleni: 'Porovnej, jak šikmo jde světlo k zrcátku a jak šikmo od něj k oku. Musí to být stejné.',
+		},
 	],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla': [
 		{ text: 'Proč se světlo na rozhraní prostředí láme?', odpovedi: ['mění svou rychlost', 'mění barvu', 'ztrácí energii'], vysvetleni: 'V každém prostředí má světlo jinou rychlost — změna rychlosti ohne směr.' },
@@ -3345,6 +3357,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč nenastává zatmění Měsíce každý měsíc?', odpovedi: ['Měsíc obíhá v jiné rovině', 'Měsíc bývá zakrytý mraky', 'Země se v tu chvíli neotáčí'], vysvetleni: 'Dráha Měsíce není v téže rovině jako dráha Země — stín Země Měsíc často mine.' },
 		{ text: 'Proč vidíme Slunce a Měsíc na obloze stejně velké?', odpovedi: ['Slunce je 400× dál i 400× větší', 'obě tělesa jsou opravdu stejně veliká', 'Měsíc je k nám blíž než hvězdy'], vysvetleni: 'Slunce je 400krát větší, ale také 400krát dál — proto se kotouče kryjí.' },
 		{ text: 'Co je prstencové zatmění Slunce?', odpovedi: ['Měsíc nezakryje celé Slunce', 'Slunce úplně zakryje celý Měsíc', 'Země zakryje celý Měsíc'], vysvetleni: 'Měsíc je zrovna dál od Země, jeho kotouč je menší a kolem zůstane zářit prstenec.' },
+		{
+			text: 'Malá žárovka svítí na míč. Na kterém obrázku je tmavý stín na stěně správně velký?',
+			odpovedi: ['Stín na stěně je větší než míč.', 'Stín na stěně je stejně velký jako míč.', 'Stín na stěně je menší než míč.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/stin-mice-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/stin-mice-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/stin-mice-a.svg'],
+			vysvetleni: 'Světlo se od žárovky rozbíhá do stran. Čím dál je stěna za míčem, tím větší stín na ní je.',
+		},
+		{
+			text: 'Díváme se na Zemi a Měsíc z vesmíru, Slunce je vlevo. Na kterém obrázku je správně nakreslená světlá a tmavá strana Měsíce?',
+			odpovedi: ['Světlá je levá polovina Měsíce.', 'Světlá je dolní polovina Měsíce, blíž k Zemi.', 'Celý Měsíc je světlý.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/strany-mesice-a.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/strany-mesice-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/strany-mesice-b.svg'],
+			vysvetleni: 'Nezáleží na tom, kde je Země. Podívej se, ze které strany přichází sluneční světlo.',
+		},
+		{
+			text: 'Měsíc obíhá kolem Země, díváme se shora. Na kterém obrázku lidé na Zemi uvidí celou světlou stranu Měsíce?',
+			odpovedi: ['Měsíc je za Zemí, dál od Slunce.', 'Měsíc je mezi Sluncem a Zemí.', 'Měsíc je stranou, ne v řadě se Sluncem a Zemí.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/mesic-na-draze-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/mesic-na-draze-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice/kviz/mesic-na-draze-a.svg'],
+			vysvetleni: 'Představ si, že stojíš na Zemi. Slunce máš za zády a Měsíc přímo před sebou.',
+		},
 	],
 	'fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace': [
 		{ text: 'Jak se nazývá vzájemné ovlivňování těles?', odpovedi: ['vzájemné působení (interakce)', 'vzájemné odpuzování', 'jednostranné přitahování'], vysvetleni: 'Každé těleso působí na druhé a zároveň je jím ovlivňováno, tomu říkáme interakce.' },
@@ -4907,6 +4937,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kam patří vybité baterie?', odpovedi: ['do sběrných nádob', 'do běžného odpadkového koše', 'do kompostu'], vysvetleni: 'Obsahují těžké kovy — sběr je i ve školách a obchodech.' },
 		{ text: 'Co je elektrolytem v suchém článku?', odpovedi: ['salmiaková pasta', 'čistá voda z kohoutku', 'suchý vzduch uvnitř pouzdra'], vysvetleni: 'Elektrolyt nemusí být jen roztok — v suchém článku je to hustá pasta.' },
 		{ text: 'Které články jsou oproti obyčejným zinkovým trvanlivější a hodí se do blesku fotoaparátu?', odpovedi: ['alkalické články', 'olověné akumulátory', 'lithiové články'], vysvetleni: 'Alkalické články vydrží déle než obyčejné zinkové, proto se hodí i do zařízení s vyšším odběrem jako je fotoblesk. Olověný akumulátor je těžký a dobíjecí, lithiové se hodí hlavně na dlouhé skladování.' },
+		{
+			text: 'Všechny články jsou stejné a nové. Modrý přístroj s otazníkem je voltmetr. Na kterém obrázku ukáže největší napětí?',
+			odpovedi: ['Plus je vždy spojené s minus dalšího článku.', 'Prostřední článek je otočený opačně.', 'Všechna plus jsou spojená k sobě, minus také.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/tri-clanky-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/tri-clanky-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/tri-clanky-b.svg'],
+			vysvetleni: 'Jdi prstem po drátu od článku k článku. Všechny musí být za sebou a otočené stejným směrem.',
+		},
+		{
+			text: 'Telefon se nabíjí. Fialové šipky ukazují, kudy se v drátech pohybují elektrony. Na kterém obrázku jsou nakreslené správně?',
+			odpovedi: ['Z plus ven, do minus dovnitř.', 'Z minus ven, do plus dovnitř.', 'Oběma dráty dovnitř do telefonu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/nabijeni-telefonu-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/nabijeni-telefonu-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/chemicke-zdroje-napeti/kviz/nabijeni-telefonu-a.svg'],
+			vysvetleni: 'Když telefon běží bez nabíječky, vycházejí elektrony z minus a vracejí se do plus. Nabíječka je žene opačně.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricke-obvody': [
 		{ text: 'Kolik součástek může mít obvod uvnitř běžného elektronického přístroje?', odpovedi: ['od pouhých desítek až po miliony', 'nejvýš deset jednoduchých součástek', 'nejvýš stovku, víc se tam nevejde'], vysvetleni: 'Uvnitř běžného elektronického přístroje bývá zapojeno od desítek až po miliony součástek najednou, sériově i paralelně zároveň.' },
@@ -4971,6 +5013,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč hrozí zkrat, když ampérmetr zapojíme paralelně (vedle spotřebiče) místo sériově?', odpovedi: ['Ampérmetr má skoro nulový odpor, protekl by jím obrovský proud', 'Ampérmetr má naopak velký vnitřní odpor, který by obvod přehřál', 'Paralelní zapojení automaticky vypne zdroj napětí'], vysvetleni: 'Ampérmetr má schválně velmi malý vnitřní odpor. Zapojený paralelně by prakticky spojil + a − zdroje bez odporu — vznikl by zkrat s obrovským proudem.' },
 		{ text: 'Neznáme velikost proudu, který budeme měřit. Na jaký rozsah nastavíme ampérmetr jako první?', odpovedi: ['Na největší dostupný rozsah', 'Na nejmenší dostupný rozsah', 'Na rozsah přesně podle napětí zdroje'], vysvetleni: 'Začínáme vždy na největším rozsahu a podle výchylky pak přepneme na menší, přesnější. Malý rozsah by hrozil přetížením přístroje.' },
 		{ text: 'Co musíme udělat, než začneme zapojovat ampérmetr (nebo multimetr) do obvodu?', odpovedi: ['Odpojit obvod od zdroje a nedotýkat se vodičů', 'Nechat obvod zapojený a pracovat co nejrychleji', 'Nastavit na zdroji co nejvyšší napětí'], vysvetleni: 'Před zapojováním měřidla obvod raději odpojíme od zdroje a nedotýkáme se vodičů — tak zabráníme zkratu i úrazu proudem.' },
+		{
+			text: 'Modrý přístroj s ručičkou je ampérmetr. Na kterém obrázku měří proud, který prochází jen žárovkou 2?',
+			odpovedi: ['Ampérmetr je ve stejné větvi jako žárovka 2.', 'Ampérmetr je ve stejné větvi jako žárovka 1.', 'Ampérmetr je dole vedle baterie.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/amper-a-dve-zarovky-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/amper-a-dve-zarovky-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/amper-a-dve-zarovky-a.svg'],
+			vysvetleni: 'Jdi prstem od baterie k žárovce 2. Hledej úsek, kterým jde proud jen do ní a do žárovky 1 ne.',
+		},
+		{
+			text: 'Modré přístroje s ručičkou jsou dva stejné ampérmetry, nulu mají vlevo. Na kterém obrázku ukazují správně?',
+			odpovedi: ['Obě ručičky ukazují stejně.', 'Pravá ručička ukazuje méně než levá.', 'Pravá ručička ukazuje nulu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/pred-a-za-zarovkou-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/pred-a-za-zarovkou-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/pred-a-za-zarovkou-c.svg'],
+			vysvetleni: 'Žárovka proud nespotřebuje. Kolik ho do ní vejde, tolik z ní také vyjde.',
+		},
+		{
+			text: 'Modrý přístroj s ručičkou je ampérmetr, nulu má vlevo. Na kterém obrázku ukazuje správně?',
+			odpovedi: ['Spínač je otevřený, ručička je na nule.', 'Spínač je otevřený, ručička je vychýlená.', 'Žárovka svítí, ručička je na nule.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/spinac-a-rucicka-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/spinac-a-rucicka-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-mereni/kviz/spinac-a-rucicka-c.svg'],
+			vysvetleni: 'Otevřený spínač zastaví proud v celém obvodu, i hned u baterie. Když žárovka svítí, proud obvodem prochází.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricke-napeti-mereni': [
 		{ text: 'Jaká je značka elektrického napětí?', odpovedi: ['U', 'I', 'R'], vysvetleni: 'Napětí značíme U.' },
@@ -4994,6 +5054,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kam kromě spotřebiče můžeme voltmetr ještě zapojit?', odpovedi: ['ke svorkám zdroje', 'do hlavního obvodu', 'kamkoli, i sériově'], vysvetleni: 'Voltmetr se paralelně připojuje i přímo ke svorkám zdroje, ne do hlavního obvodu (tam by jím musel téct proud, který má naopak neprocházet).' },
 		{ text: 'Zvýší se zapojením více zdrojů za sebou i proud v obvodu?', odpovedi: ['ano, roste i proud', 'ne, proud naopak klesne', 'ne, proud zůstane stejný'], vysvetleni: 'Vyšší napětí požene obvodem i větší proud.' },
 		{ text: 'Čeho je elektrické napětí hlavní charakteristikou?', odpovedi: ['zdrojů i spotřebičů, protože ho dávají nebo potřebují', 'vodičů i izolantů, protože ho vedou nebo zadržují', 'vypínačů i pojistek, protože ho zapínají nebo přerušují'], vysvetleni: 'Napětí je hlavní vlastnost každého zdroje (kolik dodá) i spotřebiče (kolik potřebuje).' },
+		{
+			text: 'Modrý přístroj s ručičkou je voltmetr. Na kterém obrázku měří napětí jen na žárovce 2?',
+			odpovedi: ['Oranžové dráty vedou k oběma koncům žárovky 2.', 'Oranžové dráty vedou k oběma koncům žárovky 1.', 'Mezi oranžovými dráty jsou obě žárovky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-dve-zarovky-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-dve-zarovky-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-dve-zarovky-c.svg'],
+			vysvetleni: 'Voltmetr měří mezi dvěma místy, kde se jeho dráty dotýkají obvodu. Mezi nimi smí být jen žárovka 2.',
+		},
+		{
+			text: 'Modrý přístroj s otazníkem je voltmetr. Na kterém obrázku měří napětí právě dvou článků?',
+			odpovedi: ['Mezi oranžovými dráty jsou dva články.', 'Mezi oranžovými dráty je jeden článek.', 'Mezi oranžovými dráty jsou tři články.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-clanky-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-clanky-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricke-napeti-mereni/kviz/volt-a-clanky-b.svg'],
+			vysvetleni: 'Najdi obě místa, kterých se dotýkají oranžové dráty, a spočítej články mezi nimi.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor': [
 		{ text: 'Který údaj kromě materiálu ovlivní odpor měděného drátu?', odpovedi: ['jak je drát dlouhý', 'jak je drát stočený', 'kterým koncem je zapojený'], vysvetleni: 'Odpor drátu závisí na jeho délce, tloušťce a teplotě. Stočení drátu ani to, kterým koncem ho zapojíme, jeho odpor nemění.' },
@@ -5086,6 +5158,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Obvodem se sériově zapojenými rezistory R₁ = 2 Ω a R₂ = 5 Ω prochází proud 3 A. Jaké napětí musí mít zdroj?', odpovedi: ['21 V', '7 V', '150 V'], vysvetleni: 'Nejdřív sečteme odpory R = 2 + 5 = 7 Ω, pak U = R · I = 7 · 3 = 21 V.' },
 		{ text: 'V sérii svítí tři žárovky, na každé je napětí 1 V. Jaké napětí musí mít zdroj?', odpovedi: ['3 V', '1 V', '30 V'], vysvetleni: 'V sérii se napětí na všech spotřebičích sčítá: 1 + 1 + 1 = 3 V.' },
 		{ text: 'Sériově jsou zapojené rezistory 4 Ω a 2 Ω. V jakém poměru se mezi ně rozdělí napětí zdroje (ve stejném pořadí)?', odpovedi: ['2 : 1', '1 : 2', '1 : 1'], vysvetleni: 'Poměr napětí je stejný jako poměr odporů: 4 : 2, tedy 2 : 1.' },
+		{
+			text: 'Na kterém obrázku musí proud projít postupně oběma žárovkami?',
+			odpovedi: ['Vodič vede od baterie oklikou, žárovky jsou pod sebou.', 'Žárovky jsou pod sebou mezi dvěma svislými vodiči, každá na svém.', 'Žárovky jsou v jedné řadě, nad nimi vede další vodič.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/cesta-zarovkami-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/cesta-zarovkami-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/cesta-zarovkami-a.svg'],
+			vysvetleni: 'Jeď prstem po vodiči od plus k minus. Tady se jedné ani druhé žárovce nevyhneš.',
+		},
+		{
+			text: 'Baterie i všechny žárovky jsou stejné. Ve kterém obvodu prochází nejmenší proud?',
+			odpovedi: ['V obvodu jsou tři žárovky.', 'V obvodu je jedna žárovka.', 'V obvodu jsou dvě žárovky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/pocet-zarovek-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/pocet-zarovek-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-za-sebou/kviz/pocet-zarovek-b.svg'],
+			vysvetleni: 'Každá další žárovka klade proudu další odpor. Stejná baterie pak protlačí obvodem menší proud.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe': [
 		{ text: 'Jak jsou spotřebiče zapojené paralelně?', odpovedi: ['vedle sebe, každý ke zdroji', 'za sebou v jedné jediné řadě', 'do kruhu kolem zdroje napětí'], vysvetleni: 'Paralelně = vedle sebe.' },
@@ -5109,6 +5193,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Čím se paralelní (rozvětvený) obvod liší od obvodu s jedinou smyčkou?', odpovedi: ['má víc větví spojených v uzlech', 'má jen jeden vodič bez rozdělení proudu', 'nemá vůbec žádný zdroj napětí'], vysvetleni: 'V jednoduché smyčce teče proud jednou cestou, v paralelu se dělí do více větví.' },
 		{ text: 'Na zdroj 30 V jsou paralelně připojené dva rezistory po 6 Ω. Jaký celkový proud dodává zdroj?', odpovedi: ['10 A', '5 A', '180 A'], vysvetleni: 'Každou větví teče 30 : 6 = 5 A a proudy obou větví se sečtou: 5 + 5 = 10 A.' },
 		{ text: 'Paralelně jsou rezistory 6 Ω a 3 Ω. V jakém poměru se mezi ně rozdělí proud (ve stejném pořadí)?', odpovedi: ['1 : 2', '2 : 1', '1 : 1'], vysvetleni: 'Odpory jsou v poměru 6 : 3, tedy 2 : 1 — proudy vyjdou přesně obráceně, 1 : 2.' },
+		{
+			text: 'Obě žárovky svítí. Pak žárovku 1 vyšroubujeme. Na kterém obrázku bude žárovka 2 svítit dál?',
+			odpovedi: ['Od každého konce baterie vedou dva vodiče.', 'Od konců baterie vede po jednom vodiči, žárovky jsou nad ní a pod ní.', 'Obě žárovky jsou v jedné řadě nad baterií.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/vysroubovana-zarovka-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/vysroubovana-zarovka-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/vysroubovana-zarovka-b.svg'],
+			vysvetleni: 'Zakryj si žárovku 1 prstem. Od plus k minus se pak dostaneš přes žárovku 2 jen v tomhle obvodu.',
+		},
+		{
+			text: 'Baterie i všechny žárovky jsou stejné. Ve kterém obvodu dodává baterie největší proud?',
+			odpovedi: ['Dvě žárovky, každá na svém vodiči.', 'V obvodu je jen jedna žárovka.', 'Dvě žárovky v jedné řadě na jednom vodiči.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/proud-z-baterie-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/proud-z-baterie-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/zapojeni-spotrebicu-vedle-sebe/kviz/proud-z-baterie-a.svg'],
+			vysvetleni: 'Sleduj, kolik žárovek si bere svůj vlastní proud. Baterie ho musí dodat pro obě najednou.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem': [
 		{ text: 'Co umožňuje rezistor s proměnným odporem?', odpovedi: ['měnit odpor', 'vyrábět napětí', 'chladit obvod'], vysvetleni: 'Pohyblivá součástka uvnitř mění, jak dlouhý kousek drátu je zapojený do obvodu.' },
@@ -5502,6 +5598,24 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Z čeho je záporná elektroda olověného akumulátoru?', odpovedi: ['z olova', 'ze zinku', 'z lithia'], vysvetleni: 'Kladnou elektrodu tvoří olověná mřížka vyplněná oxidem olovičitým.' },
 		{ text: 'Jaké napětí má jeden suchý článek?', odpovedi: ['1,5 V', '4,5 V', '12 V'], vysvetleni: 'Suchý článek dává napětí 1,5 V a je na jedno použití.' },
 		{ text: 'Proč naměříš nulové napětí, když do citronu zapíchneš dva měděné plíšky?', odpovedi: ['plíšky jsou stejné, nic je neliší', 'citron neobsahuje dost šťávy, aby vedla proud', 'měď je izolant a elektrický proud nevede'], vysvetleni: 'Mezi dvěma stejnými plíšky žádné napětí nevznikne. Napětí je dané rozdílem mezi oběma kovy.' },
+		{
+			text: 'Na kterém řezu suchým článkem jsou zinek a uhlík na správném místě?',
+			odpovedi: ['Zinek je nádoba, uhlík tyčinka uvnitř.', 'Uhlík je nádoba, zinek tyčinka uvnitř.', 'Zinek i uhlík jsou tyčinky vedle sebe.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/rez-clankem-b.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/rez-clankem-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/rez-clankem-a.svg'],
+			vysvetleni: 'Zinek tvoří zároveň obal článku. Uhlík je uprostřed a od zinku ho odděluje pasta.',
+		},
+		{
+			text: 'Zinkový a měděný plíšek jsme připojili k voltmetru. Na kterém obrázku voltmetr ukáže napětí?',
+			odpovedi: ['Oba plíšky jsou v jednom citronu.', 'Každý plíšek je v jiném citronu.', 'Měděný plíšek je nad citronem.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/plisky-a-citron-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/plisky-a-citron-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/plisky-a-citron-b.svg'],
+			vysvetleni: 'Oba plíšky se musí dotýkat stejné šťávy. Vzduch mezi citrony ani nad citronem proud nevede.',
+		},
+		{
+			text: 'Malý a velký suchý článek jsou nové a stejného druhu. Každý je připojený ke stejnému voltmetru. Na kterém obrázku ručičky ukazují správně?',
+			odpovedi: ['Obě ručičky ukazují stejně.', 'U velkého článku ukazuje ručička víc.', 'U malého článku ukazuje ručička víc.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/maly-a-velky-clanek-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/maly-a-velky-clanek-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/chemicke-zdroje-napeti/kviz/maly-a-velky-clanek-b.svg'],
+			vysvetleni: 'Oba články jsou ze stejných látek, a proto mají stejné napětí. Velký článek jen vydrží déle.',
+		},
 	],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/vedeni-proudu-v-plynech': [
 		{ text: 'Jak vede vzduch elektrický proud za běžných podmínek?', odpovedi: ['velice špatně', 'stejně dobře jako měděný drát', 'lépe než slaná voda'], vysvetleni: 'Proud ze zásuvky vzduchem neprochází, proto se spotřebiče spojují vodiči.' },
