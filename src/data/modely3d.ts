@@ -15,6 +15,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/7-rocnik/sily-kolem-nas/treci-sila': ['kulickove-lozisko'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/svetlo-jeho-zdroje': ['svetlo-a-stin'],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice': ['slunce-zeme-mesic'],
+	'fyzika/7-rocnik/svetlo-a-jeho-sireni/odraz-svetla': ['koutova-odrazka'],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': ['stavebnice-obvodu'],
 	'fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek': ['castice--difuze'],
 	'fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek': ['castice--skupenstvi-6'],
