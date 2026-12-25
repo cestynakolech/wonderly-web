@@ -3011,6 +3011,12 @@ export const temata: Record<string, Tema[]> = {
 							cesta: '/media/fyzika/7-rocnik/shrnuti/pololetni-shrnuti/pololetni-shrnuti-7-dialog3.mp4',
 							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
 						},
+						{
+							druh: 'video',
+							nazev: 'Pololetní shrnutí — 4. díl',
+							cesta: '/media/fyzika/7-rocnik/shrnuti/pololetni-shrnuti/pololetni-shrnuti-7-dialog4.mp4',
+							ai: 'Hlasy Evy a Marka vytvořila umělá inteligence (OmniVoice). Fyzikální schémata a animace kreslí program.',
+						},
 					],
 				},
 				{
