@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="28" y="42" width="184" height="134" rx="14" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M120,34 L120,42" fill="none" stroke="#2b2a26" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="60,12 180,12 158,35 82,35" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M66,12 L92,5 L120,2.5 L148,5 L174,12" fill="#fff9db" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M87.473,152.53 L95.958,144.04" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M76.251,134.21 L83.86,131.74" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M74.566,112.8 L86.419,114.68" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M82.785,92.962 L89.257,97.664" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M99.116,79.014 L104.56,89.706" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M120,74 L120,82" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M140.88,79.014 L135.44,89.706" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M157.21,92.962 L150.74,97.664" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M165.43,112.8 L153.58,114.68" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M163.75,134.21 L156.14,131.74" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M152.53,152.53 L144.04,144.04" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <text class="cislo" x="77.5736" y="168.926" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">0</text>
+  <text class="cislo" x="55.8003" y="116.332" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">200</text>
+  <text class="cislo" x="90.4906" y="68.5846" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">400</text>
+  <text class="cislo" x="149.509" y="68.5846" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">600</text>
+  <text class="cislo" x="184.2" y="116.332" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">800</text>
+  <text class="cislo" x="170.426" y="168.926" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">1&#160;000</text>
+  <path d="M120,120 L120,87" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="rucicka" />
+  <circle class="stred" cx="120" cy="120" r="6" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <text x="120" y="170" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">g</text>
+</svg>

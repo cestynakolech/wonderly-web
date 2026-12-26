@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="zeme" cx="66" cy="92" r="60" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="22,70 44,48 74,54 68,78 42,88" fill="#8ce99a" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="60,106 94,98 102,118 78,138 56,126" fill="#8ce99a" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M126,83 L156,90" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M126,101 L156,94" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M156,92 L186,92" fill="none" stroke="#2b2a26" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" class="telo" />
+  <path d="M178,92 L176,58" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M178,92 L162,118" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="hlava" cx="200" cy="92" r="14" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <path d="M127,82 L133,82" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M127,102 L133,102" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path class="sila" d="M158,42 L158,66.4" fill="none" stroke="#c92a2a" stroke-width="6" />
+  <polygon points="158,80 147.46,63 168.54,63" fill="#c92a2a" stroke="#c92a2a" stroke-width="1" stroke-linejoin="round" />
+  <circle class="mic" cx="158" cy="38" r="11" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+</svg>

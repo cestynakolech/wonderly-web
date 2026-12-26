@@ -850,6 +850,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['polovina dílku stupnice siloměru', 'celá hodnota rozsahu použitého siloměru', 'vždy přesně 1 N'],
 			vysvetleni: 'Odchylka měření siloměrem je polovina hodnoty nejmenšího dílku stupnice — nezávisí na rozsahu ani není pevně 1 N.',
 		},
+		{
+			text: 'Dva stejné lehké siloměry jsou zaháknuté za sebou. Levý je upevněný na zdi, za pravý táhneme silou 8 N. Nic se nehýbe. Který obrázek je správný?',
+			odpovedi: ['Levý siloměr ukazuje 8 N, pravý 8 N.', 'Levý siloměr ukazuje 4 N, pravý 4 N.', 'Levý siloměr ukazuje 0 N, pravý 8 N.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/dva-silomery-b.svg', '/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/dva-silomery-a.svg', '/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/dva-silomery-c.svg'],
+			vysvetleni: 'Tah se mezi siloměry nerozdělí. Pravý siloměr táhne za levý, a proto se natáhne i ten u zdi.',
+		},
+		{
+			text: 'Bez závaží je konec pružiny u nuly, s jedním závažím u čísla 2. Teď na ní visí tři taková závaží. Který obrázek je správný?',
+			odpovedi: ['Konec pružiny je u čísla 6.', 'Konec pružiny je u čísla 5.', 'Konec pružiny je u čísla 3.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/tri-zavazi-c.svg', '/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/tri-zavazi-a.svg', '/obrazky/fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila/kviz/tri-zavazi-b.svg'],
+			vysvetleni: 'Každé závaží přidá další 2 dílky: 2 + 2 + 2 = 6.',
+		},
 	],
 	'fyzika/6-rocnik/sila/gravitacni-sila': [
 		{
@@ -956,6 +968,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Co drží Měsíc na oběžné dráze kolem Země?',
 			odpovedi: ['přitažlivost mezi Zemí a Měsícem', 'magnetické pole Země', 'tlak vzduchu v zemské atmosféře, který sahá až do vesmíru'],
 			vysvetleni: 'Měsíc je ve vesmíru bez vzduchu, na dráze ho drží vzájemné přitahování mezi tělesy, ne magnetismus ani vzduch.',
+		},
+		{
+			text: 'Dítě stojí na Zemi a pustí míč. Na kterém obrázku šipka správně ukazuje, kam začne míč padat?',
+			odpovedi: ['Šipka míří k zemi, na které dítě stojí.', 'Šipka míří k dolnímu okraji obrázku.', 'Šipka míří od země pryč, k hlavě dítěte a dál.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/pusteny-mic-c.svg', '/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/pusteny-mic-a.svg', '/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/pusteny-mic-b.svg'],
+			vysvetleni: 'Dole je pro dítě tam, kde má nohy. Platí to na každém místě zeměkoule, i když ji nakreslíme jakkoli natočenou.',
+		},
+		{
+			text: 'Na Zemi ukázal siloměr se závažím 12 N. Pak jsme stejné závaží zvážili stejným siloměrem na Měsíci. Který obrázek je z Měsíce?',
+			odpovedi: ['Siloměr ukazuje 2 N.', 'Siloměr ukazuje 6 N.', 'Siloměr ukazuje 12 N.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/zavazi-na-mesici-a.svg', '/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/zavazi-na-mesici-c.svg', '/obrazky/fyzika/6-rocnik/sila/gravitacni-sila/kviz/zavazi-na-mesici-b.svg'],
+			vysvetleni: 'Závaží je pořád stejné, ale Měsíc ho přitahuje několikrát slaběji než Země. Sílu proto dělíme, neodčítáme.',
 		},
 	],
 	'fyzika/6-rocnik/fyzikalni-veliciny/delka': [
@@ -1064,6 +1088,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['25 cm', '2,5 cm', '250 cm'],
 			vysvetleni: '1 dm = 10 cm, jdeme na menší jednotku → číslo se zvětší: 2,5 × 10 = 25 cm.',
 		},
+		{
+			text: 'Která tužka je dlouhá 6 cm?',
+			odpovedi: ['Tužka začíná u čísla 2 a končí u čísla 8.', 'Tužka začíná u čísla 3 a končí u čísla 6.', 'Tužka začíná u čísla 4 a končí u čísla 9.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sest-centimetru-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sest-centimetru-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sest-centimetru-a.svg'],
+			vysvetleni: 'Tužka nezačíná u nuly, proto odečítáme: 8 − 2 = 6. Číslo u špičky samo o sobě nestačí.',
+		},
+		{
+			text: 'Na každém obrázku je kousek jiného měřidla. Na kterém ukazuje šipka 35 cm?',
+			odpovedi: ['Mezi čísly 20 a 40 jsou 4 dílky. Šipka je na konci třetího.', 'Mezi čísly 30 a 50 je 10 dílků. Šipka je na konci pátého.', 'Mezi čísly 30 a 60 je 6 dílků. Šipka je na konci pátého.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sipka-na-metru-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sipka-na-metru-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/delka/kviz/sipka-na-metru-c.svg'],
+			vysvetleni: 'Tady má dílek 5 cm a šipka je tři dílky za číslem 20: 20 + 15 = 35. Na ostatních měřidlech ukazuje 40 cm a 55 cm.',
+		},
 	],
 	'fyzika/6-rocnik/fyzikalni-veliciny/hmotnost': [
 		{
@@ -1170,6 +1206,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Proč se vážený předmět klade doprostřed misky vah, ne na kraj?',
 			odpovedi: ['na kraji by se váha naklonila a měření by bylo nepřesné', 'na kraji misky by se předmět mohl snadno rozbít a spadnout', 'je to jen zvyk, na přesnost to nemá vliv'],
 			vysvetleni: 'Předmět položený na kraji misky ji nakloní a stupnice se nesprávně vychýlí — proto se vždy klade doprostřed.',
+		},
+		{
+			text: 'Váhy jsou v rovnováze. Na kterém obrázku má balíček hmotnost 150 g?',
+			odpovedi: ['Vlevo je balíček a závaží 50 g, vpravo závaží 200 g.', 'Vlevo je balíček a závaží 50 g, vpravo závaží 100 g.', 'Vlevo je balíček a závaží 50 g, vpravo závaží 150 g.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/balicek-na-vahach-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/balicek-na-vahach-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/balicek-na-vahach-a.svg'],
+			vysvetleni: 'Závaží 50 g leží na misce s balíčkem, proto ho odečteme: 200 − 50 = 150.',
+		},
+		{
+			text: 'Prázdná váha ukazuje 0 g. Postavíme na ni misku s moukou. Samotná miska má hmotnost 100 g. Na kterém obrázku je v misce 600 g mouky?',
+			odpovedi: ['Ručička ukazuje 700 g.', 'Ručička ukazuje 600 g.', 'Ručička ukazuje 500 g.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/mouka-v-misce-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/mouka-v-misce-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hmotnost/kviz/mouka-v-misce-c.svg'],
+			vysvetleni: 'Váha ukazuje mouku i misku dohromady: 600 + 100 = 700.',
 		},
 	],
 	'fyzika/6-rocnik/fyzikalni-veliciny/objem': [
@@ -1281,6 +1329,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Proč musí být odměrný válec při měření na vodorovné podložce a odečítáme kolmo v úrovni očí?',
 			odpovedi: ['Jinak by se hladina zdála výš nebo níž a odečet by byl chybný', 'Protože by se z válce úplně a velmi rychle vylila všechna voda', 'Protože nakloněný válec by se mohl převrhnout a rozbít'],
 			vysvetleni: 'Šikmý pohled nebo nakloněný válec zkreslí polohu hladiny vzhledem ke stupnici, a naměřená hodnota by pak neodpovídala skutečnému objemu.',
+		},
+		{
+			text: 'Kvádry jsou složené z krychliček. Každá má objem 1 cm³ a uvnitř žádná nechybí. Který kvádr má objem 12 cm³?',
+			odpovedi: ['Na délku má 3 krychličky, na šířku 2 a na výšku 2.', 'Na délku má 2 krychličky, na šířku 2 a na výšku 2.', 'Na délku má 3 krychličky, na šířku 3 a na výšku 2.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/kvadr-z-krychlicek-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/kvadr-z-krychlicek-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/kvadr-z-krychlicek-b.svg'],
+			vysvetleni: 'V jedné vrstvě je 6 krychliček a vrstvy jsou dvě, dohromady 12. Počítáme krychličky, ne čtverečky na povrchu.',
+		},
+		{
+			text: 'Vlevo je válec s vodou. Vpravo je tentýž válec, když jsme do něj ponořili dva stejné oblázky. Žádná voda nevytekla. Na kterém obrázku má jeden oblázek objem 10 ml?',
+			odpovedi: ['Hladina stoupla z 35 ml na 55 ml.', 'Hladina stoupla z 45 ml na 55 ml.', 'Hladina stoupla z 25 ml na 55 ml.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/dva-oblazky-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/dva-oblazky-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/objem/kviz/dva-oblazky-b.svg'],
+			vysvetleni: 'Hladina stoupla o 20 ml. To je objem obou oblázků, na jeden připadá polovina.',
 		},
 	],
 	'fyzika/6-rocnik/fyzikalni-veliciny/hustota': [

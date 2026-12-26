@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="50" y="4" width="150" height="9" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <path d="M92,13 L92,17 L81,20.429 L103,27.286 L81,34.143 L103,41 L81,47.857 L103,54.714 L81,61.571 L103,68.429 L81,75.286 L103,82.143 L81,89 L103,95.857 L81,102.71 L103,109.57 L92,113 L92,117" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M168,44 L168,138" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M168,52 L154,52" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,65 L160,65" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,78 L154,78" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,91 L160,91" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,104 L154,104" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,117 L160,117" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <path d="M168,130 L154,130" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="ryska" />
+  <text class="cislo" x="176" y="58.5" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="start">0</text>
+  <text class="cislo" x="176" y="84.5" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="start">2</text>
+  <text class="cislo" x="176" y="110.5" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="start">4</text>
+  <text class="cislo" x="176" y="136.5" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="start">6</text>
+  <path d="M92,117 L149,117" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" class="ukazatel" />
+  <path d="M92,117 L92,122" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="zavazi" x="68" y="122" width="48" height="13" fill="#868e96" stroke="#2b2a26" stroke-width="2.5" />
+  <rect class="zavazi" x="68" y="135" width="48" height="13" fill="#868e96" stroke="#2b2a26" stroke-width="2.5" />
+  <rect class="zavazi" x="68" y="148" width="48" height="13" fill="#868e96" stroke="#2b2a26" stroke-width="2.5" />
+</svg>

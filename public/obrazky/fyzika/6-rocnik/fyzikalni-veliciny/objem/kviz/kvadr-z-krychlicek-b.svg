@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="34.5,156.5 72.5,156.5 72.5,118.5 34.5,118.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="34.5,118.5 72.5,118.5 72.5,80.5 34.5,80.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="72.5,156.5 110.5,156.5 110.5,118.5 72.5,118.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="72.5,118.5 110.5,118.5 110.5,80.5 72.5,80.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="110.5,156.5 148.5,156.5 148.5,118.5 110.5,118.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="110.5,118.5 148.5,118.5 148.5,80.5 110.5,80.5" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="predni" />
+  <polygon points="34.5,80.5 72.5,80.5 91.5,61.5 53.5,61.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="53.5,61.5 91.5,61.5 110.5,42.5 72.5,42.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="72.5,42.5 110.5,42.5 129.5,23.5 91.5,23.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="72.5,80.5 110.5,80.5 129.5,61.5 91.5,61.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="91.5,61.5 129.5,61.5 148.5,42.5 110.5,42.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="110.5,42.5 148.5,42.5 167.5,23.5 129.5,23.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="110.5,80.5 148.5,80.5 167.5,61.5 129.5,61.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="129.5,61.5 167.5,61.5 186.5,42.5 148.5,42.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="148.5,42.5 186.5,42.5 205.5,23.5 167.5,23.5" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="horni" />
+  <polygon points="148.5,156.5 167.5,137.5 167.5,99.5 148.5,118.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+  <polygon points="167.5,137.5 186.5,118.5 186.5,80.5 167.5,99.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+  <polygon points="186.5,118.5 205.5,99.5 205.5,61.5 186.5,80.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+  <polygon points="148.5,118.5 167.5,99.5 167.5,61.5 148.5,80.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+  <polygon points="167.5,99.5 186.5,80.5 186.5,42.5 167.5,61.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+  <polygon points="186.5,80.5 205.5,61.5 205.5,23.5 186.5,42.5" fill="#ffc078" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="bocni" />
+</svg>

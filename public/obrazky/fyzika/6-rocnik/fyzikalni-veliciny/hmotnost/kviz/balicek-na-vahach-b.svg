@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M120,30 L120,164" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="80" y="164" width="80" height="10" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <path d="M58,34 L182,34" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="vahadlo" />
+  <circle cx="120" cy="34" r="7" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M12,118 L58,34 L104,118" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="4,118 112,118 96,130 20,130" fill="#adb5bd" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="miska" />
+  <path d="M136,118 L182,34 L228,118" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="128,118 236,118 220,130 144,130" fill="#adb5bd" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round" class="miska" />
+  <rect class="balicek" x="8" y="84" width="46" height="34" fill="#ffc9c9" stroke="#2b2a26" stroke-width="2.5" />
+  <path d="M31,84 L31,118" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M8,101 L54,101" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M31,84 L21,73 L31,84 L41,73" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="zavazi" x="57" y="90" width="50" height="28" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" />
+  <text class="hodnota" x="82" y="110.5" font-size="19" font-weight="bold" fill="#2b2a26" text-anchor="middle">50 g</text>
+  <rect class="zavazi" x="151" y="90" width="62" height="28" fill="#ffffff" stroke="#2b2a26" stroke-width="2.5" />
+  <text class="hodnota" x="182" y="110.5" font-size="19" font-weight="bold" fill="#2b2a26" text-anchor="middle">100 g</text>
+</svg>
