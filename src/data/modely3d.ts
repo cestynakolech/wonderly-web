@@ -10,8 +10,10 @@
  */
 export const modely3d: Record<string, string[]> = {
 	'fyzika/6-rocnik/fyzikalni-veliciny/objem': ['teleso-v-kapaline--objem'],
+	'fyzika/6-rocnik/fyzikalni-veliciny/hmotnost': ['paka--vahy'],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon': ['teleso-v-kapaline', 'teleso-v-kapaline--plovani'],
 	'fyzika/7-rocnik/jednoduche-stroje/kladka': ['kladkostroj'],
+	'fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky': ['paka'],
 	'fyzika/7-rocnik/sily-kolem-nas/sila': ['silomer'],
 	'fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace': ['silomer--deformace'],
 	'fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila': ['silomer--vzajemne'],
