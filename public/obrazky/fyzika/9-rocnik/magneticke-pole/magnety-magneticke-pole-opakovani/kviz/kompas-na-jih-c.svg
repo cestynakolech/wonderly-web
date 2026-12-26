@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle cx="74" cy="96" r="64" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <polygon points="74,136 61,96 87,96" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" class="sever" />
+  <polygon points="74,56 61,96 87,96" fill="#d0ebff" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" class="jih" />
+  <circle cx="74" cy="96" r="4" fill="#ffffff" stroke="#2b2a26" stroke-width="2" />
+  <text class="pismeno" x="74" y="153.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">N</text>
+  <text x="192" y="42" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">chůze</text>
+  <path class="chuze" d="M192,72 L192,116.8" fill="none" stroke="#2b2a26" stroke-width="9" />
+  <polygon points="192,136 177.12,112 206.88,112" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" stroke-linejoin="round" />
+</svg>

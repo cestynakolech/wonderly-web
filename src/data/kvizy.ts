@@ -5740,6 +5740,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak se v průběhu času mění poloha magnetických pólů Země?', odpovedi: ['pomalu, ale neustále se pohybují', 'jsou pořád přesně na zeměpisných pólech', 'denně se prohodí sever a jih'], vysvetleni: 'Pole Země vzniká díky rotaci tekutého železného jádra, a proto se póly pomalu posouvají.' },
 		{ text: 'Jaký magnetický pól Země leží u severního zeměpisného pólu?', odpovedi: ['jižní magnetický pól Země', 'severní magnetický pól Země', 'póly leží až u rovníku'], vysvetleni: 'Země se chová jako obrovský tyčový magnet a u severního zeměpisného pólu je jeho jižní pól.' },
 		{ text: 'Před čím nás chrání magnetické pole Země?', odpovedi: ['hlavně před slunečním větrem', 'před nárazy meteoritů', 'před přílišným teplem ze Slunce'], vysvetleni: 'Pole odkloní proud, který ze Slunce míří k Zemi, takže ji z velké části obletí.' },
+		{
+			text: 'Turista chce jít na jih. Konec střelky kompasu označený N je její severní pól, šipka ukazuje směr chůze. Na kterém obrázku jde turista správně?',
+			odpovedi: ['Konec N míří doprava, turista jde doleva.', 'Konec N míří doleva, turista jde dolů.', 'Konec N míří dolů, turista jde také dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani/kviz/kompas-na-jih-b.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani/kviz/kompas-na-jih-a.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani/kviz/kompas-na-jih-c.svg'],
+			vysvetleni: 'Konec N ukazuje k severu, na jih se tedy jde opačným směrem. Šipka dolů sama o sobě jih neznamená.',
+		},
 	],
 	'fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky': [
 		{ text: 'Kdo si v roce 1820 jako první všiml souvislosti mezi proudem a magnetismem?', odpovedi: ['H. Ch. Oersted', 'Sir Isaac Newton', 'Blaise Pascal'], vysvetleni: 'Newton se zabýval mechanikou a Pascal tlakem kapalin, ne magnetismem vodičů.' },
@@ -5763,6 +5769,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak držíme pravou ruku u cívky, abychom našli její severní pól?', odpovedi: ['prsty po proudu v závitech, palec ukáže sever', 'palec po směru proudu, prsty ukazují sever', 'dlaní obejmeme cívku bez ohledu na proud'], vysvetleni: 'U cívky sledují prsty proud v závitech a palec míří na severní pól.' },
 		{ text: 'Co se stane s póly cívky, když prohodíme dráty na zdroji?', odpovedi: ['póly se navzájem přehodí', 'oba póly zůstanou na původním místě', 'cívka přestane být magnetem'], vysvetleni: 'Póly závisí na směru proudu; otočíme-li proud, otočí se i póly.' },
 		{ text: 'Jak se nazývá součástka využívající magnetické pole cívky s proudem?', odpovedi: ['elektromagnet', 'tavná pojistka', 'teploměr'], vysvetleni: 'Tavná pojistka a teploměr magnetické pole cívky nevyužívají.' },
+		{
+			text: 'Drát s proudem vidíme v průřezu. Křížek znamená proud od nás, tečka proud k nám. Na kterém obrázku mají indukční čáry správný směr?',
+			odpovedi: ['V drátu je křížek, čáry míří po směru hodinových ručiček.', 'V drátu je tečka, čáry míří po směru hodinových ručiček.', 'V drátu je křížek, čáry míří proti směru hodinových ručiček.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/cary-kolem-dratu-c.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/cary-kolem-dratu-a.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/cary-kolem-dratu-b.svg'],
+			vysvetleni: 'Vyzkoušej to pravou rukou. Když teče proud od nás, míří čáry po směru hodinových ručiček. Když teče k nám, míří proti jejich směru.',
+		},
+		{
+			text: 'Cívku vidíme zepředu. Šipky ukazují směr proudu na přední straně závitů. Na kterém obrázku jsou póly N a S označené správně?',
+			odpovedi: ['Proud teče vpředu dolů, pól N je vpravo.', 'Proud teče vpředu dolů, pól N je vlevo.', 'Proud teče vpředu nahoru, pól N je vpravo.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/poly-civky-a.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/poly-civky-b.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/magneticke-pole-vodice-a-civky/kviz/poly-civky-c.svg'],
+			vysvetleni: 'Vyzkoušej to pravou rukou. U proudu, který teče vpředu dolů, vyjde pól N vpravo.',
+		},
 	],
 	'fyzika/9-rocnik/magneticke-pole/elektromagnet': [
 		{ text: 'Co je elektromagnet?', odpovedi: ['cívka s vloženým jádrem', 'trvalý magnet ze železa', 'obyčejný rovný drát'], vysvetleni: 'Jádro je vložené dovnitř cívky.' },
@@ -5786,6 +5804,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kdy vznikne v domácím obvodu přetížení?', odpovedi: ['když zapneme příliš mnoho spotřebičů najednou', 'když jsou všechny spotřebiče v domě vypnuté', 'když ručně vypneme hlavní jistič'], vysvetleni: 'Při přetížení je zapnuto víc spotřebičů, než vedení snese.' },
 		{ text: 'Kolik závitů může mít cívka elektromagnetu?', odpovedi: ['až několik tisíc', 'nejvýše dva nebo tři', 'právě jeden'], vysvetleni: 'Cívky elektromagnetů mívají řádově tisíce závitů.' },
 		{ text: 'Jak silné bývá pole elektromagnetu proti obyčejnému permanentnímu magnetu?', odpovedi: ['často mnohonásobně silnější', 'zpravidla o něco slabší', 'stejně silné jako permanentní'], vysvetleni: 'Elektromagnety jsou v technice ceněné pro velkou sílu pole.' },
+		{
+			text: 'Vlevo dole je obvod se spínačem a cívkou. Železný pásek nad cívkou může spojit druhý obvod se žárovkou. Na kterém obrázku pracuje zařízení správně?',
+			odpovedi: ['Spínač je sepnutý, pásek je přitažený k cívce a žárovka svítí.', 'Spínač je rozpojený, pásek je přitažený k cívce a žárovka svítí.', 'Spínač je sepnutý, pásek není přitažený k cívce a žárovka nesvítí.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/magneticke-pole/elektromagnet/kviz/pasek-a-zarovka-b.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/elektromagnet/kviz/pasek-a-zarovka-c.svg', '/obrazky/fyzika/9-rocnik/magneticke-pole/elektromagnet/kviz/pasek-a-zarovka-a.svg'],
+			vysvetleni: 'Pásek přitáhne jen cívka, kterou teče proud. Přitažený pásek spojí druhý obvod a žárovka svítí.',
+		},
 	],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/elektromagneticka-indukce': [
 		{ text: 'Co je elektromagnetická indukce?', odpovedi: ['vznik napětí při změně magnetického pole', 'ohřívání vodiče procházejícím proudem', 'rozsvícení žárovky po zapnutí vypínače'], vysvetleni: 'V okolí vodiče nebo cívky se musí něco měnit, jen tak vznikne indukované napětí.' },
@@ -6231,6 +6255,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč je neřízená řetězová reakce nebezpečná?', odpovedi: ['energie se uvolní naráz', 'uvolňuje se příliš pomalu a bezpečně', 'při ní vzniká málo tepla'], vysvetleni: 'Nic ji nebrzdí, takže obrovské množství energie unikne během okamžiku.' },
 		{ text: 'V jakém zařízení lidé zkoumají řízenou fúzi?', odpovedi: ['v tokamaku', 'v alternátoru', 'v transformátoru'], vysvetleni: 'Nezvládnutá fúze naopak pohání vodíkovou bombu.' },
 		{ text: 'Co je kritické množství paliva?', odpovedi: ['nejmenší množství pro udržení reakce', 'množství paliva na celý rok provozu', 'množství, které se nedá roztavit'], vysvetleni: 'Pod tímto množstvím se řetězová reakce sama zastaví.' },
+		{
+			text: 'Jádro vodíku s 1 neutronem se sloučí s jádrem vodíku se 2 neutrony. Každé má 1 proton, na obrázku označený plusem. Na kterém obrázku je správně, co vznikne?',
+			odpovedi: ['Vznikne jádro se 2 protony a 2 neutrony a vyletí 1 neutron.', 'Vznikne jádro se 2 protony a 2 neutrony a žádná částice nevyletí.', 'Vznikne jádro se 2 protony a 2 neutrony a vyletí 1 proton.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce/kviz/slouceni-vodiku-b.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce/kviz/slouceni-vodiku-a.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce/kviz/slouceni-vodiku-c.svg'],
+			vysvetleni: 'Před dějem jsou tu 2 protony a 3 neutrony. V novém jádře jsou 2 protony a 2 neutrony, 1 neutron tedy zbývá.',
+		},
 	],
 	'fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna': [
 		{ text: 'Co probíhá v jaderném reaktoru?', odpovedi: ['řízená řetězová reakce', 'neřízená řetězová reakce', 'jaderná fúze jako na Slunci'], vysvetleni: 'Probíhá řízené štěpení jader paliva, které uvolňuje teplo.' },
@@ -6254,6 +6284,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co je hlavní výhodou jaderné elektrárny oproti uhelné?', odpovedi: ['nevznikají skleníkové plyny', 'palivem je levná obyčejná voda', 'má velmi nízké nároky na bezpečnost'], vysvetleni: 'Jaderná elektrárna do ovzduší vypouští jen čistou vodní páru, na rozdíl od uhelné neprodukuje skleníkové plyny.' },
 		{ text: 'Jak dlouho se musí bezpečně skladovat vyhořelé jaderné palivo?', odpovedi: ['až tisíce let', 'jen pár dnů po vyvezení z reaktoru', 'přibližně jeden rok'], vysvetleni: 'Vyhořelé radioaktivní palivo je nebezpečné velmi dlouho, proto se musí dlouhodobě bezpečně skladovat.' },
 		{ text: 'Proč je uran jako palivo jaderné elektrárny nevýhodou z hlediska zásob?', odpovedi: ['je neobnovitelný jako uhlí či ropa', 'je ho na Zemi neomezené množství', 'vzniká teprve při provozu elektrárny'], vysvetleni: 'Uranu je na Zemi jen omezené množství, stejně jako uhlí či ropy — proto patří mezi neobnovitelné zdroje.' },
+		{
+			text: 'V reaktoru se rozštěpilo jádro uranu a vyletěly 3 neutrony. Narazí buď do dalšího jádra uranu (U), nebo do černé regulační tyče. Na kterém obrázku zůstane výkon reaktoru stálý?',
+			odpovedi: ['Do jádra uranu narazí 1 neutron, do tyčí 2 neutrony.', 'Do jader uranu narazí 3 neutrony, do tyčí žádný.', 'Do jader uranu nenarazí žádný neutron, do tyčí 3 neutrony.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/tri-neutrony-a.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/tri-neutrony-c.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/tri-neutrony-b.svg'],
+			vysvetleni: 'Po jednom štěpení přijde zase jedno. Se třemi dalšími by výkon rostl a bez dalšího štěpení by reakce skončila.',
+		},
+		{
+			text: 'Schéma ukazuje tři okruhy vody v jaderné elektrárně. Tlustá čára má vyznačit radioaktivní vodu. Na kterém obrázku je vyznačená správně?',
+			odpovedi: ['Vyznačený je jen okruh, který vede reaktorem.', 'Vyznačený je okruh s reaktorem a okruh s turbínou.', 'Vyznačené jsou všechny tři okruhy, i ten s chladicí věží.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/okruhy-elektrarny-c.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/okruhy-elektrarny-a.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna/kviz/okruhy-elektrarny-b.svg'],
+			vysvetleni: 'Radioaktivní je jen voda, která protéká reaktorem. S vodou v dalších dvou okruzích se nemísí.',
+		},
 	],
 	'fyzika/9-rocnik/energie-a-vesmir/obnovitelne-a-neobnovitelne-zdroje': [
 		{ text: 'Které zdroje energie jsou obnovitelné?', odpovedi: ['slunce, vítr, voda', 'uhlí, ropa, zemní plyn', 'jaderné palivo'], vysvetleni: 'Slunce, vítr i voda jsou k dispozici pořád dokola — uhlí, ropa a jaderné palivo ne.' },
@@ -6452,6 +6494,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Izotop uranu ²³⁵U má protonové číslo 92. Kolik má neutronů?', odpovedi: ['143', '146', '92'], vysvetleni: '235 nukleonů minus 92 protonů = 143 neutronů; 146 patří ²³⁸U.' },
 		{ text: 'Proč musí být jaderné síly velmi silné?', odpovedi: ['Musí překonat odpudivou elektrickou sílu mezi protony v jádře', 'Musí přitahovat elektrony k jádru atomu', 'Musí udržet pohromadě úplně celý atom i s celičkým jeho obalem'], vysvetleni: 'Protony mají stejný kladný náboj a navzájem se odpuzují — jaderná síla to musí překonat. Elektrony k jádru poutá úplně jiná, nejaderná síla.' },
 		{ text: 'Který izotop vodíku má nukleonové číslo 3?', odpovedi: ['tritium', 'deuterium', 'protium (lehký vodík)'], vysvetleni: 'Tritium má 1 proton a 2 neutrony (1+2=3). Deuterium má nukleonové číslo 2, lehký vodík (protium) jen 1 — bez neutronu.' },
+		{
+			text: 'Jádro má 4 protony a 5 neutronů. Proton má na obrázku značku plus. Na kterém obrázku je jádro jiného izotopu téhož prvku?',
+			odpovedi: ['V jádře jsou 4 protony a 6 neutronů.', 'V jádře je 5 protonů a 5 neutronů.', 'V jádře jsou 3 protony a 6 neutronů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/kviz/izotop-tehoz-prvku-c.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/kviz/izotop-tehoz-prvku-b.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/jadro-atomu/kviz/izotop-tehoz-prvku-a.svg'],
+			vysvetleni: 'Hledáme jádro se 4 protony. Jádra s 5 a se 3 protony patří jiným prvkům.',
+		},
 	],
 	'fyzika/9-rocnik/jaderna-fyzika/radioaktivita': [
 		{ text: 'Co je radioaktivita?', odpovedi: ['rozpad nestabilních jader', 'ohřívání látky zevnitř teplem', 'zvláštní druh elektrického proudu'], vysvetleni: 'Jádra se samovolně přeměňují na jádra jiných prvků a uvolňuje se záření.' },
@@ -6475,6 +6523,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Poločas rozpadu uranu 238 je 4 500 milionů let. Poločas rozpadu radonu 222 je jen:', odpovedi: ['asi 3,8 dne', 'asi 3,8 roku', 'asi 3,8 milionu let'], vysvetleni: 'Radon se rozpadá během dnů, zatímco uran miliardy let.' },
 		{ text: 'K čemu se využívá radioaktivní záření v lékařství?', odpovedi: ['k léčbě nádorů ozařováním', 'k měření tělesné teploty', 'k ohřevu vody v domácím bojleru'], vysvetleni: 'Záření se zaměří přímo na nádor; měření teploty a ohřev vody s radioaktivitou nesouvisí.' },
 		{ text: 'Na čem je založen detektor kouře s americiem 241?', odpovedi: ['kouř změní průchod slabého záření', 'kouř zakryje světlo malé žárovky v čidle', 'kouř zvýší teplotu vzduchu v místnosti'], vysvetleni: 'Změna průchodu záření spustí alarm.' },
+		{
+			text: 'Jádro radia má 88 protonů a 138 neutronů. Vyletí z něj částice alfa, na obrázku je vpravo. Na kterém obrázku je zbylé jádro správně?',
+			odpovedi: ['Zbylé jádro má 86 protonů a 136 neutronů, vyletěly 2 protony a 2 neutrony.', 'Zbylé jádro má 88 protonů a 134 neutronů, vyletěly 2 protony a 2 neutrony.', 'Zbylé jádro má 90 protonů a 140 neutronů, vyletěly 2 protony a 2 neutrony.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/kviz/radium-po-alfe-a.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/kviz/radium-po-alfe-c.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/radioaktivita/kviz/radium-po-alfe-b.svg'],
+			vysvetleni: 'Z 88 protonů jich zbude 86 a ze 138 neutronů 136.',
+		},
 	],
 	'fyzika/9-rocnik/jaderna-fyzika/kvarky': [
 		{ text: 'Jak je to se stavbou protonu a neutronu?', odpovedi: ['skládají se ještě z několika menších částic', 'jsou to nejmenší kousky hmoty, jaké kdy byly ve vesmíru objeveny', 'každý z nich je ve skutečnosti tvořen jedním osamoceným elektronem'], vysvetleni: 'Proton i neutron mají uvnitř ještě menší stavební částice.' },
@@ -6492,6 +6546,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jádro tvoří 3 protony a 3 neutrony (6 částic). Kolik kvarků jádro obsahuje?', odpovedi: ['18 kvarků', '6 kvarků', '12 kvarků'], vysvetleni: '6 částic po 3 kvarcích dá dohromady 6 × 3 = 18 kvarků.' },
 		{ text: 'Jádro tvoří 4 protony a 3 neutrony (7 částic). Kolik je to dohromady kvarků?', odpovedi: ['21 kvarků', '7 kvarků', '14 kvarků'], vysvetleni: '7 částic, každá se třemi kvarky, dá dohromady 7 × 3 = 21 kvarků.' },
 		{ text: 'Která řada správně uvádí objekty od největšího po nejmenší?', odpovedi: ['atom, jádro, proton, kvark', 'kvark, proton, jádro, atom', 'jádro, atom, kvark, proton'], vysvetleni: 'Při zvětšování atomu jdeme postupně dovnitř: celý atom, jeho jádro, proton a nakonec kvark.' },
+		{
+			text: 'Ve všech protonech a neutronech jednoho jádra je dohromady 24 kvarků. Proton má na obrázku značku plus. Které jádro to je?',
+			odpovedi: ['V jádře jsou 3 protony a 5 neutronů.', 'V jádře jsou 4 protony a 5 neutronů.', 'V jádře je 6 protonů a 6 neutronů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kviz/jadro-s-kvarky-b.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kviz/jadro-s-kvarky-c.svg', '/obrazky/fyzika/9-rocnik/jaderna-fyzika/kvarky/kviz/jadro-s-kvarky-a.svg'],
+			vysvetleni: 'Počítají se protony i neutrony. Druhá dvě jádra mají 27 a 36 kvarků.',
+		},
 	],
 	'fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava': [
 		{ text: 'Co je v centru sluneční soustavy?', odpovedi: ['hvězda Slunce', 'Země', 'Jupiter'], vysvetleni: 'Ostatní tělesa se pohybují v jejím gravitačním poli.' },

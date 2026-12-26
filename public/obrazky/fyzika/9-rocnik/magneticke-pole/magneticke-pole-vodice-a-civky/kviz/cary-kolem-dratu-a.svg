@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="cara" cx="120" cy="90" r="44" fill="none" stroke="#1971c2" stroke-width="4" />
+  <polygon class="hrot" points="164,98 153.46,81 174.54,81" fill="#1971c2" stroke="#1971c2" stroke-width="1" stroke-linejoin="round" />
+  <polygon class="hrot" points="76,82 86.54,99 65.46,99" fill="#1971c2" stroke="#1971c2" stroke-width="1" stroke-linejoin="round" />
+  <circle class="cara" cx="120" cy="90" r="74" fill="none" stroke="#1971c2" stroke-width="4" />
+  <polygon class="hrot" points="194,98 183.46,81 204.54,81" fill="#1971c2" stroke="#1971c2" stroke-width="1" stroke-linejoin="round" />
+  <polygon class="hrot" points="46,82 56.54,99 35.46,99" fill="#1971c2" stroke="#1971c2" stroke-width="1" stroke-linejoin="round" />
+  <circle class="drat" cx="120" cy="90" r="18" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <circle class="tecka" cx="120" cy="90" r="5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+</svg>

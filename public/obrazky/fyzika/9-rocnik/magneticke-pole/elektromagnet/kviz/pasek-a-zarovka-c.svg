@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M56,118 L18,118 L18,162 L34,162" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M42,162 L62,162" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M94,162 L112,162 L112,118 L92,118" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M35,150 L35,174" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M42,155 L42,169" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M62,162 L88,142" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="spinac" />
+  <circle cx="62" cy="162" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <circle cx="94" cy="162" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <rect class="jadro" x="64" y="62" width="20" height="68" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <rect x="54" y="76" width="40" height="46" fill="#ffa94d" stroke="#2b2a26" stroke-width="3" />
+  <path d="M54,89 L94,82" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M54,98 L94,91" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M54,107 L94,100" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M54,116 L94,109" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M22,40 L22,14 L206,14 L206,42" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M206,78 L206,162 L186,162" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M178,162 L152,162 L152,96" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M185,150 L185,174" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M178,155 L178,169" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="kontakt" x="140" y="87" width="24" height="9" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <path d="M22,40 L152,84" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="pasek" />
+  <circle cx="22" cy="40" r="5" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="zarovka" cx="206" cy="60" r="18" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <path d="M194,48 L218,72" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M194,72 L218,48" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M229,60 L237,60" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+  <path d="M222.27,76.257 L227.93,81.912" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+  <path d="M189.74,76.267 L184.08,81.925" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+  <path d="M183,60 L175,60" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+  <path d="M189.74,43.736 L184.08,38.079" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+  <path d="M222.27,43.74 L227.92,38.084" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="paprsek" />
+</svg>

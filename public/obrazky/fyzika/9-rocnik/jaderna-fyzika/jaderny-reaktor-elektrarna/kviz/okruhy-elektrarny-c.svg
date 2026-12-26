@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect class="okruh vyznaceny" x="26" y="58" width="46" height="66" rx="8" fill="none" stroke="#c92a2a" stroke-width="10" />
+  <rect class="okruh" x="97" y="58" width="46" height="66" rx="8" fill="none" stroke="#1971c2" stroke-width="3" />
+  <rect class="okruh" x="168" y="58" width="46" height="66" rx="8" fill="none" stroke="#1971c2" stroke-width="3" />
+  <rect x="8" y="66" width="36" height="50" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <path d="M17,74 L17,108" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M26,74 L26,108" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M35,74 L35,108" fill="none" stroke="#ffd43b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="4" y="150" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">reaktor</text>
+  <polygon points="104,46 136,36 136,80 104,70" fill="#ced4da" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="120" y="26" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">turbína</text>
+  <path d="M202,122 L207,92 L203,68 L229,68 L225,92 L230,122 L202,122" fill="#e9ecef" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="236" y="150" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">věž</text>
+</svg>

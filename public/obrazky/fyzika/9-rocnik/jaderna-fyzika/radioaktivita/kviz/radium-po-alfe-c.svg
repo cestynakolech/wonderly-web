@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="zbyle" cx="72" cy="90" r="66" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <text x="72" y="84" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">88 protonů</text>
+  <text x="72" y="110" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">134 neutronů</text>
+  <path d="M143,90 L157.8,90" fill="none" stroke="#2b2a26" stroke-width="5" />
+  <polygon points="169,90 155,98.68 155,81.32" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" stroke-linejoin="round" />
+  <circle class="neutron" cx="197.25" cy="80.041" r="11" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="220.25" cy="80.041" r="11" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M214.75,80.041 L225.75,80.041" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M220.25,74.541 L220.25,85.541" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="neutron" cx="185.75" cy="99.959" r="11" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="208.75" cy="99.959" r="11" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M203.25,99.959 L214.25,99.959" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M208.75,94.459 L208.75,105.46" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

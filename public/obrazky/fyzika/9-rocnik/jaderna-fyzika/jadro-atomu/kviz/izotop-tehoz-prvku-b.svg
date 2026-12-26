@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="neutron" cx="79" cy="54.493" r="20" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="120" cy="54.493" r="20" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M110,54.493 L130,54.493" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M120,44.493 L120,64.493" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="neutron" cx="161" cy="54.493" r="20" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="58.5" cy="90" r="20" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M48.5,90 L68.5,90" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M58.5,80 L58.5,100" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="neutron" cx="99.5" cy="90" r="20" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="140.5" cy="90" r="20" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M130.5,90 L150.5,90" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M140.5,80 L140.5,100" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="neutron" cx="181.5" cy="90" r="20" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="79" cy="125.51" r="20" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M69,125.51 L89,125.51" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M79,115.51 L79,135.51" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="neutron" cx="120" cy="125.51" r="20" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="161" cy="125.51" r="20" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <path d="M151,125.51 L171,125.51" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M161,115.51 L161,135.51" fill="none" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

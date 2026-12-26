@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="65,90 76.336,100.51 60.989,102.34 63.985,117.51 50.489,109.97 44,124 37.511,109.97 24.015,117.51 27.011,102.34 11.664,100.51 23,90 11.664,79.493 27.011,77.657 24.015,62.493 37.511,70.028 44,56 50.489,70.028 63.985,62.493 60.989,77.657 76.336,79.493" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="36" cy="84" r="9" fill="#ffffff" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="52" cy="96" r="9" fill="#ffffff" stroke="#2b2a26" stroke-width="2" />
+  <path d="M84,63.9 L150,32" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" />
+  <circle class="neutron" cx="158" cy="32" r="8" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="uran" cx="200" cy="32" r="24" fill="#d3f9d8" stroke="#2b2a26" stroke-width="3" />
+  <text x="200" y="40" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">U</text>
+  <path d="M84,90 L150,90" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" />
+  <circle class="neutron" cx="158" cy="90" r="8" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="uran" cx="200" cy="90" r="24" fill="#d3f9d8" stroke="#2b2a26" stroke-width="3" />
+  <text x="200" y="98" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">U</text>
+  <path d="M84,116.1 L150,148" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" />
+  <circle class="neutron" cx="158" cy="148" r="8" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="uran" cx="200" cy="148" r="24" fill="#d3f9d8" stroke="#2b2a26" stroke-width="3" />
+  <text x="200" y="156" font-size="24" font-weight="bold" fill="#2b2a26" text-anchor="middle">U</text>
+</svg>
