@@ -1,6 +1,7 @@
 // Hrnec s poklicí a Papinův hrnec: texty, rozložení dílů a kroky. Bez three.js.
 import { nahrada } from './nahrada.js';
 import { ODSTUP } from './fyzika.js';
+import { popis as hospodareni } from './hospodareni-popis.js';
 
 const T = ['tlakovy'];
 const ukazatel = (id, nazev, znacky) => `<div style="display:flex;align-items:center;gap:.5rem"><b style="flex:none;width:4.4rem">${nazev}</b><div style="flex:1;position:relative;height:2.35rem;min-width:0"><div style="position:absolute;left:0;right:0;top:0;height:.9rem;border:2px solid #2b2a26;border-radius:8px;background:#fff;overflow:hidden"><div data-hrnec="${id}" style="height:100%;width:0;background:${id === 'teplota' ? '#e8590c' : '#1971c2'}"></div></div>${znacky.map(([p, t, posun = 50]) => `<span style="position:absolute;left:${p}%;top:0;height:1.1rem;border-left:2px solid #2b2a26"></span><span style="position:absolute;left:${p}%;top:1.1rem;transform:translateX(-${posun}%);font-size:.85rem;line-height:1.2;white-space:nowrap">${t}</span>`).join('')}</div></div>`;
@@ -47,3 +48,6 @@ export const popis = {
 	pohled: { slozeny: [-24, 15], rez: [-18, 13], rozlozeny: [0, 10] },
 	nahrada,
 };
+
+/** Jiné použití hrnce: kudy odchází teplo (podtéma Hospodaření s teplem). */
+export const popisPro = (nastaveni) => ({ hospodareni })[nastaveni];

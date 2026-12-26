@@ -164,3 +164,6 @@ export const model = {
 		koren.addEventListener('click', (e) => { const v = e.target.closest('[data-varianta]')?.dataset.varianta; if (v && v !== scena.stav.varianta && scena.stav.krok >= 0) scena.vyber(null); }, true);
 	},
 };
+
+/** Jiné použití hrnce se stáhne jen na stránce, která ho má. */
+export const modelPro = async (nastaveni) => (nastaveni === 'hospodareni' ? (await import('./hospodareni-model.js')).model : undefined);
