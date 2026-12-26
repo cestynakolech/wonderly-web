@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect class="vrstva" x="72" y="30" width="96" height="44" fill="#fff3bf" stroke="#2b2a26" stroke-width="2" />
+  <text class="pismeno" x="120" y="62" font-size="30" font-weight="bold" fill="#2b2a26" text-anchor="middle">K</text>
+  <rect class="vrstva" x="72" y="74" width="96" height="44" fill="#a5d8ff" stroke="#2b2a26" stroke-width="2" />
+  <text class="pismeno" x="120" y="106" font-size="30" font-weight="bold" fill="#2b2a26" text-anchor="middle">L</text>
+  <rect class="vrstva" x="72" y="118" width="96" height="44" fill="#c9a27e" stroke="#2b2a26" stroke-width="2" />
+  <text class="pismeno" x="120" y="150" font-size="30" font-weight="bold" fill="#2b2a26" text-anchor="middle">M</text>
+  <path d="M72,10 L72,162 L168,162 L168,10" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

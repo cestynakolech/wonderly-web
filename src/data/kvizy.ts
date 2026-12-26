@@ -1361,6 +1361,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['převést hodnoty na související jednotky (kg a m³)', 'obě hodnoty bez rozmyslu jen tak vynásobit stem', 'rovnou dosadit, na jednotkách přece nezáleží'],
 			vysvetleni: 'Do vzorce musíme dosazovat jednotky, které patří k sobě — kg s m³, nebo g s cm³. Jinak vyjde nesmyslné číslo.',
 		},
+		{
+			text: 'Kapaliny K, L a M se spolu nemíchají. Mají hustotu K 800 kg/m³, L 1 000 kg/m³ a M 1 300 kg/m³. Na kterém obrázku jsou ve sklenici ve správném pořadí?',
+			odpovedi: ['Shora dolů jsou kapaliny K, L, M.', 'Shora dolů jsou kapaliny M, L, K.', 'Shora dolů jsou kapaliny K, M, L.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/vrstvy-kapalin-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/vrstvy-kapalin-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/vrstvy-kapalin-c.svg'],
+			vysvetleni: 'Shora dolů tu jdou hustoty 800, 1 000 a 1 300 kg/m³. Čísla se tedy směrem dolů zvětšují.',
+		},
+		{
+			text: 'Tělesa jsou slepená z krychliček, každá má objem 1 cm³. Všechny krychličky jsou vidět. Které těleso má hustotu 2 g/cm³?',
+			odpovedi: ['Těleso ze 4 krychliček, váha ukazuje 8 g.', 'Těleso ze 2 krychliček, váha ukazuje 8 g.', 'Těleso z 8 krychliček, váha ukazuje 4 g.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/krychlicky-na-vaze-a.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/krychlicky-na-vaze-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/hustota/kviz/krychlicky-na-vaze-b.svg'],
+			vysvetleni: 'Čtyři krychličky mají dohromady 8 g. Na jednu krychličku tedy vyjdou 2 g.',
+		},
 	],
 	'fyzika/6-rocnik/fyzikalni-veliciny/souhrnne-opakovani-velicin': [
 		{
@@ -1467,6 +1479,12 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Který krok má být při počítání fyzikálního příkladu vždy první?',
 			odpovedi: ['vypsat, co víme, pomocí značek', 'rovnou dosadit čísla do vzorce', 'převést všechny jednotky na milimetry'],
 			vysvetleni: 'Nejdřív se vypíše, co víme (a = ..., m = ...) a co hledáme, teprve pak se sjednotí jednotky a dosadí do vzorce.',
+		},
+		{
+			text: 'V nádobě se stupnicí bylo 40 ml vody. Ponořili jsme do ní kámen, který má hmotnost 60 g a hustotu 3 g/cm³. Na kterém obrázku je hladina správně?',
+			odpovedi: ['Hladina je u čísla 60.', 'Hladina je u čísla 100.', 'Hladina je u čísla 20.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/souhrnne-opakovani-velicin/kviz/hladina-s-kamenem-c.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/souhrnne-opakovani-velicin/kviz/hladina-s-kamenem-b.svg', '/obrazky/fyzika/6-rocnik/fyzikalni-veliciny/souhrnne-opakovani-velicin/kviz/hladina-s-kamenem-a.svg'],
+			vysvetleni: 'Každé 3 g kamene zaberou 1 cm³, celý kámen tedy zabere 20 cm³. To je 20 ml, a tak hladina stoupne ze 40 ml na 60 ml.',
 		},
 	],
 	'fyzika/6-rocnik/cas/cas-a-jeho-mereni': [
@@ -1608,6 +1626,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['v = s : t', 'v = s · t', 'v = t : s'],
 			vysvetleni: 'Rychlost je dráha dělená časem: v = s : t.',
 		},
+		{
+			text: 'Vlak odjel v 9 hodin 50 minut a jel 30 minut. Které hodiny ukazují čas příjezdu?',
+			odpovedi: ['Hodiny ukazují 10 hodin 20 minut.', 'Hodiny ukazují 9 hodin 20 minut.', 'Hodiny ukazují 10 hodin 30 minut.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/cas-prijezdu-b.svg', '/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/cas-prijezdu-c.svg', '/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/cas-prijezdu-a.svg'],
+			vysvetleni: 'Do 10 hodin zbývalo 10 minut. Potom jel vlak ještě 20 minut.',
+		},
+		{
+			text: 'Robot projede celou dráhu jednou dokola. Puntíky ji dělí na stejně dlouhé dílky. Na kterém obrázku ujede robot nejvíc?',
+			odpovedi: ['Dráha je 6 dílků široká a 1 dílek vysoká.', 'Dráha je 3 dílky široká a 3 dílky vysoká.', 'Dráha je 4 dílky široká a 2 dílky vysoká.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/draha-robota-c.svg', '/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/draha-robota-a.svg', '/obrazky/fyzika/6-rocnik/cas/cas-a-jeho-mereni/kviz/draha-robota-b.svg'],
+			vysvetleni: 'Tato dráha má dokola 14 dílků, obě ostatní mají 12 dílků.',
+		},
 	],
 	'fyzika/6-rocnik/teplota/teplota-a-jeji-mereni': [
 		{
@@ -1742,6 +1772,18 @@ export const kvizy: Record<string, Otazka[]> = {
 				'jednotky se u teploty obvykle vynechávají',
 			],
 			vysvetleni: '30 °C je horký den, ale 30 °F je asi −1 °C — mráz! Jednotka je nutná.',
+		},
+		{
+			text: 'Mezi čísly 0 a 10 je na stupnici 5 stejných dílků. Který teploměr ukazuje −6 °C?',
+			odpovedi: ['Sloupec končí 3 dílky pod nulou.', 'Sloupec končí 6 dílků pod nulou.', 'Sloupec končí 3 dílky nad nulou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/teplomer-pod-nulou-a.svg', '/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/teplomer-pod-nulou-b.svg', '/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/teplomer-pod-nulou-c.svg'],
+			vysvetleni: 'Jeden dílek znamená 2 °C. Tři dílky pod nulou jsou tedy −6 °C.',
+		},
+		{
+			text: 'Teplotu jsme změřili třikrát a výsledky zakreslili do grafu. Ve kterém grafu vychází průměrná teplota 10 °C?',
+			odpovedi: ['V grafu jsou teploty 5 °C, 5 °C a 20 °C.', 'V grafu jsou teploty 10 °C, 10 °C a 25 °C.', 'V grafu jsou teploty 0 °C, 10 °C a 5 °C.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/prumer-z-grafu-b.svg', '/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/prumer-z-grafu-a.svg', '/obrazky/fyzika/6-rocnik/teplota/teplota-a-jeji-mereni/kviz/prumer-z-grafu-c.svg'],
+			vysvetleni: 'Průměr je tu 10 °C, i když žádné měření 10 °C neukázalo. V ostatních grafech vychází 15 °C a 5 °C.',
 		},
 	],
 	'fyzika/6-rocnik/teplota/teplotni-roztaznost': [
@@ -1902,6 +1944,12 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['aby se mohl při zahřátí a ochlazení volně roztahovat', 'aby šel snadněji přenášet při stěhování domů a chalup', 'protože pevné uchycení by ho ochladilo'],
 			vysvetleni: 'Kotel mění teplotu, a tak i rozměry — volné umístění mu dovolí se roztahovat a smršťovat, aniž by se poškodil nebo praskl.',
 		},
+		{
+			text: 'Drát nad kolejemi vede přes kladku a napíná ho závaží. Obrázky ukazují totéž místo ve třech různých dnech. Který den bylo nejtepleji?',
+			odpovedi: ['Závaží visí těsně nad zemí.', 'Závaží visí uprostřed mezi kladkou a zemí.', 'Závaží visí těsně pod kladkou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/teplota/teplotni-roztaznost/kviz/zavazi-napina-drat-c.svg', '/obrazky/fyzika/6-rocnik/teplota/teplotni-roztaznost/kviz/zavazi-napina-drat-a.svg', '/obrazky/fyzika/6-rocnik/teplota/teplotni-roztaznost/kviz/zavazi-napina-drat-b.svg'],
+			vysvetleni: 'Porovnej, jak dlouhý kus drátu visí za kladkou. Nejdelší je tam, kde je závaží nejníž.',
+		},
 	],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek': [
 		{
@@ -2012,6 +2060,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Jak vzniká polární záře?',
 			odpovedi: ['nabité částice ze Slunce proniknou u pólů polem Země', 'odrazem slunečního světla od ledovců, sněhu a mořské hladiny', 'výbuchy sopek pod polárním ledem'],
 			vysvetleni: 'Magnetické pole Země většinu nebezpečných nabitých částic ze Slunce odkloní, ale u pólů některé proniknou a vytvoří polární záři — nesouvisí s odrazem světla ani se sopkami.',
+		},
+		{
+			text: 'Vagonky mají na obou koncích magnety s póly N a S. Který vláček bude držet celý pohromadě?',
+			odpovedi: ['U prvního i u druhého spoje je N proti S.', 'U prvního spoje je N proti N, u druhého S proti S.', 'U prvního spoje je N proti S, u druhého N proti N.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/vlacek-s-magnety-a.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/vlacek-s-magnety-b.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/vlacek-s-magnety-c.svg'],
+			vysvetleni: 'Prohlédni si oba spoje. V ostatních vláčcích se vagonky aspoň u jednoho spoje odstrkují.',
+		},
+		{
+			text: 'Malou magnetku položíme k pólu S velkého magnetu. Její severní pól je označený N. Na kterém obrázku se magnetka natočila správně?',
+			odpovedi: ['Pól N magnetky míří k velkému magnetu.', 'Pól N magnetky míří od velkého magnetu.', 'Pól N magnetky míří nahoru, mimo velký magnet.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/magnetka-u-magnetu-c.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/magnetka-u-magnetu-b.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/magneticke-vlastnosti-latek/kviz/magnetka-u-magnetu-a.svg'],
+			vysvetleni: 'Velký magnet natočil magnetku pólem N k sobě. Kdyby u ní ležel svým druhým pólem, natočil by ji obráceně.',
 		},
 	],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek': [

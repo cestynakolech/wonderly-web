@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M0,136 L240,136" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="vagonek" x="7" y="56" width="70" height="58" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <rect x="7" y="70" width="26" height="34" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="20" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <rect x="51" y="70" width="26" height="34" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="64" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <circle cx="24" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <circle cx="60" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <rect class="vagonek" x="85" y="56" width="70" height="58" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <rect x="85" y="70" width="26" height="34" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="98" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <rect x="129" y="70" width="26" height="34" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="142" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <circle cx="102" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <circle cx="138" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <rect class="vagonek" x="163" y="56" width="70" height="58" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <rect x="163" y="70" width="26" height="34" fill="#1971c2" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="176" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">S</text>
+  <rect x="207" y="70" width="26" height="34" fill="#c92a2a" stroke="#2b2a26" stroke-width="3" />
+  <text class="pol" x="220" y="95" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text>
+  <circle cx="180" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+  <circle cx="216" cy="123" r="11" fill="#ffffff" stroke="#2b2a26" stroke-width="4" />
+</svg>

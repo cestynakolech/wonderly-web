@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="204" y="14" width="12" height="154" fill="#ced4da" stroke="#2b2a26" stroke-width="3" />
+  <path d="M160,40 L204,40" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M0,170 L240,170" fill="none" stroke="#2b2a26" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M0,24 L160,24" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M160,24 A16,16 0 0 1 176,40" fill="none" stroke="#1971c2" stroke-width="4" />
+  <path d="M176,40 L176,96" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" class="drat" />
+  <circle class="kladka" cx="160" cy="40" r="13" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="160" cy="40" r="3" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <rect class="zavazi" x="160" y="96" width="32" height="34" fill="#868e96" stroke="#2b2a26" stroke-width="3" />
+</svg>

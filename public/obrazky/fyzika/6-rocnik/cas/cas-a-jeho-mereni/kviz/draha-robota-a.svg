@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect class="draha" x="66" y="36" width="108" height="108" fill="#ffffff" stroke="#2b2a26" stroke-width="8" />
+  <circle class="predel" cx="66" cy="36" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="102" cy="36" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="138" cy="36" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="174" cy="36" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="174" cy="72" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="174" cy="108" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="174" cy="144" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="138" cy="144" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="102" cy="144" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="66" cy="144" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="66" cy="108" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="predel" cx="66" cy="72" r="6" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+</svg>

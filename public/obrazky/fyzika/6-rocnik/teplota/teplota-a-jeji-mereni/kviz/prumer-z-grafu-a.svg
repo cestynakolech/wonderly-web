@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M50,146 L228,146" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="152.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">0</text>
+  <path d="M50,122 L228,122" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="128.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">5</text>
+  <path d="M50,98 L228,98" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="104.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">10</text>
+  <path d="M50,74 L228,74" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="80.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">15</text>
+  <path d="M50,50 L228,50" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="56.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">20</text>
+  <path d="M50,26 L228,26" fill="none" stroke="#adb5bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="cislo" x="42" y="32.5" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="end">25</text>
+  <path d="M50,14 L50,146" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M80,98 L138,98 L196,26" fill="none" stroke="#1971c2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="bod" cx="80" cy="98" r="7" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle class="bod" cx="138" cy="98" r="7" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <circle class="bod" cx="196" cy="26" r="7" fill="#1971c2" stroke="#2b2a26" stroke-width="2" />
+  <text x="80" y="170" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">1.</text>
+  <text x="138" y="170" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">2.</text>
+  <text x="196" y="170" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">3.</text>
+  <text x="66" y="18" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">°C</text>
+</svg>
