@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M34,146 L220,146" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <polygon points="234,146 216,134 216,158" fill="#2b2a26" />
+  <path d="M34,146 L34,22" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <polygon points="34,8 22,26 46,26" fill="#2b2a26" />
+  <text x="82" y="24" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">světlo</text>
+  <text x="204" y="171" font-size="21" font-weight="bold" fill="#2b2a26" text-anchor="middle">čas</text>
+  <path d="M34,128 L54,128 L54,54 L72,54 L72,128 L102,128 L102,54 L156,54 L156,128 L186,128 L186,54 L204,54 L204,128 L222,128" fill="none" stroke="#e8590c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

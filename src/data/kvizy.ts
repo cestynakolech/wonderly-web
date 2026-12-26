@@ -5206,6 +5206,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jakou přibližnou teplotu má rozžhavené wolframové vlákno žárovky?', odpovedi: ['až 3000 °C', 'asi 500 °C', 'asi 1000 °C'], vysvetleni: 'Vlákno žárovky se rozžhaví na 2200–3000 °C.' },
 		{ text: 'Který spotřebič v obvodu chrání vedení tím, že se při přetížení přetaví?', odpovedi: ['pojistka', 'žárovička', 'konvička'], vysvetleni: 'Pojistka využívá zahřívání proudem — přetaví se dřív, než se přetíží celé vedení.' },
 		{ text: 'Co znamená, že elektron v kovu je „volný"?', odpovedi: ['může se pohybovat mezi atomy mřížky', 'je pevně vázán jen k jednomu atomu kovu', 'postrádá elektrický náboj'], vysvetleni: 'Volné elektrony nejsou vázané k jednomu atomu, proto se mohou pohybovat celým kovem.' },
+		{
+			text: 'Tři měděné dráty se liší jen tloušťkou. Který klade proudu největší odpor?',
+			odpovedi: ['Drát je nejtenčí ze tří.', 'Drát je středně tlustý.', 'Drát je nejtlustší ze tří.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/medeny-drat-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/medeny-drat-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/medeny-drat-c.svg'],
+			vysvetleni: 'V tenkém drátu mají elektrony nejméně místa. Víc mědi neznamená větší odpor.',
+		},
+		{
+			text: 'Kroužky jsou částice kovu, obloučky ukazují, jak moc kmitají. Drát jsme zahřáli. Na kterém obrázku je změna nakreslená správně?',
+			odpovedi: ['V horkém drátu je u kroužků víc obloučků.', 'V horkém drátu jsou kroužky mnohem větší.', 'V horkém drátu je všechno stejné.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/zahraty-drat-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/zahraty-drat-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor/kviz/zahraty-drat-c.svg'],
+			vysvetleni: 'Teplem se částice nezvětší, jen se víc rozkmitají kolem svého místa.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici': [
 		{ text: 'Jak závisí odpor na délce vodiče?', odpovedi: ['delší vodič → větší odpor', 'delší vodič → menší odpor', 'nezávisí'], vysvetleni: 'V delším vodiči narazí elektrony na víc atomů.' },
@@ -5229,6 +5241,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kolik ohmů je 1 kΩ?', odpovedi: ['1 000 Ω', '100 Ω', '1 000 000 Ω'], vysvetleni: 'Předpona kilo znamená tisíc, takže 1 kΩ = 1 000 Ω; milion ohmů je 1 MΩ.' },
 		{ text: 'Nichromový drát (ρ = 1,1 Ω·mm²/m) s průřezem 1 mm² má mít odpor 22 Ω. Jak dlouhý musí být?', odpovedi: ['20 m', '22 m', '24 m'], vysvetleni: 'Hledáme délku, proto vzorec obrátíme: l = R · S : ρ = 22 · 1 : 1,1 = 20 m.' },
 		{ text: 'Vodič má měrný odpor 3 Ω·mm²/m, délku 4 m a průřez 2 mm². Jaký je jeho odpor?', odpovedi: ['6 Ω', '24 Ω', '1,5 Ω'], vysvetleni: 'Dosadíme: 3 · 4 : 2 = 6 Ω. Délka je v metrech a průřez v mm² — přesně jako jednotky měrného odporu vyžadují.' },
+		{
+			text: 'Dráty jsou ze stejné látky. Na kterém obrázku mají oba stejný odpor?',
+			odpovedi: ['Nahoře 1 m a 1 mm², dole 2 m a 2 mm².', 'Nahoře 1 m a 1 mm², dole 2 m a 1 mm².', 'Nahoře 1 m a 1 mm², dole 1 m a 2 mm².'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/kviz/dva-draty-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/kviz/dva-draty-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici/kviz/dva-draty-a.svg'],
+			vysvetleni: 'Dolní drát je dvakrát delší a má dvakrát větší průřez. Obě změny se navzájem vyrovnají.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/ohmuv-zakon': [
 		{ text: 'Co říká Ohmův zákon?', odpovedi: ['proud je přímo úměrný napětí', 'proud je nepřímo úměrný napětí', 'proud nezávisí na napětí'], vysvetleni: 'Vyšší napětí → větší proud.' },
@@ -5357,6 +5375,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Zdroj s napětím 12 V je připojen k reostatu nastavenému na odpor 3 Ω. Jaký prochází proud?', odpovedi: ['4 A', '2 A', '6 A'], vysvetleni: 'I = U/R = 12/3 = 4 A. Odpověď 2 A odpovídá dvojnásobnému odporu 6 Ω, odpověď 6 A vznikne špatným dělením (12/2).' },
 		{ text: 'Co hrozí, když jezdec reostatu posuneme tak, že v obvodu zůstane nulový odpor?', odpovedi: ['poteče nebezpečně velký proud', 'obvod se sám automaticky vypne', 'napětí zdroje klesne na nulu'], vysvetleni: 'Bez odporu reostat proud vůbec neomezuje, takže obvodem může protékat nebezpečně velký proud a spálit vodiče. Reostat se sám nevypíná ani nemění napětí zdroje.' },
 		{ text: 'Kde se dnes potenciometr běžně využívá jako snímač polohy?', odpovedi: ['u pedálu plynu v autě', 'u pojistky v rozvaděči', 'u vlákna žárovky'], vysvetleni: 'Jezdec potenciometru se posouvá spolu s pedálem a podle jeho sešlápnutí se úměrně mění výstupní signál. Pojistka a vlákno žárovky s tím nesouvisí.' },
+		{
+			text: 'Na válci je navinutý drát a dotýká se ho jezdec. Tlustá čára má ukazovat část drátu, kterou prochází proud. Na kterém obrázku je správně?',
+			odpovedi: ['Tlustá část je od jezdce doprava.', 'Tlustá část je od jezdce doleva.', 'Tlustý je celý drát navinutý na válci.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/navinuty-drat-a.svg', '/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/navinuty-drat-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/navinuty-drat-b.svg'],
+			vysvetleni: 'Veď prstem od jedné svorky baterie ke druhé. Levý konec navinutého drátu není k ničemu připojený.',
+		},
+		{
+			text: 'Baterie je připojená k oběma koncům navinutého drátu, žárovka k jezdci a k levému konci. Kde svítí nejjasněji?',
+			odpovedi: ['Jezdec je u pravého konce drátu.', 'Jezdec je uprostřed navinutého drátu.', 'Jezdec je u levého konce drátu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/jezdec-a-zarovka-c.svg', '/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/jezdec-a-zarovka-b.svg', '/obrazky/fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem/kviz/jezdec-a-zarovka-a.svg'],
+			vysvetleni: 'Čím dál je jezdec od levého konce, tím větší část napětí baterie žárovka dostane.',
+		},
 	],
 	'fyzika/8-rocnik/elektrina/elektricka-prace-a-vykon': [
 		{ text: 'Co uvede volné elektrony ve vodiči do usměrněného pohybu?', odpovedi: ['síla elektrického pole', 'teplo z okolního vzduchu', 'tíha samotných elektronů'], vysvetleni: 'Ve vodiči vznikne elektrické pole a jeho síla žene volné elektrony jedním směrem.' },
@@ -5791,6 +5821,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč se termistory používají k měření velmi vysokých teplot, například v hutích?', odpovedi: ['klasické teploměry tam nelze použít, ale odpor změřit lze', 'při vysoké teplotě se termistor mění v dokonalý izolant', 'při vysoké teplotě jeho odpor zůstává vždy beze změny'], vysvetleni: 'Z odporu součástky se dá teplota určit i tam, kde teploměry selhávají.' },
 		{ text: 'Co platí o změně odporu polovodiče při stejné změně teploty ve srovnání s kovem?', odpovedi: ['je mnohem větší', 'je zhruba stejná', 'je mnohem menší'], vysvetleni: 'Proto se polovodiče hodí pro citlivá teplotní čidla.' },
 		{ text: 'Co se za běžné teploty stane s párem volného elektronu a díry?', odpovedi: ['po krátké době zanikne, když elektron zaplní díru', 'zůstane v krystalu napořád a nikdy nezanikne', 'díra se promění ve volný elektron a opustí krystal'], vysvetleni: 'Vznik páru je za běžné teploty velmi vzácný a nestálý.' },
+		{
+			text: 'Odpor jedné součástky se mění podle toho, kolik světla na ni dopadá. Která značka jí patří?',
+			odpovedi: ['Dvě šipky míří k obdélníku.', 'Dvě šipky míří od obdélníku.', 'Obdélník je šikmo přeškrtnutý, u čáry je t.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/znacka-soucastky-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/znacka-soucastky-a.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/znacka-soucastky-b.svg'],
+			vysvetleni: 'Šipky znázorňují světlo, které na součástku dopadá. Kdyby mířily ven, součástka by sama svítila.',
+		},
+		{
+			text: 'Lampa svítí na čidlo z polovodiče. Mezi nimi projedou stejnou rychlostí tři krabice: krátká, dlouhá a krátká. Který graf ukazuje světlo dopadající na čidlo?',
+			odpovedi: ['Čára třikrát klesne: krátce, dlouze, krátce.', 'Čára třikrát stoupne: krátce, dlouze, krátce.', 'Čára třikrát klesne: dlouze, krátce, dlouze.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/svetlo-na-cidle-b.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/svetlo-na-cidle-c.svg', '/obrazky/fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-vlastni-vodivost/kviz/svetlo-na-cidle-a.svg'],
+			vysvetleni: 'Každá krabice světlo na chvíli zastíní. Čím je delší, tím déle projíždí kolem čidla.',
+		},
 	],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/polovodice-typu-n-a-p-dioda': [
 		{ text: 'Kolik valenčních elektronů má atom příměsi, díky které vznikne polovodič typu N?', odpovedi: ['5', '3', '4'], vysvetleni: 'Atom příměsi má o jeden valenční elektron víc než atom křemíku.' },
