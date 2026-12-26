@@ -1,0 +1,28 @@
+// Náhradní obrázky bez WebGL. Síly, sklony i tvar cest jsou z vypocet.js.
+import * as V from './vypocet.js';
+
+const INK = '#2b2a26', F = '#1971c2', G = '#5f3dc4', R = '#c2410c', Z = '#2b8a3e', f = (x) => x.toFixed(1);
+const text = (x, y, t, b = INK, v = 21, kde = 'middle') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${kde}" font-size="${v}" font-weight="bold" fill="${b}">${t}</text>`;
+const sipka = (x, y, dx, dy, b) => { const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, k = Math.min(16, l * 0.6), a = x + dx, c = y + dy; return `<path d="M${f(x)},${f(y)}L${f(a - u * k)},${f(c - v * k)}" stroke="${b}" stroke-width="7"/><path d="M${f(a)},${f(c)}L${f(a - u * k - v * k * 0.55)},${f(c - v * k + u * k * 0.55)}L${f(a - u * k + v * k * 0.55)},${f(c - v * k - u * k * 0.55)}Z" fill="${b}"/>`; };
+const bedna = (x, y, M, uhel = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f((-uhel * 180) / Math.PI)})"><rect x="${f(-0.35 * M)}" y="${f(-0.62 * M)}" width="${f(0.7 * M)}" height="${f(0.55 * M)}" fill="#e0a458" stroke="${INK}" stroke-width="3"/>${[-0.22, 0.22].map((q) => `<circle cx="${f(q * M)}" cy="0" r="${f(0.09 * M)}" fill="${INK}"/>`).join('')}</g>`;
+function rampy() {
+	const M = 84, K = 0.17, jedna = (l, zem) => {
+		const w = Math.sqrt(l * l - 1), X = (x) => 640 + x * M, Y = (y) => zem - y * M, q = V.naRampe(l, l * 0.55), c = [X(q.x - Math.sin(q.sklon) * 0.35), Y(q.y + Math.cos(q.sklon) * 0.35)], s = V.silaRampy(l) * K, u = Math.cos(q.sklon), v = Math.sin(q.sklon);
+		return `<path d="M${f(X(-w))},${Y(0)}L640,${Y(1)}V${Y(0)}Z" fill="#a5d8ff" stroke="${INK}" stroke-width="3"/><rect x="640" y="${Y(1)}" width="100" height="${M}" fill="#adb5bd" stroke="${INK}" stroke-width="3"/>${text(690, Y(0.42), '1 m')}${bedna(X(q.x), Y(q.y), M, q.sklon)}${sipka(c[0], c[1], 0, V.TIHA * K, G)}${sipka(c[0] + u * 0.35 * M, c[1] - v * 0.35 * M, u * s, -v * s, F)}${text(c[0] + u * (0.35 * M + s) + 10, c[1] - v * (0.35 * M + s) - 14, `F = ${V.silaRampy(l)} N`, F)}${text(c[0] + 12, c[1] + V.TIHA * K, 'G = 600 N', G, 21, 'start')}${text(X(-w) - 14, Y(0.05), `rampa ${l} m`, INK, 21, 'end')}`;
+	};
+	const m = 34, X = (b) => 400 + b[0] * m, Y = (b) => 650 + b[2] * m * 0.7 - b[1] * m * 0.72, cesta = (id, b, s) => `<path d="M${V.CESTY[id].nahoru.map((_, i) => V.CESTY[id].body[i]).filter((_, i) => i % 5 === 0).map((q) => `${f(X(q))},${f(Y(q))}`).join('L')}" fill="none" stroke="${b}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"/>`;
+	const kruh = (r, y) => `<ellipse cx="400" cy="${f(650 - y * m * 0.72)}" rx="${f(r * m)}" ry="${f(r * m * 0.7)}"`;
+	return `<svg viewBox="0 0 800 780" role="img" aria-label="Bedna o tíhové síle 600 N na dvou rampách vysokých 1 m. Na rampě dlouhé 2 m stačí síla 300 N, na rampě dlouhé 6 m síla 100 N. Dole kopec s krátkou prudkou cestou a dlouhými mírnými serpentinami.">${jedna(2, 190)}${jedna(6, 410)}${kruh(V.KOPEC.R0, 0)} fill="#8bc66f" stroke="${INK}" stroke-width="3"/>${kruh(V.KOPEC.R1, V.KOPEC.H)} fill="#a9d893" stroke="${INK}" stroke-width="2"/>${cesta('okolo', '#495057', 13)}${cesta('prima', '#c92a2a', 11)}${text(560, 740, 'přímo: krátká a prudká', '#c92a2a', 20, 'start')}${text(270, 740, 'serpentiny: 4krát delší a mírné', '#343a40', 20, 'end')}</svg>`;
+}
+function prace() {
+	const M = 90, zem = 330, jedna = (x, nazev, y, sila, posun, W) => `${text(x, 40, nazev, INK, 24)}<path d="M${x - 120},${zem}H${x + 120}" stroke="${INK}" stroke-width="4"/>${bedna(x - (posun[0] ? 45 : 0), zem - 8 - y, M)}${sila}${sipka(x - (posun[0] ? 90 : 70), posun[0] ? zem + 24 : zem - 10, ...posun, Z)}${text(x, zem + 62, 'posun 1 m', Z)}${text(x, zem + 96, W, R, 24)}`;
+	return `<svg viewBox="0 0 800 450" role="img" aria-label="Tři případy. Zvedání silou 50 N o 1 m: práce 50 J. Vodorovné nesení silou 50 N nahoru: práce 0 J. Tažení silou 20 N o 1 m: práce 20 J.">${jedna(140, 'Zvedáme', 90, sipka(140, zem - 154, 0, -100, F) + text(156, zem - 210, '50 N', F, 21, 'start'), [0, -90], 'W = 50 · 1 = 50 J')}${jedna(400, 'Neseme vodorovně', 90, sipka(355, zem - 154, 0, -100, F) + text(371, zem - 210, '50 N', F, 21, 'start'), [90, 0], 'W = 0 J')}${jedna(660, 'Táhneme', 0, sipka(647, zem - 40, 40, 0, F) + text(700, zem - 52, '20 N', F, 21, 'start'), [90, 0], 'W = 20 · 1 = 20 J')}</svg>`;
+}
+function lana() {
+	const M = 3, jedna = (x, y, id, nazev, napis) => {
+		const q = V.vyslednice(id), [a, b] = V.SILY.map((s) => s * M), v = (l, u) => [l * Math.cos(u), l * Math.sin(u)], p = v(a, q.a1), r = v(b, q.a2), rada = Math.abs(p[1]) < 1, o = rada ? 13 : 0;
+		return `${text(x + 90, y - 122, nazev, INK, 23)}<rect x="${x - 38}" y="${y - 36}" width="76" height="72" fill="#e0a458" stroke="${INK}" stroke-width="3"/>${rada ? '' : `<path d="M${f(x + p[0])},${f(y - p[1])}L${f(x + q.F * M)},${y}L${f(x + r[0])},${f(y - r[1])}" fill="none" stroke="#868e96" stroke-width="3" stroke-dasharray="8 6"/>`}${sipka(x, y - o, p[0], -p[1], F)}${sipka(x, y + o, r[0], -r[1], Z)}${sipka(x, y, q.F * M, 0, R)}<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>${text(x + 90, y + 112, napis, R, 23)}`;
+	};
+	return `<svg viewBox="0 0 800 560" role="img" aria-label="Čtyři polohy dvou lan se silami 40 N a 30 N. Stejným směrem je výslednice 70 N, pod malým úhlem asi 65 N, pod větším úhlem 50 N a proti sobě 10 N.">${jedna(100, 160, 'stejne', 'Stejným směrem', 'F = 40 + 30 = 70 N')}${jedna(500, 160, 'maly', 'Pod malým úhlem', 'F = asi 65 N')}${jedna(100, 430, 'velky', 'Pod větším úhlem', 'F = 50 N')}${jedna(500, 430, 'opacne', 'Proti sobě', 'F = 40 − 30 = 10 N')}</svg>`;
+}
+export const nahrada = (nastaveni) => ({ rampa: rampy, prace, lana })[nastaveni]();
