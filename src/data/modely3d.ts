@@ -60,6 +60,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/skupenske-zmeny-vody-v-prirode': ['kolobeh-vody'],
 	'fyzika/8-rocnik/elektrina/ucinky-proudu-a-bezpecnost': ['telo-a-proud'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/vyparovani': ['hladina'],
+	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/laviny': ['laviny'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/kondenzace': ['hladina--kondenzace'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/teplo-a-premeny-skupenstvi': ['castice'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani': ['castice--tani'],
