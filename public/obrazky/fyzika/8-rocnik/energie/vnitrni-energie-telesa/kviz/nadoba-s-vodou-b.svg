@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M6,166 L234,166" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="voda" x="64" y="84" width="72" height="80" fill="#a5d8ff" stroke="#a5d8ff" stroke-width="0" />
+  <path d="M64,72 L64,162 L136,162 L136,72" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M64,144 L136,144" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,124 L136,124" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,104 L136,104" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,84 L136,84" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <text x="186" y="130" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">60 °C</text>
+</svg>

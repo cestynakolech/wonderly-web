@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M20,30 L20,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M40,30 L40,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,30 L60,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M80,30 L80,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M100,30 L100,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M120,30 L120,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M140,30 L140,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M160,30 L160,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M180,30 L180,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M200,30 L200,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M220,30 L220,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,30 L220,30" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,50 L220,50" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,70 L220,70" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,90 L220,90" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,110 L220,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M20,110 L40,110 L40,30 L60,30 L60,110" fill="none" stroke="#b45309" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="drat" />
+  <path d="M20,116 C33,134 29,146 20,146 C11,146 7,134 20,116 Z" fill="#ffa94d" stroke="#2b2a26" stroke-width="2" />
+  <rect x="13" y="146" width="14" height="26" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <circle class="vosk" cx="60" cy="110" r="8" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <text x="74" y="140" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="middle">vosk</text>
+  <text x="36" y="168" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">plamen</text>
+</svg>

@@ -2880,6 +2880,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Z čeho se počítá průměrná rychlost?', odpovedi: ['z celé uražené dráhy a celého času pohybu', 'z nejvyšší rychlosti naměřené cestou', 'jen z času, za který se pohyb uskutečnil'], vysvetleni: 'Bere se celá cesta a celá doba pohybu, i když se rychlost měnila.' },
 		{ text: 'Těleso urazí 30 m za 3 s. Jaká je jeho rychlost?', odpovedi: ['10 m/s', '90 m/s', '3 m/s'], vysvetleni: 'Dosazením 30 m a 3 s do vzorce z výkladu vyjde 10 m/s.' },
 		{ text: 'Kolik m/s je 144 km/h?', odpovedi: ['40 m/s', '14,4 m/s', '144 m/s'], vysvetleni: 'Z km/h na m/s se dělí převodním číslem z výkladu, takže 144 km/h je 40 m/s.' },
+		{
+			text: 'Auto jelo, potom stálo na křižovatce a potom jelo dál stejným směrem. Který graf dráhy a času to ukazuje?',
+			odpovedi: ['Čára stoupá, pak je vodorovná a pak zase stoupá.', 'Čára je vodorovná, pak stoupá a pak je zase vodorovná.', 'Čára stoupá, pak je vodorovná a pak klesá k nule.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/jizda-s-prestavkou-b.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/jizda-s-prestavkou-a.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/jizda-s-prestavkou-c.svg'],
+			vysvetleni: 'Při jízdě dráha přibývá. Když auto stojí, zůstává dráha stejná.',
+		},
+		{
+			text: 'Cyklista jede zleva doprava. Značky ukazují, kde byl vždy po jedné sekundě. Na kterém obrázku nejdřív zrychloval a potom jel stálou rychlostí? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Mezery mezi značkami jsou zleva 1, 2, 4 a 4 čtverečky.', 'Mezery mezi značkami jsou zleva 4, 4, 2 a 1 čtvereček.', 'Mezery mezi značkami jsou zleva 2, 2, 3 a 4 čtverečky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/znacky-cyklisty-c.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/znacky-cyklisty-a.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas/kviz/znacky-cyklisty-b.svg'],
+			vysvetleni: 'První tři mezery se prodlužují, čtvrtá je stejně dlouhá jako třetí.',
+		},
 	],
 	'fyzika/7-rocnik/pohyb-a-rychlost/priklady-na-vypocet-rychlosti': [
 		{ text: 'Jak vypočítáme dráhu rovnoměrného pohybu?', odpovedi: ['s = v · t', 's = v : t', 's = t : v'], vysvetleni: 'Dráha je součin rychlosti a času.' },
@@ -3831,6 +3843,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Chlapec táhne saně silou 40 N po dráze 10 m. Jakou práci vykoná?', odpovedi: ['400 J', '4 J', '4 000 J'], vysvetleni: '40 · 10 = 400 J.' },
 		{ text: 'Dělník vykoná práci 300 J silou 50 N. Jak dlouhou dráhu urazil?', odpovedi: ['6 m', '15 000 m', '350 m'], vysvetleni: '300 : 50 = 6 m.' },
 		{ text: 'Auto táhne silou 1 200 N a ujede 5 000 m. Jakou práci vykoná motor?', odpovedi: ['6 000 000 J', '600 000 J', '60 000 000 J'], vysvetleni: '1 200 · 5 000 = 6 000 000 J.' },
+		{
+			text: 'Jeřáb zvedl ze země stejně těžké bedny. Na kterém obrázku přitom vykonal největší práci? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Jeřáb zvedl 2 bedny o 4 čtverečky.', 'Jeřáb zvedl 5 beden o 1 čtvereček.', 'Jeřáb zvedl 1 bednu o 6 čtverečků.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/mechanicka-prace-a-vykon/mechanicka-prace/kviz/bedny-na-jerabu-a.svg', '/obrazky/fyzika/8-rocnik/mechanicka-prace-a-vykon/mechanicka-prace/kviz/bedny-na-jerabu-c.svg', '/obrazky/fyzika/8-rocnik/mechanicka-prace-a-vykon/mechanicka-prace/kviz/bedny-na-jerabu-b.svg'],
+			vysvetleni: 'Nejvíc beden ani největší výška tady nestačí. Dvě bedny zvednuté o 4 čtverečky znamenají víc práce než jedna o 6 nebo pět o 1.',
+		},
 	],
 	'fyzika/8-rocnik/mechanicka-prace-a-vykon/vykon': [
 		{ text: 'Co popisuje fyzikální veličina výkon?', odpovedi: ['jak intenzivně člověk či stroj pracuje', 'jak velkou silou těleso působí na podložku', 'jak velkou hmotnost má dané těleso'], vysvetleni: 'Výkon je veličina, podle které porovnáme stroje i lidi při práci.' },
@@ -3923,6 +3941,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak získá pružné těleso polohovou energii pružnosti?', odpovedi: ['prací vynaloženou na jeho deformaci', 'tím, že se velmi rychle pohybuje', 'tím, že ho zvedneme do velké výšky'], vysvetleni: 'Práce vykonaná při natažení, stlačení, ohnutí nebo zkroucení se v pružném tělese uloží.' },
 		{ text: 'Při které činnosti využíváme polohovou energii v gravitačním poli Země?', odpovedi: ['při skoku na lyžích', 'při hře pinball se stolem', 'u natahovací hračky s pérkem'], vysvetleni: 'Skokan na lyžích využívá polohovou energii získanou výškou, ze které se rozjíždí.' },
 		{ text: 'Která energie se mění na práci, když se šipka zapíchne do terče?', odpovedi: ['pohybová energie ruky a šipky', 'polohová energie pružnosti terče', 'chemická energie barvy na terči'], vysvetleni: 'Šipka letí, proto má pohybovou energii a ta se při zapíchnutí mění na práci.' },
+		{
+			text: 'Stejný míč visí nad stolem. Na kterém obrázku má největší polohovou energii vzhledem k desce stolu? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Deska stolu je 1 čtvereček nad podlahou, míč 5 čtverečků.', 'Deska stolu je 5 čtverečků nad podlahou, míč 7 čtverečků.', 'Deska stolu je 3 čtverečky nad podlahou, míč 6 čtverečků.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/mic-nad-stolem-b.svg', '/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/mic-nad-stolem-c.svg', '/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/mic-nad-stolem-a.svg'],
+			vysvetleni: 'Od desky stolu k míči jsou tu 4 čtverečky, na ostatních obrázcích jen 2 a 3.',
+		},
+		{
+			text: 'Stejné koule se kutálejí doprava, každá svou stálou rychlostí. Obrázek ukazuje polohu koule vždy po jedné sekundě. Která koule má největší pohybovou energii? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Koule je nakreslená ve 3 polohách, mezi sousedními jsou 4 čtverečky.', 'Koule je nakreslená v 6 polohách, mezi sousedními jsou 2 čtverečky.', 'Koule je nakreslená ve 4 polohách, mezi sousedními jsou 3 čtverečky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/stopa-koule-c.svg', '/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/stopa-koule-b.svg', '/obrazky/fyzika/8-rocnik/energie/pohybova-a-polohova-energie/kviz/stopa-koule-a.svg'],
+			vysvetleni: 'Tahle koule urazí za každou sekundu 4 čtverečky, ostatní jen 2 a 3. Počet nakreslených poloh nerozhoduje.',
+		},
 	],
 	'fyzika/8-rocnik/energie/zakon-zachovani-mechanicke-energie': [
 		{ text: 'Z čeho se skládá celková mechanická energie tělesa?', odpovedi: ['z polohové a pohybové energie tělesa', 'z vnitřní a elektrické energie', 'z pohybové energie a vykonané práce'], vysvetleni: 'Celková mechanická energie je součet obou částí: E = Ep + Ek.' },
@@ -3946,6 +3976,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Které z těles má současně polohovou i pohybovou energii?', odpovedi: ['letící letadlo ve výšce 12 kilometrů', 'kámen ležící v klidu na skále', 'auto stojící na parkovišti'], vysvetleni: 'Letadlo je vysoko a zároveň letí, má obě energie najednou. Kámen v klidu má jen polohovou, stojící auto na zemi žádnou z nich.' },
 		{ text: 'Proč se houpačka bez postrkování postupně zastaví?', odpovedi: ['ubírá jí energii tření a odpor vzduchu', 'zákon zachování energie po čase přestane platit', 'houpačka sama postupně ztrácí část své hmotnosti'], vysvetleni: 'Mechanická energie houpačky se postupně mění na jiné druhy energie. Zákon zachování energie platí pořád.' },
 		{ text: 'Co musí udělat skateboardista, aby vystoupal do stejné výšky, ze které vyjel?', odpovedi: ['vykonat práci a tím energii doplnit', 'zmenšit svou hmotnost před jízdou', 'počkat, až tření samo ustane'], vysvetleni: 'Bez doplnění energie do stejné výšky nevystoupá, musí ji doplnit prací, například odrazem nohou.' },
+		{
+			text: 'Stejná kulička se vždy rozjede ze startu z klidu a jede po dráze bez tření. Na které dráze projede cílem nejrychleji? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Start je 5 čtverečků nad zemí, cíl 1 čtvereček.', 'Start je 6 čtverečků nad zemí, cíl 3 čtverečky.', 'Start je 4 čtverečky nad zemí, cíl 2 čtverečky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/zakon-zachovani-mechanicke-energie/kviz/cesta-z-a-do-b-a.svg', '/obrazky/fyzika/8-rocnik/energie/zakon-zachovani-mechanicke-energie/kviz/cesta-z-a-do-b-b.svg', '/obrazky/fyzika/8-rocnik/energie/zakon-zachovani-mechanicke-energie/kviz/cesta-z-a-do-b-c.svg'],
+			vysvetleni: 'Rozhoduje, o kolik kulička od startu do cíle klesne. Tady je to o 4 čtverečky, na ostatních obrázcích o 3 a o 2.',
+		},
 	],
 	'fyzika/8-rocnik/energie/energeticka-hodnota-potravin': [
 		{ text: 'Odkud člověk získává energii?', odpovedi: ['hlavně z potravy', 'hlavně ze vzduchu při dýchání', 'hlavně z vody, kterou pije'], vysvetleni: 'Člověk získává energii hlavně z potravy.' },
@@ -3992,6 +4028,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Zubař vrtá zub a zároveň na něj stříká vodu. Proč?', odpovedi: ['aby se zub nepřehřál', 'aby vrták vrtal rychleji', 'aby se prach z kazu nerozprášil'], vysvetleni: 'Voda odvádí energii z místa vrtání a brání poškození zubu.' },
 		{ text: 'Co chrání kosmickou loď před zahřátím při průletu atmosférou?', odpovedi: ['speciální tepelný štít z odolného materiálu', 'chladicí voda proudící uvnitř trupu lodi', 'vypnutí motorů, aby loď rychle zchladla'], vysvetleni: 'Loď se v atmosféře zahřívá, a proto ji chrání speciální tepelné štíty.' },
 		{ text: 'Kdy je zahřátí třením užitečné?', odpovedi: ['když si třeme studené ruce, aby se zahřály', 'když se brzdový kotouč auta přehřeje', 'když se hřídel v ložisku bez maziva zahřívá'], vysvetleni: 'Zahřívání třením využíváme třeba i při rozdělávání ohně.' },
+		{
+			text: 'Stejné nádoby s vodou stojí na podlaze nebo na polici. Na kterém obrázku má voda největší vnitřní energii?',
+			odpovedi: ['Nádoba je na podlaze, jsou v ní 4 dílky vody o teplotě 60 °C.', 'Nádoba je na polici, jsou v ní 4 dílky vody o teplotě 20 °C.', 'Nádoba je na polici, jsou v ní 2 dílky vody o teplotě 60 °C.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/vnitrni-energie-telesa/kviz/nadoba-s-vodou-b.svg', '/obrazky/fyzika/8-rocnik/energie/vnitrni-energie-telesa/kviz/nadoba-s-vodou-c.svg', '/obrazky/fyzika/8-rocnik/energie/vnitrni-energie-telesa/kviz/nadoba-s-vodou-a.svg'],
+			vysvetleni: 'Porovnej nejdřív dvě stejně teplé nádoby a potom dvě stejně plné.',
+		},
 	],
 	'fyzika/8-rocnik/energie/tepelna-vymena-a-teplo': [
 		{ text: 'Co je teplo?', odpovedi: ['energie, která se při tepelné výměně předává mezi dvěma tělesy', 'síla, kterou se dvě dotýkající se tělesa vzájemně odtlačují', 'pohybová energie, kterou má vždy jen jediná částice tělesa'], vysvetleni: 'Teplo je jen ta energie, která se právě předává při tepelné výměně mezi dvěma tělesy. Pohybová energie jedné částice by o předávání energie mezi tělesy nic neříkala, teplo se týká celých těles. Síla je jiná veličina než energie, a teplem proto být nemůže.' },
@@ -4015,6 +4057,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Hliníkový kvádr o hmotnosti 3 kg se ohřál z 20 °C na 50 °C a přijal 81 000 J. Kolik tepla přijme tentýž kvádr při ohřátí z 20 °C na 40 °C?', odpovedi: ['54 000 J', '27 000 J', '108 000 J'], vysvetleni: 'Původní ohřátí bylo o 30 °C, nové je jen o 20 °C, tedy dvě třetiny. Teplo je dvě třetiny z 81 000 J: 81 000 : 3 · 2 = 54 000 J.' },
 		{ text: 'Ocelová deska o hmotnosti 5 kg přijala při ohřátí o 4 °C teplo 9 000 J. Kolik tepla přijmou 2 kg stejné oceli při ohřátí o 4 °C?', odpovedi: ['3 600 J', '22 500 J', '4 500 J'], vysvetleni: 'Ohřátí je stejné, hmotnost je menší: 2 kg je dvě pětiny z 5 kg. Teplo je dvě pětiny z 9 000 J: 9 000 : 5 · 2 = 3 600 J.' },
 		{ text: 'Jak si při tepelné výměně předávají energii částice těles?', odpovedi: ['rychlejší částice narážejí do pomalejších a předají jim část energie', 'pomalejší částice narážejí do rychlejších a předají jim část energie', 'částice si energii nepředávají, teplo se přenáší bez jejich účasti'], vysvetleni: 'Rychlejší částice při nárazech zpomalí a pomalejší částice zrychlí, protože rychlejší jim předají část energie. Pomalejší částice má méně energie než rychlejší, a proto jí rychlejší může část předat, ne naopak.' },
+		{
+			text: 'Všechny kelímky z obrázku nalijeme do prázdného vědra. V každém je stejně vody, horká má 80 °C a studená 20 °C. Teplo nikam neuniká. Na kterém obrázku bude voda ve vědru nejteplejší?',
+			odpovedi: ['2 kelímky horké vody a 1 kelímek studené.', '3 kelímky horké vody a 3 kelímky studené.', '4 kelímky horké vody a 5 kelímků studené.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/tepelna-vymena-a-teplo/kviz/kelimky-do-vedra-c.svg', '/obrazky/fyzika/8-rocnik/energie/tepelna-vymena-a-teplo/kviz/kelimky-do-vedra-a.svg', '/obrazky/fyzika/8-rocnik/energie/tepelna-vymena-a-teplo/kviz/kelimky-do-vedra-b.svg'],
+			vysvetleni: 'Na jeden kelímek studené vody tu připadají 2 kelímky horké. Na ostatních obrázcích není horkých kelímků víc než studených.',
+		},
 	],
 	'fyzika/8-rocnik/energie/sireni-tepla': [
 		{ text: 'Kterými třemi způsoby se šíří teplo?', odpovedi: ['vedením, prouděním a zářením', 'vedením, táním a vypařováním', 'prouděním, odrazem a tlakem'], vysvetleni: 'Teplo putuje třemi cestami: vedením, prouděním a zářením. Tání a vypařování jsou změny skupenství, ne cesty tepla. Odraz ani tlak mezi cesty tepla nepatří.' },
@@ -4038,6 +4086,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč je v létě na slunci v černém tričku větší horko než v bílém?', odpovedi: ['tmavý povrch pohlcuje záření víc než světlý', 'tmavý povrch odráží záření víc než světlý', 'černá barva sama vyrábí teplo i bez slunce'], vysvetleni: 'Tmavé povrchy záření víc pohlcují, a proto se víc ohřejí. Světlé povrchy záření víc odrážejí, takže bílé tričko se na slunci ohřeje méně.' },
 		{ text: 'Proč tě u táborového ohně hřeje oheň do obličeje, ale záda zůstávají studená?', odpovedi: ['záření od ohně dopadá jen na stranu otočenou k ohni', 'teplý vzduch od ohně proudí jen dolů k tvému obličeji', 'záda teplo nepřijímají, protože jsou vždy chladnější'], vysvetleni: 'Oheň vysílá záření. Dopadne na stranu těla otočenou k ohni, ta ho pohltí a ohřeje se. Záda jsou od ohně odvrácená, takže na ně záření od ohně nedopadá.' },
 		{ text: 'Dáš ruku kousek vedle rozpálené plotny a ničeho se nedotkneš. Přesto cítíš teplo. Jak k ruce přichází?', odpovedi: ['zářením, které rozpálená plotna vysílá do okolí', 'vedením, protože vzduch teplo k ruce dobře vede', 'prouděním rozpáleného kovu z plotny až k ruce'], vysvetleni: 'Rozpálená plotna vysílá záření do okolí, tedy i do stran. Když dopadne na ruku, ruka ho pohltí a ohřeje se. Proto cítíš teplo, i když se ničeho nedotýkáš.' },
+		{
+			text: 'Stejně dlouhý měděný drát je pokaždé jinak ohnutý. Levý konec je v plameni a na drátu je kapka vosku. Teplo k vosku přichází jen drátem. Na kterém obrázku vosk roztaje nejdřív? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Od plamene k vosku je to podél drátu 6 čtverečků, přímo 6.', 'Od plamene k vosku je to podél drátu 8 čtverečků, přímo 4.', 'Od plamene k vosku je to podél drátu 10 čtverečků, přímo 2.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/vosk-na-dratu-b.svg', '/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/vosk-na-dratu-a.svg', '/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/vosk-na-dratu-c.svg'],
+			vysvetleni: 'Počítej čtverečky podél drátu, ne přímo. Tady je cesta drátem nejkratší.',
+		},
+		{
+			text: 'Vodu v nádobě ohřívá elektrická spirála. Při kterém umístění spirály se nejlépe prohřeje všechna voda?',
+			odpovedi: ['Spirála je u dna nádoby.', 'Spirála je v polovině výšky vody.', 'Spirála je těsně pod hladinou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/spirala-ve-vode-a.svg', '/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/spirala-ve-vode-c.svg', '/obrazky/fyzika/8-rocnik/energie/sireni-tepla/kviz/spirala-ve-vode-b.svg'],
+			vysvetleni: 'Pod výš umístěnou spirálou by zůstala studenější voda. U dna pod ní skoro žádná voda není.',
+		},
 	],
 	'fyzika/8-rocnik/energie/hospodareni-s-teplem': [
 		{ text: 'Co je při vaření na plotně užitečná energie?', odpovedi: ['energie, která ohřeje jídlo v hrnci', 'energie, která ohřeje vzduch v kuchyni', 'všechna energie, kterou plotna vezme ze zásuvky'], vysvetleni: 'Užitečné je jen to, co ohřeje jídlo, protože právě to při vaření chceme. Energie, která uteče jinam, je ztráta, i když přitom něco ohřeje.' },

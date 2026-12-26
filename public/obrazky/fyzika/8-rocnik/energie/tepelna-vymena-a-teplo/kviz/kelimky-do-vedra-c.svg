@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <text x="12" y="28" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">horká 80 °C</text>
+  <text x="12" y="112" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">studená 20 °C</text>
+  <polygon points="12,40 46,40 42,74 16,74" fill="#ffffff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon class="horka" points="13.8,48 44.2,48 41,72.5 17,72.5" fill="#c92a2a" />
+  <polygon points="56,40 90,40 86,74 60,74" fill="#ffffff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon class="horka" points="57.8,48 88.2,48 85,72.5 61,72.5" fill="#c92a2a" />
+  <polygon points="12,124 46,124 42,158 16,158" fill="#ffffff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <polygon class="studena" points="13.8,132 44.2,132 41,156.5 17,156.5" fill="#a5d8ff" />
+</svg>

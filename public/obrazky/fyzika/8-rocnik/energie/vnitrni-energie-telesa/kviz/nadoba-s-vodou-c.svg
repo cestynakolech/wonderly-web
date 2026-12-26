@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M6,166 L234,166" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="police" x="30" y="104" width="140" height="8" fill="#a0622d" stroke="#2b2a26" stroke-width="2" />
+  <path d="M40,112 L40,132 L62,112" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M160,112 L160,132 L138,112" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="voda" x="64" y="24" width="72" height="80" fill="#a5d8ff" stroke="#a5d8ff" stroke-width="0" />
+  <path d="M64,12 L64,102 L136,102 L136,12" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M64,84 L136,84" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,64 L136,64" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,44 L136,44" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <path d="M64,24 L136,24" fill="none" stroke="#2b2a26" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" class="dilek" />
+  <text x="186" y="70" font-size="22" font-weight="bold" fill="#2b2a26" text-anchor="middle">20 °C</text>
+</svg>
