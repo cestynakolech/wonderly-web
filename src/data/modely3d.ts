@@ -91,6 +91,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vznik-stridaveho-proudu-alternator': ['alternator'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/vlastnosti-stridaveho-proudu': ['alternator--graf'],
 	'fyzika/9-rocnik/jaderna-fyzika/radioaktivita': ['radioaktivni-zareni'],
+	'fyzika/9-rocnik/jaderna-fyzika/jaderna-energie-a-reakce': ['stepeni-uranu'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor': ['elektromotor'],
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny': ['elektromotor', 'alternator'],
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost': ['telo-a-proud'],
