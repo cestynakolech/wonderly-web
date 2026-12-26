@@ -2,6 +2,8 @@
 // Texty vycházejí z výkladu stránky Elektrický náboj, 8. ročník (oddíly 1, 2 a 5). Přiznání zjednodušení se opírá o stránku Elektrické vlastnosti látek, 6. ročník.
 import { nahrada } from './nahrada.js';
 import { panel } from './panel.js';
+import { popis as izotopy } from './izotopy-popis.js';
+import { popis as treni } from './treni-popis.js';
 
 const dil = (id, nazev, pohyb, barva, veta) => ({ id, nazev, pohyb, barva, veta, rozlozeni: [0, 0, 0], stitek: 'nahore' });
 const krok = (nazev, dily, elektronu, veta) => ({ nazev, dily, elektronu, veta, rez: false });
@@ -33,3 +35,6 @@ export const popis = {
 	pohled: { slozeny: [-14, 13], rozlozeny: [-14, 13] },
 	nahrada,
 };
+
+/** Další nastavení modelu, každé má vlastní soubory: 'izotopy' (9. ročník), 'treni' (6. ročník). */
+export const popisPro = (co) => ({ izotopy, treni })[co];

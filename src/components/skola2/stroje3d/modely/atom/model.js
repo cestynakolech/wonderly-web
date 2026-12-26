@@ -3,6 +3,8 @@ import { Mesh, SphereGeometry, BoxGeometry, CylinderGeometry, ConeGeometry, Grou
 import * as F from './stavba.js';
 import { popis } from './popis.js';
 import { oziv, STAVY } from './panel.js';
+import { vytvorModel as izotopy } from './izotopy-model.js';
+import { vytvorModel as treni } from './treni-model.js';
 
 const SEDA = new Color('#ccd2d8'), BARVY = { protony: '#c92a2a', neutrony: '#adb5bd', elektrony: '#1864ab' };
 let R = null; // řízení právě postaveného modelu (tlačítka panelu)
@@ -96,3 +98,6 @@ export const model = {
 	uklid() { R?.uklid?.(); R = null; },
 	get rizeni() { return R; }, // pro zkoušky
 };
+
+/** Další nastavení: 'izotopy' (9. ročník), 'treni' (6. ročník). */
+export const modelPro = (co) => ({ izotopy, treni })[co]();

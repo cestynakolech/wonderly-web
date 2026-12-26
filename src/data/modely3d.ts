@@ -57,6 +57,8 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/elektrina/elektricke-obvody': ['stavebnice-obvodu'],
 	'fyzika/8-rocnik/elektrina/rezistor-s-promennym-odporem': ['potenciometr'],
 	'fyzika/8-rocnik/elektrina/elektricky-naboj': ['atom'],
+	'fyzika/9-rocnik/jaderna-fyzika/jadro-atomu': ['atom--izotopy'],
+	'fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek': ['atom--treni'],
 	'fyzika/8-rocnik/elektrina/vznik-elektrickeho-proudu': ['mrizka-kovu'],
 	'fyzika/8-rocnik/elektrina/elektricky-proud-v-kovech-odpor': ['mrizka-kovu--odpor'],
 	'fyzika/8-rocnik/elektrina/zavislost-odporu-na-vodici': ['mrizka-kovu--rozmery'],
