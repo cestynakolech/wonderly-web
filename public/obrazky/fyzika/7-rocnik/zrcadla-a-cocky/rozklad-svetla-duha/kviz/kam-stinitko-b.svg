@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <polygon points="40,58 60,112 20,112" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path class="spojka" d="M112,48 A102.5,102.5 0 0 1 112,132 A102.5,102.5 0 0 1 112,48 Z" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M2,106 L27,94 L52,90" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M52,90 L112,60 L214,111" fill="none" stroke="#c92a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M52,90 L112,90 L214,90" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" />
+  <path d="M52,90 L112,120 L214,69" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 6" />
+  <rect class="stinitko" x="214" y="40" width="7" height="100" fill="#2b2a26" />
+  <text x="104" y="42" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="end">červená</text>
+  <text x="104" y="150" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="end">fialová</text>
+</svg>

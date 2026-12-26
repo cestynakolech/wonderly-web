@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M30,45 L111,45" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" />
+  <circle cx="16" cy="45" r="13" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="23" cy="45" r="5" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+  <circle cx="111" cy="45" r="18" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <path d="M129,45 L128.65,43.771 L127.63,42.589 L125.97,41.5 L123.73,40.545 L121,39.762 L117.89,39.18 L114.51,38.821 L111,38.7 L107.49,38.821 L104.11,39.18 L101,39.762 L98.272,40.545 L96.034,41.5 L94.37,42.589 L93.346,43.771 L93,45" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="52" y="36" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="middle">1 m</text>
+  <path d="M30,135 L196,135" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" />
+  <circle cx="16" cy="135" r="13" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="23" cy="135" r="5" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+  <circle cx="196" cy="135" r="36" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <path d="M232,135 L231.31,132.54 L229.26,130.18 L225.93,128 L221.46,126.09 L216,124.52 L209.78,123.36 L203.02,122.64 L196,122.4 L188.98,122.64 L182.22,123.36 L176,124.52 L170.54,126.09 L166.07,128 L162.74,130.18 L160.69,132.54 L160,135" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="96" y="126" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="middle">2 m</text>
+</svg>

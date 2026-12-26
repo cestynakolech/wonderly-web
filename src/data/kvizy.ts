@@ -3678,6 +3678,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč za soumraku vidíme svět skoro černobíle?', odpovedi: ['pracují hlavně tyčinky', 'čípky pracují nejlépe potmě', 'oko si vypne zrakový nerv'], vysvetleni: 'Za slabého světla přebírají vidění tyčinky, a ty barvy nerozliší — barvy vidíme čípky za světla.' },
 		{ text: 'Do jaké nejmenší vzdálenosti dokáže zdravé oko zaostřit?', odpovedi: ['asi 10–15 cm', 'asi 1–2 centimetry', 'asi 100 cm'], vysvetleni: 'Zdravé oko zaostří asi na 10–15 cm; děti i na 7 cm, senioři jen na 60 cm.' },
 		{ text: 'Který český vědec objevil roku 1954 měkký materiál pro kontaktní čočky?', odpovedi: ['Otto Wichterle', 'Jaroslav Heyrovský', 'Jan Janský'], vysvetleni: 'Otto Wichterle objevil měkký materiál, díky kterému se vady oka opravují i kontaktními čočkami.' },
+		{
+			text: 'Nahoře se oko dívá na vzdálený strom, dole na blízkou květinu. Na kterém obrázku má čočka v oku správný tvar? Kresba není v měřítku.',
+			odpovedi: ['Čočka je dole tlustší než nahoře.', 'Čočka je nahoře tlustší než dole.', 'Čočka je nahoře i dole stejně tlustá.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/cocka-v-oku-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/cocka-v-oku-c.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/cocka-v-oku-a.svg'],
+			vysvetleni: 'Když se díváš zblízka, čočka v oku se zakulatí. Při pohledu do dálky je plošší.',
+		},
+		{
+			text: 'Nahoře je míč 1 metr od oka, dole 2 metry. Na kterém obrázku vidí oko oba míče stejně velké? Oko je nakreslené zvětšené.',
+			odpovedi: ['Dolní míč je dvakrát širší než horní.', 'Horní míč je dvakrát širší než dolní.', 'Oba míče jsou nakreslené stejně široké.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/oko-a-mice-c.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/oko-a-mice-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka/kviz/oko-a-mice-b.svg'],
+			vysvetleni: 'Dvakrát vzdálenější míč musí být dvakrát větší, aby vypadal stejně.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha': [
 		{ text: 'Jako jaké vnímáme sluneční světlo?', odpovedi: ['bílé', 'zelené', 'černé'], vysvetleni: 'Sluneční světlo se nám jeví bílé, ač je složené z více barev.' },
@@ -3701,6 +3713,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jaký tvar má duha, když ji vidíme ze země?', odpovedi: ['jako půlkruh nad krajinou', 'jako rovná čára nad obzorem', 'jako celý kruh kolem Slunce'], vysvetleni: 'Ze země vidíme z duhy nejčastěji půlkruh; z letadla se dá pozorovat i jako celý kruh.' },
 		{ text: 'Čím se od sebe liší jednotlivé barvy spektra z fyzikálního hlediska?', odpovedi: ['různou vlnovou délkou světla', 'různou barvou hranolu, kterým prochází', 'různou teplotou jednotlivých paprsků'], vysvetleni: 'Každá barva odpovídá jiné vlnové délce viditelného světla — červená má vlnovou délku nejdelší, fialová nejkratší.' },
 		{ text: 'Proč se k duze nikdy nedá přiblížit?', odpovedi: ['každý ji vidí z jiných kapek', 'je to pevný oblouk zavěšený na obloze', 'utíká, protože se otáčí spolu se Sluncem'], vysvetleni: 'Duha je optický jev — kdo se posune, vidí ji už z jiných kapek, proto k ní nedojde.' },
+		{
+			text: 'Na kterém obrázku bude na stínítku jen bílá skvrna? Kresba není v měřítku.',
+			odpovedi: ['Stínítko stojí tam, kde se paprsky sejdou.', 'Stínítko stojí hned za čočkou, před setkáním paprsků.', 'Stínítko stojí daleko, až za setkáním paprsků.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kam-stinitko-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kam-stinitko-c.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kam-stinitko-b.svg'],
+			vysvetleni: 'Bílou uvidíme jen tam, kde se všechny barvy sejdou v jednom místě. Blíž ani dál to neplatí.',
+		},
+		{
+			text: 'Sluneční světlo vletí do dešťové kapky. Na kterém obrázku druhá šipka ukazuje, kudy z ní vyletí světlo, ze kterého vidíme duhu?',
+			odpovedi: ['Světlo vyletí šikmo dolů doleva.', 'Světlo vyletí šikmo dolů doprava.', 'Světlo vyletí přímo dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kapka-a-paprsek-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kapka-a-paprsek-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/rozklad-svetla-duha/kviz/kapka-a-paprsek-c.svg'],
+			vysvetleni: 'Světlo, ze kterého vidíme duhu, se v kapce obrátí a vyletí šikmo zpátky.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev': [
 		{ text: 'Kolik druhů čípků máme na sítnici?', odpovedi: ['tři — červený, zelený, modrý', 'jeden pro všechny barvy zvlášť', 'sedm podle barev duhy'], vysvetleni: 'Každý druh čípku je citlivý na jinou základní barvu světla.' },
@@ -3724,6 +3748,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Které barvy propustí filtr, přes který vidíme purpurové světlo?', odpovedi: ['jen modrou a červenou', 'úplně všechny barvy denního světla', 'žádnou, všechny pohltí'], vysvetleni: 'Barevná průhledná látka propustí jen část barev, zbytek pohltí — modrá a červená dají dohromady purpurovou.' },
 		{ text: 'Jak vznikne černé barvivo?', odpovedi: ['smícháním základních barviv', 'zesílením jediného modrého barviva', 'zahřátím barviva na vysokou teplotu'], vysvetleni: 'Smíchaná barviva pohltí všechno světlo — výsledek je černý.' },
 		{ text: 'Které tři barvy míchají malíři při malování temperami?', odpovedi: ['žlutou, červenou a modrou', 'azurovou, purpurovou a zelenou', 'bílou, černou a stříbrnou barvu'], vysvetleni: 'Malíři míchají barviva, proto používají jinou trojici než displeje se systémem RGB.' },
+		{
+			text: 'Tři stejně silné reflektory svítí na bílou stěnu, každý na ní udělá kruh. Na kterém obrázku je u tečky správný nápis?',
+			odpovedi: ['Tečka leží v obou horních kruzích, v dolním ne.', 'Tečka leží v pravém horním a v dolním kruhu.', 'Tečka leží ve všech třech kruzích najednou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/tecka-ve-svetlech-c.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/tecka-ve-svetlech-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/tecka-ve-svetlech-b.svg'],
+			vysvetleni: 'Žlutou uvidíme tam, kde svítí oba horní reflektory zároveň a dolní ne.',
+		},
+		{
+			text: 'Na stejný papír svítí pokaždé jiné světlo. Který obrázek správně ukazuje, kdy se světlo od papíru odrazí do oka?',
+			odpovedi: ['Do oka jde světlo jen dole.', 'Do oka jde světlo jen nahoře.', 'Do oka jde světlo nahoře i dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/papir-a-lampy-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/papir-a-lampy-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/vnimani-barev/kviz/papir-a-lampy-c.svg'],
+			vysvetleni: 'Nahoře se od papíru do oka nic neodrazí. Dole ano.',
+		},
 	],
 	'fyzika/8-rocnik/mechanicka-prace-a-vykon/mechanicka-prace': [
 		{ text: 'Kdy těleso ve fyzice koná práci?', odpovedi: ['působí silou a tím těleso posune', 'má velkou hmotnost a je z pevného materiálu', 'zahřeje se a přitom se vůbec nehne z místa'], vysvetleni: 'Ke konání práce musí nastat obojí zároveň: působení silou a posunutí tělesa.' },
@@ -5567,6 +5603,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak velké jsou kmity ušního bubínku?', odpovedi: ['0,0001 mm až 1 mm', '1 cm až 5 cm', 'celý 1 metr sem a tam'], vysvetleni: 'Bubínek se rozkmitá jen nepatrně — od deseti tisícin milimetru po jeden milimetr.' },
 		{ text: 'Jaká opatření se používají proti hluku v prostředí?', odpovedi: ['tlumiče a protihlukové stěny', 'zesilovače zvuku v každé místnosti', 'otevřená okna pro lepší poslech'], vysvetleni: 'Kromě osobních chráničů sluchu pomáhají i tlumiče a stěny podél silnic. Hluk omezují i hygienické normy a ohleduplnost — vypnutý motor stojícího auta nebo klid o nedělích.' },
 		{ text: 'Jaká je vhodná zásada při poslechu hudby ve sluchátkách?', odpovedi: ['nastavit rozumnou hlasitost', 'poslouchat co nejhlasitěji celý den', 'usínat se sluchátky v uších'], vysvetleni: 'Rozumná hlasitost ve sluchátkách patří mezi doporučenou ochranu sluchu.' },
+		{
+			text: 'Čáry ukazují, jak se chvěje ušní bubínek. Nahoře ucho slyší tichý tón, dole stejně vysoký, ale hlasitý tón. Který obrázek je správný? Kresba není v měřítku.',
+			odpovedi: ['Dolní čára má vyšší vlny, stejně daleko za sebou.', 'Dolní čára má stejně vysoké vlny, blíž za sebou.', 'Dolní čára má nižší vlny, stejně daleko za sebou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/zvuk/vnimani-zvuku-a-hlasitost/kviz/kmity-bubinku-c.svg', '/obrazky/fyzika/8-rocnik/zvuk/vnimani-zvuku-a-hlasitost/kviz/kmity-bubinku-b.svg', '/obrazky/fyzika/8-rocnik/zvuk/vnimani-zvuku-a-hlasitost/kviz/kmity-bubinku-a.svg'],
+			vysvetleni: 'Hlasitější zvuk rozkmitá bubínek víc. Tóny jsou stejně vysoké, a proto kmitá pořád stejně rychle.',
+		},
 	],
 	'fyzika/9-rocnik/magneticke-pole/magnety-magneticke-pole-opakovani': [
 		{ text: 'Jak se odborně říká látkám, které se k magnetu silně přitahují?', odpovedi: ['feromagnetické', 'nemagnetické látky', 'diamagnetické'], vysvetleni: 'Tyto látky na magnetické pole silně reagují a dají se i samy zmagnetovat.' },
@@ -6423,6 +6465,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co se podařilo při misi Apollo 11?', odpovedi: ['lidé poprvé přistáli na Měsíci', 'člověk poprvé obletěl celou Zemi', 'raketa vynesla první umělou družici'], vysvetleni: 'V roce 1969 tam přistáli Neil Armstrong a Buzz Aldrin. Michael Collins zatím kroužil kolem.' },
 		{ text: 'Čím byl výjimečný let Vladimíra Remka v roce 1978?', odpovedi: ['do vesmíru letěl první Čechoslovák', 'do vesmíru letěl vůbec první člověk', 'na Měsíc vstoupil první Evropan'], vysvetleni: 'Remek byl také první, kdo nepocházel ze Sovětského svazu ani z USA.' },
 		{ text: 'Která z těchto událostí se stala jako poslední?', odpovedi: ['začala stavba stanice ISS', 'lidé vstoupili na Měsíc', 'vzlétla první družice'], vysvetleni: 'První družice letěla v roce 1957, na Měsíc lidé vstoupili v roce 1969 a první díl ISS vzlétl v roce 1998.' },
+		{
+			text: 'Družice obíhá kolem Země po čárkované dráze, motor má vypnutý. Na kterém obrázku šipka u družice správně ukazuje sílu, která na ni působí? Kresba není v měřítku.',
+			odpovedi: ['Síla míří k Zemi.', 'Síla míří dopředu po dráze.', 'Síla míří pryč od Země.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/sila-na-druzici-b.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/sila-na-druzici-c.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/sila-na-druzici-a.svg'],
+			vysvetleni: 'Země družici pořád přitahuje, a tím stáčí její dráhu kolem dokola.',
+		},
+		{
+			text: 'Kosmonaut na stanici ISS pustí z ruky klíč a nestrčí do něj. Který obrázek správně ukazuje, kde je klíč o chvilku později?',
+			odpovedi: ['Klíč je pořád u ruky.', 'Klíč je dole u podlahy.', 'Klíč je nahoře u stropu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/klic-na-stanici-a.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/klic-na-stanici-b.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/kosmonautika/kviz/klic-na-stanici-c.svg'],
+			vysvetleni: 'Klíč se pohybuje stejně rychle jako ruka i celá stanice, a proto od ruky neodletí.',
+		},
 	],
 	'informatika/7-rocnik/programovani-podminky-udalosti/opakovani-s-podminkou': [
 		{ text: 'Co je v programování podmínka?', odpovedi: ['otázka s odpovědí ANO/NE', 'číslo uložené v proměnné', 'název spuštěného programu'], vysvetleni: 'Např. „je skóre nad 10?" — je splněna, nebo ne.' },

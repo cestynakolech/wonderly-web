@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M0,28 L240,28" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="8" y="20" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">strop</text>
+  <path d="M0,154 L240,154" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="8" y="174" font-size="18" font-weight="bold" fill="#2b2a26" text-anchor="start">podlaha</text>
+  <rect x="-6" y="78" width="62" height="24" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <path d="M56,80 L82,76 L108,64 M84,84 L116,80 M84,92 L116,94 M82,99 L108,108" fill="none" stroke="#2b2a26" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M56,80 L82,76 L108,64 M84,84 L116,80 M84,92 L116,94 M82,99 L108,108" fill="none" stroke="#ffe8cc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M57,79 L84,76 L88,100 L57,101 Z" fill="#ffe8cc" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="144" cy="142" r="8" fill="none" stroke="#2b2a26" stroke-width="5" />
+  <path d="M152,142 L182,142" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M173,142 L173,150" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M181,142 L181,150" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

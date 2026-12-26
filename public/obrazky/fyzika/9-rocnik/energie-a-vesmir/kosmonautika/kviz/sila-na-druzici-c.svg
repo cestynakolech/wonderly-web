@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="draha" cx="112" cy="94" r="72" fill="none" stroke="#2b2a26" stroke-width="2" stroke-dasharray="6 6" />
+  <polygon class="smer" points="40,84 32,101 48,101" fill="#2b2a26" />
+  <circle cx="112" cy="94" r="20" fill="#a5d8ff" stroke="#2b2a26" stroke-width="3" />
+  <text x="112" y="138" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="middle">Země</text>
+  <g transform="translate(167.16,47.719) rotate(50)">
+  <rect x="-17" y="-5" width="34" height="10" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" />
+  <rect x="-7" y="-8" width="14" height="16" fill="#dee2e6" stroke="#2b2a26" stroke-width="2" />
+  </g>
+  <path d="M172.94,54.614 L187.72,72.233" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="196.72,82.957 193.81,64.514 179.07,76.887" fill="#c92a2a" />
+</svg>

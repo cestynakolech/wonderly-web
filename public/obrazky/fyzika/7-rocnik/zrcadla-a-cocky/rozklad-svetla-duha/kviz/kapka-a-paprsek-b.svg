@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle cx="120" cy="68" r="38" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" />
+  <text x="120" y="79" font-size="32" font-weight="bold" fill="#2b2a26" text-anchor="middle">?</text>
+  <text x="4" y="20" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="start">sluneční světlo</text>
+  <path d="M4,35.288 L83.662,35.288" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="99.662,35.288 81.662,24.288 81.662,46.288" fill="#2b2a26" />
+  <path d="M127.57,105.24 L94.91,134.72" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="83.035,145.45 103.77,141.55 89.023,125.22" fill="#2b2a26" />
+</svg>
