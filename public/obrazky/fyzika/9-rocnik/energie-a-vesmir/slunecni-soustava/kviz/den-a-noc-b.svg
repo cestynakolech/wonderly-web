@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M73,92 L82,92" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M65.09,111.1 L71.46,117.5" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M46,119 L46,128" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M26.91,111.1 L20.54,117.5" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M19,92 L10,92" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M26.91,72.91 L20.54,66.54" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M46,65 L46,56" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M65.09,72.91 L71.46,66.54" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <circle cx="46" cy="92" r="21" fill="#ffd43b" stroke="#e8590c" stroke-width="3" />
+  <path d="M160.5,132.4 L195.5,51.65" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <circle cx="178" cy="92" r="27" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M178,65 A27,27 0 0 1 178,119 Z" fill="#495057" />
+  <path d="M145.28,71.783 L143.46,72.221 L141.94,72.833 L140.74,73.614 L139.87,74.556 L139.33,75.652 L139.14,76.891 L139.28,78.263 L139.77,79.756 L140.59,81.357 L141.74,83.051 L143.21,84.824 L144.98,86.66 L147.05,88.544 L149.39,90.457 L151.97,92.384 L154.79,94.308 L157.82,96.211 L161.02,98.077 L164.36,99.89 L167.83,101.63 L171.39,103.29 L175.01,104.85 L178.65,106.3 L182.29,107.62 L185.89,108.8 L189.42,109.84 L192.85,110.72 L196.15,111.43 L199.29,111.97 L202.24,112.34 L204.98,112.53 L207.48,112.54 L209.72,112.37 L211.69,112.01 L213.35,111.49 L214.71,110.79 L215.74,109.92 L216.45,108.9 L216.81,107.73 L216.83,106.42" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="217.1,90.43 205.8,108.2 227.8,108.6" fill="#c92a2a" />
+</svg>

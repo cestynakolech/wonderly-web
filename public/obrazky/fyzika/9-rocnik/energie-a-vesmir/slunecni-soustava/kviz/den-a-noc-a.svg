@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M107.97,150.27 L113.69,148.66 L119.24,146.91 L124.61,145.02 L129.78,143 L134.75,140.85 L139.5,138.59 L144.02,136.21 L148.29,133.71 L152.31,131.12 L156.07,128.43 L159.56,125.65 L162.76,122.78 L165.68,119.84 L168.3,116.83 L170.62,113.76 L172.63,110.63 L174.33,107.46 L175.7,104.25 L176.76,101.01 L177.5,97.752 L177.91,94.476 L177.99,91.194 L177.75,87.913 L177.18,84.643 L176.28,81.391 L175.07,78.165 L173.53,74.974 L171.68,71.824 L169.52,68.725 L167.05,65.683 L164.29,62.706 L161.23,59.801 L157.88,56.976 L154.26,54.238 L150.37,51.594 L146.22,49.049 L141.83,46.61 L137.2,44.284 L132.34,42.076 L127.27,39.991" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="112.5,33.91 124.9,50.93 133.3,30.58" fill="#c92a2a" />
+  <path d="M73,92 L82,92" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M65.09,111.1 L71.46,117.5" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M46,119 L46,128" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M26.91,111.1 L20.54,117.5" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M19,92 L10,92" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M26.91,72.91 L20.54,66.54" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M46,65 L46,56" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <path d="M65.09,72.91 L71.46,66.54" stroke="#e8590c" stroke-width="4" stroke-linecap="round" />
+  <circle cx="46" cy="92" r="21" fill="#ffd43b" stroke="#e8590c" stroke-width="3" />
+  <path d="M160.5,132.4 L195.5,51.65" stroke="#2b2a26" stroke-width="4" stroke-linecap="round" />
+  <circle cx="178" cy="92" r="27" fill="#d0ebff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M178,65 A27,27 0 0 1 178,119 Z" fill="#495057" />
+</svg>

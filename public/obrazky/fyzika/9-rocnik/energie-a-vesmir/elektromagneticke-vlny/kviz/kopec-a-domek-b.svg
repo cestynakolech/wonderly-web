@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M2,84 L44,83.91 L47,83.84 L50,83.72 L53,83.51 L56,83.18 L59,82.66 L62,81.9 L65,80.79 L68,79.26 L71,77.21 L74,74.57 L77,71.31 L80,67.45 L83,63.07 L86,58.36 L89,53.55 L92,48.95 L95,44.9 L98,41.73 L101,39.7 L104,39 L107,39.7 L110,41.73 L113,44.9 L116,48.95 L119,53.55 L122,58.36 L125,63.07 L128,67.45 L131,71.31 L134,74.57 L137,77.21 L140,79.26 L143,80.79 L146,81.9 L149,82.66 L152,83.18 L155,83.51 L158,83.72 L161,83.84 L164,83.91 L238,84" fill="#8ce99a" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M15,84 L24,28 L33,84" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M19,60 L29,60" stroke="#2b2a26" stroke-width="3" stroke-linecap="round" />
+  <circle cx="24" cy="28" r="4" fill="#c92a2a" stroke="#2b2a26" stroke-width="2" />
+  <rect x="190" y="69" width="24" height="15" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="185,69 202,57 219,69" fill="#e8590c" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="236" y="22" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">rádio</text>
+  <polygon class="stin" points="104.9,129.06 238,147.26 238,174 104.9,174" fill="#adb5bd" />
+  <path d="M2,174 L44,173.9 L47,173.8 L50,173.7 L53,173.5 L56,173.2 L59,172.7 L62,171.9 L65,170.8 L68,169.3 L71,167.2 L74,164.6 L77,161.3 L80,157.4 L83,153.1 L86,148.4 L89,143.6 L92,139 L95,134.9 L98,131.7 L101,129.7 L104,129 L107,129.7 L110,131.7 L113,134.9 L116,139 L119,143.6 L122,148.4 L125,153.1 L128,157.4 L131,161.3 L134,164.6 L137,167.2 L140,169.3 L143,170.8 L146,171.9 L149,172.7 L152,173.2 L155,173.5 L158,173.7 L161,173.8 L164,173.9 L238,174" fill="#8ce99a" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M24,174 L24,124" stroke="#2b2a26" stroke-width="5" stroke-linecap="round" />
+  <circle cx="24" cy="118" r="8" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <rect x="190" y="159" width="24" height="15" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="185,159 202,147 219,159" fill="#e8590c" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <text x="236" y="112" font-size="20" font-weight="bold" fill="#2b2a26" text-anchor="end">světlo</text>
+</svg>

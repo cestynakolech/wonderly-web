@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="4" y="92" width="14" height="36" fill="#2b2a26" stroke="#2b2a26" stroke-width="3" />
+  <polygon points="18,98 40,46 40,174 18,122" fill="#ced4da" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" />
+  <path d="M41,46 L41,174" stroke="#2b2a26" stroke-width="7" stroke-linecap="round" />
+  <path d="M41,22 L80,22" fill="none" stroke="#c92a2a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="96,22 78,11 78,33" fill="#c92a2a" />
+  <circle cx="61.11" cy="52.147" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="81.302" cy="48.527" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="98.331" cy="51.43" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="115.81" cy="47.271" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="130.63" cy="49.189" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="152.23" cy="48.267" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="169.01" cy="48.722" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="188.73" cy="53.116" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="204.51" cy="53.489" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="220.81" cy="52.188" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="62.877" cy="67.056" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="80.028" cy="69.912" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="99.276" cy="67.47" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="115.2" cy="72.177" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="133.69" cy="68.164" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="148.91" cy="72.578" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="168.87" cy="72.974" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="185.21" cy="71.685" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="206.57" cy="72.44" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="220.59" cy="68.605" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="58.758" cy="90.764" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="78.273" cy="92.217" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="96.374" cy="90.921" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="116.84" cy="87.173" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="133.28" cy="92.202" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="151.13" cy="88.018" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="167.84" cy="91.005" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="185.46" cy="89.727" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="205.28" cy="89.374" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="221.15" cy="90.11" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="63.083" cy="107.23" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="78.16" cy="111.36" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="97.392" cy="106.91" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="112.55" cy="110.27" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="132.24" cy="108.27" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="149.86" cy="109.43" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="170.14" cy="107.17" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="184.88" cy="111.91" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="207.05" cy="105.14" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="223.32" cy="109.8" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="60.515" cy="129.62" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="81.299" cy="128.63" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="96.458" cy="125.87" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="113.76" cy="125.56" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="131.05" cy="125.99" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="152.71" cy="128.26" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="170.52" cy="130.94" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="188.55" cy="124.85" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="207.13" cy="125.15" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="224.35" cy="130.37" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="61.787" cy="146.83" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="76.875" cy="144.6" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="97.683" cy="145.69" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="115.16" cy="145.86" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="131.32" cy="146.07" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="152.12" cy="147.41" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="168.46" cy="147.41" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="187.27" cy="147.61" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="204.73" cy="150.77" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="224.26" cy="145.6" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="60.091" cy="164.82" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="78.32" cy="163.7" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="98.223" cy="167.48" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="114.61" cy="169.75" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="132.14" cy="167.55" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="153.15" cy="167.39" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="169.56" cy="166.08" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="189.49" cy="168.78" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="204.02" cy="165.99" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+  <circle cx="223.46" cy="167.13" r="4" fill="#1971c2" stroke="#1971c2" stroke-width="0" />
+</svg>

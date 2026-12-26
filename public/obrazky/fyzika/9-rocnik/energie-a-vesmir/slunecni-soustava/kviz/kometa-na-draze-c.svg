@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <ellipse cx="122" cy="96" rx="102" ry="62" fill="none" stroke="#2b2a26" stroke-width="2" stroke-dasharray="7 5" />
+  <circle cx="41.006" cy="96" r="14" fill="#ffd43b" stroke="#e8590c" stroke-width="3" />
+  <polygon class="ohon" points="59.079,51.734 76.193,14.909 61.565,19.272 51.079,8.1797 47.488,48.628" fill="#74c0fc" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="53.283" cy="50.181" r="8" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <circle cx="190.77" cy="141.79" r="8" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+</svg>

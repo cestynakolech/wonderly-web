@@ -5492,6 +5492,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kolik kyvů tvoří jeden kmit?', odpovedi: ['dva', 'jeden', 'čtyři'], vysvetleni: 'Kyv je pohyb jen jedním směrem, tedy polovina kmitu.' },
 		{ text: 'Ve kterých látkách může vzniknout příčné vlnění?', odpovedi: ['jen v pevných a kapalných', 'v pevných, kapalných i plynných', 'jenom v plynech a v kapalinách'], vysvetleni: 'Částice musí být vázány přitažlivými silami; v plynu takové vazby nejsou — tam projde jen podélné vlnění.' },
 		{ text: 'Kyvadlo má periodu 2 s. Kolik kmitů udělá za 10 sekund?', odpovedi: ['5', '2', '20'], vysvetleni: 'Jeden kmit trvá 2 s, za 10 s stihne kyvadlo 10 : 2 = 5 kmitů; frekvence je pak 0,5 Hz.' },
+		{
+			text: 'Po laně běží vlna doprava. Dole je stejné lano o chvilku později. Na kterém obrázku je značka na laně nakreslená správně?',
+			odpovedi: ['Značka je dole na čárkované čáře.', 'Značka je dole vpravo od čárkované čáry.', 'Značka je dole vlevo od čárkované čáry.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/znacka-na-lane-a.svg', '/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/znacka-na-lane-b.svg', '/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/znacka-na-lane-c.svg'],
+			vysvetleni: 'Doprava běží jen vlna. Lano ani značka na něm s ní neputují.',
+		},
+		{
+			text: 'Na laně jsou dvě značky a běží po něm vlna. Na kterém obrázku kmitají obě značky úplně stejně?',
+			odpovedi: ['Obě značky jsou na levé straně kopečku.', 'Jedna značka je na levé straně kopečku, druhá na pravé.', 'Jedna značka je nad středem vlny, druhá pod ním.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/dve-znacky-c.svg', '/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/dve-znacky-b.svg', '/obrazky/fyzika/8-rocnik/zvuk/kmitani-a-vlneni/kviz/dve-znacky-a.svg'],
+			vysvetleni: 'Obě značky jsou na stejném místě vlny, a proto jsou pořád stejně vysoko.',
+		},
 	],
 	'fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni': [
 		{ text: 'Co je zvuk?', odpovedi: ['mechanické vlnění vnímané sluchem', 'druh světla o velmi nízké frekvenci', 'elektrický proud v nervech ucha'], vysvetleni: 'Zvuk je mechanické vlnění šířící se prostředím.' },
@@ -5520,6 +5532,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Proč slabé strkání ve správném rytmu rozhoupe houpačku vysoko?', odpovedi: ['každé strčení jí přidá energii', 'houpačka je při kývání lehčí', 'její vlastní frekvence stále roste'], vysvetleni: 'Účinek mnoha slabých strčení se postupně sčítá.' },
 		{ text: 'Dvě stejné ladičky stojí blízko sebe. Úderem rozezníš jednu. Co udělá druhá?', odpovedi: ['také se tiše rozezní', 'zůstane úplně v klidu', 'rozezní se vyšším tónem'], vysvetleni: 'Dopadá na ni zvuková vlna z první ladičky a ta ji rozkmitá.' },
 		{ text: 'Proč kytara zní hlasitěji než samotná struna?', odpovedi: ['skříň rozkmitá víc vzduchu než struna', 'skříň zvyšuje frekvenci tónu struny', 'skříň zvuk struny pohltí a zadrží ho uvnitř'], vysvetleni: 'Struna je tenká. Své kmity předává dřevu, které má mnohem větší plochu.' },
+		{
+			text: 'Membrána reproduktoru právě letí doprava. Na kterém obrázku jsou správně nakreslené částice vzduchu před ní?',
+			odpovedi: ['Nejhustěji jsou částice u membrány.', 'Nejhustěji jsou částice dál od membrány.', 'Částice jsou všude rozmístěné stejně.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/pred-membranou-b.svg', '/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/pred-membranou-c.svg', '/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/pred-membranou-a.svg'],
+			vysvetleni: 'Membrána tlačí částice před sebou, a proto se u ní nahrnou k sobě.',
+		},
+		{
+			text: 'Vzduchem se nahoře šíří hluboký tón a dole vysoký. Který obrázek částic vzduchu je správný?',
+			odpovedi: ['Hustá místa jsou dole blíž za sebou než nahoře.', 'Hustá místa jsou nahoře blíž za sebou než dole.', 'Hustá místa jsou nahoře i dole stejně daleko za sebou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/dva-tony-c.svg', '/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/dva-tony-a.svg', '/obrazky/fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni/kviz/dva-tony-b.svg'],
+			vysvetleni: 'Čím vyšší tón, tím blíž za sebou jsou hustá místa ve vzduchu.',
+		},
 	],
 	'fyzika/8-rocnik/zvuk/vnimani-zvuku-a-hlasitost': [
 		{ text: 'Čím člověk vnímá zvuk?', odpovedi: ['sluchem (uchem)', 'zrakem', 'hmatem'], vysvetleni: 'Zvuk zachytí ucho a vyhodnotí mozek.' },
@@ -6126,6 +6150,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak vzniká záření gama?', odpovedi: ['při přeměnách atomových jader', 'při nárazu elektronů na kov', 'při ohřívání jídla v troubě'], vysvetleni: 'Lékaři jím léčí nádory. Když rychlé elektrony narazí na kov, vznikne rentgenové záření.' },
 		{ text: 'Jak nám pomáhá ozon vysoko v atmosféře?', odpovedi: ['pohltí velkou část UV záření', 'pohltí velkou část rádiových vln', 'dodává nám kyslík k dýchání'], vysvetleni: 'Ozon je plyn. Vzniká z kyslíku, když na něj působí UV záření.' },
 		{ text: 'Co nás chrání před UV zářením a co před rentgenovým?', odpovedi: ['UV: opalovací krém, rentgen: olovo', 'UV: olovo, rentgen: opalovací krém', 'UV i rentgen: opalovací krém'], vysvetleni: 'Na slunci pomáhá také stín, oblečení a brýle s UV filtrem. Zdravotníci při snímku stojí za ochrannou stěnou.' },
+		{
+			text: 'Vlny jsou nakreslené ve stejném měřítku. Na kterém obrázku mají správnou délku?',
+			odpovedi: ['Shora dolů jsou vlny čím dál kratší.', 'Shora dolů jsou vlny čím dál delší.', 'Všechny tři vlny jsou stejně dlouhé.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/tri-vlny-a.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/tri-vlny-c.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/tri-vlny-b.svg'],
+			vysvetleni: 'Infračervené záření má delší vlny než světlo, ultrafialové záření má vlny kratší než světlo.',
+		},
+		{
+			text: 'Nahoře vysílač vysílá dlouhé rádiové vlny, dole svítí lampa. Tmavší plocha je místo, kam se vlny nedostanou. Který obrázek je správný?',
+			odpovedi: ['Tmavší plocha je jen dole u lampy.', 'Tmavší plocha je jen nahoře u vysílače.', 'Tmavší plocha je nahoře i dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/kopec-a-domek-b.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/kopec-a-domek-a.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/elektromagneticke-vlny/kviz/kopec-a-domek-c.svg'],
+			vysvetleni: 'Dlouhé rádiové vlny se dostanou i za kopec. Světlo ne, proto je za kopcem stín.',
+		},
 	],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/pusobeni-pole-na-vodic-elektromotor': [
 		{ text: 'Proč působí magnetické pole silou na vodič s proudem?', odpovedi: ['vodič s proudem se chová jako magnet', 'proud ve vodiči ochlazuje okolní vzduch', 'vodič je vždy z magneticky měkkého železa'], vysvetleni: 'Vodič nebo cívka s proudem má vlastní magnetické pole a to se s polem magnetu vzájemně silově ovlivňuje.' },
@@ -6329,6 +6365,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co je meteorit?', odpovedi: ['Zbytek tělesa, který dopadl na zemský povrch', 'Světelná stopa tělesa hořícího v zemské atmosféře', 'Jádro komety obíhající kolem Slunce'], vysvetleni: 'Světelná stopa hořícího tělesa v atmosféře se nazývá meteor. Meteorit je až to, co z tělesa skutečně dopadne na zem.' },
 		{ text: 'Co drží planety na oběžných drahách kolem Slunce?', odpovedi: ['Gravitační pole Slunce', 'Sluneční vítr', 'Magnetické pole Slunce'], vysvetleni: 'Planety na drahách udržuje gravitační přitažlivost Slunce. Sluneční vítr i magnetické pole Slunce existují, ale za oběh planet nezodpovídají.' },
 		{ text: 'Vymyšlená planeta obíhá ve vzdálenosti 4 AU od Slunce. Jakou má podle 3. Keplerova zákona oběžnou dobu?', odpovedi: ['8 let', '16 let', '4 roky'], vysvetleni: 'T₁² : T₂² = a₁³ : a₂³ → 1² : T₂² = 1³ : 4³ → 1 : T₂² = 1 : 64 → T₂² = 64 → T₂ = 8 let.' },
+		{
+			text: 'Který pohyb způsobuje, že se na Zemi střídá den a noc? Kresba není v měřítku.',
+			odpovedi: ['Země se otáčí kolem osy.', 'Země obíhá kolem Slunce.', 'Slunce obíhá kolem Země.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/den-a-noc-b.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/den-a-noc-a.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/den-a-noc-c.svg'],
+			vysvetleni: 'Každé místo na Zemi se dostane chvíli na osvětlenou stranu a chvíli na tmavou.',
+		},
+		{
+			text: 'Stejná kometa je na své dráze nakreslená dvakrát. Na kterém obrázku má ohon správně? Kresba není v měřítku.',
+			odpovedi: ['Ohon má jen blízko Slunce.', 'Ohon má jen daleko od Slunce.', 'Ohon má blízko Slunce i daleko od něj.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/kometa-na-draze-c.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/kometa-na-draze-a.svg', '/obrazky/fyzika/9-rocnik/energie-a-vesmir/slunecni-soustava/kviz/kometa-na-draze-b.svg'],
+			vysvetleni: 'Ohon se tvoří, až když Slunce kometu zblízka zahřeje. Daleko od Slunce je velká zima.',
+		},
 	],
 	'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie': [
 		{ text: 'Kdy vznikl vesmír?', odpovedi: ['před ~13,8 miliardami let', 'před 4,5 miliardami let', 'před 100 000 lety'], vysvetleni: 'Vesmír vznikl velkým třeskem před asi 13,8 miliardami let.' },
