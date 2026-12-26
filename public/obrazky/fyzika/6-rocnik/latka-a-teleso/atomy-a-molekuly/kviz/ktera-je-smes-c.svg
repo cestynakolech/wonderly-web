@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="atom-T" cx="48.104" cy="35.724" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="37.844" cy="63.914" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-T" cx="131.82" cy="49.084" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="102.27" cy="43.874" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-T" cx="202" cy="57.392" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="187" cy="31.412" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-T" cx="55.591" cy="129.89" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="26.613" cy="137.66" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-T" cx="129.19" cy="140.71" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="106.21" cy="121.43" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-T" cx="203.71" cy="123.81" r="18" fill="#495057" stroke="#2b2a26" stroke-width="3" />
+  <circle class="atom-B" cx="184.43" cy="146.79" r="12" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+</svg>

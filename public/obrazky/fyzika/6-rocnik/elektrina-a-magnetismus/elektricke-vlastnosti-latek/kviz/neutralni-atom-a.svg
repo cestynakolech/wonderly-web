@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="slupka" cx="120" cy="90" r="46" fill="none" stroke="#868e96" stroke-width="1.5" />
+  <circle class="slupka" cx="120" cy="90" r="76" fill="none" stroke="#868e96" stroke-width="1.5" />
+  <circle class="neutron" cx="120" cy="90" r="10" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="120" cy="69" r="10" fill="#ffc9c9" stroke="#2b2a26" stroke-width="2" />
+  <path d="M114.5,69 L125.5,69" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M120,63.5 L120,74.5" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <circle class="neutron" cx="139.97" cy="83.511" r="10" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="132.34" cy="106.99" r="10" fill="#ffc9c9" stroke="#2b2a26" stroke-width="2" />
+  <path d="M126.84,106.99 L137.84,106.99" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M132.34,101.49 L132.34,112.49" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <circle class="neutron" cx="107.66" cy="106.99" r="10" fill="#ced4da" stroke="#2b2a26" stroke-width="2" />
+  <circle class="proton" cx="100.03" cy="83.511" r="10" fill="#ffc9c9" stroke="#2b2a26" stroke-width="2" />
+  <path d="M94.528,83.511 L105.53,83.511" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M100.03,78.011 L100.03,89.011" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <circle class="elektron" cx="159.84" cy="67" r="11" fill="#d0ebff" stroke="#2b2a26" stroke-width="2" />
+  <path d="M153.84,67 L165.84,67" fill="none" stroke="#2b2a26" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <circle class="elektron" cx="80.163" cy="113" r="11" fill="#d0ebff" stroke="#2b2a26" stroke-width="2" />
+  <path d="M74.163,113 L86.163,113" fill="none" stroke="#2b2a26" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+</svg>

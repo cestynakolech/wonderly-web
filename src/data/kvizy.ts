@@ -469,6 +469,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['ženou se ohromnou rychlostí kolem 1700 km/h', 'pomalu kmitají na jednom místě jako v pevné látce', 'krouží pomalu jako mírný vánek'],
 			vysvetleni: 'I při nízké teplotě 0 °C se vzduchová zrnka řítí ohromnou rychlostí kolem 1700 kilometrů za hodinu — tepelný pohyb se nikdy nezastaví.',
 		},
+		{
+			text: 'Do tří sklenic s vodou jsme ve stejnou chvíli kápli stejně inkoustu. Obrázky ukazují, jak sklenice vypadaly o něco později. Ve které byla nejteplejší voda?',
+			odpovedi: ['Inkoust je nahoře, uprostřed i dole.', 'Inkoust je nahoře a uprostřed.', 'Inkoust je jen nahoře, těsně u hladiny.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/inkoust-a-teplota-c.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/inkoust-a-teplota-a.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/inkoust-a-teplota-b.svg'],
+			vysvetleni: 'Tady se inkoust za stejnou dobu dostal nejdál. Jeho částice i částice vody se tedy pohybovaly nejrychleji.',
+		},
+		{
+			text: 'Úsečka dole ukazuje obvyklou vzdálenost mezi středy dvou částic v pevné látce. Na kterém obrázku převažuje přitahování částic?',
+			odpovedi: ['Středy částic jsou dál od sebe, než ukazuje úsečka.', 'Středy částic jsou stejně daleko, jako ukazuje úsečka.', 'Středy částic jsou blíž k sobě, než ukazuje úsečka.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/vzdalenost-castic-a.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/vzdalenost-castic-b.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek/kviz/vzdalenost-castic-c.svg'],
+			vysvetleni: 'Tyto dvě částice se od sebe vzdálily. Síly mezi nimi je táhnou zpátky do obvyklé vzdálenosti.',
+		},
 	],
 	'fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly': [
 		{
@@ -575,6 +587,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Molekula kyslíku O₂ je tvořena…',
 			odpovedi: ['2 stejnými atomy kyslíku', '2 různými atomy', '1 atomem kyslíku a 1 atomem vodíku'],
 			vysvetleni: 'O₂ jsou dva spojené stejné atomy kyslíku — molekula ze stejných atomů.',
+		},
+		{
+			text: 'Kroužky jsou atomy. Stejné kroužky patří stejnému prvku. Na kterém obrázku je směs?',
+			odpovedi: ['Tři molekuly mají 2 tmavé atomy, tři 2 bílé.', 'Všech šest molekul má 1 tmavý a 1 bílý atom.', 'Všech šest molekul má 2 bílé atomy.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/ktera-je-smes-b.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/ktera-je-smes-c.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/ktera-je-smes-a.svg'],
+			vysvetleni: 'Tady najdeš dva druhy molekul. V ostatních obrázcích je jen jeden druh.',
+		},
+		{
+			text: 'Kroužky jsou atomy. Stejné kroužky patří stejnému prvku. Na kterém obrázku je prvek složený z molekul?',
+			odpovedi: ['Každá molekula má 2 tmavé atomy.', 'Každý tmavý atom je zvlášť.', 'Každá molekula má 1 tmavý a 2 bílé atomy.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/prvek-z-molekul-a.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/prvek-z-molekul-c.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/atomy-a-molekuly/kviz/prvek-z-molekul-b.svg'],
+			vysvetleni: 'Hledej dvě věci najednou: spojené atomy a jen jeden druh kroužků.',
 		},
 	],
 	'fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek': [
@@ -706,6 +730,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Jakou vlastnost kapalin využíváme při čerpání benzínu do nádrže auta?',
 			odpovedi: ['tekutost — kapalinu lze přelévat a čerpat hadicí', 'stlačitelnost kapaliny při velkém a náhlém tlaku', 'stálý tvar kapaliny jako u pevné látky'],
 			vysvetleni: 'Kapaliny (i plyny) jsou tekuté, dají se přelévat a čerpat hadicí. Kapaliny navíc nejsou stlačitelné a nemají vlastní stálý tvar.',
+		},
+		{
+			text: 'Ve válci bylo 9 částic plynu. Píst jsme posunuli dolů a nic neuniklo. Na kterém obrázku jsou částice správně?',
+			odpovedi: ['Pod pístem je 9 částic a jsou všude.', 'Pod pístem je 9 částic a jsou jen u dna.', 'Pod pístem je 5 částic a jsou všude.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/plyn-pod-pistem-a.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/plyn-pod-pistem-b.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/plyn-pod-pistem-c.svg'],
+			vysvetleni: 'Žádná částice neunikla, musí jich tedy být pořád 9. Volně se pohybují, a proto nezůstanou jen u dna.',
+		},
+		{
+			text: 'Vodu o objemu 12 cm³ jsme přelili do jiné nádoby a nic se nevylilo. Jeden čtvereček znamená 1 cm³ vody. Která nádoba to je?',
+			odpovedi: ['Dole jsou 2 řady po 5 čtverečcích, nad nimi 1 řada po 2.', 'Dole je 1 řada po 6 čtverečcích, nad ní 2 řady po 2.', 'Dole jsou 2 řady po 4 čtverečcích, nad nimi 2 řady po 3.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/kolik-je-vody-c.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/kolik-je-vody-a.svg', '/obrazky/fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek/kviz/kolik-je-vody-b.svg'],
+			vysvetleni: 'Sečti čtverečky: 5 + 5 + 2 = 12. V ostatních nádobách je 10 a 14 čtverečků.',
 		},
 	],
 	'fyzika/6-rocnik/sila/vzajemne-pusobeni-teles-sila': [
@@ -2176,6 +2212,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			odpovedi: ['u izolantu se posunou jen uvnitř atomů, ne volně po tělese', 'u izolantu se elektrony přesunou stejně volně jako u vodiče', 'u izolantu k posunu elektronů nedochází'],
 			vysvetleni: 'V izolantu se elektrony nemohou volně pohybovat po celém tělese jako ve vodiči — posunou se jen nepatrně uvnitř svých atomů, proto mluvíme o polarizaci.',
 		},
+		{
+			text: 'Na kterém obrázku je elektricky neutrální atom?',
+			odpovedi: ['V jádře jsou 3 protony a 4 neutrony, v obalu 3 elektrony.', 'V jádře jsou 3 protony a 3 neutrony, v obalu 2 elektrony.', 'V jádře jsou 3 protony a 4 neutrony, v obalu 4 elektrony.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/neutralni-atom-b.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/neutralni-atom-a.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/neutralni-atom-c.svg'],
+			vysvetleni: 'Porovnej počet protonů a elektronů. Tady jsou 3 protony a 3 elektrony, a tak se jejich náboje vyruší.',
+		},
+		{
+			text: 'Tři kuličky jsou nabité. Kulička K přitahuje kuličku L a kulička L odpuzuje kuličku M. Na kterém obrázku mají správná znaménka?',
+			odpovedi: ['K je záporná, L je kladná, M je kladná.', 'K je kladná, L je záporná, M je kladná.', 'K je kladná, L je kladná, M je záporná.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/tri-kulicky-a.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/tri-kulicky-c.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/elektricke-vlastnosti-latek/kviz/tri-kulicky-b.svg'],
+			vysvetleni: 'Zkontroluj obě dvojice: K s L a potom L s M. V ostatních obrázcích aspoň jedna dvojice nesedí.',
+		},
 	],
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': [
 		{
@@ -2286,6 +2334,18 @@ export const kvizy: Record<string, Otazka[]> = {
 			text: 'Jaké přibližné napětí má autobaterie?',
 			odpovedi: ['12 V', '1,5 V', '230 V'],
 			vysvetleni: 'Autobaterie dává asi 12 V — mnohem víc než tužkový článek, ale méně než síťové napětí ze zdi.',
+		},
+		{
+			text: 'Vodiče vedou od baterie a jejich konce se dotýkají žárovky. Na kterém obrázku se žárovka rozsvítí?',
+			odpovedi: ['Jeden vodič vede k boku patice, druhý k výčnělku dole.', 'Oba vodiče vedou k patici, každý z jiné strany.', 'Jeden vodič vede ke skleněné baňce, druhý k výčnělku dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/rozsvit-zarovku-c.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/rozsvit-zarovku-b.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/rozsvit-zarovku-a.svg'],
+			vysvetleni: 'Jen tady projde proud vláknem. Jeden konec vlákna je spojený s paticí a druhý s výčnělkem.',
+		},
+		{
+			text: 'Pásek nahoře spojuje první a druhý článek, pásek dole druhý a třetí. Na kterém obrázku jsou články správně zapojené za sebou?',
+			odpovedi: ['Zleva mají články + nahoře, dole, nahoře.', 'Zleva mají články + nahoře, nahoře, nahoře.', 'Zleva mají články + nahoře, nahoře, dole.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/clanky-za-sebou-b.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/clanky-za-sebou-a.svg', '/obrazky/fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody/kviz/clanky-za-sebou-c.svg'],
+			vysvetleni: 'Podívej se na konce každého pásku. Tady vždy spojuje + jednoho článku s − druhého.',
 		},
 	],
 	'fyzika/6-rocnik/shrnuti/pokusy': [

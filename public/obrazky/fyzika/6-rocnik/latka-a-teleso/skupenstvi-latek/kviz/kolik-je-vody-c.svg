@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect class="ctverec" x="50" y="138" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="78" y="138" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="106" y="138" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="134" y="138" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="162" y="138" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="50" y="110" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="78" y="110" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="106" y="110" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="134" y="110" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="162" y="110" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="78" y="82" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <rect class="ctverec" x="106" y="82" width="28" height="28" fill="#a5d8ff" stroke="#1864ab" stroke-width="1.5" />
+  <path d="M78,58 L78,110 L50,110 L50,166 L190,166 L190,110 L134,110 L134,58" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M42,80 L42,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M22,134 L62,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="kulicka" cx="42" cy="58" r="32" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M26,58 L58,58" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M42,42 L42,74" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <text class="pismeno" x="42" y="166" font-size="28" font-weight="bold" fill="#2b2a26" text-anchor="middle">K</text>
+  <path d="M120,80 L120,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M100,134 L140,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="kulicka" cx="120" cy="58" r="32" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M104,58 L136,58" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M120,42 L120,74" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <text class="pismeno" x="120" y="166" font-size="28" font-weight="bold" fill="#2b2a26" text-anchor="middle">L</text>
+  <path d="M198,80 L198,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M178,134 L218,134" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <circle class="kulicka" cx="198" cy="58" r="32" fill="#ffffff" stroke="#2b2a26" stroke-width="3" />
+  <path d="M182,58 L214,58" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <text class="pismeno" x="198" y="166" font-size="28" font-weight="bold" fill="#2b2a26" text-anchor="middle">M</text>
+</svg>

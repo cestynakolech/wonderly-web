@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <circle class="banka" cx="160" cy="48" r="38" fill="#fff9db" stroke="#2b2a26" stroke-width="3" />
+  <path d="M150,88 L145,52 L150,42 L155,54 L160,42 L165,54 L170,42 L175,52 L170,88" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="146,122 174,122 168,133 152,133" fill="#2b2a26" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" />
+  <rect class="patice" x="142" y="84" width="36" height="38" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <path d="M142,98 L178,92" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M142,108 L178,102" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M142,118 L178,112" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect class="vycnelek" x="153" y="133" width="14" height="9" fill="#868e96" stroke="#2b2a26" stroke-width="2" />
+  <rect x="10" y="48" width="54" height="94" rx="4" fill="#ffe8cc" stroke="#2b2a26" stroke-width="3" />
+  <rect x="64" y="66" width="9" height="14" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <rect x="64" y="110" width="9" height="14" fill="#adb5bd" stroke="#2b2a26" stroke-width="2" />
+  <path d="M35,73 L53,73" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M44,64 L44,82" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="svisla" />
+  <path d="M35,117 L53,117" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="vodorovna" />
+  <path d="M73,73 L98,73 L98,48 L122,48" fill="none" stroke="#1971c2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="vodic" />
+  <circle cx="122" cy="48" r="5.5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+  <path d="M73,117 L90,117 L90,166 L160,166 L160,142" fill="none" stroke="#1971c2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" class="vodic" />
+  <circle cx="160" cy="142" r="5.5" fill="#2b2a26" stroke="#2b2a26" stroke-width="1" />
+</svg>
