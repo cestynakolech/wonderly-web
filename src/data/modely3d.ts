@@ -96,6 +96,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/elektricka-energie-a-premeny': ['elektromotor', 'alternator'],
 	'fyzika/9-rocnik/elektricka-energie-a-bezpecnost/ucinky-proudu-bezpecnost': ['telo-a-proud'],
 	'fyzika/9-rocnik/indukce-a-stridavy-proud/transformator': ['transformator'],
+	'fyzika/9-rocnik/energie-a-vesmir/obnovitelne-a-neobnovitelne-zdroje': ['precerpavaci-elektrarna'],
 	'fyzika/9-rocnik/energie-a-vesmir/vesmir-a-galaxie': ['mlecna-draha'],
 	'fyzika/9-rocnik/elektricky-proud-v-latkach/prenos-elektricke-energie': ['rozvodna-sit'],
 	'fyzika/9-rocnik/jaderna-fyzika/jaderny-reaktor-elektrarna': ['jaderna-elektrarna'],
