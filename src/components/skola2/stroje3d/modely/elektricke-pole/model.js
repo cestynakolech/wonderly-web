@@ -72,6 +72,7 @@ function vytvor() {
 
 		let varianta = null, krok = -1;
 		return function obnov(s) {
+			if (s.bezi) s.vykon = 1; // náboj jede pořád stejně rychle, i hned po Spustit a po probuzení; pomalý rozjezd jádra by pohyb o vteřinu zdržel
 			ted = s; const id = s.varianta, k = popis.kroky[s.krok], zrusenKrok = krok >= 0 && s.krok < 0;
 			if (s.krok !== krok) { // začal krok, nebo skončil
 				krok = s.krok; v.najizdi = null;
