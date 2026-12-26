@@ -1,6 +1,7 @@
 // Kuličková dráha: stavba 3D dílů a kreslení. Kde kulička je a kolik má energie, počítá draha.js.
 import { Mesh, Group, BoxGeometry, CylinderGeometry, ConeGeometry, SphereGeometry, TorusGeometry, TubeGeometry, ExtrudeGeometry, BufferGeometry, Float32BufferAttribute, CatmullRomCurve3, Shape, MeshBasicMaterial, MeshStandardMaterial, Vector3, BackSide } from 'three';
 import * as K from './draha.js';
+import { modelGalileo } from './galileo-model.js';
 import { popisPro, energie, BARVY, DOLU } from './popis.js';
 
 const TAU = Math.PI * 2, OSA = new Vector3(0, 1, 0), R = K.R, SPODEK = -R - 0.3, BOK = 0.45;
@@ -133,6 +134,7 @@ function postav(n, popis, deje) {
 }
 
 export function modelPro(nastaveni = 'energie') {
+	if (nastaveni === 'galileo') return modelGalileo();
 	const popis = popisPro(nastaveni), deje = { n: { ...popis.vychoziNastaveni }, stav: { start: true }, E: 0, J: [], cyklus: 8, rozlozeni: 0, stitek: [0, 0, 0], kraje: { start: [0, 0, 0], cil: [0, 0, 0] } };
 	/** Volby pod modelem a skok na začátek kroku, aby kulička nejela přes celý děj. */
 	const pripoj = ({ koren, scena, karta }) => {

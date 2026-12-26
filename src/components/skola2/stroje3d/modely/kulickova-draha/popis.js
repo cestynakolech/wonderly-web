@@ -1,5 +1,6 @@
 // Kuličková dráha: texty a kroky. Bez three.js, aby šly použít i při sestavení stránky.
 // Výchozí nastavení patří podtématu Pohybová a polohová energie tělesa, `zachovani` podtématu Zákon zachování mechanické energie. Texty vycházejí jen z jejich výkladu.
+import { popisGalileo } from './galileo-popis.js';
 import { nahrada } from './nahrada.js';
 import { dej, fazeKdy, KLID, KONEC } from './draha.js';
 
@@ -107,6 +108,7 @@ export const NASTAVENI = {
 export const energie = (n) => (n.draha === 'kopec' && n.z === 'vyska' ? n.m * 10 * n.h : n.e);
 
 export function popisPro(nastaveni = 'energie') {
+	if (nastaveni === 'galileo') return popisGalileo(); // 6. ročník, vlastní soubory galileo-*.js
 	const N = NASTAVENI[nastaveni];
 	const kroky = N.kroky.map((k) => { const n = { ...N.vychoziNastaveni, ...k.nastav }; return { ...k, trvani: k.trvani ?? Math.max(0.3, (k.stoj - k.faze[0]) * dej({ ...n, E: energie(n), treni: k.varianta === 'treni' }).cyklus) }; });
 	return { id: nastaveni === 'energie' ? 'kulickova-draha' : 'kulickova-draha--' + nastaveni, nastaveni, ...N, kroky, bez: ['rez'], chodRusiKrok: true, lupaDole: true, proudJde: (s) => !(s.rozlozeniCil > 0), textChodu: ['▶ Pustit kuličku', '■ Zastavit'], proud: 'Šipky', nahrada: () => nahrada(nastaveni) };
