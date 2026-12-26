@@ -63,6 +63,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tani': ['castice--tani'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/tuhnuti': ['castice--tuhnuti'],
 	'fyzika/8-rocnik/energie/vnitrni-energie-telesa': ['castice--vnitrni-energie'],
+	'fyzika/8-rocnik/energie/sireni-tepla': ['sireni-tepla'],
 	'fyzika/8-rocnik/teplo-a-zmeny-skupenstvi/var': ['hrnec'],
 	'fyzika/8-rocnik/zvuk/kmitani-a-vlneni': ['zvukova-vlna--kmitani'],
 	'fyzika/8-rocnik/zvuk/zvuk-vznik-a-sireni': ['zvukova-vlna'],
