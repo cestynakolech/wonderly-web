@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M20,90 L220,90" stroke="#2b2a26" stroke-width="2" stroke-dasharray="9 5" />
+  <path d="M120,28 A244.25,244.25 0 0 1 120,152 A244.25,244.25 0 0 1 120,28 Z" fill="#d0ebff" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" />
+</svg>

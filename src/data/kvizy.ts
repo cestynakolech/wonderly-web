@@ -3451,6 +3451,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Lom světla využívají ke své funkci…', odpovedi: ['čočky', 'zrcadla', 'stínidla'], vysvetleni: 'Čočka je tvarované sklo, které paprsky lomem sbíhá nebo rozptyluje.' },
 		{ text: 'Jaký index lomu má voda?', odpovedi: ['asi 1,33', 'asi 1,00', 'asi 2,50'], vysvetleni: 'Voda 1,33, sklo 1,5 až 1,9, vzduch přibližně 1.' },
 		{ text: 'Co udává index lomu n?', odpovedi: ['poměr rychlostí', 'hmotnost prostředí', 'teplotu látky'], vysvetleni: 'Kolikrát je světlo v daném prostředí pomalejší než ve vakuu.' },
+		{
+			text: 'Svítilna svítí do ohnuté skleněné tyčinky. Na kterém obrázku je správná cesta světla?',
+			odpovedi: ['Světlo jde lomeně od stěny ke stěně.', 'Světlo jde rovně a v ohybu vyjde bokem ven.', 'Světlo zatáčí spolu s tyčinkou.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/ohnuta-tycinka-c.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/ohnuta-tycinka-a.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/ohnuta-tycinka-b.svg'],
+			vysvetleni: 'Světlo letí ve skle rovně, zatočit neumí. Na stěně se odrazí, letí zase rovně a tak dojde až na druhý konec.',
+		},
+		{
+			text: 'Paprsek vchází ze vzduchu do tří různých látek, vždy stejně šikmo. Která látka je opticky nejhustší?',
+			odpovedi: ['Paprsek v látce míří dolů nejstrměji.', 'Paprsek v látce míří dolů nejméně strmě.', 'Paprsek v látce míří dolů středně strmě.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/paprsek-ve-trech-a.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/paprsek-ve-trech-b.svg', '/obrazky/fyzika/7-rocnik/svetlo-a-jeho-sireni/lom-svetla/kviz/paprsek-ve-trech-c.svg'],
+			vysvetleni: 'Čím je látka opticky hustší, tím víc v ní paprsek změní směr.',
+		},
 	],
 	'fyzika/7-rocnik/svetlo-a-jeho-sireni/stin-faze-mesice': [
 		{ text: 'Proč za neprůhledným tělesem vzniká stín?', odpovedi: ['světlo se šíří přímočaře', 'světlo se kolem tělesa ohýbá', 'těleso samo vyrábí světlo'], vysvetleni: 'Paprsky jdou rovně — za překážku se neohnou, tam je stín.' },
@@ -3573,6 +3585,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Stojíš 4 metry od rovinného zrcadla. V jaké vzdálenosti za zrcadlem uvidíš svůj obraz?', odpovedi: ['4 metry', '2 metry', '8 metrů'], vysvetleni: 'Obraz je v rovinném zrcadle stejně vzdálený za zrcadlem jako předmět před ním.' },
 		{ text: 'Má na vznik obrazu vliv, jestli se paprsek cestou odrazil, nebo lomil?', odpovedi: ['nemá na obraz vliv', 'zmenší výsledný obraz', 'převrátí výsledný obraz'], vysvetleni: 'Ať paprsek cestou udělá odraz, nebo lom, do oka nakonec dorazí od určitého místa — a to místo obraz určuje, ne jeho cesta.' },
 		{ text: 'K čemu se používají kosmetická zrcadla?', odpovedi: ['k líčení a holení', 'k ohřevu vody', 'k měření vzdálenosti'], vysvetleni: 'Kosmetická zrcadla najdeš třeba v koupelně — pomáhají při líčení a holení zblízka.' },
+		{
+			text: 'V trubce jsou dvě zrcadla, lesklá z obou stran. Ve které trubce oko uvidí loďku?',
+			odpovedi: ['Obě zrcadla se svažují doprava.', 'Horní se svažuje doprava, dolní doleva.', 'Horní se svažuje doleva, dolní doprava.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla/kviz/zrcadla-v-trubce-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla/kviz/zrcadla-v-trubce-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/optika-rovinneho-zrcadla/kviz/zrcadla-v-trubce-c.svg'],
+			vysvetleni: 'Světlo od loďky musí horní zrcadlo poslat dolů a dolní zrcadlo k oku. To dokážou jen dvě stejně skloněná zrcadla.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo': [
 		{ text: 'Co tvoří odraznou plochu vyráběného kulového zrcadla?', odpovedi: ['malá část koule', 'celá koule', 'rovná deska skla'], vysvetleni: 'Kulové zrcadlo je jen výseč — malá část kulové plochy.' },
@@ -3596,6 +3614,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Co je optická osa o kulového zrcadla?', odpovedi: ['spojnice středu křivosti a vrcholu', 'spojnice ohniska a středu křivosti', 'přímka rovnoběžná s odraznou plochou'], vysvetleni: 'Optická osa spojuje střed křivosti S a vrchol V zrcadla.' },
 		{ text: 'Jaký obraz vytváří duté zrcadlo, když je předmět mezi ohniskem f a poloměrem křivosti r?', odpovedi: ['skutečný, převrácený, zvětšený', 'skutečný, převrácený, zmenšený', 'zdánlivý, vzpřímený, zvětšený'], vysvetleni: 'V tomto pásmu vzniká skutečný, převrácený a navíc zvětšený obraz.' },
 		{ text: 'Kam se po odrazu od dutého zrcadla šíří paprsky vycházející z ohniska?', odpovedi: ['jako rovnoběžný svazek s osou', 'rozptýlí se do okolí zrcadla', 'vrátí se zase zpátky do ohniska'], vysvetleni: 'Je to opačný jev než sbíhání rovnoběžných paprsků — proto reflektory světel.' },
+		{
+			text: 'Které duté zrcadlo má ohnisko nejblíž u sebe?',
+			odpovedi: ['Zrcadlo je prohnuté nejvíc.', 'Zrcadlo je prohnuté středně.', 'Zrcadlo je prohnuté nejméně.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/duta-zrcadla-c.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/duta-zrcadla-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/duta-zrcadla-b.svg'],
+			vysvetleni: 'Čím víc je zrcadlo prohnuté, tím menší má poloměr křivosti. Ohnisko je pak blíž.',
+		},
+		{
+			text: 'Duté zrcadlo odráží světlo plamínku na stínítko. Na kterém obrázku bude obraz plamínku ostrý?',
+			odpovedi: ['Paprsky se zkříží přímo na stínítku.', 'Paprsky se zkříží ještě před stínítkem.', 'Paprsky by se zkřížily až za stínítkem.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/plaminek-a-stinitko-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/plaminek-a-stinitko-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/kulova-zrcadla-dute-zrcadlo/kviz/plaminek-a-stinitko-c.svg'],
+			vysvetleni: 'Světlo z jednoho místa plamínku se musí na stínítku zase setkat v jednom místě. Jinak je obraz rozmazaný.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka': [
 		{ text: 'Podle čeho poznáme, jestli je obraz vytvořený čočkou skutečný, nebo zdánlivý?', odpovedi: ['protnou-li se doopravdy paprsky', 'protnou-li se jejich prodloužení', 'podle barvy čočky'], vysvetleni: 'Skutečné paprsky protnuté za čočkou dají skutečný obraz; jejich pouhé prodloužení dá obraz zdánlivý — platí to i pro rozptylku.' },
@@ -3619,6 +3649,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jak se láme paprsek, který prochází ohniskem spojky?', odpovedi: ['láme se rovnoběžně s optickou osou', 'láme se do ohniska na druhé straně', 'pokračuje beze změny směru'], vysvetleni: 'Ohniskový paprsek se po lomu vydá rovnoběžně s optickou osou čočky.' },
 		{ text: 'Jaký obraz dá spojka, když je předmět mezi ohniskem a dvojnásobkem ohniskové vzdálenosti?', odpovedi: ['skutečný, převrácený, zvětšený', 'skutečný, převrácený, zmenšený', 'zdánlivý, vzpřímený, zvětšený'], vysvetleni: 'Mezi f a 2f dá spojka skutečný, převrácený a zvětšený obraz — tak funguje dataprojektor.' },
 		{ text: 'Jak se v nákresu značí spojka?', odpovedi: ['dvěma šipkami směřujícími ven', 'dvěma šipkami směřujícími dovnitř', 'jednou svislou čárou'], vysvetleni: 'Rozptylka má značku se šipkami dovnitř, spojka naopak ven.' },
+		{
+			text: 'Tři čočky jsou ze stejného skla. Která má nejvíc dioptrií?',
+			odpovedi: ['Plochy čočky jsou zakřivené nejvíc.', 'Plochy čočky jsou zakřivené nejméně.', 'Plochy čočky jsou zakřivené středně.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/kviz/sklenene-cocky-b.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/kviz/sklenene-cocky-a.svg', '/obrazky/fyzika/7-rocnik/zrcadla-a-cocky/opticka-cocka/kviz/sklenene-cocky-c.svg'],
+			vysvetleni: 'Čím je čočka zakřivenější, tím víc láme paprsky a tím víc má dioptrií.',
+		},
 	],
 	'fyzika/7-rocnik/zrcadla-a-cocky/oko-vady-oka': [
 		{ text: 'Co je hlavním úkolem oka?', odpovedi: ['vytvořit obraz na sítnici', 'vydávat vlastní světlo do okolí', 'zesilovat zvuk'], vysvetleni: 'Oko je optická soustava, která zachytí obraz na citlivé vrstvě vzadu v oku.' },

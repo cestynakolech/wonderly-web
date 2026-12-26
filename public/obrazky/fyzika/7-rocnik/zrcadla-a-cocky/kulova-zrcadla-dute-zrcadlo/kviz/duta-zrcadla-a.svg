@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M20,90 L205,90" stroke="#2b2a26" stroke-width="2" stroke-dasharray="9 5" />
+  <path d="M169.969,33.7327 L174.671,22.0019" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M175.615,47.1501 L181.618,36.0291" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M179.7,61.1218 L186.927,50.7543" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M182.172,75.4669 L190.53,65.987" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M183,90 L192.38,81.5304" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M182.172,104.533 L192.453,97.1832" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M179.7,118.878 L190.749,112.743" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M175.615,132.85 L187.289,128.009" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M169.969,146.267 L182.118,142.783" stroke="#2b2a26" stroke-width="2" stroke-linecap="round" />
+  <path d="M164.66,30 A125,125 0 0 1 164.66,150" fill="none" stroke="#1971c2" stroke-width="7" stroke-linecap="round" />
+</svg>
