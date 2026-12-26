@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M60,10 L60,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M80,10 L80,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M100,10 L100,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M120,10 L120,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M140,10 L140,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M160,10 L160,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M180,10 L180,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M200,10 L200,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,10 L200,10" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,30 L200,30" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,50 L200,50" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,70 L200,70" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,90 L200,90" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,110 L200,110" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,130 L200,130" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,150 L200,150" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M60,170 L200,170" fill="none" stroke="#ced4da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="120,70 140,70 130,110" fill="#ffa94d" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" class="klin" />
+</svg>

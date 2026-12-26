@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M4,86 L236,86" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="76" y="32" width="8" height="54" fill="#a0622d" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="80" cy="20" r="17" fill="#8ce99a" stroke="#2b2a26" stroke-width="3" />
+  <rect class="vagon" x="20" y="66" width="120" height="8" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="42" cy="79" r="6" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="118" cy="79" r="6" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <rect class="bedna" x="68" y="44" width="24" height="22" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <text x="236" y="22" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="end">teď</text>
+  <path d="M4,174 L236,174" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="76" y="120" width="8" height="54" fill="#a0622d" stroke="#2b2a26" stroke-width="2" />
+  <circle cx="80" cy="108" r="17" fill="#8ce99a" stroke="#2b2a26" stroke-width="3" />
+  <rect class="vagon" x="65" y="154" width="120" height="8" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="87" cy="167" r="6" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="163" cy="167" r="6" fill="#dee2e6" stroke="#2b2a26" stroke-width="3" />
+  <rect class="bedna" x="68" y="132" width="24" height="22" fill="#ffd43b" stroke="#2b2a26" stroke-width="3" />
+  <text x="236" y="110" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="end">později</text>
+</svg>

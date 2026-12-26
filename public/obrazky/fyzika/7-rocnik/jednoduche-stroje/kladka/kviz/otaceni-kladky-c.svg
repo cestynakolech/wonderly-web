@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <rect x="20" y="4" width="200" height="10" fill="#adb5bd" stroke="#2b2a26" stroke-width="3" />
+  <path d="M120,14 L120,60" fill="none" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="120" cy="60" r="36" fill="#ffe066" stroke="#2b2a26" stroke-width="3" />
+  <circle cx="120" cy="60" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+  <rect x="62" y="126" width="44" height="34" fill="#74c0fc" stroke="#2b2a26" stroke-width="3" />
+  <text x="84" y="150" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="middle">2 kg</text>
+  <path d="M84,126 L84,60 L84.308,55.301 L85.227,50.683 L86.74,46.223 L88.823,42 L91.439,38.085 L94.544,34.544 L98.085,31.439 L102,28.823 L106.22,26.74 L110.68,25.227 L115.3,24.308 L120,24 L124.7,24.308 L129.32,25.227 L133.78,26.74 L138,28.823 L141.92,31.439 L145.46,34.544 L148.56,38.085 L151.18,42 L153.26,46.223 L154.77,50.683 L155.69,55.301 L156,60 L156,112" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M156,112 L156,130" fill="none" stroke="#c92a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="156,144 165.62,128 146.38,128" fill="#c92a2a" />
+  <text x="168" y="136" font-size="17" font-weight="bold" fill="#2b2a26" text-anchor="start">táhneme</text>
+  <path d="M138.49,52.367 L137.79,50.855 L136.96,49.406 L136.02,48.031 L134.97,46.738 L133.82,45.538 L132.56,44.439 L131.22,43.447 L129.81,42.57 L128.32,41.814 L126.78,41.184 L125.19,40.685 L123.56,40.32 L121.91,40.092 L120.25,40.002 L118.59,40.05 L116.93,40.237 L115.3,40.561 L113.69,41.02 L112.14,41.611 L110.63,42.33 L109.19,43.171 L107.83,44.128 L106.55,45.196 L105.37,46.367" fill="none" stroke="#2b2a26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="96.828,54.799 112.59,50.832 100.99,39.092" fill="#2b2a26" />
+  <path d="M42,126 L42,150" fill="none" stroke="#2b2a26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="42,164 51.625,148 32.375,148" fill="#2b2a26" />
+</svg>

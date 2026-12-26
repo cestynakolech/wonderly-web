@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="240" height="180" fill="#f8f9fa" />
+  <path d="M35.996,127.5 L38.649,123.17 L41.525,118.98 L44.617,114.96 L47.915,111.09 L51.411,107.41 L55.094,103.91 L58.956,100.62 L62.985,97.525 L67.17,94.649 L71.5,91.996 L75.963,89.572 L80.547,87.386 L85.238,85.443 L90.025,83.748 L94.895,82.305 L99.833,81.12 L104.83,80.194 L109.86,79.531 L114.92,79.133 L120,79 L125.08,79.133 L130.14,79.531 L135.17,80.194 L140.17,81.12 L145.11,82.305 L149.97,83.748 L154.76,85.443 L159.45,87.386 L164.04,89.572 L168.5,91.996 L172.83,94.649 L177.02,97.525 L181.04,100.62 L184.91,103.91 L188.59,107.41 L192.09,111.09 L195.38,114.96 L198.47,118.98 L201.35,123.17 L204,127.5" fill="none" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6" />
+  <polygon points="32.342,144.93 64.515,117.93 11.13,119.65" fill="#74c0fc" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" class="troj" />
+  <circle cx="35.996" cy="127.5" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+  <polygon points="106,90 148,90 106,57" fill="#74c0fc" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" class="troj" />
+  <circle cx="120" cy="79" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+  <polygon points="186.21,126.93 218.38,153.92 207.42,101.65" fill="#74c0fc" stroke="#2b2a26" stroke-width="3" stroke-linejoin="round" class="troj" />
+  <circle cx="204" cy="127.5" r="4" fill="#2b2a26" stroke="#2b2a26" stroke-width="0" />
+</svg>

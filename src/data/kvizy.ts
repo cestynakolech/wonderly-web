@@ -2816,6 +2816,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Strom se spolu se Zemí pohybuje vzhledem k…', odpovedi: ['Slunci a dalším tělesům mimo Zemi', 'půdě, ve které je zakořeněný', 'vlastnímu kmeni, který nese větve'], vysvetleni: 'Strom se pohybuje spolu se Zemí, takže vůči Slunci mění polohu; vůči půdě ani kmeni ne.' },
 		{ text: 'Může být těleso zároveň v klidu i v pohybu?', odpovedi: ['ano, vůči jednomu tělesu v klidu a vůči jinému v pohybu', 'ne, těleso buď stojí, nebo se pohybuje, ty stavy se vylučují', 'ano, ale jen když se otáčí kolem své osy'], vysvetleni: 'Stejné těleso může vůči jednomu tělesu polohu měnit a vůči jinému ne.' },
 		{ text: 'Který z těchto pohybů probíhá po křivce?', odpovedi: ['kličkování zajíce při útěku po poli', 'pohyb zboží po rovném pásu u pokladny', 'let letadla při dálkovém letu'], vysvetleni: 'Zajíc kličkuje, jeho trasa je křivá; zboží na pásu i letadlo při dálkovém letu jedou po přímce.' },
+		{
+			text: 'Nahoře je vagon s bednou teď, dole o chvilku později. Na kterém obrázku je bedna v klidu vzhledem k vagonu?',
+			odpovedi: ['Bedna je nahoře i dole uprostřed vagonu.', 'Bedna je nahoře i dole pod stromem.', 'Bedna je nahoře uprostřed vagonu a dole vpředu.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/bedna-na-vagonu-a.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/bedna-na-vagonu-c.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/bedna-na-vagonu-b.svg'],
+			vysvetleni: 'Porovnáváme jen bednu s vagonem. Na stromu tady nezáleží.',
+		},
+		{
+			text: 'Mravenec leze po silné čáře z bodu A do bodu B. Na kterém obrázku urazí nejdelší dráhu? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Čára jde 5 čtverečků doprava, 3 nahoru a 5 doleva.', 'Čára jde rovně 10 čtverečků doprava.', 'Čára má 5 schodů, každý jde 1 čtvereček doprava a 1 nahoru.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/cesta-mravence-b.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/cesta-mravence-c.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa/kviz/cesta-mravence-a.svg'],
+			vysvetleni: 'Spočítej čtverečky podél čáry. Tady jich je 13, na ostatních obrázcích 10.',
+		},
 	],
 	'fyzika/7-rocnik/pohyb-a-rychlost/posuvny-otacivy-pohyb': [
 		{ text: 'Kolik existuje základních jednoduchých pohybů těles?', odpovedi: ['dva — posuvný a otáčivý', 'tři — posuvný, otáčivý a šikmý', 'jeden — posuvný'], vysvetleni: 'Základní pohyby jsou dva: posuvný a otáčivý. Vše složitější je jejich kombinace.' },
@@ -2839,6 +2851,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Letadlo při dálkovém letu koná pohyb…', odpovedi: ['posuvný', 'otáčivý', 'kmitavý'], vysvetleni: 'Letí rovně stálým směrem — všechny body stejně = posuvný pohyb.' },
 		{ text: 'Kolotoč na pouti koná pohyb…', odpovedi: ['otáčivý', 'posuvný', 'složený z posuvných'], vysvetleni: 'Kolotoč se točí kolem svislé osy uprostřed — otáčivý pohyb.' },
 		{ text: 'Body na obvodu kola jedoucího bagru se vzhledem k ose kola pohybují…', odpovedi: ['po kružnicích', 'po přímkách', 'vůbec'], vysvetleni: 'Vzhledem k ose opisují body obvodu kola kružnice — otáčivá složka pohybu.' },
+		{
+			text: 'Trojúhelník se pohybuje po čárkované čáře. Každý obrázek ho ukazuje ve třech chvílích. Na kterém obrázku koná jen posuvný pohyb?',
+			odpovedi: ['Čára je oblouk a trojúhelník se nenatáčí.', 'Čára je rovná a trojúhelník se cestou natáčí.', 'Čára je oblouk a trojúhelník se cestou natáčí.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/posuvny-otacivy-pohyb/kviz/trojuhelnik-na-ceste-c.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/posuvny-otacivy-pohyb/kviz/trojuhelnik-na-ceste-a.svg', '/obrazky/fyzika/7-rocnik/pohyb-a-rychlost/posuvny-otacivy-pohyb/kviz/trojuhelnik-na-ceste-b.svg'],
+			vysvetleni: 'Každá strana trojúhelníku tu míří ve všech třech chvílích stejně.',
+		},
 	],
 	'fyzika/7-rocnik/pohyb-a-rychlost/rychlost-draha-cas': [
 		{ text: 'Co vyjadřuje rychlost?', odpovedi: ['dráhu, kterou těleso urazí za jednotku času', 'celou vzdálenost, kterou těleso ujde tam i zpět', 'hmotnost tělesa, které se právě pohybuje'], vysvetleni: 'Rychlost srovnává, jak velký kus cesty těleso stihne za danou dobu.' },
@@ -3113,6 +3131,18 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Kolik newtonů je 2 kN?', odpovedi: ['2 000 N', '200 N', '20 N'], vysvetleni: '1 kN = 1 000 N, tedy 2 kN = 2 000 N.' },
 		{ text: 'Co při počítání s kladkami zanedbáváme?', odpovedi: ['tření a hmotnost samotné kladky', 'tíhu břemene, které zvedáme a držíme', 'délku lana, které vytahujeme rukou'], vysvetleni: 'Počítáme bez tření a bez hmotnosti kladky.' },
 		{ text: 'Na volné kladce visí břemeno o tíze 100 N. Jakou sílu nese část lana upevněná ke stropu?', odpovedi: ['50 N', '100 N', '200 N'], vysvetleni: 'Strop i ruka nesou každý polovinu: 50 N + 50 N = 100 N.' },
+		{
+			text: 'Stejné závaží držíme na laně třemi způsoby. Kladka je velmi lehká a otáčí se bez tření. Na kterém obrázku stačí nejmenší síla? Šipka ukazuje jen směr tahu.',
+			odpovedi: ['Závaží visí na kladce, lano je přivázané ke stropu.', 'Závaží visí na konci lana, za druhý konec táhneme svisle dolů.', 'Závaží visí na konci lana, za druhý konec táhneme šikmo dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/zavazi-a-lano-c.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/zavazi-a-lano-a.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/zavazi-a-lano-b.svg'],
+			vysvetleni: 'Část tíhy závaží tu nese strop, a proto na nás zbude méně.',
+		},
+		{
+			text: 'Kladka je pevná. Táhneme za pravý konec lana a lano po kladce neklouže. Na kterém obrázku je správně nakreslené otáčení kladky i pohyb závaží?',
+			odpovedi: ['Kladka se otáčí jako hodinové ručičky, závaží jede nahoru.', 'Kladka se otáčí proti směru hodinových ručiček, závaží jede nahoru.', 'Kladka se otáčí proti směru hodinových ručiček, závaží jede dolů.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/otaceni-kladky-a.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/otaceni-kladky-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/kladka/kviz/otaceni-kladky-c.svg'],
+			vysvetleni: 'Lano bere kladku s sebou. Její pravý okraj se proto pohybuje stejným směrem jako pravý konec lana.',
+		},
 	],
 	'fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina': [
 		{ text: 'Co je nakloněná rovina?', odpovedi: ['šikmá plocha pro zvedání břemen', 'kolo s drážkou pro lano', 'tuhá tyč otáčivá kolem osy'], vysvetleni: 'Nakloněná rovina je jednoduchý stroj — šikmá plocha usnadňující zvedání břemen.' },
@@ -3136,6 +3166,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Truhlu vytlačíme silou 50 N po nakloněné rovině dlouhé 6 m až do výšky 2 m (bez tření). Jakou tíhu má truhla?', odpovedi: ['150 N', '50 N', '300 N'], vysvetleni: 'G = F · l : h = 50 · 6 : 2 = 150 N.' },
 		{ text: 'Jak se s nakloněnou rovinou (bez tření) změní práce potřebná ke zvednutí břemene do stejné výšky ve srovnání se svislým zvedáním?', odpovedi: ['práce zůstane stejná, rovina ji jen jinak rozloží', 'práce se zmenší, protože nám rovina při zvedání pomáhá', 'práce se zvětší, protože rovina břemeno brzdí'], vysvetleni: 'Zlaté pravidlo mechaniky říká, že žádný jednoduchý stroj práci neušetří. Nakloněná rovina je jednoduchý stroj, takže platí i pro ni.' },
 		{ text: 'Rovina zůstane stejná (bez tření), ale břemeno bude dvakrát těžší. Jak se změní potřebná síla?', odpovedi: ['zvětší se dvakrát', 'zmenší se dvakrát', 'zůstane stejná'], vysvetleni: 'Síla je přímo úměrná tíze břemene — dvakrát těžší břemeno vyžaduje dvakrát větší sílu.' },
+		{
+			text: 'Stejnou bednu na kolečkách táhneme bez tření po třech různých rampách. Na které rampě stačí nejmenší síla? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Rampa vede 8 čtverečků do strany a 2 do výšky.', 'Rampa vede 10 čtverečků do strany a 4 do výšky.', 'Rampa vede 2 čtverečky do strany a 1 do výšky.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/kviz/rampa-v-siti-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/kviz/rampa-v-siti-c.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/naklonena-rovina/kviz/rampa-v-siti-a.svg'],
+			vysvetleni: 'Tahle rampa není nejdelší ani nejnižší, ale stoupá nejmírněji: na 4 čtverečky do strany jen o 1 nahoru.',
+		},
 	],
 	'fyzika/7-rocnik/jednoduche-stroje/jednoduche-stroje-paky': [
 		{ text: 'Co je páka?', odpovedi: ['tuhá tyč, která se otáčí kolem pevného bodu', 'pružná tyč, která se při zatížení ohýbá', 'těleso, které se pohybuje po přímce'], vysvetleni: 'Páka je tuhá tyč, která se neohýbá a otáčí se kolem pevné osy.' },
@@ -3200,6 +3236,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Štíhlejší sekera B má poměr dvakrát větší než sekera A. Co musí její klín udělat navíc, aby dřevo rozevřel stejně?', odpovedi: ['zajet do dřeva dvakrát hlouběji', 'udeřit do dřeva dvakrát rychleji', 'mít dvakrát těžší kladivo'], vysvetleni: 'Zlaté pravidlo mechaniky: menší síla se vyplatí delší dráhou — tady dvojnásobnou hloubkou.' },
 		{ text: 'Klín je dlouhý 24 cm a tlustý 2 cm. Jaký je poměr délky k tloušťce?', odpovedi: ['12', '6', '24'], vysvetleni: '24 : 2 = 12 — takový klín je ještě štíhlejší, proniká snáz, zato dřevo rozevře až po delší dráze.' },
 		{ text: 'Který z nástrojů NENÍ příkladem klínu?', odpovedi: ['kladka na studni', 'sekera na dříví ve dřevníku', 'dláto na kus dřeva'], vysvetleni: 'Kladka je jiný jednoduchý stroj — otočné kolo s provazem, ne klín.' },
+		{
+			text: 'Na tři různé klíny tlačíme shora stejně velkou silou. Který klín rozpírá dřevo největší silou? Všechny čtverečky jsou stejně velké.',
+			odpovedi: ['Klín je dlouhý 6 čtverečků a nahoře široký 2.', 'Klín je dlouhý 8 čtverečků a nahoře široký 5.', 'Klín je dlouhý 2 čtverečky a nahoře široký 1.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/klin/kviz/klin-v-siti-c.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/klin/kviz/klin-v-siti-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/klin/kviz/klin-v-siti-a.svg'],
+			vysvetleni: 'Porovnej délku klínu s jeho šířkou nahoře. Tenhle je 3krát delší než široký, ostatní nejvýš 2krát.',
+		},
 	],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/archimeduv-zakon': [
 		{ text: 'Jakým směrem působí vztlaková síla na ponořené těleso?', odpovedi: ['svisle vzhůru', 'svisle dolů k zemi', 'vodorovně'], vysvetleni: 'Vztlaková síla těleso nadlehčuje — míří vzhůru, proti tíhové síle.' },
@@ -3527,6 +3569,12 @@ export const kvizy: Record<string, Otazka[]> = {
 		{ text: 'Jaká deformace je trvalá (plastická)?', odpovedi: ['tvar zůstane změněný i po skončení síly', 'nastane jen u plastových předmětů', 'vznikne jen zahřátím tělesa'], vysvetleni: 'Například modelína zůstane zmáčknutá, i když ji přestaneš tlačit.' },
 		{ text: 'Kniha leží na stole. Co mohou působící síly způsobit uvnitř knihy?', odpovedi: ['vnitřní napětí nebo nepatrnou deformaci', 'že se kniha sama začne pohybovat po stole', 'že se kniha trvale rozlomí na dvě části'], vysvetleni: 'Síly mohou těleso uvnitř nepatrně stlačit nebo napnout.' },
 		{ text: 'Na čem kromě materiálu závisí, jestli bude deformace pružná, nebo trvalá?', odpovedi: ['na velikosti působící síly', 'na barvě deformovaného tělesa', 'na denní době, kdy na těleso působíme'], vysvetleni: 'Stejná pružina se může zdeformovat pružně i trvale — rozhoduje, jak velkou silou za ni táhneš.' },
+		{
+			text: 'Plný vozík narazil do prázdného. Který obrázek správně ukazuje síly, kterými na sebe vozíky při nárazu působí? Delší šipka znamená větší sílu.',
+			odpovedi: ['Obě šipky jsou stejně dlouhé.', 'Delší šipka je u prázdného vozíku.', 'Delší šipka je u plného vozíku.'],
+			obrazkyOdpovedi: ['/obrazky/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/kviz/naraz-voziku-b.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/kviz/naraz-voziku-a.svg', '/obrazky/fyzika/7-rocnik/jednoduche-stroje/pusobeni-teles-a-deformace/kviz/naraz-voziku-c.svg'],
+			vysvetleni: 'Vozíky se odstrkují stejně silně.',
+		},
 	],
 	'fyzika/7-rocnik/vztlakova-sila-a-plovani-teles/telesa-stejnoroda-a-nestejnoroda': [
 		{ text: 'Z čeho je stejnorodé těleso?', odpovedi: ['z jedné jediné látky', 'ze dvou různých látek', 'z mnoha různých látek'], vysvetleni: 'Stejnorodé těleso tvoří jen jedna jediná látka, žádná jiná v něm není zastoupená.' },
