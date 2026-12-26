@@ -23,6 +23,7 @@ export const modely3d: Record<string, string[]> = {
 	'fyzika/6-rocnik/elektrina-a-magnetismus/jednoduche-elektricke-obvody': ['stavebnice-obvodu'],
 	'fyzika/6-rocnik/latka-a-teleso/casticove-slozeni-latek': ['castice--difuze'],
 	'fyzika/6-rocnik/latka-a-teleso/skupenstvi-latek': ['castice--skupenstvi-6'],
+	'fyzika/7-rocnik/tlak-v-kapalinach/tlak': ['tlak-na-plochu'],
 	'fyzika/7-rocnik/tlak-v-kapalinach/hydrostaticky-tlak': ['plavebni-komora'],
 	'fyzika/7-rocnik/tlak-v-kapalinach/pascaluv-zakon': ['hydraulicky-zvedak'],
 	'fyzika/7-rocnik/pohyb-a-rychlost/klid-a-pohyb-telesa': ['jizdni-kolo'],
