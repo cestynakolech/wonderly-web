@@ -27,6 +27,13 @@ function cesta(body) {
 	return { delka: d[d.length - 1], v, misto(q, bod, smer) { let i = 1; while (i < d.length - 1 && d[i] < q) i++; smer.subVectors(v[i], v[i - 1]).normalize(); bod.copy(v[i - 1]).addScaledVector(smer, q - d[i - 1]); } };
 }
 
+/** Klidné úseky děje: od téhle fáze už se nic viditelně nehýbe a pohyb začne až na konci úseku (fáze nad 1 = v dalším kole). */
+const KLID = {
+	komora: [[-0.028, 0.02], [0.125, 0.15], [0.195, 0.225], [0.409, 0.435], [0.48, 0.505], [0.615, 0.65], [0.736, 0.75], [0.972, 1.02]],
+	nadoby: [[-0.295, 0.05], [0.205, 0.55], [0.705, 1.05]],
+};
+const konecKlidu = (varianta, f) => KLID[varianta].find(([od, doKdy]) => f >= od && f < doKdy)?.[1] ?? f;
+
 let ted = null; // živý stav jádra: podle něj se řídí záběr, pohled a kroky
 
 function postav(n) {
@@ -155,11 +162,15 @@ function postav(n) {
 	n.popisek('v komoře i ve vyšší části stejně vysoko', [0, 4.85, -W], '#c2410c', (s) => vKom(s) && F.VYSOKA - k.hladina < 1e-6);
 	n.popisek('hladiny jsou stejně vysoko', [-0.7, 4.35, 0], '#c2410c', (s) => !vKom(s) && srovnane()); n.popisek('voda teče z vyšší hladiny do nižší', [-0.7, 4.35, 0], '#1864ab', (s) => !vKom(s) && tece && !srovnane());
 
-	let varianta = null, minule = null, tece = false;
+	let varianta = null, minule = null, tece = false, bezel = false;
 	return function obnov(s) {
 		ted = s; tece = s.vykon > 0 || s.cykly !== minule; minule = s.cykly;
 		if (varianta !== null && varianta !== s.varianta && s.krok < 0) s.cykly = s.faze = s.uhel = 0; // ručně přepnutá varianta začíná od začátku
-		varianta = s.varianta;
+		// po Spustit, po probuzení i po volbě varianty za chodu se klid přeskočí a děj jede hned plnou rychlostí, aby byl pohyb vidět do 1 s; krok přeskočí klid, kterým začíná
+		const start = s.bezi && (!bezel || varianta !== s.varianta), p = popis.kroky[s.krok], naZacatku = !s.bezi && tece && p?.varianta === s.varianta && s.faze >= p.faze[0] && konecKlidu(s.varianta, p.faze[0]) < p.stoj;
+		if (start) s.vykon = 1;
+		if (start || (naZacatku && s.faze < konecKlidu(s.varianta, p.faze[0]))) { const o = konecKlidu(s.varianta, s.faze) - s.faze; s.cykly += o; s.faze = (s.faze + o) % 1; s.uhel += o * NASOBEK * 2 * Math.PI; }
+		bezel = s.bezi; varianta = s.varianta;
 		for (const [m, kryti, hloubka] of pruhledne) { if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } m.opacity = kryti; m.depthWrite = hloubka; }
 		// jádro nevybrané díly silně zešedí; v krocích stačí méně, ať je pořád poznat voda, a voda sama nesmí oranžovět
 		for (const [id, m] of materialy) { if (s.krok >= 0 && !s.vybrane.includes(id)) m.color.copy(m.userData.barva).lerp(SEDA, 0.22); if (VODNI.includes(id)) m.emissiveIntensity = 0; }
